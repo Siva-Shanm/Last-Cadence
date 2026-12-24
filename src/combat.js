@@ -56,7 +56,7 @@ const home=()=>look(200,112,1,.4);
 let sayT=0;function say(s,d=1.3){$('say').textContent=s;sayT=now+d}
 const fxAdd=(k,o)=>fx.push({k,t:now,d:.4,...o});
 /* where numbers, sparks and slashes land on a foe */
-const spot=f=>f.d.boss?{px:B.x-14,py:96,bx:B.x-24,by:118,sx:B.x-33,sy:140,cx:B.x,cy:110,ty:76}:{px:f.x-2,py:f.y-f.d.tall-2,bx:f.x-8,by:f.y-f.d.tall*.5,sx:f.x-4,sy:f.y-f.d.tall*.45,cx:f.x,cy:f.y-f.d.tall*.5,ty:f.y-f.d.tall-12};
+const spot=f=>f.d.boss?{px:B.x-14,py:96,bx:B.x-24,by:118,sx:B.x-33,sy:140,cx:B.x,cy:110,ty:76}:{px:f.x-2,py:f.y-f.d.tall*.62,bx:f.x-8,by:f.y-f.d.tall*.5,sx:f.x-4,sy:f.y-f.d.tall*.45,cx:f.x,cy:f.y-f.d.tall*.5,ty:f.y-f.d.tall-12};
 const energy=(c,v)=>{if(c.alive)c.e=Math.min(DEF[c.id].maxE,c.e+v*stat(c,'er')/100)};
 
 /* ---------- Cadence and Falter ---------- */

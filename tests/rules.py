@@ -4,7 +4,7 @@ from harness import setup, HELP
 JS = """async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,String(x)]);Math.random=()=>.99;render=()=>{};
  const start=(foes,team=['vesper','bastion','hex'])=>{practice=true;IDS=team;for(const i of ALL)gear[i]=0;reset({foes});G.on=true};
  /* one hit of the given type, pressing k at s seconds before it lands */
- const hit=async(type,k,s,m={})=>{const f=G.foes[0],h=[.6,0,.5,type],tg=m.team||m.splash?alive():[alive()[0]];Object.assign(react,{on:true,tg,src:[f],press:null,lock:0});let r=null;strike(f,h,tg,m,m.weak).then(x=>r=x);const at=.6+RIG[f.d.rig].slam(f)-s;let t=0,done=false;while(r===null){if(k&&!done&&t>=at-1e-6){press(k);done=true}step(1/120);t+=1/120;for(let i=0;i<8;i++)await 0;if(t>9)break}react.on=false;return r};
+ const hit=async(type,k,s,m={})=>{const f=G.foes[0],h=[.6,0,.5,type],tg=m.team||m.splash?alive():[alive()[0]];Object.assign(react,{on:true,tg,src:[f],press:null,lock:0});let r=null;strike(f,h,tg,m,m.weak).then(x=>r=x);const at=.6+RIG[f.d.rig].slam(f)-s;const t0=now;let t=0,done=false;while(r===null){if(k&&!done&&now-t0>=at-1e-6){press(k);done=true}step(1/120);t+=1/120;for(let i=0;i<8;i++)await 0;if(t>9)break}react.on=false;return r};
  const V=()=>G.h.vesper;
  start(['clapper']);let hp=V().hp,c=G.foes[0].cad;ok('white parry',await hit(0,'parry',.05)==='parry'&&V().hp===hp);ok('streak 1 drains 6',c-G.foes[0].cad===6);
  c=G.foes[0].cad;await hit(0,'parry',.05);ok('streak 2 drains 9',c-G.foes[0].cad===9);c=G.foes[0].cad;await hit(0,'parry',.05);ok('streak 3 drains 12',c-G.foes[0].cad===12);

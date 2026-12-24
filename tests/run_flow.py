@@ -33,9 +33,9 @@ with sync_playwright() as p:
         pg.click('[data-pick="0"]')
         if lvl % 5 == 0: ev('RUN.coins=999;paintCamp()')
         for k in range(ev('RUN.stock.length')):
-            it = pg.query_selector(f'[data-buy="{k}"]:not([disabled])')
-            if not it: continue
-            kind = ev(f'RUN.stock[{k}].k'); it.click()
+            pg.wait_for_function("!$('chest').open")
+            if not pg.is_enabled(f'[data-buy="{k}"]'): continue
+            kind = ev(f'RUN.stock[{k}].k'); pg.click(f'[data-buy="{k}"]')
             if kind == 'chest':
                 pg.wait_for_selector('#chok'); pg.click('#cheq' if pg.query_selector('#cheq') else '#chok')
             if kind == 'recruit':
