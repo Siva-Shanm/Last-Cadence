@@ -10,7 +10,7 @@ const gl=(f,m)=>f.glint?(f.glint===3?GOLD:f.glint===2?RED:WHT):m;
 
 const FDRAW={
  /* a bell clapper that got loose: iron teardrop, one ember eye, a bent hook to hop on */
- clapper(s,p,t,f){const T=t*3.1+f.seed,hop=p.hop*Math.abs(Math.sin(T)),land=p.hop*Math.max(0,.35-Math.abs(Math.sin(T)))*.5,sq=p.sq+land,iron=gl(f,f.v?C.ember:C.iron),x=OX+p.dx,y=OY-p.y-hop*7,F=frameAt(x,y,p.lean),w=13*(1+sq),h=13*(1-sq);
+ clapper(s,p,t,f){const T=t*3.1+f.seed,hop=p.hop*Math.abs(Math.sin(T)),land=p.hop*Math.max(0,.35-Math.abs(Math.sin(T)))*.5,sq=p.sq+land,iron=f.v?C.ember:C.iron,x=OX+p.dx,y=OY-p.y-hop*7,F=frameAt(x,y,p.lean),w=13*(1+sq),h=13*(1-sq);
   /* hook leg, a spring that squashes */
   const kn=1-sq*.7;s.cap(...F(1,12*kn),...F(5,7*kn),2.4,2.2,C.iron);s.cap(...F(5,7*kn),...F(3,2),2.2,2,C.iron);s.cap(...F(3,2),...F(-3,1),2,1.9,C.iron);s.cap(...F(-3,1),...F(-6,4),1.9,1,C.iron);
   /* broken chain trailing from the eyelet */
@@ -51,7 +51,7 @@ const FDRAW={
   const hc=F(1,58);for(let a=20;a<320;a+=5){const q=[hc[0]+Math.cos(a*.01745+t*.15)*15,hc[1]+Math.sin(a*.01745+t*.15)*15];s.ell(...q,1.2,1.2,a%40<6?C.iron:C.brass)}
   /* far sleeve */
   const S=(sx,ex,ey,hx,hy)=>{const e=F(ex,ey),h=F(hx,hy);s.cap(...F(sx,42),...e,3.6,4.4,C.pale);s.cap(...e,...h,4.6,6,C.pale);s.poly([[h[0]-5,h[1]],[h[0]+6,h[1]],[h[0]+8+sw*.4,h[1]+10],[h[0]+1,h[1]+7]],C.pale);const u=pt(h,p.arm>40?190:-20,6);s.cap(...h,...u,1.7,1.1,C.ash);s.line(...u,...pt(u,p.arm>40?170:-10,4),C.ash[1]);s.line(...h,...pt(h,p.arm>40?215:-50,8),C.ash[1])};
-  S(6,13,34+p.arm*.12,14+p.arm*.03,26+p.arm*.42);
+  S(6,13,34+p.arm*.12,14+p.arm*.13,26+p.arm*.42);
   /* cassock, tattered below, then the white surplice over it */
   s.poly([F(-8,40),F(8,40),F(11,20),F(13+sw*.4,2),F(8+sw,-5),F(6+sw*.6,4),F(2+sw,-9),F(-1+sw*.6,2),F(-5+sw,-6),F(-7,4),F(-12+sw*.7,-1),F(-10,20)],C.blood);
   s.poly([F(-7,45),F(8,45),F(12,26),F(14,15),F(9,17),F(5,13),F(1,17),F(-4,13),F(-8,17),F(-12,14),F(-10,28)],C.pale);
@@ -61,11 +61,11 @@ const FDRAW={
   /* cowl and mask, split down the middle when it opens */
   s.ell(...F(2,58),10,11.5,C.blood);const o=sing*5.5,hy=57+p.hd*.2;
   if(o>.6){s.ell(...F(-3,hy),4+o,10,[INK,INK,INK]);s.ell(...F(-3,hy),1.6+o*.7,7.5,gl(f,C.hot));s.ell(...F(-3,hy),.8+o*.35,5,WHT)}
-  const half=(g)=>{for(let v=-10;v<=10;v++){const wd=8*Math.sqrt(Math.max(0,1-(v/10.5)**2))*(v<0?1-(-v)*.025:1);for(let u=0;u<=wd;u++){const q=F(-3+g*(u+o)+(g<0?-.5:.5),hy+v+g*o*.25*(v/10));s.px(q[0]+.5,q[1]+.5,m[g>0?(u>wd*.6?2:1):(u>wd*.65?0:1)])}}
+  const half=(g)=>{for(let v=-10;v<=10;v+=.5){const wd=8*Math.sqrt(Math.max(0,1-(v/10.5)**2))*(v<0?1-(-v)*.025:1);for(let u=0;u<=wd;u+=.5){const q=F(-3+g*(u+o)+(g<0?-.5:.5),hy+v+g*o*.25*(v/10));s.px(q[0]+.5,q[1]+.5,m[g>0?(u>wd*.6?2:1):(u>wd*.65?0:1)])}}
    const ey=F(-3+g*(3.6+o),hy+2);s.ell(...ey,2.1,1.3,[INK,INK,INK]);s.line(ey[0],ey[1]+2,ey[0],ey[1]+5,C.blood[2])};half(1);half(-1);
   if(o<=.6){const c=[[-3,10],[-1,6],[-4,3],[-2,-1],[-5,-4]];for(let i=1;i<c.length;i++)s.line(...F(c[i-1][0],hy+c[i-1][1]),...F(c[i][0],hy+c[i][1]),C.blood[0]);s.ell(...F(-3,hy-5),1.8,p.eye<.6?1:2.2,[INK,INK,INK])}
   /* near sleeve */
-  S(-5,-12,33+p.arm*.12,-15-p.arm*.03,25+p.arm*.45);
+  S(-5,-12,33+p.arm*.12,-15-p.arm*.13,25+p.arm*.45);
   return{tip:F(-4,hy),hand:F(-15,25+p.arm*.45)}},
  /* the tall twin: a handbell for a head, both hands on the shared rope */
  treble(s,p,t,f){const br=Math.sin(t*1.8),x=OX+p.dx,F=frameAt(x,OY-p.y,p.lean),d=p.sq*22,hand=F(-13+p.ax,46+p.arm*.4-d),m=C.wet;
@@ -73,7 +73,7 @@ const FDRAW={
   const far=F(-6+p.ax*.6,38+p.arm*.3-d);s.cap(...F(4,54-d),...far,2.6,2.4,m);s.cap(...far,hand[0]+3,hand[1]+7,2.4,2,m);s.ell(hand[0]+3,hand[1]+7,2.2,2.2,C.ash);
   s.poly([F(-6,58-d+br*.5),F(6,58-d+br*.5),F(8,36-d),F(11,14),F(7,17),F(4,11),F(0,16),F(-4,10),F(-7,15),F(-10,12),F(-7,36-d)],m);s.line(...F(-2,14),...F(-1,52-d),m[0]);s.line(...F(4,14),...F(3,50-d),m[2]);ropeLine(s,F(-8,33-d),F(9,32-d),2,C.rope,1.3);
   /* handbell head: grip on top, one lit slit */
-  const H=frameAt(...F(0,58-d+br*.5),p.lean*.5+p.hd),bz=gl(f,C.brass);s.cap(...H(0,18),...H(0,26),1.8,2.6,C.brown);s.poly([H(-4,19),H(4,19),H(6,13),H(7,5),H(10,1),H(-10,1),H(-7,5),H(-6,13)],bz);s.line(...H(-10,1),...H(10,1),C.brass[0],2);s.line(...H(-6,13),...H(6,13),C.brass[0]);s.line(...H(3,17),...H(5,6),C.brass[2]);const e=H(-3,8);s.line(e[0]-4,e[1],e[0]+3,e[1],INK,4);s.line(e[0]-3,e[1]+1,e[0]+1,e[1]+1,p.eye>.3?C.hot[2]:INK,2);const c=H(Math.sin(t*2.3)*3,-3);s.ell(...c,2,2,C.iron);
+  const H=frameAt(...F(0,58-d+br*.5),p.lean*.5+p.hd),bz=C.brass;s.cap(...H(0,18),...H(0,26),1.8,2.6,C.brown);s.poly([H(-4,19),H(4,19),H(6,13),H(7,5),H(10,1),H(-10,1),H(-7,5),H(-6,13)],bz);s.line(...H(-10,1),...H(10,1),C.brass[0],2);s.line(...H(-6,13),...H(6,13),C.brass[0]);s.line(...H(3,17),...H(5,6),C.brass[2]);const e=H(-3,8);s.line(e[0]-4,e[1],e[0]+3,e[1],INK,4);s.line(e[0]-3,e[1]+1,e[0]+1,e[1]+1,p.eye>.3?C.hot[2]:INK,2);const c=H(Math.sin(t*2.3)*3,-3);s.ell(...c,2,2,C.iron);
   /* near arm */
   const el=F(-11+p.ax*.5,42+p.arm*.12-d);s.cap(...F(-3,54-d),...el,2.8,2.6,m);s.cap(...el,...hand,2.5,2.1,m);s.ell(...hand,2.6,2.6,C.ash);
   if(f.solo){for(let i=0;i<4;i++)s.ell(hand[0]-1+(i&1)*2,hand[1]-3+i*2,3.4,1.5,C.rope);s.px(hand[0]-3,hand[1],C.hot[2]);ropeLine(s,[hand[0]+2,hand[1]+3],F(-4,8),6,C.rope,1)}
@@ -83,7 +83,7 @@ const FDRAW={
   for(const a of[8,-7]){s.cap(...F(a*.8,11-d*.4),...F(a,2),5,4.4,C.iron);s.cap(...F(a,1),...F(a-5,0),3,2.4,C.iron)}
   const fh=F(17-p.ax*.2,14+p.arm*.3);s.cap(...F(11,27-d),...F(19,20-d*.6),6,5,m);s.cap(...F(19,20-d*.6),...fh,4.6,5,m);s.ell(...fh,5,5,C.iron);
   s.poly([F(-14,30-d),F(14,30-d),F(18,16),F(16,5),F(11,8),F(6,4),F(0,8),F(-6,4),F(-11,8),F(-16,5),F(-18,16)],m);for(const a of[-8,0,8])s.line(...F(a,8),...F(a*.8,26-d),m[0]);ropeLine(s,F(-17,17-d*.4),F(17,16-d*.4),3,C.rope,1.7);
-  const H=frameAt(...F(-2,25-d+br*.6),p.lean*.4+p.hd),bz=gl(f,C.bell.slice(1,4));s.ell(...H(0,29),3.6,3.6,C.iron);s.ell(...H(0,29),1.4,1.4,[INK,INK,INK]);s.poly([H(-7,27),H(7,27),H(12,21),H(14,9),H(19,1),H(-19,1),H(-14,9),H(-12,21)],bz);s.line(...H(-19,1),...H(19,1),C.brass[1],2);s.line(...H(-14,9),...H(14,9),C.bell[0]);s.line(...H(-12,20),...H(12,20),C.brass[0],2);s.line(...H(6,25),...H(12,10),C.bell[4]);
+  const H=frameAt(...F(-2,25-d+br*.6),p.lean*.4+p.hd),bz=C.bell.slice(1,4);s.ell(...H(0,29),3.6,3.6,C.iron);s.ell(...H(0,29),1.4,1.4,[INK,INK,INK]);s.poly([H(-7,27),H(7,27),H(12,21),H(14,9),H(19,1),H(-19,1),H(-14,9),H(-12,21)],bz);s.line(...H(-19,1),...H(19,1),C.brass[1],2);s.line(...H(-14,9),...H(14,9),C.bell[0]);s.line(...H(-12,20),...H(12,20),C.brass[0],2);s.line(...H(6,25),...H(12,10),C.bell[4]);
   const e=H(-6,14);s.ell(...e,5.5,2.6,[INK,INK,INK]);if(p.eye>.3){s.ell(e[0]-1,e[1],2.4,1.5,C.hot);s.px(e[0]-2,e[1],C.hot[2])}const cl=H(-3+Math.sin(t*2)*4,-4);s.ell(...cl,3.6,3.6,C.brass);
   const el=F(-17+p.ax*.4,24+p.arm*.15-d);s.cap(...F(-11,28-d),...el,6,5.4,m);s.cap(...el,...hand,5,5.4,m);s.ell(...hand,6,5.6,C.iron);for(const k of[-3,0,3])s.px(hand[0]-5,hand[1]+k,C.iron[2]);
   if(f.solo){for(let i=0;i<4;i++)s.ell(hand[0]-1+(i&1)*2,hand[1]-4+i*3,6.4,1.7,C.rope);s.ell(hand[0]-4,hand[1],1.5,1.5,C.hot)}
@@ -97,7 +97,7 @@ const FDRAW={
   s.cap(...F(-12,50),...F(13,50),4,4,C.pale);for(const a of[-13,-8,8,13])s.ell(...F(a,46),2,3.4,C.wax);
   const S=(sx,ex,ey,h)=>{const e=F(ex,ey);s.cap(...F(sx,47),...e,4.4,4.6,C.blood);s.cap(...e,...h,4.8,6.4,C.blood);s.ell(h[0],h[1]+1,6,2,C.gilt);s.cap(...h,...pt(h,p.arm>30?195:-15,6),2,1.3,C.ash)};
   S(9,18,36+p.arm*.1,F(20,30+p.arm*.45));
-  const mask=(u,v,w,h,open)=>{for(let j=-h;j<=h;j++){const wd=w*Math.sqrt(Math.max(0,1-(j/(h+.5))**2));for(let i=-Math.round(wd);i<=wd;i++){const q=F(u+i+(open?Math.sign(i)*o:0),v+j);s.px(q[0]+.5,q[1]+.5,C.china[i>wd*.45?2:i<-wd*.4?0:1])}}
+  const mask=(u,v,w,h,open)=>{for(let j=-h;j<=h;j+=.5){const wd=w*Math.sqrt(Math.max(0,1-(j/(h+.5))**2));for(let i=-Math.round(wd);i<=wd;i+=.5){const q=F(u+i+(open?Math.sign(i)*o:0),v+j);s.px(q[0]+.5,q[1]+.5,C.china[i>wd*.45?2:i<-wd*.4?0:1])}}
    for(const g of[-1,1]){const q=F(u+g*(w*.45+(open?o:0)),v+h*.2);s.ell(...q,w*.24,h*.14,[INK,INK,INK])}};
   s.ell(...F(1,64),12,13,C.blood);mask(12,66,5,7,0);s.ell(...F(12,62),1.4,1.8,[INK,INK,INK]);mask(-13,66,5,7,0);s.line(...F(-15,61),...F(-11,61),INK);
   if(o>.6){s.ell(...F(-1,64),3+o,11,[INK,INK,INK]);s.ell(...F(-1,64),1.5+o*.7,8,gl(f,C.hot))}mask(-1,64,8,11,1);if(o<=.6)s.ell(...F(-1,58),2,2.6,[INK,INK,INK]);
@@ -107,7 +107,7 @@ const FDRAW={
 
 const FP={
  clapper:{idle:fp({hop:1}),wind:fp({lean:-24,y:3,sq:.12,eye:1.2,hd:-2}),hang:fp({lean:-34,y:26,sq:-.1,eye:.42,hd:3}),strike:fp({lean:46,y:5,dx:-6,sq:-.12,eye:1.25,hd:2}),hit:fp({lean:-20,sq:.24,eye:.3,dx:6}),falter:fp({lean:-72,y:1,dx:12,sq:.14,eye:.3,hd:-2}),dead:fp({lean:-90,y:-2,dx:14,sq:.3,eye:0})},
- ringer:{idle:fp({ax:33,ay:0,an:-14}),wind:fp({lean:-10,arm:62,ax:10,ay:76,an:160,hd:-4}),strike:fp({lean:20,arm:-18,ax:-52,ay:2,an:24,hd:6}),hit:fp({lean:-10,ax:33,an:-20,sq:.1}),falter:fp({lean:10,sq:.75,arm:-20,ax:4,ay:20,an:70,hd:10}),dead:fp({sq:1.7,arm:-40,ax:-16,ay:0,an:80,hd:18}),cast:fp({arm:40,ax:33,an:-14})},
+ ringer:{idle:fp({ax:33,ay:0,an:-14}),wind:fp({lean:-10,arm:80,ax:0,ay:94,an:172,hd:-4}),strike:fp({lean:20,arm:-18,ax:-52,ay:2,an:24,hd:6}),hit:fp({lean:-10,ax:33,an:-20,sq:.1}),falter:fp({lean:10,sq:.75,arm:-20,ax:4,ay:20,an:70,hd:10}),dead:fp({sq:1.7,arm:-40,ax:-16,ay:0,an:80,hd:18}),cast:fp({arm:40,ax:33,an:-14})},
  cantor:{idle:fp({}),wind:fp({lean:-14,arm:74,open:.45,y:6}),strike:fp({lean:14,arm:60,open:1.25,dx:-4}),cast:fp({arm:96,open:.9,y:8}),hit:fp({lean:-18,arm:20,dx:6}),falter:fp({lean:30,arm:-26,y:-5,hd:-14,eye:.3}),dead:fp({lean:44,arm:-40,y:-7,open:2.2,hd:-20})},
  treble:{idle:fp({arm:12}),wind:fp({lean:-16,arm:58,ax:6,hd:-6}),hang:fp({lean:-24,arm:72,ax:10,y:8,hd:-10}),strike:fp({lean:30,arm:-20,ax:-20,dx:-4,hd:8}),hit:fp({lean:-18,arm:0,dx:5,hd:-10}),falter:fp({lean:22,sq:.9,arm:-60,ax:4,hd:24,eye:0}),dead:fp({lean:76,sq:.5,arm:-60,hd:20,eye:0,y:-2})},
  tenor:{idle:fp({}),wind:fp({lean:-14,arm:68,ax:4,hd:-6}),hang:fp({lean:-20,arm:84,ax:8,y:6,hd:-8}),strike:fp({lean:26,arm:-6,ax:-14,dx:-5,hd:8}),hit:fp({lean:-12,dx:5,hd:-10}),falter:fp({lean:8,sq:.9,arm:-20,hd:22,eye:0}),dead:fp({lean:20,sq:1.6,arm:-24,hd:34,eye:0})},
@@ -127,7 +127,7 @@ const FOE={
   plan(f){const late=f.mv++%3===(f.slot+1)%3;return{n:late?'Late Toll':'Double Toll',h:[[.62,0,1],[late?1.05:.5,0,1,f.v?1:0]]}}},
  ringer:{name:'Drowned Ringer',vname:'Barnacled Ringer',rig:'melee',col:'#66798a',hp:800,cad:60,atk:210,def:70,spd:78,slam:.26,tall:62,reach:54,wide:20,bits:['#66798a','#a9b9d6','#a8774e'],
   info:'A slow anchor swing that also clips the heroes beside its target. Foes next to it take 25% less damage until it Falters.',vinfo:'Swings twice.',
-  plan(f){f.mv++;return{n:f.v?'Double Anchor':'Dead Weigh',splash:1,h:f.v?[[1,0,.62],[.85,0,.62]]:[[1.05,0,1]]}}},
+  plan(f){f.mv++;return{n:f.v?'Double Anchor':'Anchor Drop',splash:1,h:f.v?[[1,0,.62],[.85,0,.62]]:[[1.05,0,1]]}}},
  cantor:{name:'Cantor',vname:'Gilt Cantor',rig:'cast',col:'#d6c1c2',hp:400,cad:40,atk:105,def:30,spd:98,tall:78,bits:['#fff3e4','#eee2dc','#b33f5e'],
   info:'Sings to give an ally one more hit. Every third turn it screams at the whole team: dodge that one.',vinfo:'Its song reaches every ally.',
   plan(f,short){const n=f.mv++;if(n%3===2)return{n:'Open Throat',team:1,h:[[1.1,0,1,1]]};
@@ -142,7 +142,7 @@ const FOE={
  tenor:{name:'Tenor',rig:'melee',elite:1,col:'#e2b07a',hp:1150,cad:75,atk:200,def:80,dr:.85,spd:84,slam:.26,tall:58,reach:34,wide:20,bits:['#e2b07a','#75505a','#a8774e'],
   info:'The broad twin. Slow, heavy fists that clip the heroes beside its target.',
   plan(f){const o=partner(f);f.mv++;if(o)return{n:'Tenor Behind',splash:1,h:[[1,0,.95]]};return f.mv%2?{n:'Hammer and Rope',h:[[.7,0,.6],[.95,0,.8]]}:{n:'Ground Bass',team:1,h:[[1.1,0,.6,1]]}}},
- precentor:{name:'The Precentor',rig:'cast',elite:1,col:'#ff9a6a',hp:2000,cad:95,atk:190,def:70,dr:.85,spd:96,tall:98,bits:['#fff6dc','#b33f5e','#ffd98a'],
+ precentor:{name:'The Precentor',rig:'cast',elite:1,col:'#ff9a6a',hp:1900,cad:95,atk:172,def:70,dr:.85,spd:96,tall:98,bits:['#fff6dc','#b33f5e','#ffd98a'],
   info:'Leads the choir. Cues every Clapper to strike at once, and calls new ones when they fall.',
   plan(f,short){const n=f.mv++,l=foes().filter(o=>o!==f);
    if(n%4===1&&l.length<2&&!short)return sing('The Precentor calls the choir',async()=>{const back=G.foes.filter(o=>!o.alive&&o.id==='clapper').slice(0,1);for(const o of back){o.alive=true;o.hp=n0(o.max*.6);o.cad=o.maxCad;o.falter=false;o.dist=9000;o.po={...FP.clapper.idle,die:0,y:70};o.x=o.hx;tween(o.po,{y:0},.35,'in');SFX.heavy();burst(o.x,o.y,['#ff7a45','#ffe9a6'],16,90)}ui()});

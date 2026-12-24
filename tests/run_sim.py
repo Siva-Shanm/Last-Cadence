@@ -1,0 +1,29 @@
+"""Plays whole runs with a bot. usage: run_sim.py PARRY DODGE RUNS [first|hard|second|pair:tallow1,bastion0] [TUNE overrides as JSON]
+Prints the win rate and where runs end. The bot shops sensibly but does not plan builds."""
+import sys, json
+from playwright.sync_api import sync_playwright
+from harness import setup
+JS = """async([pa,dg,N,opt,tune])=>{Object.assign(TUNE,tune);auto=false;render=()=>{};ui=()=>{};buildFoes=()=>{};build=()=>{};showCamp=()=>{};endScreen=()=>{};
+ const res=[],hpAt={},turnsAt={},T0=[];let stuck=0,secs=0;
+ askFn=async u=>{const L=foes(),b=G.target;
+  const kill=L.slice().sort((x,y)=>(y.id==='cantor')-(x.id==='cantor')||(y.id==='precentor')-(x.id==='precentor')||(x.hp-y.hp));G.target=kill[0];const t=G.target;
+  for(const i of IDS){const c=G.h[i];if(c.alive&&c.e>=DEF[i].maxE&&(i==='tallow'?alive().reduce((a,h)=>a+h.ember,0)>300||L.length>1:!t.d.boss||t.falter||i!=='vesper'||t.charge))return{k:'ult',c:i}}
+  if(u.id==='vesper')return{k:G.sp>0?'skill':'basic'};if(u.id==='bastion')return{k:G.sp>1&&u.shield<60?'skill':'basic'};
+  if(u.id==='tallow'){const a=alive().sort((x,y)=>y.ember-x.ember)[0];return a.ember>160&&G.sp>0?{k:'skill',t:a}:{k:'basic'}}
+  const o=alive().filter(a=>a!==u);const v=o.find(a=>a.id==='vesper')||o[0];return{k:G.sp>2&&v?'skill':'basic',t:v}};
+ judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
+ for(let n=0;n<N;n++){META={runs:1,wins:0,best:0,known:{}};store.set=()=>{};
+  newRun(opt.startsWith('pair:')?opt.slice(5).split(',').map(x=>[x.slice(0,-1),+x.slice(-1)]):opt==='second'?any([[['vesper',1],['bastion',0]],[['tallow',0],['bastion',1]],[['vesper',0],['tallow',0]],[['hex',0],['bastion',0]]]):[['vesper',0],['bastion',0]],opt==='hard');RUN.first=opt!=='second'&&!opt.startsWith('pair');let end=null;
+  endRun=win=>{end=win};
+  while(end===null){const l=RUN.lvl;now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}if(k>=40000){stuck++;break}secs+=now;(turnsAt[l]=turnsAt[l]||[]).push(G.log.turns);
+   if(end!==null)break;
+   if(RUN.join)joinUp(any(RUN.join));if(RUN.picks)takePick(Math.random()*RUN.picks.length|0);
+   const frac=()=>RUN.team.reduce((a,i)=>a+RUN.hp[i]/maxHp(i),0)/RUN.team.length;(hpAt[l]=hpAt[l]||[]).push(frac());
+   const idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));if(RUN.lvl%5===4||frac()>.6)for(const s of[idx('up'),idx('boost')])buy(s);
+   climb()}
+  res.push(end?16:RUN.lvl)}
+ const w=res.filter(x=>x===16).length,h={};for(const r of res)if(r<16)h[r]=(h[r]||0)+1;const av=o=>Object.entries(o).map(([k,v])=>k+':'+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(k&&v[0]<1.01?2:0)).join(' ');
+ return `parry ${pa} dodge ${dg} ${opt||'first'}: win ${w}/${N} | ended at ${JSON.stringify(h)} | min/run ${(secs/N/60).toFixed(0)} | hp ${av(hpAt)} | turns ${av(turnsAt)} | stuck ${stuck}`}"""
+with sync_playwright() as p:
+    a = sys.argv[1:]; b, pg = setup(p, 320, 200)
+    print(pg.evaluate(JS, [float(a[0]), float(a[1]), int(a[2]), a[3] if len(a) > 3 else '', json.loads(a[4]) if len(a) > 4 else {}]), pg.errs, flush=True); b.close()

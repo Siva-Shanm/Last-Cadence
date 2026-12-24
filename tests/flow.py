@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from harness import setup, HELP
 with sync_playwright() as p:
-    b,pg=setup(p,1280,720); pg.wait_for_timeout(600); pg.keyboard.press('Enter'); pg.click('#mc'); pg.wait_for_timeout(400); pg.screenshot(path='characters.png'); pg.click('#dx'); pg.click('#mb'); pg.wait_for_function("G.on",timeout=90000); pg.evaluate(HELP)
+    b,pg=setup(p,1280,720); pg.wait_for_timeout(600); pg.keyboard.press('Enter'); pg.click('#mc'); pg.wait_for_timeout(400); pg.screenshot(path='characters.png'); pg.click('#dx'); pg.click('#mp'); pg.wait_for_function("G.on",timeout=90000); pg.evaluate(HELP)
     adv=lambda s:pg.evaluate(f"run({s})")
     adv(1.6); pg.evaluate("G.boss.hp=5")
     for i in range(6): pg.keyboard.press('1'); adv(3)
@@ -13,4 +13,4 @@ with sync_playwright() as p:
         if not pg.evaluate("G.on"): break
         pg.keyboard.press('1'); adv(4)
     adv(1.5); assert pg.inner_text('#ot')=='The bell tolls on'; pg.click('#gt'); pg.evaluate("auto=true"); pg.wait_for_timeout(500); assert pg.is_visible('#mb'); 
-    pg.evaluate("auto=false"); pg.set_viewport_size({'width':390,'height':844}); pg.evaluate("auto=true"); pg.click('#mb'); pg.wait_for_function("G.on",timeout=90000); pg.evaluate("auto=false"); pg.evaluate(HELP); pg.wait_for_timeout(600); adv(1.6); pg.evaluate("shot()"); pg.screenshot(path='phone.png'); assert not pg.errs,pg.errs; print('flow ok'); b.close()
+    pg.evaluate("auto=false"); pg.set_viewport_size({'width':390,'height':844}); pg.evaluate("auto=true"); pg.click('#mp'); pg.wait_for_function("G.on",timeout=90000); pg.evaluate("auto=false"); pg.evaluate(HELP); pg.wait_for_timeout(600); adv(1.6); pg.evaluate("shot()"); pg.screenshot(path='phone.png'); assert not pg.errs,pg.errs; print('flow ok'); b.close()

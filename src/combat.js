@@ -88,7 +88,7 @@ function kill(f){if(!f.alive||f.d.boss)return;f.alive=false;f.song=0;f.mark=0;f.
 
 /* ---------- healing: only Tallow heals Ember, HP lost in the last two turns ---------- */
 function heal(c,v){if(!c.alive)return;v=Math.min(n0(v),stat(c,'hp')-c.hp);if(v>=1){c.hp+=v;c.ember=Math.min(c.ember,stat(c,'hp')-c.hp);pop(c.x,c.y-50,'+'+n0(v),'#9be88f',26)}}
-const flameMult=()=>(1+.12*G.flame)*(gear.tallow===1?1.4:1);
+const flameMult=()=>(1+.2*G.flame)*(gear.tallow===1?1.4:1);
 function rekindle(c,frac){if(!c.alive||c.ember<1)return 0;const v=Math.min(c.ember,c.ember*frac*flameMult());const left=c.ember-v;heal(c,v);c.ember=Math.max(0,Math.min(left,stat(c,'hp')-c.hp));fxAdd('ember',{x:c.x,y:c.y,d:.8});return v}
 /* Both Ends: every heal costs Tallow 5% of current HP, which becomes Ember like any other loss */
 function candleCost(c){if(gear.tallow!==1)return;const v=n0(c.hp*.05);if(c.hp-v<1)return;c.hp-=v;c.ember+=v;c.emT=2;pop(c.x+10,c.y-40,v,'#ffb05c',20)}
@@ -118,9 +118,9 @@ const DO={
  hex:{async basic(c){const f=tgt(),s=spot(f);pose(c,'wind',.16);look(200,112,1.1);await wait(.2);pose(c,'strike',.07);SFX.cast();const o={x:c.x+24,y:c.y-36};fxAdd('orb',{o,c:wc(c).c,d:.32});await tween(o,{x:s.sx+13,y:s.sy-15},.3,'in');mark(c,f);deal(c,f,stat(c,'atk')*.8,{cad:8});if(Math.random()<S.slow(c)&&f.hp>0){f.slow=2;pop(s.cx,s.ty,'Slowed','#5fd0bb',22,1.2)}else pop(s.cx,s.ty,'Resisted','#cba9b4',20,1);energy(c,20);await wait(.25);pose(c,'idle',.25);await home()},
   async skill(c,t){pose(c,'cast',.2);SFX.cast();look((c.x+t.x)/2,150,1.4);await wait(.35);fxAdd('orb',{o:t,oy:-24,c:wc(c).c,d:.3});fxAdd('ring',{x:t.x,y:t.y-22,c:'#d6fff0',d:.5,r:34});fxAdd(wc(c).k,{x:t.x,y:t.y-24,c:wc(c).c,c2:wc(c).c2,d:.6,r:34});const ok=pull(t,1);if(ok)t.first=now;buff(t,{n:'Quicken',t:2,atk:S.qa(c),spd:S.qs()});pop(t.x,t.y-54,ok?'Acts next':'Boosted','#5fd0bb',24);burst(t.x,t.y-10,['#5fd0bb','#d6fff0'],24,60,-120);energy(c,30);if(gear.hex===0)c.late=2000;await wait(.5);pose(c,'idle',.25);await home()},
   async ult(c){await ultIntro(c,1.3,50,90);await wait(.7);look(100,150,1.4,.3);await wait(.2);SFX.bell();for(const a of alive())if(a!==c){const ok=pull(a,.5);a.buffs=a.buffs.filter(b=>!b.bad);buff(a,{n:'Overture',t:2,cr:20,cd:40});fxAdd('ring',{x:a.x,y:a.y-22,c:'#d6fff0',d:.6,r:40});fxAdd(wc(c).k,{x:a.x,y:a.y-24,c:wc(c).c,c2:wc(c).c2,d:.7,r:40});pop(a.x,a.y-54,ok?'Pulled forward':'Boosted','#5fd0bb',22);burst(a.x,a.y-10,['#5fd0bb','#d6fff0'],24,60,-120)}await wait(.7);pose(c,'idle',.25);await home()}},
- tallow:{async basic(c){const f=tgt(),s=spot(f);await dash(c,front(f,4),lane(f,188));await wait(.08);pose(c,'strike',.1,'in');await wait(.08);slash(s.sx-6,s.sy,32,2.6,-.4,wc(c).c);mark(c,f);deal(c,f,S.snuff(c),{cad:10});const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1){rekindle(a,.2);G.flame=0}energy(c,20);await wait(.3);await back(c)},
-  async skill(c,t){pose(c,'cast',.22);SFX.cast();look((c.x+t.x)/2,150,1.4);await wait(.35);fxAdd('ember',{x:t.x,y:t.y,d:1});fxAdd('ring',{x:t.x,y:t.y-22,c:wc(c).c2,d:.5,r:32});burst(t.x,t.y-8,['#ffb05c','#e6ffb8'],22,50,-120);const v=rekindle(t,.7);G.flame=0;if(v)candleCost(c);else pop(t.x,t.y-54,'No Ember','#cba9b4',22);energy(c,30);await wait(.55);pose(c,'idle',.25);await home()},
-  async ult(c){await ultIntro(c,1.4);await wait(.65);look(200,130,1.05,.3);pose(c,'slash',.1);SFX.bell();const f=tgt();for(const o of foes()){const s=spot(o);fxAdd('pillar',{x:s.cx,y:o.d.boss?186:o.y,c:'#ff9a45',d:.7});mark(c,o,1)}await wait(.12);aoe(c,f,S.mass(c),{cad:20,big:1});await wait(.3);let any=0;for(const a of alive()){fxAdd('pillar',{x:a.x,y:a.y,c:wc(c).c,d:.7});any+=rekindle(a,1)}G.flame=0;if(any)candleCost(c);await wait(.6);pose(c,'idle',.25);await home()}}};
+ tallow:{async basic(c){const f=tgt(),s=spot(f);await dash(c,front(f,4),lane(f,188));await wait(.08);pose(c,'strike',.1,'in');await wait(.08);slash(s.sx-6,s.sy,32,2.6,-.4,wc(c).c);mark(c,f);deal(c,f,S.snuff(c),{cad:10});const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1){rekindle(a,EMBER.basic);G.flame=0}energy(c,20);await wait(.3);await back(c)},
+  async skill(c,t){pose(c,'cast',.22);SFX.cast();look((c.x+t.x)/2,150,1.4);await wait(.35);fxAdd('ember',{x:t.x,y:t.y,d:1});fxAdd('ring',{x:t.x,y:t.y-22,c:wc(c).c2,d:.5,r:32});burst(t.x,t.y-8,['#ffb05c','#e6ffb8'],22,50,-120);const v=rekindle(t,EMBER.skill);G.flame=0;if(v)candleCost(c);else pop(t.x,t.y-54,'No Ember','#cba9b4',22);energy(c,30);await wait(.55);pose(c,'idle',.25);await home()},
+  async ult(c){await ultIntro(c,1.4);await wait(.65);look(200,130,1.05,.3);pose(c,'slash',.1);SFX.bell();const f=tgt();for(const o of foes()){const s=spot(o);fxAdd('pillar',{x:s.cx,y:o.d.boss?186:o.y,c:'#ff9a45',d:.7});mark(c,o,1)}await wait(.12);aoe(c,f,S.mass(c),{cad:20,big:1});await wait(.3);let any=0;for(const a of alive()){fxAdd('pillar',{x:a.x,y:a.y,c:wc(c).c,d:.7});any+=rekindle(a,EMBER.ult)}G.flame=0;if(any)candleCost(c);await wait(.6);pose(c,'idle',.25);await home()}}};
 
 /* ---------- defending in real time ---------- */
 const PW=.11,DW=.28,GR=.034;
@@ -129,7 +129,7 @@ function press(k){if(!react.on||paused||now<react.lock)return;react.press={k,t:n
 /* type: 0 white (parry or dodge), 1 red (dodge only), 2 gold (parry it; dodging still costs some HP) */
 function judge(ti,type){const p=react.press;react.press=null;if(!p)return'hit';const e=ti-p.t;if(p.k==='parry')return type!==1&&e<=PW?'parry':'miss';return e<=DW?'dodge':'hit'}
 function hurt(c,mult,miss,f){let v=f.atk*mult*100/(100+stat(c,'def'))*(miss?1.25:1)*(f.slow>0&&has('hex',1)?.92:1)*(1+.2*f.rage);v=n0(v);
- if(c.shield>0){const a=Math.min(c.shield,v);c.shield-=a;v-=a;pop(c.x+8,c.y-58,'Blocked '+n0(a),'#ffd98a',20);drain(f,S.line(G.h.bastion))}
+ if(c.shield>0){const a=Math.min(c.shield,v);c.shield-=a;v-=a;pop(c.x+8,c.y-58,'Blocked '+n0(a),'#ffd98a',20);drain(f,G.h.bastion?S.line(G.h.bastion):8)}
  v=Math.min(v,Math.ceil(c.hp));c.hp=Math.max(0,c.hp-v);G.log.hurt+=v;c.flash=now+.08;if(v>0){pop(c.x,c.y-46,v,'#ff8a78',32);c.ember+=v;c.emT=gear.tallow===0&&G.h.tallow?4:2}energy(c,8);pose(c,'hit',.05).then(()=>c.alive&&react.on&&pose(c,'idle',.3));
  if(c.hp<=0){c.alive=false;c.shield=0;c.ember=0;c.buffs=[];pose(c,'down',.4);pop(c.x,c.y-30,'Down','#ff6a5a',34,1.4);if(c.id==='vesper')for(const o of G.foes)o.mark=0}}
 function debuff(c){if(!c.alive)return;const ch=1.1*(1-stat(c,'res')/100);if(Math.random()<ch){buff(c,{n:'Muffled',t:2,atk:-25,bad:1});pop(c.x,c.y-62,'Muffled','#cba9b4',20,1.2)}else{pop(c.x,c.y-62,'Resisted','#d6fff0',20,1.2);if(c.id==='hex'&&!c.ref){c.ref=true;G.sp=Math.min(SP_MAX,G.sp+1)}}}
@@ -146,14 +146,14 @@ const RIG={
  /* walks up and hits */
  melee:{slam:f=>f.d.slam||.24,
   wind(f,h,tg){const a=h[1]===1&&partner(f)||f,r=a.d.reach;pose(a,h[0]>=.9&&FP[a.id].hang?'hang':'wind',h[0]*.55);tween(a,{x:Math.min(a.hx,tg[0].x+r+44),y:lerp(a.hy,tg[0].y,.7)},h[0]*.7,'io');if(a!==f)tween(f,{x:Math.min(f.hx,tg[0].x+f.d.reach+70)},.25)},
-  flash(f,h,type){const a=h[1]===1&&partner(f)||f;a.glint=type+1;fxAdd(type===2?'gold':'star',{o:a.tip,c:FLASH[type].c,d:.2})},
+  flash(f,h,type){const a=h[1]===1&&partner(f)||f;a.glint=type+1;fxAdd(type===2?'gold':'star',{s:1,o:a.tip,c:FLASH[type].c,d:.2})},
   hit(f,h,tg,team,sl){const a=h[1]===1&&partner(f)||f;pose(a,'strike',sl,'in');tween(a,{x:tg[0].x+a.d.reach,y:tg[0].y},sl,'in');SFX.whoosh()},
   end(f,h){const a=h[1]===1&&partner(f)||f;a.glint=0},parried(f,h){const a=h[1]===1&&partner(f)||f;tween(a,{x:a.x+26},.2);if(!a.falter)pose(a,'hit',.08)},
   rest(f){for(const a of[f,partner(f)])if(a&&a.alive&&(a===f||f.id==='treble'||f.id==='tenor')){rest(a);tween(a,{x:a.hx,y:a.hy},.4,'io')}}},
  /* stays back and sings */
  cast:{slam:f=>f.d.slam||.3,
   wind(f,h){pose(f,'wind',h[0]*.6);tween(f,{x:f.hx-10},h[0]*.6)},
-  flash(f,h,type){f.glint=type+1;fxAdd(type===2?'gold':'star',{o:f.tip,c:FLASH[type].c,d:.22})},
+  flash(f,h,type){f.glint=type+1;fxAdd(type===2?'gold':'star',{s:1,o:f.tip,c:FLASH[type].c,d:.22})},
   hit(f,h,tg,team,sl){pose(f,'strike',.08);const c=h[3]===1?'#ff4a3a':'#ffe9a6';if(team)for(let i=0;i<3;i++)fxAdd('wave',{x:f.tip.x,y:f.tip.y+8,x1:70,c,d:sl+i*.09,r:20+i*8});else{const o={x:f.tip.x,y:f.tip.y};fxAdd('orb',{o,c,d:sl+.03});tween(o,{x:tg[0].x+6,y:tg[0].y-24},sl,'in')}},
   end(f){f.glint=0},parried(){},rest(f){rest(f);tween(f,{x:f.hx},.4,'io')}}};
 
@@ -179,7 +179,7 @@ async function foeTurn(f){const short=f.falter,d=f.d;
  if(short){if(hits.length>1)hits=hits.slice(0,-1);else weak=RULE.halfHit}
  const cs=alive(),main=m.team?cs[0]:cs[Math.random()*cs.length|0],tg=m.team?cs:m.splash?[main,...beside(cs,main)]:[main];
  say(m.n+(m.team?' · hits everyone':' · '+DEF[tg[0].id].name+(m.splash&&tg.length>1?' and neighbours':'')),1.6);SFX.bell();const pr=(f.id==='treble'||f.id==='tenor')&&hits.some(h=>h[1]===1)&&partner(f);Object.assign(react,{on:true,tg,src:pr?[f,pr]:[f],press:null,lock:0});ui();
- if(!m.team)look(clamp((tg[0].x+f.x)/2-14,130,220),128,1.22);await wait(.35);
+ if(!m.team)look(clamp((tg[0].x+f.x)/2-14,130,220),128,f.d.rig==='cast'?1.06:1.22);await wait(.35);
  let clean=true;f.cut=false;let landed='hit';
  for(const h of hits){if(!tg.some(c=>c.alive))break;landed=await strike(f,h,tg.filter(c=>c.alive),m,weak);if(landed!=='parry')clean=false;if(f.cut)break}
  if(m.mf&&(landed==='hit'||landed==='miss'))debuff(tg[0]);
