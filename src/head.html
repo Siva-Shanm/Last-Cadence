@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Cadence</title>
+<meta name="claude:search" content="Last Cadence is a playable 2D pixel-art boss fight with cinematic WebGL lighting. Three heroes, Vesper, Bastion and Hex, take turns on a speed-based turn order while the player parries and dodges the Bellwarden's attacks in real time. It has a title screen, loading screens, skill points, ultimates, stats, weapons and a break bar called Cadence. A turn-based roguelike combat prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jersey+20&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170a18;--ink:#ffeedd;--dim:#d3adb5;--line:#8a4a62;--rose:#ff6d97;--gold:#ffc46b;--teal:#67e0ca;--t:"Jacquard 24","Old English Text MT",serif;--glass:linear-gradient(180deg,#2c1329e6,#170a18f2)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.2 "Jersey 20","Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font:400 1em/1 var(--t);margin:0}[hidden]{display:none!important}canvas{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="title">
+<style>
+#load{position:fixed;inset:0;z-index:30;overflow:hidden;background:#170a18;--c:#ff6d97;transition:opacity .45s}
+#load.out{opacity:0;pointer-events:none}
+#load .slab{position:absolute;inset:-10% -8% -10% 38%;background:linear-gradient(200deg,var(--c),#5a1c44 62%,#2a1029);clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)}
+#load .slab::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,#0000 0 34px,#ffffff12 34px 37px,#0000 37px 80px)}
+#load .slab::after{content:"";position:absolute;width:62vmin;height:62vmin;left:50%;top:46%;translate:-50% -50%;border-radius:50%;border:3px solid #ffeedd55;box-shadow:0 0 0 14px #ffeedd12,0 0 0 17px #ffeedd33,inset 0 0 90px #ffeedd40}
+#load .edge{position:absolute;inset:-10% -8% -10% 38%;background:var(--ink);clip-path:polygon(25.2% 0,25.7% 0,-.3% 100%,-.8% 100%);translate:1% 0}
+#lc{position:absolute;right:-4vmin;bottom:7vh;width:min(94vw,122vmin);image-rendering:pixelated;filter:drop-shadow(0 0 26px #170a1899)}
+#load .txt{position:absolute;left:clamp(18px,6vw,96px);top:clamp(28px,16vh,170px);max-width:min(86vw,560px)}
+#load h2{font-size:clamp(76px,15vw,200px);line-height:.8;color:var(--ink);text-shadow:5px 5px 0 #170a18}
+#load .ep{font-size:clamp(20px,2.4vw,30px);color:var(--c);margin:14px 0 10px}#load .lore{margin:0;color:var(--ink);font-size:clamp(18px,1.8vw,23px);max-width:28ch;text-shadow:0 2px 0 #170a18}
+#load .foot{position:absolute;inset:auto 0 0;padding:54px clamp(18px,6vw,96px) clamp(16px,4vh,38px);background:linear-gradient(0deg,#170a18 45%,#170a1800)}
+#load .tip{margin:0 0 14px;font-size:20px;max-width:64ch}#load .tip b{color:var(--gold);font-weight:400}
+#load .track{height:6px;background:#ffeedd2b;position:relative}#lp{height:100%;width:0;background:var(--ink);box-shadow:0 0 14px var(--c)}
+#lb{position:absolute;top:-19px;left:0;margin-left:-15px;transform-origin:50% 0;animation:sw 1s ease-in-out infinite alternate}@keyframes sw{from{rotate:-22deg}to{rotate:22deg}}
+#ln{display:flex;justify-content:space-between;margin-top:16px;color:var(--dim)}
+@media(max-aspect-ratio:1/1){#load .slab,#load .edge{left:4%;top:27%}#lc{bottom:17vh;width:128vw;right:-22vw}#load .txt{top:5vh}}
+</style>
+<div id="load"><div class="slab"></div><div class="edge"></div><canvas id="lc" width="96" height="74"></canvas>
+<div class="txt"><h2 id="l1">Vesper</h2><p class="ep" id="l2">The duelist who counts the beats</p><p class="lore" id="l3">She lost her name to the bell. She means to cut it back out.</p></div>
+<div class="foot"><p class="tip" id="l4"><b>Tip</b> A white flash can be parried. A red one can only be dodged.</p><div class="track"><div id="lp"></div><svg id="lb" width="30" height="34" viewBox="0 0 15 17" shape-rendering="crispEdges"><path fill="#170a18" d="M6 0h3v2h2v2h1v6h1v2h1v3H9v2H6v-2H1v-3h1v-2h1V4h1V2h2z"/><path fill="#ffc46b" d="M7 1h1v2h2v2h1v6h1v2h1v1H2v-1h1v-2h1V5h1V3h2z"/><path fill="#ff6d97" d="M8 5h1v2H8v2h1v2H8V9H7V7h1zM7 15h1v1H7z"/></svg></div><div id="ln"><span id="ls">Lighting the lamps</span><span id="lq">0%</span></div></div></div>
+<style>
+#stage{position:relative;overflow:hidden;background:#170a18}.title #stage{position:fixed;inset:0;z-index:5}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#menu{position:absolute;inset:0;padding:clamp(18px,7vh,80px) clamp(18px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,#170a18cc,#170a1800 58%)}
+#logo{position:relative;width:max-content;max-width:100%}
+#logo h1{font-size:clamp(82px,min(15vw,25vh),230px);line-height:.72;color:var(--ink);text-shadow:0 0 34px #ff9d5c90,4px 4px 0 #6b1d43,8px 8px 0 #170a18}
+#logo h1 span{display:block}#logo h1 span+span{margin-left:.42em}
+#logo svg{display:block;margin-top:34px;width:100%;height:20px;overflow:visible}
+#logo p{margin:14px 0 0;font-size:clamp(20px,2vw,26px);color:var(--gold);text-shadow:0 2px 0 #170a18}
+#any{font-size:clamp(24px,3vw,34px);text-align:left;padding:0;animation:pulse 1.5s ease-in-out infinite alternate;align-self:start;text-shadow:0 2px 0 #170a18}@keyframes pulse{to{opacity:.35}}
+#opts{display:grid;gap:4px;justify-items:start}
+#opts button{font-size:clamp(28px,4.4vh,42px);line-height:1;padding:6px 60px 8px 0;position:relative;text-shadow:0 3px 0 #170a18;transition:translate .15s,color .15s;text-align:left}
+#opts button::before{content:"";position:absolute;inset:0 0 0 -200px;background:linear-gradient(90deg,#d63a6b00 10%,#d63a6be0 60%,#d63a6b00);opacity:0;z-index:-1;transition:opacity .15s}
+#opts button:hover,#opts button:focus-visible{translate:16px 0;color:#fff;outline:0}#opts button:hover::before,#opts button:focus-visible::before{opacity:1}#opts{isolation:isolate}
+#over{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:16px;background:radial-gradient(#170a18e0,#170a1890)}
+#over h2{font-size:clamp(52px,10vw,130px);text-shadow:4px 4px 0 #6b1d43}#over p{margin:0;max-width:52ch;font-size:21px}
+.go{background:#d63a6b;font-size:24px;padding:8px 28px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}.go:hover{background:#ff6d97;color:#170a18}
+@media(max-aspect-ratio:1/1){#menu{background:linear-gradient(180deg,#170a18b0,#170a1800 38% 55%,#170a18d0)}}
+</style>
+<section id="stage"><canvas id="cv" aria-label="Battle scene"></canvas><canvas id="ov" aria-hidden="true"></canvas>
+<div id="menu"><div id="logo"><h1><span>Last</span><span>Cadence</span></h1><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9h150l8-7 6 14 8-14 6 11 5-4h217v2H182l-6 6-5-9-8 13-6-13-4 4H0z" fill="#ffc46b"/></svg><p>Every bell has a last note.</p></div><button id="any">Press any key</button><div id="opts" hidden><button id="mb">Enter the belfry</button><button id="mc">Characters</button><button id="mh">How to play</button><button id="ms">Sound on</button></div></div>
+<div id="over" hidden><h2 id="ot"></h2><p id="op"></p><p id="oq"></p><button class="go" id="go">Fight again</button><button id="gt">Title screen</button></div>
+<div id="say" aria-live="polite"></div>
+</section>
+<style>
+.title #hud,.title #say{display:none}
+#say{position:absolute;left:0;right:0;top:25%;text-align:center;font:400 clamp(26px,4.4vw,62px)/1 var(--t);text-shadow:0 0 22px #170a18,3px 3px 0 #170a18;pointer-events:none}
+#hud{padding:8px;display:grid;gap:10px;max-width:900px;margin:auto}
+#order{display:flex;gap:5px;height:50px;align-items:center;overflow:hidden}
+#order i{flex:none;width:52px;height:38px;background:linear-gradient(90deg,var(--c),#2c1329 75%);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);display:grid;place-items:center;transition:width .2s}
+#order i::before{content:"";width:calc(100% - 4px);height:calc(100% - 4px);background:var(--f) center 30%/40px no-repeat;image-rendering:pixelated;clip-path:inherit;background-color:#3b1a37}
+#order i:first-child{width:72px;height:50px}#order i:first-child::before{background-size:56px}
+#boss{font-size:18px}#boss div{display:flex;justify-content:space-between;align-items:end;gap:10px;text-shadow:0 2px 0 #170a18,0 0 8px #170a18}#bn{font:400 32px/1 var(--t)}#bs{text-align:right}
+.bar{display:block;height:12px;background:#170a18d9;position:relative;overflow:hidden;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.bar b{position:absolute;inset:2px auto 2px 2px;background:linear-gradient(180deg,#ff9aa8,#d63a6b);transition:width .25s;z-index:1}.bar em{position:absolute;inset:2px auto 2px 2px;background:#ffeedd;transition:width .9s .25s}
+#boss .cad{height:9px;margin-top:3px}#boss .cad b{background:linear-gradient(180deg,#fff,#ffc46b)}
+#tools{display:flex;gap:8px;justify-content:end}#tools button{padding:4px 14px;background:var(--glass);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}#tools button:hover{color:var(--gold)}
+#party{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{position:relative;background:var(--glass);padding:8px 10px;border-bottom:3px solid #0000;transition:translate .2s}.card.on{border-color:var(--c);translate:0 -6px}.card.dead{filter:grayscale(1) brightness(.6)}
+.card .pf{height:62px;background:var(--f) 0 18%/92px no-repeat,linear-gradient(110deg,var(--c),#2c1329 62%);image-rendering:pixelated;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);margin:-8px -10px 6px}
+.card h3{font-size:27px}.card .hp{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap}.card .bar b{background:linear-gradient(180deg,#fff8,#fff0),var(--c)}.card .bar u{position:absolute;inset:0 auto auto 0;height:5px;background:#fff;z-index:2}
+.card small{display:block;font-size:15px;color:var(--dim);min-height:18px;margin-top:4px}
+.ult{position:absolute;right:6px;top:4px;width:56px;height:56px;border-radius:50%;padding:5px;background:conic-gradient(var(--c) var(--p),#170a18cc 0);opacity:.95}
+.ult span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2c1329;font-size:22px}
+.ult.rdy{animation:rdy .7s ease-in-out infinite alternate}.ult.rdy span{background:var(--c);color:#170a18}@keyframes rdy{from{box-shadow:0 0 6px var(--c)}to{box-shadow:0 0 26px 5px var(--c)}}
+#sp{display:flex;gap:9px;align-items:center;justify-content:end;padding-right:8px;text-shadow:0 2px 0 #170a18}
+#sp i{width:15px;height:15px;background:#170a18b0;border:2px solid var(--dim);rotate:45deg}#sp i.f{background:var(--gold);border-color:#fff2d8;box-shadow:0 0 12px var(--gold)}
+#act{display:grid;gap:8px;align-content:end}
+#btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:128px}
+#btns button{position:relative;text-align:left;padding:10px 14px 10px 18px;background:var(--glass);border-left:5px solid var(--c,var(--gold));line-height:1.12;font-size:17px;color:var(--dim);transition:translate .12s,background .12s;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+#btns button:hover:not(:disabled){translate:0 -4px;background:linear-gradient(180deg,#5a2147,#2c1329);color:var(--ink)}#btns button:disabled{opacity:.45}
+#btns b{font:400 28px/1 var(--t);color:var(--ink);margin-bottom:4px}#btns .big{align-items:center;font-size:20px;--c:#fff}#btns .big b{font-size:44px}#btns .big+.big{--c:var(--teal)}
+kbd{font:inherit;color:#170a18;background:var(--ink);padding:0 7px;margin-left:6px;font-size:16px}
+@media(min-aspect-ratio:4/3){
+ body:not(.title){overflow:hidden}#stage{position:fixed;inset:0}
+ #hud{position:fixed;inset:0;max-width:none;display:block;pointer-events:none;z-index:4;background:linear-gradient(0deg,#170a18d9,#170a1800 30%)}#hud button{pointer-events:auto}
+ #order{position:absolute;left:0;top:14px;height:auto;flex-direction:column;align-items:start;gap:4px}#order i{width:78px;height:40px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}#order i:first-child{width:112px;height:58px}#order i:first-child::before{background-size:68px}
+ #boss{position:absolute;left:50%;top:14px;width:min(46vw,640px);translate:-50% 0}#tools{position:absolute;right:14px;top:14px}
+ #party{position:absolute;left:18px;bottom:16px;width:min(56vw,740px);gap:12px}#act{position:absolute;right:18px;bottom:16px;width:min(39vw,500px)}
+}
+@media(max-aspect-ratio:4/3){#tools{position:absolute;right:6px;top:6px;z-index:6}#tools button{font-size:16px;padding:2px 12px}}
+@media(max-width:520px){.card h3{font-size:23px}.card{padding:8px 7px}.card .pf{margin:-8px -7px 6px;height:58px}.ult{right:2px}#btns b{font-size:25px}#btns button{font-size:16px;padding-left:12px}.hp span{font-size:16px}#order i{width:42px}}
+@media(min-aspect-ratio:4/3) and (max-height:560px){.card .pf{height:44px}.ult{width:46px;height:46px}.card small{display:none}.card h3{font-size:20px}#btns{min-height:84px}#btns button{font-size:14px;padding:4px 10px}#btns b{font-size:21px}#order i:nth-child(n+6){display:none}#bn{font-size:24px}}
+</style>
+<section id="hud"><div id="order" aria-label="Turn order"></div>
+<div id="boss"><div><span id="bn">The Bellwarden</span><span id="bs"></span></div><span class="bar"><em id="bg2"></em><b id="bh"></b></span><span class="bar cad"><b id="bc"></b></span></div>
+<div id="tools"><button id="snd">Sound on</button><button id="chr">Characters</button></div>
+<div id="act"><div id="sp"></div><div id="btns"></div></div><div id="party"></div></section>
+<style>
+dialog{background:linear-gradient(160deg,#3b1a37,#170a18 60%);color:var(--ink);border:0;border-left:6px solid var(--c,var(--gold));width:min(96vw,980px);max-height:92vh;padding:22px;overflow:auto}
+dialog::backdrop{background:#0d050ed0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.row button{padding:4px 18px;font-size:21px;background:#ffeedd14;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}.row button[aria-pressed=true]{background:var(--c,var(--ink));color:#170a18}
+#dx{margin-left:auto}#dw{display:grid;grid-template-columns:2fr 3fr;gap:24px}#dp{position:relative;background:radial-gradient(circle at 60% 35%,var(--c),#3b1a37 70%);min-height:300px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}
+#dcv{position:absolute;width:170%;left:-36%;bottom:-24px;image-rendering:pixelated}#dp h2{position:absolute;left:14px;bottom:10px;font-size:58px;text-shadow:3px 3px 0 #170a18}
+#db dl{margin:0}#db dl div{display:flex;justify-content:space-between;border-bottom:1px solid #ffeedd2b;padding:6px 0;font-size:20px}#db dd{margin:0}
+#db h3{font-size:30px;color:var(--c)}#db p{margin:2px 0 14px}#db small{color:var(--dim);font-size:16px}
+#db .wp{display:block;width:100%;text-align:left;margin-bottom:8px;background:#ffeedd12;padding:12px 14px;border-left:4px solid #0000}#db .wp[aria-pressed=true]{border-color:var(--c);background:#ffeedd22}
+@media(max-width:700px){#dw{grid-template-columns:1fr}#dp{min-height:190px}#dcv{width:110%;left:0;bottom:-26px}}
+#help h2{font-size:56px;margin-bottom:12px}#help dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:20px;margin:0 0 20px}#help dt{color:var(--gold)}#help dd{margin:0}
+</style>
+<dialog id="dlg" aria-label="Characters"><div class="row" id="dc"></div><div id="dw"><div id="dp"><canvas id="dcv" width="130" height="100"></canvas><h2 id="dn"></h2></div><div><div class="row" id="dt"></div><div id="db"></div></div></div></dialog>
+<dialog id="help" aria-label="How to play"><h2>How to play</h2><dl><dt>Your turn</dt><dd>Basic attacks (1) earn a skill point. Skills (2) spend one. The team shares them.</dd><dt>Ultimates</dt><dd>Q, W and E. Fire one whenever its ring is full, even mid-round.</dd><dt>Parry</dt><dd>Space, just before a white flash lands. Tight timing, drains Cadence. Mistime it and you take 25% extra.</dd><dt>Dodge</dt><dd>D. A wider window with no reward. The only answer to a red flash.</dd><dt>Cadence</dt><dd>Empty the boss's gold bar to make it Falter: its turn slips, its next combo loses a hit, and your damage nearly doubles.</dd></dl><button class="go" id="hx">Got it</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
