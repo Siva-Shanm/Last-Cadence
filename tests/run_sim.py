@@ -3,14 +3,15 @@ Prints the win rate and where runs end. The bot shops sensibly but does not plan
 import sys, json
 from playwright.sync_api import sync_playwright
 from harness import setup
-JS = """async([pa,dg,N,opt,tune])=>{Object.assign(TUNE,tune);auto=false;render=()=>{};ui=()=>{};buildFoes=()=>{};build=()=>{};showCamp=()=>{};showTale=()=>{};endScreen=()=>{};
+JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice(ALL.indexOf(i),1);if(tune.EMBER)Object.assign(EMBER,tune.EMBER);if(tune.st)for(const i in tune.st)Object.assign(DEF[i].st,tune.st[i]);if(tune.edge)RULE.edge=tune.edge;if(tune.MEND)Object.assign(MEND,tune.MEND);if(tune.shield)RULE.shield=tune.shield;Object.assign(TUNE,tune);auto=false;render=()=>{};ui=()=>{};buildFoes=()=>{};build=()=>{};showCamp=()=>{};showTale=()=>{};endScreen=()=>{};
  const res=[],hpAt={},turnsAt={},T0=[];let stuck=0,secs=0;
  askFn=async u=>{const L=foes(),b=G.target;
   const kill=L.slice().sort((x,y)=>(y.id==='cantor')-(x.id==='cantor')||(y.id==='precentor')-(x.id==='precentor')||(x.hp-y.hp));G.target=kill[0];const t=G.target;
-  for(const i of IDS){const c=G.h[i];if(c.alive&&c.e>=DEF[i].maxE&&(i==='tallow'?alive().reduce((a,h)=>a+h.ember,0)>300||L.length>1||i==='ode'||i==='fathom':!t.d.boss||t.falter||i!=='vesper'||t.charge))return{k:'ult',c:i}}
+  for(const i of IDS){const c=G.h[i];if(c.alive&&c.e>=DEF[i].maxE&&(i==='tallow'?alive().reduce((a,h)=>a+stat(h,'hp')-h.hp,0)>500||L.length>1:i==='ode'||i==='fathom'?true:i==='vigil'?G.sp<=spMax()-3:i==='maul'?c.ch<2:!t.d.boss||t.falter||i!=='vesper'||t.charge))return{k:'ult',c:i}}
   if(u.id==='vesper')return{k:G.sp>0?'skill':'basic'};if(u.id==='bastion')return{k:G.sp>1&&u.shield<60?'skill':'basic'};
-  if(u.id==='tallow'){const a=alive().sort((x,y)=>y.ember-x.ember)[0];return a.ember>160&&G.sp>0?{k:'skill',t:a}:{k:'basic'}}
+  if(u.id==='tallow'){const v=x=>healing(x,EMBER.skill,mend(u,'skill')),a=alive().sort((x,y)=>v(y)-v(x))[0];return v(a)>150&&G.sp>0?{k:'skill',t:a}:{k:'basic'}}
   if(u.id==='fathom')return{k:G.sp>2?'skill':'basic'};if(u.id==='ode')return{k:G.sp>1&&!u.buffs.some(b=>b.n==='Refrain')?'skill':'basic'};
+  if(u.id==='maul')return{k:G.sp>0&&u.ch<3?'skill':'basic'};if(u.id==='vigil'){const v=['maul','vesper','fathom'].map(i=>G.h[i]).find(a=>a&&a.alive&&!a.buffs.some(b=>b.n==='Burning Late'));return v&&G.sp>1?{k:'skill',t:v}:{k:'basic'}}
   const o=alive().filter(a=>a!==u);const v=o.find(a=>a.id==='vesper')||o[0];return{k:G.sp>2&&v?'skill':'basic',t:v}};
  judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
  for(let n=0;n<N;n++){META={runs:opt===''||opt==='first'?0:1,wins:/ode/.test(opt)?1:0,best:0,known:{},unl:opt==='late'?Object.keys(BOON).filter(u=>BOON[u][2]):[]};store.set=()=>{};
@@ -18,7 +19,7 @@ JS = """async([pa,dg,N,opt,tune])=>{Object.assign(TUNE,tune);auto=false;render=(
   endRun=win=>{end=win};
   while(end===null){const l=RUN.lvl;now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}if(k>=40000){stuck++;break}secs+=now;(turnsAt[l]=turnsAt[l]||[]).push(G.log.turns);
    if(end!==null)break;
-   if(RUN.join)joinUp(any(RUN.join));if(RUN.picks){const u=RUN.picks[Math.random()*RUN.picks.length|0];takePick(RUN.picks.indexOf(u))}
+   if(RUN.join)joinUp(any(RUN.join));if(RUN.team.length<3)buy(RUN.stock.findIndex(s=>s.k==='recruit'));if(RUN.picks){const u=RUN.picks[Math.random()*RUN.picks.length|0];takePick(RUN.picks.indexOf(u))}
    const frac=()=>RUN.team.reduce((a,i)=>a+RUN.hp[i]/maxHp(i),0)/RUN.team.length;(hpAt[l]=hpAt[l]||[]).push(frac());
    const idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));if(RUN.lvl%5===4||frac()>.6)for(const s of[idx('up'),idx('boost')])buy(s);
    climb();if(RUN.phase==='tale'){const o=EVENT[RUN.tale.id].o(RUN.tale.a);/* the bot walks away from events unless told otherwise */if(opt==='tales'&&frac()>.5)o[0].go();RUN.tale=null;RUN.phase='fight'}}

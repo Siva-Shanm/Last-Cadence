@@ -42,6 +42,10 @@ SCREENS = {
     'shop': (CAMP + "showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
     'shop after gift': (CAMP + "RUN.picks=null;RUN.rolls=3;RUN.stock[0].sold=RUN.stock[4].sold=1;showCamp()", 0, '.pr,#cgo,#croll,.h3'),
     'shop, someone new': (CAMP + "RUN.join=['tallow','bastion'];showCamp()", 0, '.pr,.h3'),
+    'someone joins': (CAMP + "RUN.lvl=2;RUN.join=['hex'];delete RUN.own.hex;RUN.team=['vesper','bastion'];showCamp()", 0, '.row,h2'),
+    'pick who joins': (CAMP + "RUN.join=['vigil','maul'];showCamp()", 0, '.row,h2'),
+    'someone for sale': (CAMP + "RUN.picks=null;RUN.stock[2]=ware.recruit('ode',1);showCamp();forSale(2)", 0, '.row'),
+    'who sits out': (CAMP + "RUN.picks=null;showCamp();newcomer('tallow')", 0, '.row'),
     'shop with a wager': (CAMP + "RUN.lvl=6;RUN.picks=null;RUN.ups={third:2,slip:1,after:1,oak:1};RUN.relic='anchor';RUN.bets=['clean','whole'];RUN.bet='whole';showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
     'shop, four gifts': (CAMP + "RUN.lvl=6;RUN.relic='mirror';RUN.picks=['p:ho','silence','riposte','dancer'];RUN.bets=['clean','nododge'];showCamp()", 0, '.pr,#cgo,.h3'),
     **{f'event {k}': (TALE + f"RUN.tale=null;for(let i=0;i<400&&!(RUN.tale&&RUN.tale.id==='{k}');i++){{RUN.met=[];RUN.tale=null;RUN.tales=[RUN.lvl];startTale()}}if(RUN.tale.id!=='{k}')throw Error('no {k}');showTale()", 0, '#to') for k in ('flood', 'stair', 'scales', 'cracked', 'gambler', 'pool', 'wheel')},
@@ -49,6 +53,9 @@ SCREENS = {
     'reward, relic': (TALE + "RUN.phase='prize';RUN.prize={relics:['crack','glass','purse'],who:'ode'};showTale()", 0, '#to'),
     'reward, character': (TALE + "RUN.phase='prize';RUN.prize={relics:['crack','glass','purse'],who:'ode',step:1,got:'crack'};showTale()", 0, '#to'),
     'budget, everything': ("for(const i of ALL)META.known[i]=[1,1];META.relics=Object.keys(RELIC);mode='title';document.body.classList.add('title');size();openStart();draft.relic='crack';paintStart()", 0, '#sbar'),
+    'budget, hard': ("for(const i of ALL)META.known[i]=[1,1];META.relics=Object.keys(RELIC);mode='title';document.body.classList.add('title');size();openStart();draft.hard=true;paintStart()", 0, '#sbar,#stext'),
+    'Maul charging': (TALE + "gain('maul');gain('vigil');RUN.team=['maul','vigil','vesper'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.maul.dist=0;G.h.maul.ch=G.h.maul.paid=2;G.sp=8;G.perf=2;buff(G.h.maul,{n:'Burning Late',t:3,sk:1,scd:1});G.h.vesper.e=110;ultQ=[];", 1.6, '#btns'),
+    'choosing an ally': (TALE + "gain('maul');gain('vigil');RUN.team=['maul','vigil','vesper'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.vigil.dist=0;G.sp=8;", 1.6, '#btns'),
     'new heroes, wager': (TALE + "gain('fathom');gain('ode');RUN.team=['vesper','fathom','ode'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.fathom.dist=0;for(const f of G.foes)f.wet=2;", 1.5, '#btns'),
     'your turn': (FIGHT % "['clapper','ringer','cantor']", 1.5, '#btns'),
     'boss': (FIGHT % "['bell']", 1.5, 'button'),
@@ -64,6 +71,7 @@ SCREENS = {
     'account': ("RUN=null;toTitle();openAcct()", 0, ''),
 }
 AFTER = {'enemy info': "openFoes()", 'characters': "openWin()",
+         'choosing an ally': "act('skill')", 'Maul charging': "()=>0;ultQ.push(G.h.vesper)",
          'lesson card': "readCard('Elements',TURNS.find(t=>t.k==='elements').run+'').then(()=>0);unbox();TURNS.find(t=>t.k==='elements').run(G.h.vesper)"}
 
 

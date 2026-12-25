@@ -1,6 +1,11 @@
 # Last Cadence: next version
 
-Status: Updates A and B (steps 1 to 8) are built. The parked list and path choice are not. Current rules and numbers are in CLAUDE.md.
+Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are built. Current rules and numbers are in CLAUDE.md.
+
+## After B
+- **Phase 1, built:** Vigil and Maul with 2 weapons and 13 pairs, turn order preview, join and buy pop-ups, shop keyboard focus, third Spare Key, hard mode rules, Hungry Edge, Ode's shield, Tallow and Bastion buffs, shared names without bells.
+- **Phase 2, needs its own go-ahead:** the Glass Conservatory (all its art is locked), path choice after the first boss, Keepsakes (permanent upgrades with a limit, paid even by lost runs), weapons earned by deeds, more wagers and shop goods, parry-only attacks.
+- **Later:** 12 new weapons (2 per hero, pictures first), the Silent Theatre, one or two evening areas.
 
 ## Context
 The user played the build with accounts and slots. Shop prices are cut off on their laptop (about 1357x554) and phones look worse. New players are not taught anything. Replays feel tight on budget, and most upgrades are flat bonuses. They want this fixed, plus new characters, a boss reward and elements, before a second area.

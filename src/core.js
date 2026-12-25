@@ -14,7 +14,7 @@ function step(dt){
  tweens=tweens.filter(w=>!w.done);
  const due=waits.filter(w=>w.t<=now);if(due.length){waits=waits.filter(w=>w.t>now);due.forEach(w=>w.r())}
  for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt}parts=parts.filter(p=>p.l>0);
- pops=pops.filter(p=>now-p.t<p.d);fx=fx.filter(f=>now-f.t<f.d);shake=Math.max(0,shake-dt*22)}
+ pops=pops.filter(p=>now-p.t<p.d);fx=fx.filter(f=>now-f.t<f.d);shake=Math.max(0,shake-dt*22);whiteout=Math.max(0,whiteout-dt*4)}
 /* ---------- sound ---------- */
 let ac,mute=false;
 function tone(f,d,v=.12,type='sine',to){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}

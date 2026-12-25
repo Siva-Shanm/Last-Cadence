@@ -7,11 +7,11 @@ const LNAME={5:'The Twin Ringers',10:'The Precentor',15:'The Bellwarden'};
 /* what the shop sells; each stacks up to three times. The free picks are in boons.js */
 const UPS={
  whet:['Whetstone','The team deals 10% more ATK damage.'],rivet:['Iron Rivets','+14% DEF for the team.'],oak:['Oak Heart','+12% max HP for the team, and heals that much now.'],boots:['Worn Boots','+6 SPD for the team.'],eye:['Glass Eye','+8% CRIT Rate for the team.'],thread:['Red Thread','+18% CRIT DMG for the team.'],
- peg:['Tuning Peg','Each parry drains 3 more Cadence.'],metro:['Metronome','A perfect combo gives the whole team 8 energy.'],shell:['Snail Shell','Start each battle with a shield worth 8% of max HP.'],jar:['Storm Jar','Start each battle with 25 more energy.'],key:['Spare Key','Start each battle with 1 more skill point.'],
- shot:['Chain Shot','Splash hits deal 15% more of the main damage.'],rest:['Bedroll','Heal 6% max HP after each battle.'],purse:['Heavy Purse','Earn 25% more chimes.'],band:['Mourning Band','Faltered enemies take 20% more damage.'],cloak:['Quick Cloak','Each dodge gives 4 energy.']};
+ peg:['Tuning Peg','Each parry drains 3 more Cadence.'],metro:['Metronome','A perfect combo gives the whole team 8 energy.'],shell:['Snail Shell','Start each battle with a shield worth 8% of max HP.'],jar:['Storm Jar','Start each battle with 25 more energy.'],key:['Spare Key','Start each battle with 1 more skill point. The third one also lets you hold 1 more.'],
+ shot:['Chain Shot','Splash hits deal 15% more of the main damage.'],rest:['Bedroll','Heal 6% max HP after each battle.'],purse:['Heavy Purse','Earn 25% more coins.'],band:['Mourning Band','Faltered enemies take 20% more damage.'],cloak:['Quick Cloak','Each dodge gives 4 energy.']};
 UPS.whet[1]='+10% ATK for the team.';
 const BOOSTS={tonic:['Fury Tonic','+25% ATK next battle.'],broth:['Stone Broth','+30% DEF next battle.'],draught:['Swift Draught','+12 SPD next battle.'],ink:['Bright Ink','Start the next battle with full energy.']};
-const VERGER=['Take one. It is on the house. The house is sinking.','Mind the third step. It is not there.','I counted the bells once. They counted back.','No refunds. No returns. Mostly no returns.','You are louder than the last ones. Good.','Dry floor. Enjoy it.'],VERGER2=['They still pull that rope. Nobody told them to stop. Nobody dared.','The choir has no leader now. It sounds better.'];
+const VERGER=['Take one. It is on the house. The house is sinking.','Mind the third step. It is not there.','I counted the stairs once. They counted back.','No refunds. No returns. Mostly no returns.','You are louder than the last ones. Good.','Dry floor. Enjoy it.'],VERGER2=['They still pull that rope. Nobody told them to stop. Nobody dared.','The choir has no leader now. It sounds better.'];
 const LS={get(k){try{return JSON.parse(localStorage.getItem('lastcadence.'+k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('lastcadence.'+k):localStorage.setItem('lastcadence.'+k,JSON.stringify(v))}catch(e){}}};
 /* a playthrough is 'meta' and 'run'. Logged in, both live under the player's slot; cloud.js hears about every write */
 let onSave=()=>{},onRunEnd=()=>{};/* SEAT belongs to this tab, so two tabs can play two slots. No slot chosen yet reads as empty, never as the guest save */
@@ -35,13 +35,13 @@ function route(){const l=ROUTE[RUN.lvl];RUN.enc=RUN.teach&&RUN.lvl===3?l[0]:any(
 const TUNE={hp:.06,atk:.24,elite:1.4,bossHp:1.2,bossAtk:1.75,hardHp:1.2,hardAtk:1.35};
 function levelScale(l){const h=RUN.hard;return l===LEVELS?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk:1)}}
 function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);
- return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=rel('glass')?SP_MAX:clamp(3+up('key'),0,SP_MAX);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor'))for(const f of G.foes)f.dist=5000;
+ return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=rel('glass')?spMax():clamp(3+up('key'),0,spMax());G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor'))for(const f of G.foes)f.dist=5000;
   for(const c of alive()){const mx=stat(c,'hp');c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(DEF[c.id].maxE,40+25*up('jar'));if(boost('ink'))c.e=DEF[c.id].maxE;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(RUN.teach)coach.start();build0()})}
 let build0=()=>{};
 function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.log[k]||0;
  if(!win||l===LEVELS)return endRun(win);
  for(const i of IDS){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*.2)+mx*.06*up('rest'))}
- const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];RUN.note=null;if(G.bet){const w=betWon(G.bet);RUN.note=w?`You won the wager. ${PRIZE} chimes.`:'You lost the wager.';if(w)RUN.coins+=PRIZE;RUN.bet=null}
+ const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];RUN.note=null;if(G.bet){const w=betWon(G.bet);RUN.note=w?`You won the wager. ${PRIZE} coins.`:'You lost the wager.';if(w)RUN.coins+=PRIZE;RUN.bet=null}
  if(RUN.away&&!--RUN.away.n){RUN.note=(RUN.note?RUN.note+' ':'')+DEF[RUN.away.id].name+' is back.';RUN.away=null}META.best=Math.max(META.best,l);store.set('meta',META);
  openCamp(pay);showCamp()}
 function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);const fresh=unlocks();RUN.fresh=fresh;store.set('meta',META);if(!win){store.set('run',null);return endScreen(false)}
@@ -49,20 +49,21 @@ function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best
  RUN.phase='prize';RUN.prize=prizes();if(RUN.prize.step){if(RUN.prize.who)learn(RUN.prize.who,0);else if(RUN.prize.gun)learn(...RUN.prize.gun)}saveRun();showTale()}
 
 /* ---------- what the camp offers ---------- */
-/* Fathom can turn up from the second run, Ode once the Bellwarden has fallen */
-const around=i=>!!META.known[i]||(i==='ode'?META.wins>0:i==='fathom'?META.runs>0:true);
+/* Fathom, Vigil and Maul can turn up from the second run, Ode once the Bellwarden has fallen */
+const around=i=>!!META.known[i]||(i==='ode'?META.wins>0:['fathom','vigil','maul'].includes(i)?META.runs>0:true);
 const missing=()=>ALL.filter(i=>!RUN.own[i]&&around(i));
 function openCamp(pay=0){const l=RUN.lvl,el=isElite(l);RUN.phase='camp';RUN.pay=pay;const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=offer(rel('mirror')?4:3);RUN.bet=null;RUN.bets=canBet()?shuffle(Object.keys(BETS)).slice(0,2):null;
- if(l===2){const m=missing();RUN.join=RUN.first&&m.includes('hex')?['hex']:shuffle(m).slice(0,2)}
+ if(l===2&&!RUN.hard){const m=shuffle(missing());/* someone you have never met goes first */RUN.join=RUN.first&&m.includes('hex')?['hex']:m.sort((a,b)=>!!META.known[a]-!!META.known[b]).slice(0,2)}
  RUN.rolls=0;const S0=[{k:'heal',n:el?'Feast pot':'Warm pot',d:`Heals everyone for ${el?50:30}% max HP.`,p:dear((el?30:40)+l*2),a:el?.5:.3}];
  S0.push({k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:dear(el?55:80)});
  RUN.stock=[...S0,...shelf(deck[0])];saveRun()}
 /* the part of the stock that changes: a recruit sometimes, two boosts and an upgrade */
 const dear=p=>n0(p*(rel('purse')?1.25:1));
-const ware={recruit:(id,el)=>({k:'recruit',id,n:DEF[id].name,d:'Joins the roster. Teams stay at three.',p:dear(el?70:100)}),boost:id=>({k:'boost',id,n:BOOSTS[id][0],d:BOOSTS[id][1],p:dear(28)}),up:(id,el)=>({k:'up',id,n:UPS[id][0],d:UPS[id][1],p:dear(el?45:75)})};
+const ware={recruit:(id,el)=>({k:'recruit',id,n:DEF[id].name,d:ROLE[id][1],p:dear(el?70:100)}),boost:id=>({k:'boost',id,n:BOOSTS[id][0],d:BOOSTS[id][1],p:dear(28)}),up:(id,el)=>({k:'up',id,n:UPS[id][0],d:UPS[id][1],p:dear(el?45:75)})};
 const strangers=()=>missing().filter(i=>!(RUN.join||[]).includes(i));
-function shelf(u){const el=isElite(RUN.lvl),m=strangers(),l=[];if(m.length&&(el||RUN.lvl>=3&&Math.random()<.35))l.push(ware.recruit(any(m),el));for(const b of shuffle(Object.keys(BOOSTS)).slice(0,2))l.push(ware.boost(b));if(u)l.push(ware.up(u,el));return l}
-/* one free reset in every shop, then 10 more chimes each time */
+function shelf(u){const el=isElite(RUN.lvl),m=strangers(),l=[];/* hard mode has no free third hero, so someone is always for sale until the team is full */
+ if(m.length&&(el||RUN.hard&&RUN.lvl>1&&RUN.team.length<3||RUN.lvl>=3&&Math.random()<.35))l.push(ware.recruit(any(m),el));for(const b of shuffle(Object.keys(BOOSTS)).slice(0,2))l.push(ware.boost(b));if(u)l.push(ware.up(u,el));return l}
+/* one free reset in every shop, then 10 more coins each time */
 const rollCost=()=>10*((RUN.rolls||0)+(rel('mirror')?1:0));
 /* The pot and the chest always stay, and whatever is sold stays sold, so nothing can be bought twice. The rest becomes something it was not. */
 function restock(){const c=rollCost();if(RUN.phase!=='camp'||!RUN.stock||RUN.coins<c)return false;const el=isElite(RUN.lvl),had=k=>RUN.stock.filter(s=>s.k===k).map(s=>s.id),old={boost:had('boost'),up:had('up'),recruit:had('recruit')};

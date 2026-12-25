@@ -9,7 +9,7 @@ with sync_playwright() as p:
     # character window
     K('s'); K('s'); K('Enter'); assert ev("$('dlg').open"); K('d'); K('d'); K('Enter'); assert ev('who') in ('bastion', 'hex'), ev('who'); assert '"i"' in foc(), foc(); K('s'); K('Escape'); assert not ev("$('dlg').open")
     # practice fight, three foes
-    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000); ev('auto=false')
+    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=60000); ev('auto=false')
     ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
     def turn(who, n=40):
         for _ in range(n):
@@ -32,10 +32,25 @@ with sync_playwright() as p:
         ev("()=>{react.on=true;react.tg=[];react.press=null;react.lock=0}"); K(key); got = ev('react.press&&react.press.k'); assert got == want, (key, got)
         if key == 'f': K('i'); assert not ev("$('foe').open"), 'no pausing mid-defence'
     ev("react.on=false"); ev("auto=true"); pg.click('#quit')
+    # Maul: charge with E, take it back with Escape, or with the button
+    ev("practiceTeam=['maul','hex','vigil']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=60000); ev('auto=false'); ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
+    turn('maul'); ev('()=>{G.sp=4;ui()}'); K('e'); ev('run(.4)'); K('e'); ev('run(.4)'); assert ev('[G.sp,G.h.maul.ch]') == [2, 2]; assert pg.locator('#sp i').count() == 8
+    K('Escape'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch]') == [4, 0]; K('e'); ev('run(.4)'); pg.eval_on_selector('[data-m=undo]', 'b=>b.click()'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch,G.active.id]') == [4, 0, 'maul']
+    # the turn order follows the ally being picked, and an ultimate waiting to go off is in it
+    turn('hex'); ev('()=>{G.sp=4;for(const u of units())if(u!==G.active)u.dist=9000;G.h.maul.dist=9900;ui()}'); was = pg.inner_html('#order'); K('e'); assert pg.inner_html('#order') != was and pg.locator('#order .mu1').count() == 1, 'preview'; K('q'); assert pg.inner_html('#order') == was
+    ev("()=>{G.h.vigil.e=999;ultQ.push(G.h.vigil);ui()}"); assert pg.locator('#order .ul').count() == 1, 'queued ultimate shown'; ev("()=>{ultQ=[];ui()}"); ev('auto=true'); pg.click('#quit')
     # the shop, keyboard only
     ev("()=>{newRun();RUN.lvl=5;RUN.team.push('hex');RUN.own.hex=[1,0];RUN.hp.hex=900;RUN.coins=300;$('menu').hidden=true;openCamp(9);RUN.join=null;showCamp()}"); pg.wait_for_timeout(200)
-    K('s'); assert 'pick' in foc(), foc(); K('s'); K('Enter'); assert ev('RUN.picks===null'); assert foc() != '{}', 'focus kept after a pick'
+    assert foc() == '{"pick":"0"}', 'the first gift is picked out already: ' + foc(); K('s'); assert 'pick' in foc(), foc(); K('s'); K('Enter'); assert ev('RUN.picks===null'); assert foc() != '{}', 'focus kept after a pick'
     seen = set()
     for k in 'dddddddwwwwaaaaaaaaasssssddddddssss': K(k); seen.add(foc())
     assert 'cgo' in seen and any('buy' in s for s in seen) and any('who' in s for s in seen), seen
+    # along the shelf item by item, both ways, then buying someone: Not now first, then Buy
+    ev("()=>{RUN.coins=500;RUN.stock=[...RUN.stock.slice(0,2),ware.recruit('tallow',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];paintCamp();focusOn(document.querySelector('[data-buy=\"0\"]'))}")
+    for i in (1, 2, 3, 4, 5): K('d'); assert foc() == '{"buy":"%d"}' % i, (i, foc())
+    for i in (4, 3, 2): K('a'); assert foc() == '{"buy":"%d"}' % i, (i, foc())
+    K('Enter'); assert foc() == 'chbuy', foc(); K('d'); assert foc() == 'chok'; K('Enter'); assert ev("!$('chest').open&&RUN.coins===500"); assert foc() == '{"buy":"2"}', foc()
+    K('Enter'); K('Enter'); assert ev('!!RUN.own.tallow&&RUN.coins<500'); assert 'out' in foc(), foc(); K('Enter'); assert ev("!$('chest').open&&RUN.team.includes('tallow')&&RUN.team.length===3")
+    # two people want to join
+    ev("()=>{newRun();RUN.teach=null;RUN.lvl=2;openCamp(9);RUN.join=['vigil','maul'];showCamp()}"); assert foc() == '{"meet":"vigil"}', foc(); K('d'); x = foc(); K('Enter'); assert foc() == 'chjoin', (x, foc()); K('d'); K('Enter'); assert 'meet' in foc(); K('d'); K('Enter'); K('Enter'); assert ev('RUN.team.join()') == 'vesper,bastion,maul'; assert 'pick' in foc(), foc()
     assert not pg.errs, pg.errs; print('keys ok'); b.close()

@@ -18,11 +18,11 @@ with sync_playwright() as p:
     pg.keyboard.press('Enter'); pg.click('#mb'); pg.wait_for_selector('#start:not([hidden])')
     # budget: Hex and Vesper with their dearest weapons do not fit in hard mode
     assert len(pg.query_selector_all('.pick')) == 5
-    ev("draft={sel:[['hex',0],['vesper',0]],hard:true};paintStart()"); assert pg.is_disabled('#sgo')
+    ev("draft={sel:[['hex',1],['vesper',0]],hard:true};paintStart()"); assert 'Hard' in pg.inner_text('#stext') and '35% harder' in pg.inner_text('#stext'); assert pg.is_disabled('#sgo')
     pg.click('#shard'); assert not pg.is_disabled('#sgo'); pg.click('#shard')
-    ev("draft={sel:[['tallow',0],['bastion',0]],hard:true,relic:null};paintStart()"); pg.click('[data-r]'); assert '10 of 10' in pg.inner_text('#sbud') or pg.is_disabled('#sgo'); ev('draft.hard=false;paintStart()'); assert not pg.is_disabled('#sgo'); pg.click('#sgo')
+    ev("draft={sel:[['tallow',0],['bastion',0]],hard:true,relic:null};paintStart()"); pg.click('[data-r]'); assert '9 of 9' in pg.inner_text('#sbud'); ev('draft.hard=false;paintStart()'); assert not pg.is_disabled('#sgo'); pg.click('#sgo')
     pg.wait_for_function("G.on&&mode==='battle'", timeout=20000); assert ev("[!!RUN.relic,IDS.join()]") == [True, 'tallow,bastion']
-    fight(False); pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The bell tolls on' and ev('RUN') is None
+    fight(False); pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The evening goes on' and ev('RUN') is None
     pg.click('#gt'); assert pg.is_visible('#mb') and not pg.is_visible('#mr')
     pg.click('#mc'); pg.click('[data-i=tallow]'); pg.click('[data-out=hex]'); pg.click('[data-t=Weapon]'); pg.click('[data-w="1"]'); pg.click('#dx'); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000)
     assert ev("[IDS.join(),gear.tallow,practice]") == ['vesper,bastion,tallow', 1, True]

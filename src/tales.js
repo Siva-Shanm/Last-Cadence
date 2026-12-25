@@ -15,7 +15,7 @@ const EVENT={
  cracked:{n:'The Cracked Bell',t:'A small bell hangs by one bolt. Ring it, and something will hear.',set:()=>RUN.enc.length<3&&newBoon()?{}:null,
   o:()=>[{n:'Ring it',d:'A random upgrade. One more enemy joins the next fight.',go(){RUN.enc=[...RUN.enc,RUN.lvl<8?'clapper':'clapper*'];return{t:'It sounds lovely. Below you, a second bell answers.',l:[got1(newBoon())]}}}]},
  gambler:{n:'The Drowned Gambler',t:'"Double or nothing," says the water. Two dice float up.',set:()=>RUN.coins>=30?{}:null,
-  o:()=>[{n:'Stake everything',d:`All ${RUN.coins} of your chimes. Half the time they double, half the time they are gone.`,go(){const w=Math.random()<.5,c=RUN.coins;RUN.coins=w?c*2:0;return{t:w?`Two sixes. You now have ${c*2} chimes.`:'Snake eyes. The water keeps every last chime.',l:[]}}}]},
+  o:()=>[{n:'Stake everything',d:`All ${RUN.coins} of your coins. Half the time they double, half the time they are gone.`,go(){const w=Math.random()<.5,c=RUN.coins;RUN.coins=w?c*2:0;return{t:w?`Two sixes. You now have ${c*2} coins.`:'Snake eyes. The water keeps every last coin.',l:[]}}}]},
  pool:{n:'The Warm Pool',t:'Steam, candles, clean water. It is the first warm thing in this whole tower. That should worry you.',set:()=>(RUN.scar||0)<2&&mates().some(i=>RUN.hp[i]<maxHp(i)*.75)?{}:null,
   o:()=>[{n:'Get in',d:'Everyone heals to full. Everyone has 15% less max HP for the rest of the run.',go(){RUN.scar=(RUN.scar||0)+1;for(const i of roster())RUN.hp[i]=maxHp(i);return{t:'You climb out rested, and a little less than you were.',l:[]}}}]},
  wheel:{n:'The Grinding Wheel',t:'A whetstone turns by itself. It wants a hand on it, not only a blade.',set(){const l=shuffle(mates().filter(i=>(RUN.rank[i+RUN.gear[i]]||0)<3)).slice(0,2);return l.length?{who:l}:null},
@@ -35,7 +35,7 @@ function betLine(){const b=G.on&&G.bet;$('bet').hidden=!b;if(b)setHTML('bet',`<b
 const canBet=()=>kindOf(RUN.lvl+1)==='normal'&&!(RUN.teach&&RUN.lvl<3);
 
 /* ---------- after the Bellwarden: a relic, then a new face ---------- */
-function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode','fathom',...ALL].filter(i=>!META.known[i]),w=[];if(!un.length)for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,step:r.length?0:1}}
+function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode','fathom','vigil','maul',...ALL].filter(i=>!META.known[i]),w=[];if(!un.length)for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,step:r.length?0:1}}
 function takeRelic(k){(META.relics=META.relics||[]).push(k);RUN.prize.step=1;RUN.prize.got=k;store.set('meta',META);if(!RUN.prize.who&&!RUN.prize.gun)return endPrize();if(RUN.prize.who)learn(RUN.prize.who,0);else learn(...RUN.prize.gun);saveRun()}
 function endPrize(){store.set('run',null);$('tale').hidden=true;mode='battle';document.body.classList.remove('camping');size();if(IDS.some(i=>!G.h[i]))reset();endScreen(true)}
 
@@ -45,9 +45,9 @@ const optBtn=(i,ic,n,d,x='')=>`<button class="up" data-o="${i}">${card1(ic,n,d,x
 function showTale(){mode='tale';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=$('over').hidden=true;$('say').textContent='';$('tale').hidden=false;$('tale').scrollTop=0;paintTale();seeAgain()}
 function paintTale(){if(mode==='tale')keep($('tale'),drawTale)}
 function drawTale(){let n,t,o='';const c=$('tale');c.style.setProperty('--c','#ffc46b');
- if(RUN.phase==='prize'){const p=RUN.prize;if(!p.step){taleArt='m:boss';n='The bell gives something back';t='Pick one relic. It is yours for good, and you can bring one into any later run for 2 of your budget.';o=p.relics.map(k=>optBtn(k,icon('r-'+k),RELIC[k][0],RELIC[k][1],`<br><i class="dn">${RELIC[k][2]}</i>`)).join('')}
+ if(RUN.phase==='prize'){const p=RUN.prize;if(!p.step){taleArt='m:boss';n='The Bellwarden leaves something behind';t='Pick one relic. It is yours for good, and you can bring one into any later run for 2 of your budget.';o=p.relics.map(k=>optBtn(k,icon('r-'+k),RELIC[k][0],RELIC[k][1],`<br><i class="dn">${RELIC[k][2]}</i>`)).join('')}
   else if(p.who){taleArt=null;c.style.setProperty('--c',DEF[p.who].col);n=DEF[p.who].name+' will climb with you';t=`${CARD[p.who][0]}. ${CARD[p.who][1]} From now on you can start a run with ${DEF[p.who].name}.`;o=`<img class="ico big" src="${shot1(p.who)}" alt="">`+'<button class="go" data-o="end">Onwards</button>'}
-  else{const[i,k]=p.gun||[],v=p.gun&&DEF[i].W[k];taleArt=p.gun?'w:'+i+':'+k:'m:boss';n=v?v.n:'The bell is silent';t=v?`A ${DEF[i].weap.toLowerCase()} for ${DEF[i].name}. ${v.t} You can start a run with it from now on.`:'You already have everything it kept.';o='<button class="go" data-o="end">Onwards</button>'}}
+  else{const[i,k]=p.gun||[],v=p.gun&&DEF[i].W[k];taleArt=p.gun?'w:'+i+':'+k:'m:boss';n=v?v.n:'The hour moves on';t=v?`A ${DEF[i].weap.toLowerCase()} for ${DEF[i].name}. ${v.t} You can start a run with it from now on.`:'You already have everything it kept.';o='<button class="go" data-o="end">Onwards</button>'}}
  else{const{id,a,out}=RUN.tale,e=EVENT[id];taleArt='e-'+id;n=e.n;
   if(out){t=out.t;o=out.l.map(x=>`<div class="up got"><img class="ico" src="${pic(x.ic)}" alt=""><span>${x.t.replace('<b>','<b class="h3">')}</span></div>`).join('')+`<button class="go" data-o="on">Climb on</button>`}
   else{t=e.t;o=e.o(a).map((x,i)=>optBtn(i,pic(x.ic||'e-'+id),x.n,x.d)).join('')+'<button class="up plain" data-o="walk"><span><b class="h3">Walk away</b>Nothing happens.</span></button>'}}

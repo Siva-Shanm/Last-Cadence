@@ -29,18 +29,24 @@ with sync_playwright() as p:
         if lvl == 6:  # reload in the shop: same stock, same coins
             was = ev('JSON.stringify([RUN.stock,RUN.picks,RUN.coins,RUN.hp,RUN.team])'); pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast()
             pg.keyboard.press('Enter'); pg.click('#mr'); pg.wait_for_selector('#cgo'); assert ev('JSON.stringify([RUN.stock,RUN.picks,RUN.coins,RUN.hp,RUN.team])') == was
+        if lvl == 2:  # Hex joins in a pop-up that says what they do; put off once, then taken
+            pg.wait_for_selector('#chjoin'); assert 'New character' in pg.inner_text('#chest') and 'Hex' in pg.inner_text('#chest h2') and 'act right away' in pg.inner_text('#chest'); pg.click('#chok'); assert ev('RUN.join.length') == 1
+            assert pg.is_disabled('#cgo'); pg.click('[data-join]'); pg.click('#chjoin'); assert ev('RUN.join===null&&RUN.team.length===3')
+        else: assert not ev('RUN.join')
         assert pg.is_disabled('#cgo')
-        if pg.query_selector('[data-join]'): assert lvl == 2; pg.click('[data-join]')
         pg.click('[data-pick="0"]')
         if lvl % 5 == 0: ev('RUN.coins=999;paintCamp()')
         for k in range(ev('RUN.stock.length')):
             pg.wait_for_function("!$('chest').open")
             if not pg.is_enabled(f'[data-buy="{k}"]'): continue
-            kind = ev(f'RUN.stock[{k}].k'); pg.click(f'[data-buy="{k}"]')
+            kind = ev(f'RUN.stock[{k}].k')
+            if kind == 'recruit' and ev(f'RUN.coins<RUN.stock[{k}].p'): continue
+            pg.click(f'[data-buy="{k}"]')
             if kind == 'chest':
                 pg.wait_for_selector('#chok'); pg.click('#cheq' if pg.query_selector('#cheq') else '#chok')
             if kind == 'recruit':
-                recruits += 1; pg.click('[data-out="hex"]' if pg.query_selector('[data-out="hex"]') else '#chok')
+                was = ev('RUN.coins'); assert 'New character' in pg.inner_text('#chest'); pg.click('#chok'); assert ev('RUN.coins') == was and not ev(f'RUN.stock[{k}].sold'), 'Not now costs nothing'
+                recruits += 1; pg.click(f'[data-buy="{k}"]'); pg.click('#chbuy'); pg.click('[data-out="hex"]' if pg.query_selector('[data-out="hex"]') else '#chok')
             assert ev(f'RUN.stock[{k}].sold') == 1 and ev('RUN.coins') >= 0
         pg.wait_for_function("!$('chest').open")
         if pg.query_selector('[data-bet]:not([disabled])') and bets < 2:
@@ -60,7 +66,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#tale:not([hidden])'); assert pg.locator('#to .up').count() == 3; assert ev('[META.runs,META.wins]') == [1, 1]
     pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast(); pg.keyboard.press('Enter'); assert pg.inner_text('#mr') == 'Collect your reward'; pg.click('#mr'); pg.wait_for_selector('#to .up')
     pg.click('#to .up >> nth=1'); assert 'Ode' in pg.inner_text('#tt'); pg.click('[data-o=end]')
-    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The bell is silent'; assert pg.locator('#ou .st').count() == 2
+    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on'; assert pg.locator('#ou .st').count() == 2
     assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell'}, seen; assert recruits == 1
     assert ev('META.relics.length') == 1 and ev('!!META.known.ode') and ev('META.unl.length') == 2
     assert ev("[META.runs,META.wins,localStorage.getItem('lastcadence.run')]") == [1, 1, None]

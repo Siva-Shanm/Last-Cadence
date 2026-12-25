@@ -7,7 +7,7 @@ const ITEM={
  broth(s){s.poly([[6,22],[38,22],[34,34],[28,39],[16,39],[10,34]],C.iron);s.ell(22,22,16,4.6,C.iron);s.ell(22,22,13.6,3.2,C.brass);s.ell(17,21.6,3.6,2,C.china);s.ell(27,22.4,3,1.8,C.china);for(const[x,y]of[[12,29],[31,30],[22,34]])s.ell(x,y,2,1.3,C.ash);for(const[x,o]of[[14,0],[22,2],[30,1]])for(let i=0;i<9;i++)s.px(x+Math.sin(i*.9+o)*1.8,15-i,C.wax[i<4?2:1])},
  draught(s){s.poly([[18,14],[26,14],[29,22],[29,39],[15,39],[15,22]],GLASS);s.poly([[17,24],[27,24],[27,37],[17,37]],C.teal);s.cap(22,14,22,9,2.6,2.4,GLASS);s.cap(22,7,22,5,2.4,2,WOOD);s.line(18,17,18,34,WHITE);for(const g of[-1,1])for(let i=0;i<3;i++)s.cap(22+g*8,24+i*4,22+g*(18-i*3),17+i*5,2,1,C.wax);s.line(15,30,29,30,C.brass[1])},
  ink(s){s.poly([[10,24],[34,24],[37,39],[7,39]],GLASS);s.poly([[12,29],[32,29],[34,37],[10,37]],GOLD);s.cap(16,22,28,22,3,3,C.brass);s.cap(23,22,34,5,1,1,C.wax);s.poly([[27,17],[31,4],[39,2],[37,11],[31,18]],C.wax);s.line(26,19,37,4,C.pale[0]);s.line(12,27,10,36,WHITE)},
- coin(s){s.ell(22,22,15,15,C.brass);s.ell(22,22,12,12,R('#a85a24','#f0a83f','#ffe29a'));s.poly([[20,13],[24,13],[27,18],[28,25],[31,28],[13,28],[16,25],[17,18]],C.brass);s.ell(22,30,2.2,2.2,C.brass);s.line(14,28,30,28,C.brass[0])},
+ coin(s){s.ell(22,22,15,15,C.brass);s.ell(22,22,12,12,R('#a85a24','#f0a83f','#ffe29a'));/* a sun half gone behind the horizon */for(let i=0;i<5;i++){const a=Math.PI+(i+.5)*Math.PI/5;s.cap(22+Math.cos(a)*7,25+Math.sin(a)*7,22+Math.cos(a)*10,25+Math.sin(a)*10,1.2,.8,C.brass)}s.poly([[16,25],[17,21],[20,19],[24,19],[27,21],[28,25]],C.brass);s.line(12,26,32,26,C.brass[0],2);s.line(15,30,29,30,C.brass[0])},
  whet(s){s.poly([[6,30],[30,18],[39,24],[15,37]],C.ash);s.poly([[15,37],[39,24],[39,30],[15,42]],C.steel);s.poly([[6,30],[15,37],[15,42],[6,35]],C.steel);s.poly([[10,22],[33,6],[37,8],[14,26]],C.steel);s.line(12,23,35,7,WHITE);s.cap(5,27,10,23,2.4,2,WOOD);for(const[x,y]of[[30,14],[34,12],[33,17],[38,15],[28,11]])s.px(x,y,C.hot[2])},
  rivet(s){s.poly([[8,9],[36,7],[38,34],[23,40],[7,35]],C.iron);s.poly([[11,12],[33,10],[34,31],[23,36],[11,32]],C.steel);for(const[x,y]of[[13,14],[31,13],[13,30],[31,29],[22,34]])s.ell(x,y,2.4,2.4,C.brass);s.line(13,22,32,21,C.iron[1],2)},
  oak(s){s.ell(16,17,8,8,WOOD);s.ell(28,17,8,8,WOOD);s.poly([[8,19],[36,19],[31,29],[22,39],[13,29]],WOOD);for(let i=0;i<3;i++){s.line(15+i*2,20+i*4,29-i*2,20+i*4,WOOD[0])}s.ell(22,25,3,3.6,WOOD);s.ell(22,25,1.2,1.6,BLK);s.cap(22,12,25,4,1.4,1,LEAF);s.poly([[25,8],[34,2],[38,6],[31,11]],LEAF);s.line(26,8,36,5,LEAF[0])},
@@ -30,13 +30,13 @@ const ITEM={
 const mkIcon=(fn,sz=IS)=>{const s=new Spr(sz,sz);fn(s);s.done();return s.c.toDataURL()};
 const ICO={},icon=id=>ICO[id]||(ICO[id]=makeIcon(id));
 function makeIcon(id){if(id.startsWith('p:'))return pairIcon(id.slice(2));if(ITEM[id])return mkIcon(s=>ITEM[id](s,0));
- if(id.startsWith('w:')){const[,h,k]=id.split(':'),a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
+ if(id.startsWith('w:')){const[,h,k]=id.split(':'),a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128],maul:[38,[7,29],130],vigil:[36,[18,18],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
  if(id.startsWith('m:'))return mkIcon(s=>MARK[id.slice(2)](s));
  if(id.startsWith('s:'))return statusIcon(id.slice(2));return''}
 /* ---------- level markers ---------- */
 const smallBell=(s,x,y,k,m)=>{const q=(u,v)=>[x+u*k,y+v*k];s.ell(...q(0,-12),2.6*k,2.6*k,C.iron);s.poly([q(-4,-10),q(4,-10),q(7,-5),q(8,4),q(12,9),q(-12,9),q(-8,4),q(-7,-5)],m);s.line(...q(-12,9),...q(12,9),m[0],2);s.line(...q(-7,-3),...q(7,-3),m[0]);s.ell(...q(0,12),2.8*k,2.8*k,C.brass)};
-const MARK={normal(s){smallBell(s,22,23,1.05,C.brass)},
- elite(s){for(const g of[-1,1]){s.cap(22+g*9,14,22+g*17,8,3,2,C.china);s.cap(22+g*17,8,22+g*18,2,2,.8,C.china)}smallBell(s,22,25,1.2,C.ember);s.ell(17,24,2.4,1.6,C.hot);s.ell(27,24,2.4,1.6,C.hot)},
+const MARK={normal(s){for(const g of[-1,1]){s.cap(22-g*11,35,22+g*11,8,2.4,1,C.steel);s.line(22-g*10,34,22+g*10,9,WHITE);s.line(22-g*11,27,22-g*4,32,C.brass[2],3);s.cap(22-g*11,35,22-g*13,39,2,2,WOOD)}},
+ elite(s){for(const g of[-1,1]){s.cap(22+g*9,14,22+g*17,8,3,2,C.china);s.cap(22+g*17,8,22+g*18,2,2,.8,C.china)}s.poly([[9,13],[35,13],[36,24],[29,36],[22,41],[15,36],[8,24]],C.ember);s.line(22,16,22,38,C.ember[0]);for(const g of[-1,1])s.poly([[22+g*3,24],[22+g*11,19],[22+g*11,24],[22+g*5,27]],C.hot);s.line(17,33,27,33,C.ember[0],2)},
  boss(s){for(const g of[-1,1]){for(let i=0;i<4;i++)s.ell(22+g*(13+i*1.6),18+i*4,i%2?1.4:2,i%2?2:1.4,C.iron);s.ell(22+g*17,35,5,4.4,C.bell.slice(1,4))}smallBell(s,22,24,1.5,C.bell.slice(1,4));s.ell(20,22,6.5,4,BLK);s.ell(19,22,2.6,2.6,C.hot);let q=[25,8];for(const p of[[28,14],[25,19],[29,25],[26,31],[30,36]]){s.line(...q,...p,C.hot[2]);q=p}}};
 /* ---------- status icons, 11x11, drawn pixel by pixel ---------- */
 const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45',u:'#c79bea',U:'#7d58a8'};
@@ -69,6 +69,9 @@ const SDEF={
  ember:['Ember: HP that Tallow can still restore','.....e.....','....ee.....','....eer....','...eeer....','..eegeerr..','..egggeer..','..eggwger..','..eegwger..','...eeger...','....rrr....','...........'],
  flame:['Keep the Flame: a stronger next heal','.....l.....','....ll.....','....lwl....','...lwwl....','...lwwwl...','....www....','....wsw....','....wsw....','....www....','...ooooo...','...........'],
  solo:['Took up the rope: faster and stronger','..ooooooo..','.oggggggoo.','.ogwwwwgoo.','.oo....ooo.','..oooooooo.','.oggggggoo.','.ogwwwwgoo.','.oo....ooo.','..ooooooo..','...........','...........'],
+ charged:['Charges in Maul\'s next Rend','..w..w..w..','..r..r..r..','.wr.wr.wr..','.rr.rr.rr..','.rd.rd.rd..','.rr.rr.rrr.','.drrrrrrrd.','.ddrrrrrdd.','..dddddddd.','..ggggggg..','...........'],
+ lamp:['Extra points in Vigil\'s next ultimate, from perfect combos','.....g.....','....ggg....','...g...g...','..ggggggg..','..g.www.g..','..gwwgww...','..gwggwwg..','..g.www.g..','..ggggggg..','...ooooo...','...........'],
+ 'Burning Late':['Burning Late: skills deal more damage and CRIT DMG','.....g.....','.g..www..g.','..g.wgw.g..','....wgw....','.gg.www.gg.','.....g.....','..o..g..o..','..ooogooo..','....ggg....','...ooooo...','...........'],
  tonic:['Fury Tonic: 25% more ATK','....www....','.....w.....','....www....','...wprpw...','..wprrrpw..','..wrrrrrw..','..wrrwrrw..','..wprrrpw..','...wwwww...','...........','...........'],
  broth:['Stone Broth: 30% more DEF','...w.w.w...','..w.w.w....','...w.w.w...','...........','.sssssssss.','.sgggggggS.','..swsssSS..','...sssSS...','....sSS....','...........','...........'],
  draught:['Swift Draught: 12 more SPD','.....w.....','....www....','....wtw....','..w.wtw.w..','.ww.wtw.ww.','..wwwtwww..','....wtw....','....wtw....','....www....','...........','...........'],
@@ -83,7 +86,7 @@ function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.co
 /* foes and heroes as small faces for the turn order */
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}
-function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='tallow'||i==='fathom'?48:44,{hex:24,bastion:35,tallow:46,fathom:36,ode:34}[i]||38,32,24)}
+function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36}[i]||38,32,24)}
  bspr.clear();drawBoss(bspr,0);bspr.done();FACE.bell=crop(bspr,272,80,48,36);
  const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}

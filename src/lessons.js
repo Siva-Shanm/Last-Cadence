@@ -19,13 +19,13 @@ const pairUp=u=>{for(const c of[u,...alive().filter(a=>a!==u)])for(const v of[1,
 const TURNS=[
  {k:'falter',lvl:1,on:()=>RUN.teach.cadence&&foes().some(f=>f.falter),run:()=>readCard('Falter','That enemy ran out of Cadence. Its next turn comes later and hits softer, and it takes 20% more damage until then. Spend your big moves now.')},
  {k:'basic',lvl:1,want:'basic',run:u=>box('Your turn',`Basic attacks are free, and each one earns a skill point.<br>Press ${KEYCAP('Q')} or tap <b>${AB[u.id].basic.n}</b>.`)},
- {k:'skill',lvl:1,on:u=>G.sp>0&&!NEEDS(u),want:'skill',run:u=>box('Skills',`Skills are stronger and spend one skill point. The whole team shares the same five.<br>Press ${KEYCAP('E')} or tap <b>${AB[u.id].skill.n}</b>.`)},
+ {k:'skill',lvl:1,on:u=>G.sp>0&&!NEEDS(u),want:'skill',run:u=>box('Skills',`Skills are stronger and spend one skill point. The whole team shares them.<br>Press ${KEYCAP('E')} or tap <b>${AB[u.id].skill.n}</b>.`)},
  {k:'cadence',lvl:2,run:()=>readCard('Cadence','The gold bar under an enemy\'s health is its Cadence. Every hit you land drains some, and so does every parry. Empty it and the enemy Falters.')},
  {k:'elements',lvl:2,on:u=>!!pairUp(u),run:u=>{const{c,f,v}=pairUp(u),a=DEF[c.id].el,b=f.d.el,A=DEF[c.id].name;return readCard('Elements',`${A} is ${elTag(a)} and the ${f.name} is ${elTag(b)}. `+(v>0?`${EL[a].n} ${EL[a].v} ${EL[b].n}, so ${A} hits it 25% harder and drains its Cadence faster.`:`${EL[b].n} ${EL[b].v} ${EL[a].n}, so ${A} hits it 20% softer.`)+' On your turn, <b class="up1">▲</b> marks an enemy you are strong against and <b class="dn1">▼</b> one you are weak against. It never changes the damage you take.',{wheel:a})}},
  {k:'ult',lvl:2,want:'ult',run:u=>{u.e=DEF[u.id].maxE;box('Ultimates',`${DEF[u.id].name}'s ring is full. Ultimates do not use up a turn, so you can fire one at any time. This one is on the house.<br>Press ${KEYCAP(IDS.indexOf(u.id)+1)} or tap the glowing ring.`)}},
  {k:'look',lvl:3,want:'info',run:()=>box('Know your enemy',`Something new. You can check any enemy's health, element and attacks, and the fight waits for you.<br>Press ${KEYCAP('I')} or tap <b>Enemy info</b>. The Cantor gives its friends extra hits, so it should go first.`)},
  {k:'ally',lvl:3,on:u=>NEEDS(u)&&G.sp>0&&allies(u).length>0,want:'skill',run:u=>box('Helping an ally',`${AB[u.id].skill.n} works on a teammate. Press ${KEYCAP('E')}, choose with the arrows or WASD, then ${KEYCAP('E')} again. Or just tap.<br>${DEF[u.id].name} makes everyone else better.`)}];
-const NEEDS=u=>u.id==='hex'||u.id==='tallow';
+const NEEDS=u=>u.id==='hex'||u.id==='tallow'||u.id==='vigil';
 
 coach={drill:null,
  /* levels 1 and 2: you move first, so attacking comes before defending. Level 3: the Cantor sings early enough to be seen */
