@@ -24,17 +24,19 @@ build0=()=>{build();ui()};
 let goFn=null;
 function endScreen(won){const l=RUN.log,lv=RUN.lvl;$('ot').textContent=won?'The bell is silent':'The bell tolls on';$('op').textContent=(won?'The Drowned Belfry is quiet for the first time in years. ':`The climb ended on level ${lv} of ${LEVELS}. `)+`${l.turns} turns, ${l.parry} parries, ${l.dodge} dodges, ${l.perfect} perfect combos.`;
  $('oq').textContent=META.runs===1?'From now on you choose who starts, from everyone and everything you have found, within a budget.':won?'Try hard mode, or a pair you have not used yet.':'Kill the Cantor first, and save an ultimate for the elites.';$('go').textContent='New run';goFn=()=>{toTitle();openStart()};$('over').hidden=false;RUN=null}
-function toTitle(){mode='title';practice=true;onEnd=null;diff={hp:1,atk:1};IDS=[...practiceTeam];Object.assign(gear,practiceGear);reset();document.body.classList.add('title');document.body.classList.remove('camping');$('camp').hidden=true;$('start').hidden=true;$('menu').hidden=false;$('over').hidden=true;$('any').hidden=true;$('opts').hidden=false;$('lvl').textContent='';titleMenu();size();build();ui()}
+function toTitle(){mode='title';practice=true;onEnd=null;diff={hp:1,atk:1};IDS=[...practiceTeam];Object.assign(gear,practiceGear);reset();document.body.classList.add('title');document.body.classList.remove('camping');$('camp').hidden=true;$('start').hidden=true;$('menu').hidden=false;$('over').hidden=true;$('any').hidden=true;$('opts').hidden=false;$('lvl').textContent='';titleMenu();size();build();ui();seeAgain()}
 function titleMenu(){const r=store.get('run');RUN=r&&r.v===1&&r.lvl>=1&&r.lvl<=LEVELS?r:null;$('mr').hidden=!RUN;if(RUN)$('mr').textContent=`Continue, level ${RUN.lvl}`;$('mb').textContent=RUN?'New run':'Enter the belfry'}
-function openStart(){if(!META.runs){newRun();return startRun()}draft={sel:[],hard:false};for(const i of knows().slice(0,2))draft.sel.push([i,META.known[i][0]?0:1]);$('menu').hidden=true;$('start').hidden=false;paintStart()}
+function openStart(){if(needSlot())return;if(!META.runs){newRun();return startRun()}draft={sel:[],hard:false};for(const i of knows().slice(0,2))draft.sel.push([i,META.known[i][0]?0:1]);$('menu').hidden=true;$('start').hidden=false;paintStart()}
+/* logged in but no slot chosen: ask first, so nothing lands in the guest save */
+const needSlot=()=>{if(auth&&!slotNow()){openAcct();return true}};
 function leave(){if(loading||react.on)return;if(practice)practiceGear={...gear};G.on=false;toTitle()}
-function wake(){if(loading||$('any').hidden)return;audio();SFX.bell();$('any').hidden=true;$('opts').hidden=false;titleMenu();($('mr').hidden?$('mb'):$('mr')).focus()}
+function wake(){if(loading||$('any').hidden)return;audio();SFX.bell();$('any').hidden=true;$('opts').hidden=false;titleMenu();($('mr').hidden?$('mb'):$('mr')).focus();seeAgain()}
 const snd=()=>{mute=!mute;for(const b of['snd','ms'])$(b).textContent=mute?'Sound off':'Sound on'};
 $('any').onclick=wake;$('menu').addEventListener('click',e=>{if(!e.target.closest('button'))wake()});$('mb').onclick=openStart;$('mr').onclick=startRun;$('mp').onclick=startPractice;$('go').onclick=()=>{const f=goFn;goFn=null;f?f():startPractice()};$('quit').onclick=leave;$('inf').onclick=openFoes;$('foes').onpointerdown=null;$('mc').onclick=$('chr').onclick=openWin;$('gt').onclick=toTitle;$('ms').onclick=$('snd').onclick=snd;$('mh').onclick=()=>$('help').showModal();$('hx').onclick=()=>$('help').close();
 /* Digits go by position, so they work with any layout or a held Shift. Nothing here may use WASD except moving round. */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=/^(Digit|Numpad)\d$/.test(e.code)?e.code.slice(-1):e.key.toLowerCase(),dir=DIR[k],box=document.querySelector('dialog[open]');
  if(loading)return;
- if(box){if(dir){e.preventDefault();nav(box,dir)}else if(!e.repeat&&(box.id==='foe'&&k==='i'||box.id==='dlg'&&k==='c'))box.close();return}
+ if(box){if(e.target.tagName==='INPUT'&&k!=='arrowup'&&k!=='arrowdown')return;if(dir){e.preventDefault();nav(box,dir)}else if(!e.repeat&&(box.id==='foe'&&k==='i'||box.id==='dlg'&&k==='c'))box.close();return}
  if(mode==='title'&&!$('any').hidden){if(!e.repeat){e.preventDefault();wake()}return}
  if(mode!=='battle'||!$('over').hidden){const r=navRoot();if(dir&&r){e.preventDefault();nav(r,dir)}else if(k==='c'&&mode==='camp'&&!e.repeat)openWin();return}
  if(!G.on)return;if(k===' '||dir)e.preventDefault();if(e.repeat)return;
@@ -50,4 +52,4 @@ function frame(t){if(auto){const raw=t-last,d=Math.min(.05,raw/1000);last=t;if(r
   if(loading)portrait(lspr,$('lc'),loadWho,loadWho==='bastion'?'guard':'wind',t/1000,12,20);if($('dlg').open)portrait(pspr,$('dcv'),who,'idle',t/1000,0,0);if($('foe').open)foePortrait(t/1000)}requestAnimationFrame(frame)}
 (async()=>{IDS=[...practiceTeam];reset();faces();build();ui();prog(15,'Lighting the lamps');portrait(lspr,$('lc'),'vesper','wind',0,12,20);await real(60);
  try{await Promise.race([Promise.all([document.fonts.load('40px "Jacquard 24"'),document.fonts.load('20px "Jersey 20"')]),real(3000)])}catch(e){}prog(40,'Raising the ruins');await real(60);
- GLX=initGL();prog(70,'Casting the bell');await real(60);size();render();prog(92,'Flooding the nave');requestAnimationFrame(frame);new ResizeObserver(size).observe($('stage'));addEventListener('resize',size);await real(900);prog(100,'Ready');await real(350);loading=false;$('load').classList.add('out')})();
+ GLX=initGL();prog(70,'Casting the bell');await real(60);size();render();prog(92,'Flooding the nave');requestAnimationFrame(frame);new ResizeObserver(size).observe($('stage'));addEventListener('resize',size);await real(900);prog(100,'Ready');await real(350);loading=false;$('load').classList.add('out');bootCloud()})();

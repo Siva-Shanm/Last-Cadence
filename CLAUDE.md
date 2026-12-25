@@ -4,7 +4,7 @@
 
 ## Status
 - Built: the first area, the Drowned Belfry. 15 levels, 3 normal enemies plus late variants, elites at 5 and 10, the Bellwarden at 15, shop, free picks, saves, Tallow the healer, cost budget, hard mode. The single Bellwarden fight is still there as practice.
-- Next: the user replays it with the new keys, defend signals, enemy window and Tallow buff. Then accounts and cloud saves (Supabase), then Vercel, both through Composio; see Planned. Glass Conservatory is not started; ask before starting it.
+- Next: the user replays it with the new keys, defend signals, enemy window and Tallow buff. Accounts and cloud saves are built and live on Supabase. Next is Vercel, then password reset once there is an email domain. Glass Conservatory is not started; ask before starting it.
 - There is no shop after the boss yet, because the run ends there until a second area exists.
 
 ## Working with the user
@@ -22,10 +22,12 @@
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `icons.js`: items, level markers, status icons, shop scene
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `info.js`: defend signal, enemy window, keyboard movement in menus. `flow.js`: menus and boot
+- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `info.js`: defend signal, enemy window, keyboard movement in menus. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
+- `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole run by clicking, `rules.py` parry and enemy rules, `keys.py` every key and menu movement
+- `flow.py` practice fight, `run_flow.py` a whole run by clicking, `rules.py` parry and enemy rules, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
 - `run_sim.py PARRY DODGE RUNS [first|hard|second]` whole runs, `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
@@ -36,7 +38,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - World is 400x225 units. Sprites are drawn in code from poses, with no image files.
 - Game time is `now`, advanced by `step(dt)`. Use `wait()` and `tween()`, not setTimeout, for combat.
 - Fight state is in `G`: `G.foes`, `G.target`, `G.h` by hero id. `G.boss` is just `G.foes[0]`. The team is `IDS`, 2 or 3 heroes, so never assume Bastion or Vesper is there.
-- `RUN` is the current run (saved to localStorage), `META` is what carries between runs. `practice` turns run bonuses off.
+- `RUN` is the current run (saved to localStorage, then online when logged in), `META` is what carries between runs. `practice` turns run bonuses off.
 - `EM` lists the colours that glow.
 
 ## Combat rules now
@@ -58,8 +60,14 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Defend signals: white circle either, red triangle dodge only, gold diamond parry. The ring on the target closes at the moment of impact.
 - Enemy info pauses, and will not open while defending. `FMOVES` describes the attacks; `rules.py` compares it with the real plans.
 
-## Planned: accounts and saves (agreed, not started)
-- Supabase username and password, plus a clearly optional recovery email. Guest play stays, and a guest save moves into an empty slot on login.
+## Accounts and saves
+- Supabase project `Last-Cadence` (ref pfkprpzdbxhzytgbpjle, org Zealous_Projects_Co), through the Composio Supabase connection that can see it. Never touch the other project there.
+- Supabase logs in by email, so the login address is `<username>@players.last-cadence.invalid`. Email confirmation is off for that reason. The key in `cloud.js` is the public one.
+- Saves go to localStorage first, then online. Each save has a `rev`; `save_slot` refuses a save based on an old one, and the game asks which to keep. `SEAT` is the slot this tab plays.
+- `runs` holds every finished run and cannot be edited or deleted by players.
+- Not built: the optional recovery email and password reset. They need a domain in Resend. The signup form says passwords cannot be reset yet.
+- `vercel.json` publishes only index.html. Agreed with the user:
+- Username and password, plus a clearly optional recovery email. Guest play stays, and a guest save moves into an empty slot on login.
 - 3 save slots per account, each a separate playthrough with its own unlocks. Never silently overwrite a newer save from another device.
 - No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
 

@@ -7,7 +7,7 @@ CSS = ''.join(f'@font-face{{font-family:"{f}";src:url(https://f.test/{n})}}' for
 
 def setup(p, vw=1280, vh=720):
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-    pg = b.new_page(viewport={'width': vw, 'height': vh})
+    pg = b.new_context(viewport={'width': vw, 'height': vh}).new_page()
     pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e.stack or e)[:700]))
     pg.on('console', lambda m: pg.errs.append(m.text[:900]) if m.type == 'error' else None)

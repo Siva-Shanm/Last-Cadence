@@ -41,7 +41,7 @@ h1,h2,h3{font:400 1em/1 var(--t);margin:0}[hidden]{display:none!important}canvas
 <style>
 #stage{position:relative;overflow:hidden;background:#170a18}.title #stage{position:fixed;inset:0;z-index:5}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}#stage #ov{z-index:2;pointer-events:none}
-#menu{position:absolute;inset:0;overflow:auto;padding:clamp(18px,7vh,80px) clamp(18px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,#170a18cc,#170a1800 58%)}
+#menu{position:absolute;inset:0;overflow:auto;padding:clamp(12px,3.4vh,60px) clamp(18px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,#170a18cc,#170a1800 58%)}
 #logo{position:relative;width:max-content;max-width:100%}
 #logo h1{font-size:clamp(82px,min(15vw,25vh),230px);line-height:.72;color:var(--ink);text-shadow:0 0 34px #ff9d5c90,4px 4px 0 #6b1d43,8px 8px 0 #170a18}
 #logo h1 span{display:block}#logo h1 span+span{margin-left:.42em}
@@ -49,7 +49,7 @@ h1,h2,h3{font:400 1em/1 var(--t);margin:0}[hidden]{display:none!important}canvas
 #logo p{margin:14px 0 0;font-size:clamp(20px,2vw,26px);color:var(--gold);text-shadow:0 2px 0 #170a18}
 #any{font-size:clamp(24px,3vw,34px);text-align:left;padding:0;animation:pulse 1.5s ease-in-out infinite alternate;align-self:start;text-shadow:0 2px 0 #170a18}@keyframes pulse{to{opacity:.35}}
 #opts{display:grid;gap:4px;justify-items:start}
-#opts button{font-size:clamp(28px,4.4vh,42px);line-height:1;padding:6px 60px 8px 0;position:relative;text-shadow:0 3px 0 #170a18;transition:translate .15s,color .15s;text-align:left}
+#opts button{font-size:clamp(24px,3.6vh,42px);line-height:1;padding:.1em 60px .16em 0;position:relative;text-shadow:0 3px 0 #170a18;transition:translate .15s,color .15s;text-align:left}
 #opts button::before{content:"";position:absolute;inset:0 0 0 -200px;background:linear-gradient(90deg,#d63a6b00 10%,#d63a6be0 60%,#d63a6b00);opacity:0;z-index:-1;transition:opacity .15s}
 #opts button:hover,#opts button:focus-visible{translate:16px 0;color:#fff;outline:0}#opts button:hover::before,#opts button:focus-visible::before{opacity:1}#opts{isolation:isolate}
 #over{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:16px;background:radial-gradient(#170a18e0,#170a1890)}
@@ -58,7 +58,7 @@ h1,h2,h3{font:400 1em/1 var(--t);margin:0}[hidden]{display:none!important}canvas
 @media(max-aspect-ratio:1/1){#menu{background:linear-gradient(180deg,#170a18b0,#170a1800 38% 55%,#170a18d0)}}
 </style>
 <section id="stage"><canvas id="cv" aria-label="Battle scene"></canvas><canvas id="ov" aria-hidden="true"></canvas>
-<div id="menu"><div id="logo"><h1><span>Last</span><span>Cadence</span></h1><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9h150l8-7 6 14 8-14 6 11 5-4h217v2H182l-6 6-5-9-8 13-6-13-4 4H0z" fill="#ffc46b"/></svg><p>Every bell has a last note.</p></div><button id="any">Press any key</button><div id="opts" hidden><button id="mr" hidden>Continue</button><button id="mb">Enter the belfry</button><button id="mp">Practice the Bellwarden</button><button id="mc">Characters</button><button id="mh">How to play</button><button id="ms">Sound on</button></div></div>
+<div id="menu"><div id="logo"><h1><span>Last</span><span>Cadence</span></h1><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9h150l8-7 6 14 8-14 6 11 5-4h217v2H182l-6 6-5-9-8 13-6-13-4 4H0z" fill="#ffc46b"/></svg><p>Every bell has a last note.</p></div><button id="any">Press any key</button><div id="opts" hidden><button id="mr" hidden>Continue</button><button id="mb">Enter the belfry</button><button id="mp">Practice the Bellwarden</button><button id="mc">Characters</button><button id="ma">Log in</button><button id="mh">How to play</button><button id="ms">Sound on</button></div></div>
 <div id="start" hidden><h2>Who climbs first?</h2><p>Pick two and a weapon each. The number is what they cost. Anyone and anything you find on the way up is free.</p><div id="slist"></div><div id="sbar"><div id="sbud"></div><button id="shard" aria-pressed="false">Hard mode off</button><button id="sback">Back</button><button class="go" id="sgo">Start the climb</button></div></div>
 <div id="over" hidden><h2 id="ot"></h2><p id="op"></p><p id="oq"></p><button class="go" id="go">Fight again</button><button id="gt">Title screen</button></div>
 <div id="foes"></div><div id="streak"></div><div id="say" aria-live="polite"></div>
@@ -125,6 +125,11 @@ dialog::backdrop{background:#0d050ed0}
 #db h3{font-size:30px;color:var(--c)}#db p{margin:2px 0 14px}#db small{color:var(--dim);font-size:16px}
 #db .wp{display:block;width:100%;text-align:left;margin-bottom:8px;background:#ffeedd12;padding:12px 14px;border-left:4px solid #0000}#db .wp[aria-pressed=true]{border-color:var(--c);background:#ffeedd22}
 @media(max-width:700px){#dw{grid-template-columns:1fr}#dp{min-height:190px}#dcv{width:110%;left:0;bottom:-26px}}
+#acct,#clash{--c:var(--gold);font-size:20px}#acct:has(form){width:min(96vw,520px)}#acct p,#clash p{margin:0 0 12px;max-width:62ch}#acct h2,#clash h2{font-size:42px;margin-bottom:8px}#acct small,#clash small{color:var(--dim);font-size:18px;display:block}#acct small b{color:var(--ink);font-weight:400}#acct [data-x]{margin-left:auto}
+#af{display:grid;gap:8px}#af label{display:grid;gap:3px;margin-top:6px}#af input{font:inherit;font-size:22px;color:var(--ink);background:#0d050e;border:0;border-bottom:4px solid var(--gold);padding:8px 10px;width:100%;border-radius:0}#af input:focus{outline:3px solid var(--gold);outline-offset:0}#ae{color:#ff9a8c;min-height:1.3em;margin:4px 0!important}#af .go{padding:8px 26px;font-size:24px}#af .go:disabled{opacity:.6}
+#sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 8px}#cl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.sl{background:#ffeedd12;padding:12px;border-top:5px solid #ffeedd2e;display:flex;flex-direction:column;gap:4px}.sl.on{border-color:var(--gold);background:#ffeedd20}.sl h3{font-size:32px}.sl p{margin:0!important}.tm{display:flex;gap:2px}.tm .ico{width:33%;max-width:86px;image-rendering:pixelated}
+.sb{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px}.sb p{flex:1 0 100%}.sb button,#acct .ft button,#clash>button{padding:5px 14px;font-size:20px;background:#ffeedd1f}.sb .go{padding:5px 22px;background:var(--gold);color:#170a18}.sb .bad{background:#ff5a4a;color:#170a18}#acct .ft{margin:0;align-items:center}#acct .ft span{flex:1 1 260px;color:var(--dim)}
+@media(max-width:700px){#sl{grid-template-columns:1fr}.tm .ico{max-width:64px}}
 #foe{--c:#ff5a4a}#ex{margin-left:auto}#ew{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:start}#ep{position:sticky;top:0;background:radial-gradient(circle at 55% 40%,#c2503f,#3b1a37 72%);min-height:320px;overflow:hidden;clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%)}#ecv{width:100%;image-rendering:pixelated;margin-bottom:54px}#ep h2{position:absolute;left:14px;right:34px;bottom:10px;font-size:44px;text-shadow:3px 3px 0 #170a18}
 #ed p{margin:0 0 10px;font-size:19px}#ed dl{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:20px}#ed dl div{display:flex;gap:7px}#ed dt{color:var(--dim)}#ed dd{margin:0}#ed h3:not(.h3){font-size:30px;color:var(--gold);margin-bottom:6px}#ed small{color:var(--dim);font-size:17px}
 .now{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:18px}.now li{display:flex;gap:10px;align-items:center}.mv{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;background:#ffeedd12;padding:9px 12px;margin-bottom:7px;font-size:18px}.mv .h3{font-size:26px}.mv>span:last-child,.mv small{flex:1 0 100%}.hits{display:inline-flex}.hits img,.key img{width:30px;height:30px;image-rendering:pixelated}.key{display:flex;flex-wrap:wrap;gap:4px 18px}.key span{display:inline-flex;align-items:center;gap:5px}
@@ -172,6 +177,7 @@ dialog::backdrop{background:#0d050ed0}
 <div id="veil"></div><dialog id="chest" aria-label="Weapon chest"></dialog>
 <dialog id="dlg" aria-label="Characters"><div class="row" id="dc"></div><div id="dw"><div id="dp"><canvas id="dcv" width="130" height="100"></canvas><h2 id="dn"></h2></div><div><div class="row" id="dt"></div><div id="db"></div></div></div></dialog>
 <dialog id="foe" aria-label="Enemy info"><div class="row" id="ec"></div><div id="ew"><div id="ep"><canvas id="ecv" width="130" height="110"></canvas><h2 id="en"></h2></div><div id="ed"></div></div></dialog>
+<dialog id="acct"></dialog><dialog id="clash" aria-label="Two versions of a save"></dialog>
 <dialog id="help" aria-label="How to play"><h2>How to play</h2><dl><dt>Your turn</dt><dd>Basic attacks (Q) earn a skill point. Skills (E) spend one. The team shares them.</dd><dt>Ultimates</dt><dd>1, 2 and 3. Fire one whenever its ring is full, even mid-round.</dd><dt>Parry</dt><dd>Space, just as the ring closes. Tight timing, drains Cadence. Mistime it and you take 25% extra.</dd><dt>Dodge</dt><dd>F. A wider window with no reward.</dd><dt>Signals</dt><dd>White circle: parry or dodge. Red triangle: dodge only. Gold diamond: parry it for no damage. Dodging still costs about a third.</dd><dt>Streaks</dt><dd>Parries in a row drain 6, 9, then 12 Cadence. Parry a whole combo to counter and earn a skill point.</dd><dt>Targets</dt><dd>Click an enemy, or use the arrow keys or WASD. They also move round every menu, and choose who a skill helps.</dd><dt>Enemy info</dt><dd>I, or the button at the top. Shows stats and every attack.</dd><dt>Ember</dt><dd>With Tallow in the team, HP you just lost glows on the bar. Tallow can restore it before it fades.</dd><dt>Cadence</dt><dd>Empty an enemy's gold bar to make it Falter: its turn slips, its next attack is weaker, and it takes more damage.</dd></dl><button class="go" id="hx">Got it</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -877,9 +883,14 @@ const UPS={
 UPS.whet[1]='+10% ATK for the team.';
 const BOOSTS={tonic:['Fury Tonic','+25% ATK next battle.'],broth:['Stone Broth','+30% DEF next battle.'],draught:['Swift Draught','+12 SPD next battle.'],ink:['Bright Ink','Start the next battle with full energy.']};
 const VERGER=['Take one. It is on the house. The house is sinking.','Mind the third step. It is not there.','I counted the bells once. They counted back.','No refunds. No returns. Mostly no returns.','You are louder than the last ones. Good.','Dry floor. Enjoy it.'],VERGER2=['They still pull that rope. Nobody told them to stop. Nobody dared.','The choir has no leader now. It sounds better.'];
-const store={get(k){try{return JSON.parse(localStorage.getItem('lastcadence.'+k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('lastcadence.'+k):localStorage.setItem('lastcadence.'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem('lastcadence.'+k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('lastcadence.'+k):localStorage.setItem('lastcadence.'+k,JSON.stringify(v))}catch(e){}}};
+/* a playthrough is 'meta' and 'run'. Logged in, both live under the player's slot; cloud.js hears about every write */
+let onSave=()=>{},onRunEnd=()=>{};/* SEAT belongs to this tab, so two tabs can play two slots. No slot chosen yet reads as empty, never as the guest save */
+const mySeat=(uid,n)=>{try{if(n===undefined){const s=(sessionStorage.getItem('lastcadence.seat')||'').split(' ');return s[0]===uid&&+s[1]||null}n?sessionStorage.setItem('lastcadence.seat',uid+' '+n):sessionStorage.removeItem('lastcadence.seat')}catch(e){return null}};
+let SEAT=(a=>({uid:a?a.uid:null,n:a?mySeat(a.uid)||LS.get('seat'):null}))(LS.get('auth'));const slotKey=k=>(k==='meta'||k==='run')&&SEAT.uid?`u.${SEAT.uid}.${SEAT.n||0}.${k}`:k;
+const store={get:k=>LS.get(slotKey(k)),set(k,v){LS.set(slotKey(k),v);if(k==='meta'||k==='run')onSave()}};
 /* meta remembers what you have met, which is what the budget lets you start with */
-let META=store.get('meta')||{runs:0,wins:0,best:0,known:{}};
+const freshMeta=()=>({runs:0,wins:0,best:0,known:{}});let META=store.get('meta')||freshMeta();
 const learn=(id,k)=>{const o=META.known[id]=META.known[id]||[0,0];o[k]=1;store.set('meta',META)};
 const saveRun=()=>store.set('run',RUN);
 const roster=()=>[...RUN.team,...RUN.bench];
@@ -903,7 +914,7 @@ function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.lo
  for(const i of RUN.team){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*.2)+mx*.06*up('rest'))}
  const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];META.best=Math.max(META.best,l);store.set('meta',META);
  openCamp(pay);showCamp()}
-function endRun(win){META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);store.set('meta',META);store.set('run',null);endScreen(win)}
+function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);store.set('meta',META);store.set('run',null);endScreen(win)}
 
 /* ---------- what the camp offers ---------- */
 const missing=()=>ALL.filter(i=>!RUN.own[i]);
@@ -1161,11 +1172,11 @@ const kindOf=l=>l===LEVELS?'boss':isElite(l)?'elite':'normal';
 const coins=n=>`<span class="coins"><img class="ico" src="${icon('coin')}" alt="chimes">${n}</span>`;
 let happy=0,reveal=null,line='';
 const esc=s=>s;
-function showCamp(){mode='camp';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=false;$('over').hidden=true;$('say').textContent='';line=any(isElite(RUN.lvl)?[VERGER2[RUN.lvl/5-1]]:VERGER);reveal=null;paintCamp();scrollTo(0,0)}
+function showCamp(){mode='camp';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=false;$('over').hidden=true;$('say').textContent='';line=any(isElite(RUN.lvl)?[VERGER2[RUN.lvl/5-1]]:VERGER);reveal=null;paintCamp();scrollTo(0,0);seeAgain()}
 function track(){return Array.from({length:LEVELS},(_,i)=>{const l=i+1,k=kindOf(l);return`<li class="${k}${l<=RUN.lvl?' done':l===RUN.lvl+1?' next':''}" title="Level ${l}${LNAME[l]?', '+LNAME[l]:''}"><img class="ico" src="${icon('m:'+k)}" alt="Level ${l}, ${k}"><span>${l}</span></li>`}).join('')}
 const card1=(ic,n,d,x='')=>`<img class="ico" src="${ic}" alt=""><span><b class="h3">${n}</b>${d}${x}</span>`;
 const heroShot={};
-function shot1(id){const k=id+gear[id];if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=crop(s,28,30,72,64)}
+function shot1(id,w){if(w!==undefined&&w!==gear[id]){const g=gear[id];gear[id]=w;try{return shot1(id)}finally{gear[id]=g}}const k=id+gear[id];if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=crop(s,28,30,72,64)}
 function paintCamp(){if(mode==='camp')keep($('camp'),drawCamp)}
 function drawCamp(){const r=RUN,left=r.picks;
  $('ctrack').innerHTML=track();$('cpurse').innerHTML=coins(r.coins)+(r.hard?'<span class="hard">Hard</span>':'');
@@ -1241,14 +1252,14 @@ $('foe').addEventListener('close',()=>{paused=false});
 /* ---------- moving round menus with arrows or WASD ---------- */
 const DIR={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 let byKey=false;addEventListener('pointerdown',()=>byKey=false,true);
-const buttons=r=>[...r.querySelectorAll('button:not([disabled])')].filter(b=>b.getClientRects().length);
+const buttons=r=>[...r.querySelectorAll('button:not([disabled]),input')].filter(b=>b.getClientRects().length);
 const mid=b=>{const r=b.getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,r.width/2,r.height/2]};
 function navRoot(){const o=[...document.querySelectorAll('dialog[open]')].pop();return o||['over','start','menu','camp'].map($).find(e=>!e.hidden&&e.getClientRects().length)||null}
 function focusOn(b){byKey=true;b.focus({focusVisible:true});b.scrollIntoView({block:'nearest',inline:'nearest'})}
 /* the nearest button that way: distance along the direction, plus a heavy price for drifting off to the side */
 function nav(root,[dx,dy]){const l=buttons(root);if(!l.length)return;const cur=document.activeElement;if(!l.includes(cur))return focusOn(l[0]);const[x0,y0,w0,h0]=mid(cur);let best=null,bs=1e9;
  for(const b of l)if(b!==cur){const[x1,y1,w1,h1]=mid(b),along=dx?(x1-x0)*dx:(y1-y0)*dy,gap=dx?Math.max(0,Math.abs(y1-y0)-h0-h1):Math.max(0,Math.abs(x1-x0)-w0-w1),side=dx?Math.abs(y1-y0):Math.abs(x1-x0);if(along<=4||(dx?gap>0&&along<w0:gap>0&&along<h0))continue;const v=along+gap*4+side*.3;if(v<bs){bs=v;best=b}}
- if(best)focusOn(best);else if(dy&&root.scrollHeight>root.clientHeight+4)root.scrollBy(0,dy*90);else if(root.id==='menu')focusOn(dy>0?l[0]:l[l.length-1])}
+ if(best)focusOn(best);else if(root.id!=='menu'&&dy&&root.scrollHeight>root.clientHeight+4)root.scrollBy(0,dy*90);else if(root.id==='menu')focusOn(dy>0?l[0]:l[l.length-1])}
 /* redrawing a screen throws its buttons away: put keyboard focus back on the same one, or the closest */
 function keep(root,fn){const a=document.activeElement,in0=root.contains(a)&&a.tagName==='BUTTON',at=in0&&mid(a),k=in0&&(a.id?'#'+a.id:[...a.attributes].filter(t=>t.name.startsWith('data-')).map(t=>`[${t.name}="${t.value}"]`).join(''));fn();
  if(!in0||!byKey||root.contains(document.activeElement)&&!document.activeElement.disabled)return;const s=k&&root.querySelector(k);if(s&&!s.disabled)return focusOn(s);const l=buttons(root);if(l.length)focusOn(l.map(b=>[b,mid(b)]).sort((p,q)=>Math.hypot(p[1][0]-at[0],p[1][1]-at[1])-Math.hypot(q[1][0]-at[0],q[1][1]-at[1]))[0][0])}
@@ -1279,17 +1290,19 @@ build0=()=>{build();ui()};
 let goFn=null;
 function endScreen(won){const l=RUN.log,lv=RUN.lvl;$('ot').textContent=won?'The bell is silent':'The bell tolls on';$('op').textContent=(won?'The Drowned Belfry is quiet for the first time in years. ':`The climb ended on level ${lv} of ${LEVELS}. `)+`${l.turns} turns, ${l.parry} parries, ${l.dodge} dodges, ${l.perfect} perfect combos.`;
  $('oq').textContent=META.runs===1?'From now on you choose who starts, from everyone and everything you have found, within a budget.':won?'Try hard mode, or a pair you have not used yet.':'Kill the Cantor first, and save an ultimate for the elites.';$('go').textContent='New run';goFn=()=>{toTitle();openStart()};$('over').hidden=false;RUN=null}
-function toTitle(){mode='title';practice=true;onEnd=null;diff={hp:1,atk:1};IDS=[...practiceTeam];Object.assign(gear,practiceGear);reset();document.body.classList.add('title');document.body.classList.remove('camping');$('camp').hidden=true;$('start').hidden=true;$('menu').hidden=false;$('over').hidden=true;$('any').hidden=true;$('opts').hidden=false;$('lvl').textContent='';titleMenu();size();build();ui()}
+function toTitle(){mode='title';practice=true;onEnd=null;diff={hp:1,atk:1};IDS=[...practiceTeam];Object.assign(gear,practiceGear);reset();document.body.classList.add('title');document.body.classList.remove('camping');$('camp').hidden=true;$('start').hidden=true;$('menu').hidden=false;$('over').hidden=true;$('any').hidden=true;$('opts').hidden=false;$('lvl').textContent='';titleMenu();size();build();ui();seeAgain()}
 function titleMenu(){const r=store.get('run');RUN=r&&r.v===1&&r.lvl>=1&&r.lvl<=LEVELS?r:null;$('mr').hidden=!RUN;if(RUN)$('mr').textContent=`Continue, level ${RUN.lvl}`;$('mb').textContent=RUN?'New run':'Enter the belfry'}
-function openStart(){if(!META.runs){newRun();return startRun()}draft={sel:[],hard:false};for(const i of knows().slice(0,2))draft.sel.push([i,META.known[i][0]?0:1]);$('menu').hidden=true;$('start').hidden=false;paintStart()}
+function openStart(){if(needSlot())return;if(!META.runs){newRun();return startRun()}draft={sel:[],hard:false};for(const i of knows().slice(0,2))draft.sel.push([i,META.known[i][0]?0:1]);$('menu').hidden=true;$('start').hidden=false;paintStart()}
+/* logged in but no slot chosen: ask first, so nothing lands in the guest save */
+const needSlot=()=>{if(auth&&!slotNow()){openAcct();return true}};
 function leave(){if(loading||react.on)return;if(practice)practiceGear={...gear};G.on=false;toTitle()}
-function wake(){if(loading||$('any').hidden)return;audio();SFX.bell();$('any').hidden=true;$('opts').hidden=false;titleMenu();($('mr').hidden?$('mb'):$('mr')).focus()}
+function wake(){if(loading||$('any').hidden)return;audio();SFX.bell();$('any').hidden=true;$('opts').hidden=false;titleMenu();($('mr').hidden?$('mb'):$('mr')).focus();seeAgain()}
 const snd=()=>{mute=!mute;for(const b of['snd','ms'])$(b).textContent=mute?'Sound off':'Sound on'};
 $('any').onclick=wake;$('menu').addEventListener('click',e=>{if(!e.target.closest('button'))wake()});$('mb').onclick=openStart;$('mr').onclick=startRun;$('mp').onclick=startPractice;$('go').onclick=()=>{const f=goFn;goFn=null;f?f():startPractice()};$('quit').onclick=leave;$('inf').onclick=openFoes;$('foes').onpointerdown=null;$('mc').onclick=$('chr').onclick=openWin;$('gt').onclick=toTitle;$('ms').onclick=$('snd').onclick=snd;$('mh').onclick=()=>$('help').showModal();$('hx').onclick=()=>$('help').close();
 /* Digits go by position, so they work with any layout or a held Shift. Nothing here may use WASD except moving round. */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=/^(Digit|Numpad)\d$/.test(e.code)?e.code.slice(-1):e.key.toLowerCase(),dir=DIR[k],box=document.querySelector('dialog[open]');
  if(loading)return;
- if(box){if(dir){e.preventDefault();nav(box,dir)}else if(!e.repeat&&(box.id==='foe'&&k==='i'||box.id==='dlg'&&k==='c'))box.close();return}
+ if(box){if(e.target.tagName==='INPUT'&&k!=='arrowup'&&k!=='arrowdown')return;if(dir){e.preventDefault();nav(box,dir)}else if(!e.repeat&&(box.id==='foe'&&k==='i'||box.id==='dlg'&&k==='c'))box.close();return}
  if(mode==='title'&&!$('any').hidden){if(!e.repeat){e.preventDefault();wake()}return}
  if(mode!=='battle'||!$('over').hidden){const r=navRoot();if(dir&&r){e.preventDefault();nav(r,dir)}else if(k==='c'&&mode==='camp'&&!e.repeat)openWin();return}
  if(!G.on)return;if(k===' '||dir)e.preventDefault();if(e.repeat)return;
@@ -1305,7 +1318,124 @@ function frame(t){if(auto){const raw=t-last,d=Math.min(.05,raw/1000);last=t;if(r
   if(loading)portrait(lspr,$('lc'),loadWho,loadWho==='bastion'?'guard':'wind',t/1000,12,20);if($('dlg').open)portrait(pspr,$('dcv'),who,'idle',t/1000,0,0);if($('foe').open)foePortrait(t/1000)}requestAnimationFrame(frame)}
 (async()=>{IDS=[...practiceTeam];reset();faces();build();ui();prog(15,'Lighting the lamps');portrait(lspr,$('lc'),'vesper','wind',0,12,20);await real(60);
  try{await Promise.race([Promise.all([document.fonts.load('40px "Jacquard 24"'),document.fonts.load('20px "Jersey 20"')]),real(3000)])}catch(e){}prog(40,'Raising the ruins');await real(60);
- GLX=initGL();prog(70,'Casting the bell');await real(60);size();render();prog(92,'Flooding the nave');requestAnimationFrame(frame);new ResizeObserver(size).observe($('stage'));addEventListener('resize',size);await real(900);prog(100,'Ready');await real(350);loading=false;$('load').classList.add('out')})();
+ GLX=initGL();prog(70,'Casting the bell');await real(60);size();render();prog(92,'Flooding the nave');requestAnimationFrame(frame);new ResizeObserver(size).observe($('stage'));addEventListener('resize',size);await real(900);prog(100,'Ready');await real(350);loading=false;$('load').classList.add('out');bootCloud()})();
+
+/* ---------- accounts, three save slots and run history, kept in Supabase ---------- */
+/* The key is the public one: the database rules in supabase/migrations decide who can touch what. */
+/* Every save lands on this device first, then goes online. The game never waits for the network. */
+const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.4',SLOTS=[1,2,3];
+let auth=LS.get('auth'),lost=false,offline=false,clash={},moving=false;
+const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+const at=(n,k)=>`u.${auth.uid}.${n}.${k}`,syncOf=n=>LS.get(at(n,'sync'))||{rev:null,next:null,dirty:0,at:0},setSync=(n,s)=>LS.set(at(n,'sync'),s);
+const slotNow=()=>auth?SEAT.n:null,sitting=()=>mode==='title'&&!loading&&$('start').hidden;
+const okMeta=m=>m&&typeof m==='object'&&m.known&&typeof m.known==='object';
+const slotData=n=>({meta:LS.get(at(n,'meta')),run:LS.get(at(n,'run'))}),putSlot=(n,d)=>{LS.set(at(n,'meta'),d&&okMeta(d.meta)?d.meta:null);LS.set(at(n,'run'),d&&d.run||null)};
+const wipeSlot=n=>{putSlot(n,null);LS.set(at(n,'sync'),null)};
+
+async function http(path,{method='GET',body,token,prefer}={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let r;
+ try{r=await fetch(CLOUD.url+path,{method,signal:c.signal,headers:{apikey:CLOUD.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(prefer?{Prefer:prefer}:{})},body:body===undefined?undefined:JSON.stringify(body)});const s=await r.text();offline=false;let j=null;try{j=s?JSON.parse(s):null}catch(e){}
+  if(!r.ok)throw{status:r.status,code:j&&(j.error_code||j.code)};return j}
+ catch(e){if(e&&e.status)throw e;offline=true;throw{status:0}}finally{clearTimeout(t)}}
+const keepAuth=(r,name)=>{auth={uid:r.user.id,name:r.user.user_metadata&&r.user.user_metadata.username||name,t:r.access_token,rt:r.refresh_token,exp:Date.now()+r.expires_in*1000};lost=false;LS.set('auth',auth)};
+/* refresh tokens work once, so only one tab may use one at a time */
+const alone=f=>navigator.locks?navigator.locks.request('lastcadence.auth',f):f();
+async function token(){if(!auth||lost)throw{status:401};if(auth.exp-Date.now()>60000)return auth.t;
+ return alone(async()=>{const l=LS.get('auth');if(!l||!auth||l.uid!==auth.uid)throw{status:401};auth=l;if(auth.exp-Date.now()>60000)return auth.t;
+  try{const r=await http('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:auth.rt}});keepAuth(r,auth.name);return auth.t}catch(e){if(e.status>=400&&e.status<500&&e.status!==429)lost=true;throw e}})}
+const api=async(path,o={})=>http('/rest/v1/'+path,{...o,token:await token()});
+
+/* ---------- keeping a slot in step ---------- */
+let pushT=0,pushing=null;
+onSave=()=>{const n=slotNow();if(!n)return;const s=syncOf(n);s.dirty++;s.at=Date.now();setSync(n,s);later(900)};
+const later=ms=>{clearTimeout(pushT);pushT=setTimeout(push,ms)};
+const unsaved=()=>auth?SLOTS.filter(n=>syncOf(n).dirty):[];
+function push(){if(pushing)return pushing;clearTimeout(pushT);return pushing=(async()=>{await 0;/* or an empty push would clear the flag before it is set */const who=auth&&auth.uid;try{
+  for(const n of who?SLOTS:[])for(let go=0;go<5&&!clash[n];go++){let s=syncOf(n);if(!s.dirty)break;const was=s.dirty;s.next=s.next||uuid();setSync(n,s);
+   const r=await api('rpc/save_slot',{method:'POST',body:{p_slot:n,p_data:slotData(n),p_rev:s.rev,p_next:s.next}});if(!auth||auth.uid!==who)return;s=syncOf(n);
+   if(r.ok){s.rev=r.rev;s.next=null;if(s.dirty===was)s.dirty=0}
+   else if(r.save&&r.save.rev===s.next){s.rev=s.next;s.next=null}/* our own save, whose reply got lost */
+   else{clash[n]={save:r.save};break}
+   setSync(n,s)}
+  const l=LS.get(runKey())||[];if(who&&l.length){try{await api('runs?on_conflict=id',{method:'POST',body:l,prefer:'resolution=ignore-duplicates,return=minimal'})}catch(e){if(!(e.status===400||e.status===409))throw e}
+   const sent=new Set(l.map(r=>r.id));LS.set(runKey(who),(LS.get(runKey(who))||[]).filter(r=>!sent.has(r.id)))}
+   if(unsaved().some(n=>!clash[n]))later(900);/* something was saved while this was on its way */
+ }catch(e){if(auth&&!lost)later(60000)}finally{pushing=null;paintAcct();askClash()}})()}
+/* what the server has, against what this device has */
+async function fetchSaves(){const who=auth&&auth.uid;if(!who)return false;let l;try{if(pushing)await pushing;l=await api('saves?select=slot,data,rev,updated_at')}catch(e){paintAcct();return false}
+ if(!auth||auth.uid!==who)return false;
+ for(const n of SLOTS){const r=l.find(a=>a.slot===n)||null,s=syncOf(n);if(n===slotNow()&&!sitting())continue;
+  if(r&&r.rev===s.rev||!r&&!s.rev){if(!s.dirty)delete clash[n];continue}
+  if(r&&r.rev===s.next){s.rev=s.next;s.next=null;setSync(n,s);continue}
+  if(s.dirty)clash[n]={save:r};else if(r)takeSave(n,r);else wipeSlot(n)}
+ if(sitting())seat();await guestMove();push();paintAcct();return true}
+const takeSave=(n,r)=>{delete clash[n];if(!r)return wipeSlot(n);putSlot(n,r.data);setSync(n,{rev:r.rev,next:null,dirty:0,at:Date.parse(r.updated_at)||0})};
+/* point the game at whoever is playing: a slot, or the guest save */
+function seat(){META=store.get('meta');if(!okMeta(META))META=freshMeta();if(mode==='title')titleMenu();paintAcct()}
+function sitAt(n){SEAT={uid:auth?auth.uid:null,n};LS.set('seat',n);mySeat(SEAT.uid,n);seat()}
+
+/* ---------- moving a guest save into an account ---------- */
+const guest=()=>({meta:LS.get('meta'),run:LS.get('run')}),guestHas=()=>{const g=guest();return!!(g.run||okMeta(g.meta)&&(g.meta.runs||Object.keys(g.meta.known).length))};
+const emptySlot=n=>{const d=slotData(n);return!d.meta&&!d.run&&!syncOf(n).rev&&!clash[n]};
+function moveGuest(n){const s=syncOf(n);putSlot(n,guest());setSync(n,{rev:s.rev,next:null,dirty:s.dirty+1,at:Date.now()});const l=LS.get('runs')||[];if(l.length)LS.set(runKey(),[...(LS.get(runKey())||[]),...l.map(r=>({...r,slot:n}))]);for(const k of['meta','run','runs'])LS.set(k,null);moving=false;sitAt(n);acctNote=`Your guest save is now in slot ${n}.`;push()}
+async function guestMove(){if(!moving||!sitting())return;if(!guestHas()){moving=false;return}const n=SLOTS.find(emptySlot);if(n)moveGuest(n)}
+
+/* ---------- history: one line for every finished run ---------- */
+const runKey=(id=auth&&auth.uid)=>id?`u.${id}.runs`:'runs';
+onRunEnd=(won,r)=>{const g=r.log,l=LS.get(runKey())||[];l.push({id:uuid(),slot:slotNow(),won:!!won,level:r.lvl,hard:!!r.hard,team:Object.fromEntries(r.team.map(i=>[i,r.gear[i]||0])),turns:n0(g.turns),parries:n0(g.parry),dodges:n0(g.dodge),perfect:n0(g.perfect),version:GAME_V,finished_at:new Date().toISOString()});LS.set(runKey(),l.slice(-100));if(auth)later(900)};
+
+/* ---------- the account window ---------- */
+let acctTab='in',acctNote='',busy=false,sure=null,err='',mustPick=false;
+const ago=t=>{const m=(Date.now()-t)/6e4;return!t?'':m<2?'just now':m<60?n0(m)+' min ago':m<1440?n0(m/60)+(n0(m/60)===1?' hour ago':' hours ago'):n0(m/1440)+(n0(m/1440)===1?' day ago':' days ago')};
+function saveLine(d,t){const r=d&&d.run,m=d&&d.meta;if(!r&&!okMeta(m))return'<p>Empty</p>';
+ const team=r&&Array.isArray(r.team)?r.team.filter(i=>DEF[i]):[];
+ return`<p>${r?`Level ${+r.lvl||1} of ${LEVELS}${r.hard?', hard':''}`:'Between runs'}</p>${team.length?`<div class="tm">${team.map(i=>`<img class="ico" src="${shot1(i,r.gear&&r.gear[i]===1?1:0)}" alt="${DEF[i].name}">`).join('')}</div>`:''}<small>${r?`${n0(+r.coins||0)} chimes<br>`:''}${okMeta(m)?`${+m.runs||0} ${+m.runs===1?'run':'runs'} finished, ${+m.wins||0} won<br>`:''}${t?'Played '+ago(t):''}</small>`}
+function paintAcct(){const b=$('ma'),n=slotNow();b.textContent=auth?(n?`Save slots (slot ${n})`:'Save slots'):'Log in';if($('acct').open&&auth&&!busy)keep($('acct'),drawAcct)}
+function drawAcct(){const a=$('acct');a.setAttribute('aria-label',auth?'Save slots':'Account');
+ if(!auth){const up=acctTab==='up';a.innerHTML=`<div class="row"><button data-tab="in" aria-pressed="${!up}">Log in</button><button data-tab="up" aria-pressed="${up}">Create account</button><button data-x>Close</button></div>
+  <form id="af"><p>${up?'An account gives you 3 save slots you can play from any device.':'Pick up where you left off, on any device.'}${guestHas()?' The save you have now comes with you.':''}</p>
+  <label>Username<input id="au" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="16" required></label>${up?'<small>3 to 16 letters, numbers or underscores.</small>':''}
+  <label>Password<input id="ap" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" required></label>${up?'<small>At least 8 characters. <b>Write it down: a forgotten password cannot be reset yet.</b></small>':''}
+  <p id="ae" role="alert">${err}</p><button class="go" id="ago">${up?'Create account':'Log in'}</button></form>`;return}
+ const cur=slotNow(),u=unsaved(),full=moving&&guestHas()&&!SLOTS.some(emptySlot),st=lost?'You were logged out. Log in again to save online.':offline?'No connection. You can keep playing, and it saves online once you are back.':Object.keys(clash).length?'One slot needs a decision.':u.length?'Saving online...':'Everything is saved online.';
+ a.innerHTML=`<div class="row"><h2>${full?'All 3 slots are taken':'Save slots'}</h2><button data-x>Close</button></div>${acctNote?`<p role="status"><b>${acctNote}</b></p>`:''}${full?'<p>Which one should your guest save replace? That slot would be gone for good. Or keep it on this device, for when you are logged out.</p>':mustPick&&!cur?'<p>Pick a slot. Each one is its own playthrough with its own unlocks.</p>':''}
+ <div id="sl">${SLOTS.map(n=>{const d=slotData(n),e=emptySlot(n);return`<div class="sl${n===cur?' on':''}"><h3>Slot ${n}</h3>${saveLine(d,syncOf(n).at)}<div class="sb">${sure===n?`<p>${full?'Replace':'Delete'} slot ${n} for good?</p><button class="bad" data-yes="${n}">${full?'Replace it':'Delete it'}</button><button data-no>${full?'Go back':'Keep it'}</button>`:full?`<button data-del="${n}">Replace this</button>`:clash[n]?`<button data-fix="${n}">Sort out saves</button>`:`<button class="go" data-sit="${n}">${n===cur?'Playing this':e?'Start here':'Play'}</button>${e?'':`<button data-del="${n}">Delete</button>`}`}</div></div>`}).join('')}</div>
+ <p id="ae" role="alert">${err}</p><div class="row ft"><span>${auth.name}. ${st}</span>${full?'<button data-stay>Keep it on this device</button>':''}${lost?'<button data-re>Log in again</button>':''}<button data-out>${sure==='out'?'Log out anyway':'Log out'}</button></div>`}
+function openAcct(){if(loading)return;err='';acctNote='';sure=null;acctTab=auth||guestHas()||LS.get('known')?'in':'up';drawAcct();$('acct').showModal();if(auth&&!lost)fetchSaves();else if(!auth)$('au').focus()}
+const WHY={user_already_exists:'That username is taken.',email_exists:'That username is taken.',invalid_credentials:'Wrong username or password.',weak_password:'That password is too easy to guess. Use at least 8 characters.',over_request_rate_limit:'Too many tries. Wait a few minutes.'};
+async function submitAcct(){if(busy)return;const name=$('au').value.trim(),pw=$('ap').value,up=acctTab==='up',fail=t=>{err=t;$('ae').textContent=t};
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(name))return fail('Usernames are 3 to 16 letters, numbers or underscores.');if(up&&pw.length<8)return fail('Use at least 8 characters for the password.');
+ busy=true;fail('');$('ago').disabled=true;$('ago').textContent='One moment...';const email=name.toLowerCase()+'@players.last-cadence.invalid';
+ try{const r=await http(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:up?{email,password:pw,data:{username:name}}:{email,password:pw}});
+  keepAuth(r,name);SEAT={uid:auth.uid,n:null};LS.set('seat',null);mySeat(auth.uid,null);LS.set('known',1);clash={};err='';moving=guestHas();mustPick=true;busy=false;seat();drawAcct();
+  const got=await fetchSaves();if(!got&&auth)err='Could not load your saves. Close this and try again in a moment.';if(auth&&$('acct').open)drawAcct();const f=$('acct').querySelector('[data-sit],[data-del]');if(f)f.focus()}
+ catch(e){busy=false;if(!$('ago'))return;$('ago').disabled=false;$('ago').textContent=up?'Create account':'Log in';fail(WHY[e.code]||(e.status===429?WHY.over_request_rate_limit:e.status?'Something went wrong. Try again in a moment.':'Cannot reach the save server. You can still play as a guest.'))}}
+async function logout(){const u=unsaved();if(u.length&&sure!=='out'){await push();if(unsaved().length){sure='out';err=`Slot ${unsaved().join(' and ')} is not saved online yet. It stays on this device until you log in here again.`;return drawAcct()}}
+ const t=auth.t;for(const n of SLOTS)if(!syncOf(n).dirty)wipeSlot(n);LS.set('auth',null);auth=null;sitAt(null);lost=false;clash={};moving=false;sure=null;acctTab='in';http('/auth/v1/logout?scope=local',{method:'POST',token:t}).catch(()=>{});seat();$('acct').close()}
+async function eraseSlot(n){sure=null;err='';busy=true;clearTimeout(pushT);try{if(pushing)await pushing;await api('saves?slot=eq.'+n,{method:'DELETE'});delete clash[n];wipeSlot(n);if(n===slotNow())seat()}catch(e){err='Could not delete it. Check your connection and try again.'}busy=false;drawAcct();if(unsaved().length)later(900)}
+$('acct').addEventListener('submit',e=>{e.preventDefault();submitAcct()});
+$('acct').addEventListener('close',()=>{sure=null;err='';acctNote='';if(moving&&auth&&!SLOTS.some(emptySlot))moving=false;if($('menu').hidden)return;const b=$('mr').hidden?$('mb'):$('mr');if(byKey)focusOn(b)});
+$('acct').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset,redo=()=>keep($('acct'),drawAcct);if(!('sit'in d))acctNote='';
+ if('x'in d)$('acct').close();else if(d.tab){acctTab=d.tab;err='';const v=$('au').value;drawAcct();$('au').value=v;$('au').focus()}
+ else if(d.sit){mustPick=false;sitAt(+d.sit);$('acct').close()}else if(d.del){sure=+d.del;redo()}else if('no'in d){sure=null;redo()}
+ else if(d.yes){const n=+d.yes;if(moving&&guestHas()&&!SLOTS.some(emptySlot)){sure=null;moveGuest(n);redo()}else eraseSlot(n)}
+ else if(d.fix){$('acct').close();askClash()}else if('stay'in d){moving=false;redo()}
+ else if('re'in d){const n=auth.name;LS.set('auth',null);auth=null;sitAt(null);acctTab='in';drawAcct();$('au').value=n;$('ap').focus()}
+ else if('out'in d)logout()};
+
+/* ---------- two versions of one slot: always ask ---------- */
+function askClash(){const n=+Object.keys(clash)[0];if(!n||!auth||loading||document.querySelector('dialog[open]')||!(sitting()&&$('any').hidden||mode==='camp'))return;const c=clash[n],k=$('clash');if(c.seen)return;
+ k.dataset.n=n;k.innerHTML=`<h2>Two versions of slot ${n}</h2><p>${c.save?'This slot was also played somewhere else. Which one do you want to keep? The other one is gone for good.':'This slot was deleted on another device, but this one still has it.'}</p><div id="cl"><div class="sl"><h3>Online</h3>${c.save?saveLine(c.save.data,Date.parse(c.save.updated_at)):'<p>Deleted</p>'}<div class="sb"><button data-keep="net">${c.save?'Keep the online one':'Delete it here too'}</button></div></div><div class="sl"><h3>This device</h3>${saveLine(slotData(n),syncOf(n).at)}<div class="sb"><button data-keep="here">Keep this one</button></div></div></div><button data-keep="">Decide later</button>`;k.showModal()}
+$('clash').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+$('clash').dataset.n,c=clash[n],k=b.dataset.keep;
+ if(c&&k==='net'){takeSave(n,c.save);if(n===slotNow()){if(mode==='camp')toTitle();seat()}}
+ else if(c&&k==='here'){const s=syncOf(n);s.rev=c.save?c.save.rev:null;s.next=null;s.dirty++;setSync(n,s);delete clash[n];push()}
+ $('clash').close()};
+$('clash').addEventListener('close',()=>{const c=clash[$('clash').dataset.n];if(c)c.seen=true;paintAcct()});
+const seeAgain=()=>{for(const n in clash)clash[n].seen=false;setTimeout(askClash,0)};
+$('ma').onclick=openAcct;
+addEventListener('online',()=>push());addEventListener('visibilitychange',()=>{if(document.hidden&&unsaved().length)push()});
+/* another tab logged in or out, or changed slot */
+addEventListener('storage',e=>{if(e.key==='lastcadence.auth'){const l=LS.get('auth');if((l&&l.uid)!==(auth&&auth.uid)){auth=l;SEAT={uid:l?l.uid:null,n:null};clash={};lost=false;if(mode==='title')seat();else toTitle()}else auth=l}});
+function bootCloud(){if(auth&&!slotNow())mustPick=true;paintAcct();if(auth)fetchSaves()}
 
 </script>
 </body>

@@ -40,14 +40,14 @@ $('foe').addEventListener('close',()=>{paused=false});
 /* ---------- moving round menus with arrows or WASD ---------- */
 const DIR={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
 let byKey=false;addEventListener('pointerdown',()=>byKey=false,true);
-const buttons=r=>[...r.querySelectorAll('button:not([disabled])')].filter(b=>b.getClientRects().length);
+const buttons=r=>[...r.querySelectorAll('button:not([disabled]),input')].filter(b=>b.getClientRects().length);
 const mid=b=>{const r=b.getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,r.width/2,r.height/2]};
 function navRoot(){const o=[...document.querySelectorAll('dialog[open]')].pop();return o||['over','start','menu','camp'].map($).find(e=>!e.hidden&&e.getClientRects().length)||null}
 function focusOn(b){byKey=true;b.focus({focusVisible:true});b.scrollIntoView({block:'nearest',inline:'nearest'})}
 /* the nearest button that way: distance along the direction, plus a heavy price for drifting off to the side */
 function nav(root,[dx,dy]){const l=buttons(root);if(!l.length)return;const cur=document.activeElement;if(!l.includes(cur))return focusOn(l[0]);const[x0,y0,w0,h0]=mid(cur);let best=null,bs=1e9;
  for(const b of l)if(b!==cur){const[x1,y1,w1,h1]=mid(b),along=dx?(x1-x0)*dx:(y1-y0)*dy,gap=dx?Math.max(0,Math.abs(y1-y0)-h0-h1):Math.max(0,Math.abs(x1-x0)-w0-w1),side=dx?Math.abs(y1-y0):Math.abs(x1-x0);if(along<=4||(dx?gap>0&&along<w0:gap>0&&along<h0))continue;const v=along+gap*4+side*.3;if(v<bs){bs=v;best=b}}
- if(best)focusOn(best);else if(dy&&root.scrollHeight>root.clientHeight+4)root.scrollBy(0,dy*90);else if(root.id==='menu')focusOn(dy>0?l[0]:l[l.length-1])}
+ if(best)focusOn(best);else if(root.id!=='menu'&&dy&&root.scrollHeight>root.clientHeight+4)root.scrollBy(0,dy*90);else if(root.id==='menu')focusOn(dy>0?l[0]:l[l.length-1])}
 /* redrawing a screen throws its buttons away: put keyboard focus back on the same one, or the closest */
 function keep(root,fn){const a=document.activeElement,in0=root.contains(a)&&a.tagName==='BUTTON',at=in0&&mid(a),k=in0&&(a.id?'#'+a.id:[...a.attributes].filter(t=>t.name.startsWith('data-')).map(t=>`[${t.name}="${t.value}"]`).join(''));fn();
  if(!in0||!byKey||root.contains(document.activeElement)&&!document.activeElement.disabled)return;const s=k&&root.querySelector(k);if(s&&!s.disabled)return focusOn(s);const l=buttons(root);if(l.length)focusOn(l.map(b=>[b,mid(b)]).sort((p,q)=>Math.hypot(p[1][0]-at[0],p[1][1]-at[1])-Math.hypot(q[1][0]-at[0],q[1][1]-at[1]))[0][0])}

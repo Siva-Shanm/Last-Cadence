@@ -12,9 +12,14 @@ const UPS={
 UPS.whet[1]='+10% ATK for the team.';
 const BOOSTS={tonic:['Fury Tonic','+25% ATK next battle.'],broth:['Stone Broth','+30% DEF next battle.'],draught:['Swift Draught','+12 SPD next battle.'],ink:['Bright Ink','Start the next battle with full energy.']};
 const VERGER=['Take one. It is on the house. The house is sinking.','Mind the third step. It is not there.','I counted the bells once. They counted back.','No refunds. No returns. Mostly no returns.','You are louder than the last ones. Good.','Dry floor. Enjoy it.'],VERGER2=['They still pull that rope. Nobody told them to stop. Nobody dared.','The choir has no leader now. It sounds better.'];
-const store={get(k){try{return JSON.parse(localStorage.getItem('lastcadence.'+k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('lastcadence.'+k):localStorage.setItem('lastcadence.'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem('lastcadence.'+k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem('lastcadence.'+k):localStorage.setItem('lastcadence.'+k,JSON.stringify(v))}catch(e){}}};
+/* a playthrough is 'meta' and 'run'. Logged in, both live under the player's slot; cloud.js hears about every write */
+let onSave=()=>{},onRunEnd=()=>{};/* SEAT belongs to this tab, so two tabs can play two slots. No slot chosen yet reads as empty, never as the guest save */
+const mySeat=(uid,n)=>{try{if(n===undefined){const s=(sessionStorage.getItem('lastcadence.seat')||'').split(' ');return s[0]===uid&&+s[1]||null}n?sessionStorage.setItem('lastcadence.seat',uid+' '+n):sessionStorage.removeItem('lastcadence.seat')}catch(e){return null}};
+let SEAT=(a=>({uid:a?a.uid:null,n:a?mySeat(a.uid)||LS.get('seat'):null}))(LS.get('auth'));const slotKey=k=>(k==='meta'||k==='run')&&SEAT.uid?`u.${SEAT.uid}.${SEAT.n||0}.${k}`:k;
+const store={get:k=>LS.get(slotKey(k)),set(k,v){LS.set(slotKey(k),v);if(k==='meta'||k==='run')onSave()}};
 /* meta remembers what you have met, which is what the budget lets you start with */
-let META=store.get('meta')||{runs:0,wins:0,best:0,known:{}};
+const freshMeta=()=>({runs:0,wins:0,best:0,known:{}});let META=store.get('meta')||freshMeta();
 const learn=(id,k)=>{const o=META.known[id]=META.known[id]||[0,0];o[k]=1;store.set('meta',META)};
 const saveRun=()=>store.set('run',RUN);
 const roster=()=>[...RUN.team,...RUN.bench];
@@ -38,7 +43,7 @@ function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.lo
  for(const i of RUN.team){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*.2)+mx*.06*up('rest'))}
  const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];META.best=Math.max(META.best,l);store.set('meta',META);
  openCamp(pay);showCamp()}
-function endRun(win){META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);store.set('meta',META);store.set('run',null);endScreen(win)}
+function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);store.set('meta',META);store.set('run',null);endScreen(win)}
 
 /* ---------- what the camp offers ---------- */
 const missing=()=>ALL.filter(i=>!RUN.own[i]);

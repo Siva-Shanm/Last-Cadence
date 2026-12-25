@@ -3,11 +3,11 @@ const kindOf=l=>l===LEVELS?'boss':isElite(l)?'elite':'normal';
 const coins=n=>`<span class="coins"><img class="ico" src="${icon('coin')}" alt="chimes">${n}</span>`;
 let happy=0,reveal=null,line='';
 const esc=s=>s;
-function showCamp(){mode='camp';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=false;$('over').hidden=true;$('say').textContent='';line=any(isElite(RUN.lvl)?[VERGER2[RUN.lvl/5-1]]:VERGER);reveal=null;paintCamp();scrollTo(0,0)}
+function showCamp(){mode='camp';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=false;$('over').hidden=true;$('say').textContent='';line=any(isElite(RUN.lvl)?[VERGER2[RUN.lvl/5-1]]:VERGER);reveal=null;paintCamp();scrollTo(0,0);seeAgain()}
 function track(){return Array.from({length:LEVELS},(_,i)=>{const l=i+1,k=kindOf(l);return`<li class="${k}${l<=RUN.lvl?' done':l===RUN.lvl+1?' next':''}" title="Level ${l}${LNAME[l]?', '+LNAME[l]:''}"><img class="ico" src="${icon('m:'+k)}" alt="Level ${l}, ${k}"><span>${l}</span></li>`}).join('')}
 const card1=(ic,n,d,x='')=>`<img class="ico" src="${ic}" alt=""><span><b class="h3">${n}</b>${d}${x}</span>`;
 const heroShot={};
-function shot1(id){const k=id+gear[id];if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=crop(s,28,30,72,64)}
+function shot1(id,w){if(w!==undefined&&w!==gear[id]){const g=gear[id];gear[id]=w;try{return shot1(id)}finally{gear[id]=g}}const k=id+gear[id];if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=crop(s,28,30,72,64)}
 function paintCamp(){if(mode==='camp')keep($('camp'),drawCamp)}
 function drawCamp(){const r=RUN,left=r.picks;
  $('ctrack').innerHTML=track();$('cpurse').innerHTML=coins(r.coins)+(r.hard?'<span class="hard">Hard</span>':'');
