@@ -20,6 +20,12 @@ Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are 
       - Event: give up 1 of the point limit for the run, for a large sum of coins.
     - Dialogue: at most two short sentences, chosen by what just happened (close call, clean win, someone fell, lost wager), who is on the team, what comes next (a real hint), and the last run. A small story of who they are, one piece per run.
     - Conservatory shopkeeper, one of: a cheerful flower seller with a cart, a retired beekeeper with honey jars, a young botanist with a satchel of seeds. Friendly face in full view. Each shopkeeper has their own voice and small story, and they know each other, so the story carries on between areas.
+  - Ideas for when heroes appear, NOT approved yet (today Fathom, Vigil and Maul all open up after the first run):
+    - One new hero at a time. After run 1: Fathom. Beat the level 10 elite, or finish 3 runs: Maul. Finish a run with Maul on the team, or 5 runs: Vigil. First boss win: Ode, as now. Slots that have already finished a run keep everyone they can meet today.
+    - Each later area brings 2 heroes: one met inside the area, who fights beside you for one battle before you decide, and one earned by a deed there. Every deed has a run count that unlocks it anyway.
+    - At most 4 heroes can turn up in one run (joining and shop), with ones you have never had first.
+    - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
+    - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
 - **Later:** 12 new weapons (2 per hero, pictures first), the Silent Theatre, one or two evening areas.
 
 ## Context
