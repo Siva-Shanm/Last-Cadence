@@ -8,7 +8,7 @@ Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are 
   - Asked for by the user after phase 1, part of the same version:
     - More things about skill points in the shop, relics and the rest (upgrades, wagers, events).
     - Shopkeeper dialogue that means something. Today it is 8 lines, picked at random.
-    - The shopkeeper can look different in the new area, but must not look weird or dystopian. Show pictures before building.
+    - Decided: each area has its own shopkeeper, a new person. The one in the Conservatory must not look weird or dystopian. Show pictures before building.
   - Ideas for it, NOT approved yet:
     - Skill points: reward spending and timing, not only free points, or basics stop mattering. The limit of 8 stays.
       - Upgrade, Last Match: the skill that spends your last point deals 40% more damage.
@@ -19,7 +19,7 @@ Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are 
       - Wagers: Big Spender (spend 12 points in one fight), Empty Pockets (win holding 0 points).
       - Event: give up 1 of the point limit for the run, for a large sum of coins.
     - Dialogue: at most two short sentences, chosen by what just happened (close call, clean win, someone fell, lost wager), who is on the team, what comes next (a real hint), and the last run. A small story of who they are, one piece per run.
-    - Look: the same person in both areas, dressed for a sunny glasshouse: straw hat, rolled sleeves, apron, a friendly face you can see, plants on the counter.
+    - Conservatory shopkeeper, one of: a cheerful flower seller with a cart, a retired beekeeper with honey jars, a young botanist with a satchel of seeds. Friendly face in full view. Each shopkeeper has their own voice and small story, and they know each other, so the story carries on between areas.
 - **Later:** 12 new weapons (2 per hero, pictures first), the Silent Theatre, one or two evening areas.
 
 ## Context
