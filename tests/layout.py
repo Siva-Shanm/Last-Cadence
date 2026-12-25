@@ -29,8 +29,9 @@ CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...
   if(x>3&&y>Math.min(a.r.b-a.r.t,b.r.b-b.r.t)*.12)bad.push(`"${a.n}" is on top of "${b.n}"`)}
  if(document.documentElement.scrollWidth>vw+1)bad.push('the page is wider than the screen');return[...new Set(bad)]}"""
 
-BASE = """()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('menu').hidden=true;coach.clear();
+BASE = """()=>{RUN=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
  store.set('run',null);META={runs:1,wins:0,best:5,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};document.body.className='';mode='battle';scrollTo(0,0)}"""
+TALE = "newRun();RUN.teach=null;RUN.lvl=6;gain('hex');enlist('hex');gain('tallow');RUN.coins=130;RUN.ups={third:2,slip:1,'p:vb':1};for(const i in RUN.hp)RUN.hp[i]=maxHp(i)*.3;"
 CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
 LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
@@ -41,6 +42,14 @@ SCREENS = {
     'shop': (CAMP + "showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
     'shop after gift': (CAMP + "RUN.picks=null;RUN.rolls=3;RUN.stock[0].sold=RUN.stock[4].sold=1;showCamp()", 0, '.pr,#cgo,#croll,.h3'),
     'shop, someone new': (CAMP + "RUN.join=['tallow','bastion'];showCamp()", 0, '.pr,.h3'),
+    'shop with a wager': (CAMP + "RUN.lvl=6;RUN.picks=null;RUN.ups={third:2,slip:1,after:1,oak:1};RUN.relic='anchor';RUN.bets=['clean','whole'];RUN.bet='whole';showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
+    'shop, four gifts': (CAMP + "RUN.lvl=6;RUN.relic='mirror';RUN.picks=['p:ho','silence','riposte','dancer'];RUN.bets=['clean','nododge'];showCamp()", 0, '.pr,#cgo,.h3'),
+    **{f'event {k}': (TALE + f"RUN.tale=null;for(let i=0;i<400&&!(RUN.tale&&RUN.tale.id==='{k}');i++){{RUN.met=[];RUN.tale=null;RUN.tales=[RUN.lvl];startTale()}}if(RUN.tale.id!=='{k}')throw Error('no {k}');showTale()", 0, '#to') for k in ('flood', 'stair', 'scales', 'cracked', 'gambler', 'pool', 'wheel')},
+    'event outcome': (TALE + "RUN.met=[];RUN.tales=[RUN.lvl];startTale();RUN.tale={id:'stair',a:{who:['vesper','bastion']}};RUN.tale.out=EVENT.stair.o(RUN.tale.a)[0].go();showTale()", 0, '#to'),
+    'reward, relic': (TALE + "RUN.phase='prize';RUN.prize={relics:['crack','glass','purse'],who:'ode'};showTale()", 0, '#to'),
+    'reward, character': (TALE + "RUN.phase='prize';RUN.prize={relics:['crack','glass','purse'],who:'ode',step:1,got:'crack'};showTale()", 0, '#to'),
+    'budget, everything': ("for(const i of ALL)META.known[i]=[1,1];META.relics=Object.keys(RELIC);mode='title';document.body.classList.add('title');size();openStart();draft.relic='crack';paintStart()", 0, '#sbar'),
+    'new heroes, wager': (TALE + "gain('fathom');gain('ode');RUN.team=['vesper','fathom','ode'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.fathom.dist=0;for(const f of G.foes)f.wet=2;", 1.5, '#btns'),
     'your turn': (FIGHT % "['clapper','ringer','cantor']", 1.5, '#btns'),
     'boss': (FIGHT % "['bell']", 1.5, 'button'),
     'elite': (FIGHT % "['treble','tenor']", 1.5, 'button'),
@@ -50,6 +59,7 @@ SCREENS = {
     'lesson turn': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1};G.h.vesper.dist=0;taughtTurn=-1;", 1.8, '#btns'),
     'lesson, defending': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1,basic:1,skill:1,sig:1};for(const f of G.foes)f.dist=0;", 3.2, '#btns'),
     'end': ("newRun();RUN.lvl=7;endScreen(false)", 0, ''),
+    'end, unlocks': ("newRun();RUN.lvl=7;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
     'help': ("RUN=null;toTitle();$('mh').onclick()", 0, ''),
     'account': ("RUN=null;toTitle();openAcct()", 0, ''),
 }
@@ -70,11 +80,12 @@ def part(job):
             pg.set_viewport_size({'width': w, 'height': h})
             for n, (js, t, must) in SCREENS.items():
                 ev(BASE)
-                ev(f'()=>{{{js}}}')
+                try: ev(f'()=>{{{js}}}')
+                except Exception as e: raise AssertionError(f'{n}: {e}')
                 if t: ev(f'run({t})')
                 if n in AFTER: ev(f'()=>{{{AFTER[n]}}}')
-                ev("()=>{size();if(!$('camp').hidden)campFrame(1);else if(G.on){step(1/60);render();ui();live()}}")
-                if must == '#btns': assert ev("!!$('btns').children.length&&(!RUN||!$('coach').hidden)"), f'{n} did not come up'
+                ev("()=>{size();if(!$('camp').hidden)campFrame(1);else if(!$('tale').hidden)taleFrame(1);else if(G.on){step(1/60);render();ui();live()}}")
+                if must == '#btns': assert ev("!!$('btns').children.length&&(!RUN||G.bet||!$('coach').hidden)"), f'{n} did not come up'
                 if out: pg.screenshot(path=f"{out}/{w}x{h}_{n.replace(' ', '_').replace(',', '')}.png")
                 bad += [f'{w}x{h} {n}: {x}' for x in ev(CHECK, must if w > h and w > 1000 or must == '#btns' else '')]
         bad += pg.errs

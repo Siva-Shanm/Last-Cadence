@@ -32,7 +32,7 @@ function newRun(start=[['vesper',0],['bastion',0]],hard=false,relic=null){RUN={v
 function gain(id,k=0){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
 function route(){const l=ROUTE[RUN.lvl];RUN.enc=RUN.teach&&RUN.lvl===3?l[0]:any(l)}
 /* how much tougher a level is than the table in foes.js */
-const TUNE={hp:.12,atk:.23,elite:1.4,bossHp:1.65,bossAtk:1.68,hardHp:1.2,hardAtk:1.35};
+const TUNE={hp:.06,atk:.24,elite:1.4,bossHp:1.2,bossAtk:1.75,hardHp:1.2,hardAtk:1.35};
 function levelScale(l){const h=RUN.hard;return l===LEVELS?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk:1)}}
 function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);
  return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=rel('glass')?SP_MAX:clamp(3+up('key'),0,SP_MAX);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor'))for(const f of G.foes)f.dist=5000;

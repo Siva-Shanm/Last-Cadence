@@ -90,7 +90,7 @@ function kill(f){if(!f.alive||f.d.boss)return;const near=beside(foes(),f);f.aliv
 /* ---------- healing: only Tallow heals Ember, HP lost in the last two turns ---------- */
 function heal(c,v){if(!c.alive)return;v=Math.min(n0(v),stat(c,'hp')-c.hp);if(v>=1){c.hp+=v;c.ember=Math.min(c.ember,stat(c,'hp')-c.hp);pop(c.x,c.y-50,'+'+n0(v),'#9be88f',26)}}
 const flameMult=()=>(1+.2*G.flame)*(gear.tallow===1?1.4:1);
-function rekindle(c,frac){if(!c.alive||c.ember<1)return 0;const v=Math.min(c.ember,c.ember*frac*flameMult());const left=c.ember-v;heal(c,v);c.ember=Math.max(0,Math.min(left,stat(c,'hp')-c.hp));fxAdd('ember',{x:c.x,y:c.y,d:.8});if(duo('bt')&&v>=2){c.shield+=v*.5;c.shT=Math.max(c.shT,2)}return v}
+function rekindle(c,frac){if(!c.alive||c.ember<1)return 0;const v=Math.min(c.ember,c.ember*frac*flameMult());const left=c.ember-v;heal(c,v);c.ember=Math.max(0,Math.min(left,stat(c,'hp')-c.hp));fxAdd('ember',{x:c.x,y:c.y,d:.8});if(duo('bt')&&v>=2){c.shield+=v/3;c.shT=Math.max(c.shT,2)}return v}
 /* Both Ends: every heal costs Tallow 5% of current HP, which becomes Ember like any other loss */
 function candleCost(c){if(gear.tallow!==1)return;const v=n0(c.hp*.05);if(c.hp-v<1)return;c.hp-=v;c.ember+=v;c.emT=2;pop(c.x+10,c.y-40,v,'#ffb05c',20)}
 const buff=(c,b)=>{c.buffs=c.buffs.filter(x=>x.n!==b.n);c.buffs.push(b)};
@@ -127,10 +127,10 @@ const DO={
   async ult(c){const f=tgt();await ultIntro(c,1.7,44,90);SFX.caw();await wait(.6);look(270,120,1.15,.3);BIRD.id++;Object.assign(BIRD,{on:true,al:1,mode:'dive',ang:18,x:c.x-20,y:c.y-70});await tween(BIRD,{x:120,y:16},.2,'out');SFX.whoosh();
    for(const[k,o]of foes().entries()){if(k>2)break;const s=spot(o);BIRD.ang=Math.atan2(s.sy-BIRD.y,s.sx-BIRD.x)*57.3;await tween(BIRD,{x:s.sx,y:s.sy},.13,'in');fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.6,r:46});SFX.whoosh();BIRD.ang=-60;await tween(BIRD,{x:s.sx+20,y:s.sy-70},.1,'out')}
    BIRD.on=false;for(let i=0;i<4;i++)fxAdd('wave',{x:120,y:120,x1:360,c:i&1?'#e8feff':'#63e4ff',d:.4+i*.08,r:30+i*10});await wait(.18);aoe(c,f,stat(c,'atk')*1.5,{cad:20+PAUSE(),big:1});for(const o of foes()){o.wet=CROW.turns}buff(c,{n:'Hunt',t:G.active===c?3:2});pop(c.x,c.y-60,'The crow is hungry','#63e4ff',22,1.3);await wait(.55);pose(c,'idle',.25);await home()}},
- ode:{async basic(c){const f=tgt(),s=spot(f);pose(c,'wind',.16);look(210,112,1.1);await wait(.18);pose(c,'strike',.08);SFX.sing();const o={x:c.x+30,y:c.y-40};fxAdd('orb',{o,c:wc(c).c2,d:.3});await tween(o,{x:s.sx+2,y:s.sy},.28,'in');mark(c,f);deal(c,f,stat(c,'atk')*.8,{cad:8});sing1(1);energy(c,20);await wait(.28);pose(c,'idle',.25);await home()},
-  async skill(c){pose(c,'cast',.2);SFX.sing();look(110,145,1.35);await wait(.3);buff(c,{n:'Refrain',t:G.active===c?3:2});sing1(3);for(const a of alive()){fxAdd(wc(c).k,{x:a.x,y:a.y-26,c:wc(c).c,c2:wc(c).c2,d:.7,r:34});burst(a.x,a.y-12,['#d2c2ff','#fff8ff'],14,50,-110)}say(`Refrain: ${n0((songMult()-1)*100)}% more damage`,1.4);energy(c,30);await wait(.6);pose(c,'idle',.25);await home()},
+ ode:{async basic(c){const f=tgt(),s=spot(f);pose(c,'wind',.16);look(210,112,1.1);await wait(.18);pose(c,'strike',.08);SFX.sing();const o={x:c.x+30,y:c.y-40};fxAdd('orb',{o,c:wc(c).c2,d:.3});await tween(o,{x:s.sx+2,y:s.sy},.28,'in');mark(c,f);deal(c,f,stat(c,'atk')*.9,{cad:10});sing1(1);energy(c,20);await wait(.28);pose(c,'idle',.25);await home()},
+  async skill(c){pose(c,'cast',.2);SFX.sing();look(110,145,1.35);await wait(.3);buff(c,{n:'Refrain',t:G.active===c?3:2});sing1(3);for(const a of alive()){if(a!==c)energy(a,12);fxAdd(wc(c).k,{x:a.x,y:a.y-26,c:wc(c).c,c2:wc(c).c2,d:.7,r:34});burst(a.x,a.y-12,['#d2c2ff','#fff8ff'],14,50,-110)}say(`Refrain: ${n0((songMult()-1)*100)}% more damage`,1.4);energy(c,30);await wait(.6);pose(c,'idle',.25);await home()},
   async ult(c){const f=tgt(),n=G.notes;await ultIntro(c,1.6,50,90);await wait(.6);look(230,125,1.1,.3);for(let i=0;i<3;i++){SFX.sing();for(let k=0;k<2;k++)fxAdd('wave',{x:c.x+20,y:c.y-40,x1:370,c:k?'#d2c2ff':'#ffd98a',d:.5,r:24+i*12+k*8});await wait(.17)}
-   pose(c,'strike',.08);for(const o of foes())mark(c,o,1);aoe(c,f,stat(c,'atk')*(.6+.2*n),{cad:20+PAUSE(),big:1});sing1(SONG.max);buff(c,{n:'Encore',t:G.active===c?3:2});await wait(.6);pose(c,'idle',.25);await home()}}};
+   pose(c,'strike',.08);for(const o of foes())mark(c,o,1);aoe(c,f,stat(c,'atk')*(.8+.22*n),{cad:20+PAUSE(),big:1});sing1(SONG.max);buff(c,{n:'Encore',t:G.active===c?3:2});await wait(.6);pose(c,'idle',.25);await home()}}};
 /* Grand Pause: more Cadence drained by an ultimate */
 const PAUSE=()=>up('pause')?up('pause')>1?26:16:0;
 
@@ -214,7 +214,7 @@ const RAGE=8;
 async function phase(){const b=G.foes.find(f=>f.d.boss);if(!b)return;const p=b.hp/b.max>.6?1:b.hp/b.max>.25?2:3;if(b.hp<=0||p<=b.phase)return;b.cad=b.falter?0:b.cad/b.maxCad*PH[p].cad;b.phase=p;b.maxCad=PH[p].cad;b.mv=0;SFX.bell();SFX.heavy();look(300,110,1.4);say('Phase '+p+(p===3?' · the bell splits':' · the crack widens'),2);burst(B.x,110,['#ff7a45','#ffe9a6'],60,180);quake(10);await wait(1.5);await home()}
 
 /* ---------- turn loop ---------- */
-const BASIC={vesper:c=>stat(c,'atk'),bastion:S.bas,hex:c=>stat(c,'atk')*.8,tallow:S.snuff,fathom:c=>stat(c,'atk')*.9,ode:c=>stat(c,'atk')*.8};
+const BASIC={vesper:c=>stat(c,'atk'),bastion:S.bas,hex:c=>stat(c,'atk')*.8,tallow:S.snuff,fathom:c=>stat(c,'atk')*.9,ode:c=>stat(c,'atk')*.9};
 const ask=()=>new Promise(r=>{pick=r;ui()});let askFn=ask;
 const units=()=>[...alive(),...foes()];
 const next=()=>{const us=units();let u=us[0];for(const v of us){const a=v.dist/spdOf(v),b=u.dist/spdOf(u);if(a<b-1e-9||(Math.abs(a-b)<1e-9&&(v.first||0)>(u.first||0)))u=v}return u};

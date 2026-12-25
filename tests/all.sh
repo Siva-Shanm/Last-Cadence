@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 # Builds, then runs every test at once. Balance numbers: tests/run_sim.py
 cd "$(dirname "$0")" && bash ../build.sh || exit 1
-printf '%s\n' layout lessons flow golden rules keys run_flow cloud db | xargs -P 4 -I{} sh -c 'timeout 170 python3 {}.py > /tmp/lc_{}.log 2>&1 && echo "PASS {}" || { echo "FAIL {}"; tail -15 /tmp/lc_{}.log; exit 1; }'
+printf '%s\n' layout lessons flow golden rules keys run_flow replay rules_b cloud db | xargs -P 4 -I{} sh -c 'timeout 170 python3 {}.py > /tmp/lc_{}.log 2>&1 && echo "PASS {}" || { echo "FAIL {}"; tail -15 /tmp/lc_{}.log; exit 1; }'

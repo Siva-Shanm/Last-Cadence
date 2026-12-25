@@ -37,7 +37,7 @@ const canBet=()=>kindOf(RUN.lvl+1)==='normal'&&!(RUN.teach&&RUN.lvl<3);
 /* ---------- after the Bellwarden: a relic, then a new face ---------- */
 function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode','fathom',...ALL].filter(i=>!META.known[i]),w=[];if(!un.length)for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,step:r.length?0:1}}
 function takeRelic(k){(META.relics=META.relics||[]).push(k);RUN.prize.step=1;RUN.prize.got=k;store.set('meta',META);if(!RUN.prize.who&&!RUN.prize.gun)return endPrize();if(RUN.prize.who)learn(RUN.prize.who,0);else learn(...RUN.prize.gun);saveRun()}
-function endPrize(){store.set('run',null);$('tale').hidden=true;mode='battle';endScreen(true)}
+function endPrize(){store.set('run',null);$('tale').hidden=true;mode='battle';document.body.classList.remove('camping');size();if(IDS.some(i=>!G.h[i]))reset();endScreen(true)}
 
 /* ---------- the screen for all of these ---------- */
 let taleArt=null,taleT=0;

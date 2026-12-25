@@ -55,7 +55,7 @@ const SDEF={
  charge:['Charging Final Peal','.....g.....','.g...g...g.','..g.ggg.g..','...gwwwg...','.ggwwwwwgg.','...gwwwg...','..g.ggg.g..','.g...g...g.','.....g.....','...........','...........'],
  wet:['Waterlogged: the crow has marked it','.....t.....','....ttt....','....ttt....','...twttt...','...twttt...','..twttttt..','..twttttT..','..tttttTT..','...ttTTT...','....TTT....','...........'],
  Hunt:['Full Fathom Five: the crow also dives on every parry, and Waterlogged enemies take 20% more damage','........bb.','......bbbb.','.b...bbbb..','.bb.bbbb...','.bbbbbbb...','..bbwbbbbb.','...bbbbb...','..bbbb.....','.bb.b......','.b.........','...........'],
- notes:['Song: each note gives the team 2% more damage','.....uuuuu.','.....uwwwu.','.....u...u.','.....u...u.','.....u...u.','..uuuu.uuu.','.uwuu.uwuu.','.uuuu.uuuu.','..uu...uu..','...........','...........'],
+ notes:['Song: each note gives the team 3% more damage','.....uuuuu.','.....uwwwu.','.....u...u.','.....u...u.','.....u...u.','..uuuu.uuu.','.uwuu.uwuu.','.uuuu.uuuu.','..uu...uu..','...........','...........'],
  Refrain:['Refrain: every note counts double','.....p.....','.p...p...p.','..p..p..p..','.....w.....','....www....','.ppwwwwwpp.','....www....','.....w.....','..p..p..p..','.p...p...p.','.....p.....'],
  Encore:['Showstopper: the song cannot lose notes','...........','.g...g...g.','.gg.ggg.gg.','.ggggwgggg.','.gwggwggwg.','.gggwwwggg.','.goooooooo.','..ggggggg..','...........','...........','...........'],
  spring:['Wound Spring: a stronger next attack','...........','..sssssss..','..s.....s..','...ggggg...','.ggwwwwwgg.','...ggggg...','.ggwwwwwgg.','...ggggg...','..s.....s..','..sssssss..','...........'],

@@ -31,7 +31,7 @@ const PAIR={
  vf:['Picked Clean','The crow gets the Seam bonus without using it up.','vesper','fathom'],
  vo:['Solo','While the song is full, Vesper always crits.','vesper','ode'],
  bh:['Static Shield','Hitting a shield slows the attacker.','bastion','hex'],
- bt:['Banked Coals','Half of what Tallow restores also becomes a shield.','bastion','tallow'],
+ bt:['Banked Coals','A third of what Tallow restores also becomes a shield.','bastion','tallow'],
  bf:['Watch Post','The first shield hit in each enemy turn sends out the crow.','bastion','fathom'],
  bo:['Bass Line','The song loses no notes while the hero who gets hit has a shield.','bastion','ode'],
  ht:['Warm Current','Quicken also restores 25% of that ally\'s Ember.','hex','tallow'],

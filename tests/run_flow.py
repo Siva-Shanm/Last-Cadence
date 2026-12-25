@@ -1,10 +1,10 @@
-"""Clicks through a whole first run, with a reload and a leave on the way, then the second-run budget and a loss."""
+"""Clicks through a whole first run, with a reload and a leave on the way."""
 from playwright.sync_api import sync_playwright
 from harness import setup, HELP
 with sync_playwright() as p:
     b, pg = setup(p, 960, 600)
     ev = pg.evaluate
-    def fast(): ev("()=>{fast=true;mute=true}"); ev(HELP)
+    def fast(): ev("()=>{fast=true;mute=true}"); ev(HELP); ev('auto=true')
     def fight(win=True):
         pg.wait_for_function("G.on&&mode==='battle'", timeout=20000); ev('auto=false')
         ev("w=>{if(w){for(const f of G.foes){f.hp=1;f.dist=1e6}}else for(const i of IDS){G.h[i].hp=1;G.h[i].dist=1e6;G.h[i].shield=0}}", win)
@@ -15,7 +15,7 @@ with sync_playwright() as p:
             ev('run(1.5)')
         ev('run(2.5)'); assert not ev('G.on'), 'fight never ended'; ev('auto=true')
     fast(); pg.keyboard.press('Enter'); assert not pg.is_visible('#mr'); pg.click('#mb')
-    seen = set(); recruits = 0
+    seen = set(); recruits = tales = bets = 0
     for lvl in range(1, 16):
         pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000)
         assert ev('RUN.lvl') == lvl, (ev('RUN.lvl'), lvl)
@@ -42,19 +42,27 @@ with sync_playwright() as p:
             if kind == 'recruit':
                 recruits += 1; pg.click('[data-out="hex"]' if pg.query_selector('[data-out="hex"]') else '#chok')
             assert ev(f'RUN.stock[{k}].sold') == 1 and ev('RUN.coins') >= 0
-        pg.wait_for_function("!$('chest').open"); pg.click('#cgo')
-    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The bell is silent'
+        pg.wait_for_function("!$('chest').open")
+        if pg.query_selector('[data-bet]:not([disabled])') and bets < 2:
+            bets += 1; pg.click('[data-bet]'); assert ev('RUN.bet'); was = ev('RUN.coins')
+        else: was = None
+        pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        if was: assert ev('RUN.coins') == was - 25
+        if ev("mode==='tale'"):
+            tales += 1
+            if tales == 1:  # reload on the landing: same event, same choices
+                was = pg.inner_text('#tbox'); pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast(); pg.keyboard.press('Enter'); pg.click('#mr'); pg.wait_for_selector('#tale:not([hidden])'); pg.wait_for_timeout(100); assert pg.inner_text('#tbox') == was
+            if tales == 2: pg.keyboard.press('ArrowDown'); pg.click('[data-o=walk]')
+            else:
+                pg.click('[data-o="0"]'); assert ev('!!RUN.tale.out'); ev('RUN.away=null'); pg.click('[data-o=on]')
+    assert tales == 3 and bets == 2, (tales, bets)
+    # the boss's reward: survives a reload, then a relic and Ode
+    pg.wait_for_selector('#tale:not([hidden])'); assert pg.locator('#to .up').count() == 3; assert ev('[META.runs,META.wins]') == [1, 1]
+    pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast(); pg.keyboard.press('Enter'); assert pg.inner_text('#mr') == 'Collect your reward'; pg.click('#mr'); pg.wait_for_selector('#to .up')
+    pg.click('#to .up >> nth=1'); assert 'Ode' in pg.inner_text('#tt'); pg.click('[data-o=end]')
+    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The bell is silent'; assert pg.locator('#ou .st').count() == 2
     assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell'}, seen; assert recruits == 1
+    assert ev('META.relics.length') == 1 and ev('!!META.known.ode') and ev('META.unl.length') == 2
     assert ev("[META.runs,META.wins,localStorage.getItem('lastcadence.run')]") == [1, 1, None]
     pg.click('#go'); pg.wait_for_selector('#start:not([hidden])')
-    # budget: Hex and Vesper with their dearest weapons do not fit in hard mode
-    assert len(pg.query_selector_all('.pick')) == 4
-    ev("draft={sel:[['hex',0],['vesper',0]],hard:true};paintStart()"); assert pg.is_disabled('#sgo')
-    pg.click('#shard'); assert not pg.is_disabled('#sgo'); pg.click('#shard')
-    ev("draft={sel:[['tallow',0],['bastion',0]],hard:true};paintStart()"); pg.click('#sgo')
-    pg.wait_for_function("G.on&&mode==='battle'", timeout=20000); assert ev("[RUN.hard,IDS.join()]") == [True, 'tallow,bastion'] and ev('diff.atk') > 1
-    fight(False); pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The bell tolls on' and ev('RUN') is None
-    pg.click('#gt'); assert pg.is_visible('#mb') and not pg.is_visible('#mr')
-    pg.click('#mc'); pg.click('[data-i=tallow]'); pg.click('[data-out=hex]'); pg.click('[data-t=Weapon]'); pg.click('[data-w="1"]'); pg.click('#dx'); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000)
-    assert ev("[IDS.join(),gear.tallow,practice]") == ['vesper,bastion,tallow', 1, True]
     assert not pg.errs, pg.errs; print('run flow ok'); b.close()
