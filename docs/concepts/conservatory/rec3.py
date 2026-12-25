@@ -2,7 +2,7 @@ import sys,os; sys.path.insert(0,'tests')
 from playwright.sync_api import sync_playwright
 from harness import setup, HELP
 S='/tmp/concepts/'; grp,mv,T,fps,vw=sys.argv[1],sys.argv[2],float(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
-foes={'BM':['perennial']}.get(grp) or {'topiary':['topiary'],'headgardener':['pruner','headgardener'],'ult':['pruner','douser','glazier']}.get(mv,['pruner','douser','glazier'])
+foes={'BM':['perennial']}.get(grp) or {'topiary':['topiary'],'headgardener':['shearbill','headgardener'],'ult':['shearbill','douser','glazier']}.get(mv,['shearbill','douser','glazier'])
 D=f'{S}g_{grp}_{mv}/'; os.makedirs(D,exist_ok=True); [os.remove(D+x) for x in os.listdir(D)]
 with sync_playwright() as p:
     b,pg=setup(p,vw,vw*9//16); ev=pg.evaluate; ev(HELP); ev("()=>{fast=true;mute=true;practiceTeam=['vesper','bastion','hex']}")

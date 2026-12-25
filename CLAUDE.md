@@ -97,7 +97,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 ## Next update, agreed so far (not built, wait for the go-ahead)
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
 - Heroes locked: Vigil (support, skill point cap +3, ultimate gives 3) and Maul (gauntlets, charges his basic up to 3 times). Art and moves in `docs/concepts/conservatory`.
-- Area 2, the Glass Conservatory: Pruner, Douser, Glazier, elites The Topiary and The Head Gardener, boss The Perennial.
+- Area 2, the Glass Conservatory: Shearbill, Douser, Glazier, elites The Topiary and The Head Gardener, boss The Perennial.
 - Buff Tallow and Bastion so newer players have a safety net that scales. Tallow must also heal normal HP, not only Ember. Bastion's shield goes up a bit. Good numbers, but they must not trivialise any difficulty.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 

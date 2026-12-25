@@ -4,21 +4,37 @@ const eyeB=(s,p,r,f)=>{const m=gl(f,V.hot);s.ell(...p,r+1.2,r+1.2,F1(INK));s.ell
 /* a curved garden blade from p, pointing at a */
 function shear(s,p,a,l,wd,side,m){const A=[],B0=[];for(let i=0;i<=9;i++){const k=i/9,c=pt(pt(p,a,l*k),a+90*side,Math.sin(k*2.6)*l*.16),w0=wd*(1-k**1.7)*(k<.12?.6:1);A.push(pt(c,a+90*side,w0));B0.unshift(pt(c,a-90*side,w0*.5))}s.poly([...A,...B0],[m[0],m[1],m[1]]);for(let i=1;i<9;i++)s.line(...A[i],...A[i+1],m[2]);s.ell(...p,wd*.7,wd*.7,V.copper)}
 Object.assign(FDRAW,{
- /* Pruner: straw hat, linen smock, arms that became one huge pair of shears */
- pruner(s,p,t,f){const br=Math.sin(t*2+f.seed)*.8,x=OX+4+p.dx,F=frameAt(x,OY-p.y,p.lean),d=p.sq*16,S0=F(-9+p.ax,33+p.arm*.45-d*.7),g=p.open,base=-90-p.an;
-  for(const[a,b,c]of[[7,11,1],[-4,-8,0]]){const k=F(a+3,11-d*.3),q0=F(b,0);s.cap(...F(a*.6,24-d*.6),...k,2.6,2,V.bark);s.cap(...k,...q0,2,1.5,V.bark);for(const u of[-6,-2,4])s.line(...q0,q0[0]+u,q0[1]+1,V.bark[c?1:0])}
-  /* the far blade */
-  const e2=F(8,30+p.arm*.2-d);s.cap(...F(6,42-d),...e2,3,2.6,V.vine);s.cap(...e2,...S0,2.6,2.2,V.vine);shear(s,S0,base-g*46,38,6,1,V.steel);
-  /* smock, apron and a crooked back */
-  s.poly([F(-9,20-d*.4),F(-6,12),F(-1,17),F(3,11),F(8,16),F(14,12),F(15,24-d*.5),F(14,40-d+br),F(6,50-d+br),F(-5,47-d+br),F(-10,36-d)],V.linen);for(const[a,b,c,e]of[[-3,17,-3,38],[4,14,5,42],[10,16,11,38]])s.line(...F(a,b),...F(c,e-d),V.linen[0]);
-  s.poly([F(-10,36-d),F(-2,38-d),F(1,20-d*.4),F(-1,13),F(-9,18-d*.4)],V.leaf);s.line(...F(-10,34-d),...F(12,33-d),V.bark[0],2);s.ell(...F(-9,33-d),1.7,1.7,C.brass);
-  for(const[u,v,a]of[[12,44,120],[15,38,95],[10,49,150]])leafAt(s,F(u,v-d),a+Math.sin(t*2+u)*6,9,3);bloom(s,F(12,47-d),4,V.petal,5,t*10);
-  /* hat over nothing but a flower-lit eye */
-  const h=F(-6+p.hd*.2,51-d+br-p.hd*.4);s.ell(h[0],h[1]+1,6.5,6,F1(V.deep[0]));eyeB(s,[h[0]-3,h[1]+1.5],Math.max(.5,2.5*p.eye),f);
-  const H0=frameAt(...h,p.lean*.4-6+p.hd);s.poly([H0(-16,1),H0(-9,5),H0(9,6),H0(17,1),H0(10,-1),H0(-9,-1)],V.straw);s.poly([H0(-7,4),H0(-5,12),H0(4,13),H0(8,5)],V.straw);s.line(...H0(-7,5),...H0(8,6),V.petal[1],2);for(const u of[-11,-3,6,12])s.line(...H0(u,2),...H0(u+3,4),V.straw[0]);
-  /* the near blade, crossing the first at the rivet */
-  const e1=F(-7,29+p.arm*.15-d);s.cap(...F(-3,42-d),...e1,3.4,3,V.vine);s.cap(...e1,...S0,3,2.4,V.vine);shear(s,S0,base+g*46,42,6.8,-1,f.glint?gl(f,V.steel):V.steel);s.ell(...S0,3.4,3.4,V.copper);s.px(...S0,V.copper[2]);leafAt(s,e1,20,8,2.4);
-  return{tip:pt(S0,base,30),hand:S0}},
+ /* Shearbill: a wading heron, and the shears are its bill. The rivet is its eye, the handles are its crest.
+    ax head forward, arm head up, open the bill, ay wing raised, hop one leg tucked, hd bill down */
+ shearbill(s,p,t,f){const br=Math.sin(t*1.8+f.seed)*.7,x=OX+8+p.dx,d=p.sq*20,F=frameAt(x,OY-p.y-30+d,p.lean),I=R('#93a596','#dfe6cf','#fffdf0'),w=p.ay,g=p.open,sway=Math.sin(t*1.8+f.seed-.6);
+  /* legs: iron stilts, knees that bend backwards */
+  const leg=(u,tuck,far)=>{const m=far?V.deep:V.iron,hip=F(u,2),kn=tuck?[hip[0]-7,hip[1]+11]:[mid2(hip,[x+u,OY],.46)[0]+6+d*.5,hip[1]+(OY-p.y-hip[1])*.48],ft=tuck?[kn[0]+10,kn[1]+8]:[x+u-1,OY-p.y];s.cap(...hip,...kn,2.6,1.6,m);s.cap(...kn,...ft,1.5,1.2,m);s.ell(...kn,2.2,2.2,V.copper);if(tuck)for(const a of[70,95,20])s.line(...ft,...pt(ft,a,6),m[1]);else for(const[a,l]of[[-9,1],[-6,2],[6,1]])s.line(...ft,ft[0]+a,ft[1]+l,m[far?1:2],l===1&&a<0?2:1)};
+  leg(9,0,1);
+  /* far wing, only when it opens */
+  if(w>.15)for(let i=0;i<6;i++)leafAt(s,F(2-i*.6,13),104+i*17*w+p.lean*-1,(58-i*2)*(.5+w*.5),5.4,i%2?V.deep:V.vine);
+  /* tail, then the body */
+  for(const[a,l]of[[62,22],[74,26],[86,24]])leafAt(s,F(16,8),a-p.lean+sway*3,l,4,a===74?V.leaf:V.vine);
+  s.poly([F(-17,10+br),F(-13,17+br),F(-3,20+br),F(10,18+br),F(20,11),F(25,5),F(16,0),F(4,-4),F(-8,-3),F(-16,3)],I);s.poly([F(-16,3),F(-8,-3),F(4,-4),F(16,0),F(6,2),F(-7,2)],F1(I[0]));
+  leg(-1,p.hop>.5,0);
+  /* near wing: long leaves laid like feathers, lifting off the back as it opens */
+  const S1=F(-7,14+br);for(let i=0;i<7;i++){const a=lerp(58+i*7,100+i*17,w)-p.lean+sway*(1+w*3),l=lerp(37-Math.abs(i-3)*2.4,62-i*3,w);leafAt(s,pt(S1,a,3),a,l,lerp(5.4,6.6,w),i%2?V.leaf:V.vine)}
+  for(let i=0;i<5;i++){const a=lerp(60+i*11,106+i*22,w)-p.lean+sway*(1+w*2);leafAt(s,S1,a,lerp(20,32,w),5,R('#3f8a48','#86cf5c','#dcff9c'))}
+  /* neck: a long S that straightens as it strikes */
+  const e=clamp(-p.ax/26,0,1),H0=F(-13+p.ax,45+p.arm+br*.6),P0=F(-10,11+br),P1=F(lerp(-36,-24,e),lerp(20,14,e)+p.arm*.3),P2=F(lerp(12,-20,e)+p.ax*.4,lerp(32,26,e)+p.arm*.6),N0=[];for(let i=0;i<=14;i++){const k=i/14,u=1-k;N0.push([0,1].map(q=>u*u*u*P0[q]+3*u*u*k*P1[q]+3*u*k*k*P2[q]+k*k*k*H0[q]))}
+  vine(s,N0,6.6,3.6,I);for(const i of[8,10,12])s.line(N0[i][0]-3,N0[i][1]-1,N0[i][0]+3,N0[i][1]+1,V.copper[1],1);
+  /* breast plumes */
+  for(const[k,a,l]of[[1,-8,17],[2,4,20],[3,-20,14],[2,-26,12]])leafAt(s,[N0[k][0]-2,N0[k][1]+2],a+sway*5-p.lean*.5,l,2.4,I);
+  bloom(s,F(-1,11+br),4.6,V.petal,6,t*8);
+  /* head and shears. Each blade runs through the rivet and out the back as the other side's handle */
+  const la=p.lean*.35+p.hd,M=frameAt(...H0,la),base=270+la,rv=M(-3,2),sp=g*24;
+  const grips=R('#8a1f4e','#e0487f','#ffb0c6'),grip=(a,up)=>{const q=curve(rv,pt(rv,a,18),pt(pt(rv,a,29),a+90*up,7),10);vine(s,q,2.2,1.7,V.copper);vine(s,q.slice(4),2.3,1.5,grips);s.ell(...q[10],1.5,1.5,grips)};
+  grip(base-180+34+sp*.6,-1);
+  const blade=(a,side,m)=>{const L0=37,A=[],B0=[];for(let i=0;i<=8;i++){const k=i/8,c=pt(rv,a,L0*k);A.push(pt(c,a+90*side,5.6*Math.sin(Math.min(1,k*4+.35)*1.57)*(1-k**2.6)));B0.unshift(pt(c,a-90*side,.9*(1-k)))}s.poly([...A,...B0],F1(m[1]));s.poly([...A,...A.slice().reverse().map((q,i)=>mid2(q,pt(rv,a,L0*(8-i)/8),.42))],F1(m[0]));s.line(...rv,...pt(rv,a,L0),m[2],1)};
+  const bm=f.glint?gl(f,V.steel):V.steel;blade(base+sp*.8,-1,bm);
+  s.ell(...M(3,2),6.6,5.6,I);s.poly([M(4,7),M(13,6),M(8,0)],I);
+  blade(base-sp,1,bm);grip(base-180+4-sp*.6,-1);
+  s.ell(...rv,4.9,4.9,V.copper);s.ell(...rv,3.5,3.5,F1(INK));if(p.eye>.2){const z=2.5*Math.min(1.15,p.eye);s.ell(...rv,z,z,f.glint?gl(f,V.hot):V.hot);s.ell(rv[0]-.6,rv[1]-.6,1,1,F1(V.hot[2]))}else s.line(rv[0]-2,rv[1],rv[0]+2,rv[1],V.copper[2]);
+  return{tip:pt(rv,base,30),hand:H0}},
  /* Douser: a copper watering can that walks on its roots and looks after everybody */
  douser(s,p,t,f){const T=t*2.6+f.seed,hop=p.hop*Math.abs(Math.sin(T)),x=OX+p.dx,sq=p.sq+p.hop*Math.max(0,.3-Math.abs(Math.sin(T)))*.4,F=frameAt(x,OY-p.y-hop*4,p.lean),h=1-sq*.35,w0=1+sq*.3;
   for(const[a,b]of[[-9,-13],[-3,-4],[5,7],[11,16]]){const k=F(a*1.2,6);s.cap(...F(a,12),...k,2.4,1.8,V.bark);s.cap(...k,x+b,OY-(p.y>4?p.y-4:0)-(Math.sin(T+a)>.4?hop*3:0),1.8,1,V.bark)}
@@ -34,8 +50,8 @@ Object.assign(FDRAW,{
   return{tip:c1,hand:F(0,40*h)}},
  /* Glazier: carries the windows nobody finished fitting, and a lens that remembers what noon is for. an turns the lens pole */
  glazier(s,p,t,f){const br=Math.sin(t*1.6+f.seed)*.8,x=OX+6+p.dx,F=frameAt(x,OY-p.y,p.lean),d=p.sq*22,sw=Math.sin(t*1.9+f.seed)*2,o=p.open;
-  /* the rack: three tall panes on a wooden frame, fanned out behind; open spreads them */
-  for(const[i,a,l]of[[2,-26,70],[1,-15,78],[0,-3,74]]){const B1=F(6+i*3,24-d*.5),g=180+a*(1+o*1.5)+p.lean*-1+Math.sin(t*1.3+i)*.8,w0=9,A=pt(B1,g+90,w0),B2=pt(B1,g-90,w0),T1=pt(A,g,l),T2=pt(B2,g,l),tp=pt(B1,g,l+9),PG=R('#3f9c88','#7fc49c','#ecc06a','#ee8a7c','#d8457c');
+  /* the rack: three panes on a wooden frame, fanned out behind; open spreads them */
+  for(const[i,a,l]of[[2,-26,48],[1,-15,55],[0,-3,51]]){const B1=F(6+i*3,24-d*.5),g=180+a*(1+o*1.5)+p.lean*-1+Math.sin(t*1.3+i)*.8,w0=9,A=pt(B1,g+90,w0),B2=pt(B1,g-90,w0),T1=pt(A,g,l),T2=pt(B2,g,l),tp=pt(B1,g,l+7),PG=R('#3f9c88','#7fc49c','#ecc06a','#ee8a7c','#d8457c');
    s.poly([A,T1,tp,T2,B2],F1(V.deep[1]));for(let k=0;k<4;k++)for(const h of[1,-1]){const y0=l*k/4+1,y1=l*(k+1)/4-1,c0=pt(B1,g,y0),c1=pt(B1,g,y1),lit=Math.sin(t*1.5-k*.9+i*2+h)>.75||o>.9,col=lit?[V.glass[1],V.glass[1],V.straw[2],V.petal[2],V.petal[2]][k+(h>0?1:0)]:PG[k+(h>0?1:0)];s.poly([pt(c0,g+90*h,1),pt(c0,g+90*h,w0-1.6),pt(c1,g+90*h,w0-1.6),pt(c1,g+90*h,1)],F1(col));if((k+i)%2)s.line(...pt(c0,g+90*h,2),...pt(c1,g+90*h,w0-2.5),V.glass[2])}
    for(const[a0,b0]of[[A,T1],[T1,tp],[tp,T2],[T2,B2],[B1,tp]])s.line(...a0,...b0,C.brass[a0===T2?0:1],1);for(let k=0;k<5;k++)s.line(...pt(pt(B1,g,l*k/4),g+90,w0),...pt(pt(B1,g,l*k/4),g-90,w0),C.brass[0]);s.ell(...tp,1.7,1.7,C.brass)}
   /* boots, long leather coat split at the front */
@@ -94,10 +110,10 @@ Object.assign(FDRAW,{
   return{tip:bl,hand:h1}}});
 function shardLike(s,p,a,l,wd,m){s.poly([pt(p,a+90,wd),pt(p,a,l),p],F1(m[1]));s.poly([pt(p,a-90,wd),pt(p,a,l),p],F1(m[0]));s.line(...p,...pt(p,a,l),m[2])}
 Object.assign(FP,{
- pruner:{idle:fp({open:.35,an:6}),wind:fp({lean:-16,open:1.15,arm:26,an:8,ax:5,hd:-6,dx:4,eye:1.2}),strike:fp({lean:24,open:0,arm:-2,an:0,ax:-9,hd:6,dx:-5,eye:1.2}),hang:fp({lean:-24,open:1.4,arm:52,an:30,ax:6,hd:-10,y:5}),hit:fp({lean:-18,open:.6,dx:6,eye:.4,hd:-8}),falter:fp({lean:14,sq:.7,arm:-44,open:.9,an:-40,hd:16,eye:.3}),dead:fp({lean:60,sq:1,arm:-60,eye:0,hd:20})},
+ shearbill:{idle:fp({open:.34,hop:1}),wind:fp({lean:-10,open:1.1,arm:2,ax:12,ay:.35,hd:-4,dx:5,eye:1.15}),strike:fp({lean:16,open:0,arm:-14,ax:-24,hd:-6,dx:-3,ay:.15,eye:1.15}),hang:fp({lean:-18,open:1.35,arm:6,ax:4,ay:1,hd:22,eye:1.15}),hit:fp({lean:-18,open:.7,ax:6,ay:.55,dx:6,eye:.4,hd:-22}),falter:fp({lean:20,sq:.75,arm:-34,ax:-14,open:.8,hd:24,ay:.25,eye:.3}),dead:fp({lean:6,sq:1.35,arm:-41,ax:-20,open:.7,eye:0,hd:-4,ay:.1})},
  douser:{idle:fp({hop:1}),wind:fp({lean:-22,an:-14,sq:.18,eye:1.15}),strike:fp({lean:22,an:16,dx:-5,sq:-.05,eye:1.2}),cast:fp({lean:-10,an:-26,y:6,eye:1.1}),hit:fp({lean:-18,sq:.2,eye:.3,dx:5}),falter:fp({lean:68,sq:.1,y:-1,dx:6,eye:0}),dead:fp({lean:88,y:-3,eye:0})},
  glazier:{idle:fp({}),wind:fp({lean:-10,arm:46,an:-20,ax:3,open:.5,hd:-6}),cast:fp({lean:-6,arm:66,an:16,ax:-3,open:1,hd:-14}),strike:fp({lean:10,arm:52,an:34,ax:-6,open:1,dx:-4,hd:4}),hit:fp({lean:-16,dx:6,an:-14,hd:-8}),falter:fp({lean:18,sq:.8,arm:-24,an:46,hd:20,eye:0}),dead:fp({lean:60,sq:1,arm:-40,an:80,eye:0})},
  topiary:{idle:fp({}),wind:fp({lean:-16,arm:46,ax:-6,ay:6,hd:-16,y:0}),charge:fp({lean:6,ax:8,ay:-34,hd:42,hop:1}),strike:fp({lean:-10,arm:20,ax:8,ay:10,hd:-20,dx:-8,y:3}),bidle:fp({an:1}),bwind:fp({an:1,lean:-22,arm:60,ax:-8,ay:10,hd:-18}),bstrike:fp({an:1,lean:8,ax:9,ay:-30,hd:40,dx:-8}),stomp:fp({lean:4,arm:0,ax:2,ay:-10,hd:14}),hit:fp({lean:-10,dx:6,hd:-14}),falter:fp({an:1,sq:.7,ax:4,ay:-40,hd:30,eye:0}),dead:fp({an:1,sq:1,ay:-50,hd:40,eye:0})},
  headgardener:{idle:fp({an:-6}),wind:fp({lean:-16,arm:34,ax:16,an:-62,hd:-6}),strike:fp({lean:20,arm:34,ax:-10,an:78,dx:-4,hd:6}),cast:fp({arm:24,ax:-2,an:0,open:1,y:4,hd:-8}),plant:fp({lean:6,arm:-8,ax:-4,an:0,hd:4}),hit:fp({lean:-14,dx:6,an:-20}),falter:fp({lean:20,sq:.9,arm:-30,an:34,hd:18,eye:0}),dead:fp({lean:50,sq:1,arm:-40,an:-70,eye:0})}});
 const nf=(name,el,col,hp,o)=>({name,el,rig:'melee',col,hp,cad:60,atk:100,def:40,spd:100,tall:70,reach:36,wide:16,bits:['#9ee065','#ffd2d8','#ffe98a'],info:'',plan(){return{n:'',h:[[.6,0,1]]}},...o});
-Object.assign(FOE,{pruner:nf('Pruner','iron','#97d8b6',500,{tall:62,reach:44}),douser:nf('Douser','tide','#6fdcec',420,{tall:44,rig:'cast'}),glazier:nf('Glazier','flame','#ffe98a',560,{tall:74,rig:'cast',wide:16}),topiary:nf('The Topiary','storm','#9ee065',2400,{tall:92,reach:58,wide:32,elite:1}),headgardener:nf('The Head Gardener','shade','#ff9ab4',2600,{tall:96,reach:52,wide:18,elite:1})});
+Object.assign(FOE,{shearbill:nf('Shearbill','iron','#97d8b6',500,{tall:78,reach:52}),douser:nf('Douser','tide','#6fdcec',420,{tall:44,rig:'cast'}),glazier:nf('Glazier','flame','#ffe98a',560,{tall:74,rig:'cast',wide:16}),topiary:nf('The Topiary','storm','#9ee065',2400,{tall:92,reach:58,wide:32,elite:1}),headgardener:nf('The Head Gardener','shade','#ff9ab4',2600,{tall:96,reach:52,wide:18,elite:1})});
