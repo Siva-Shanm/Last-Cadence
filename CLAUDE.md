@@ -4,10 +4,10 @@
 
 ## Status
 - Built: the first area, the Drowned Belfry. 15 levels, 3 normal enemies plus late variants, elites at 5 and 10, the Bellwarden at 15, shop, free picks, saves, Tallow the healer, cost budget, hard mode. The single Bellwarden fight is still there as practice.
-- Update A of the next version is built: layout for every screen, shop resets, elements, lessons. Next: the user plays it. Accounts and cloud saves are built and live on Supabase. Next is Vercel, then password reset once there is an email domain. Glass Conservatory is not started; ask before starting it.
+- Updates A and B of `docs/next-version.md` are both built. A: layout for every screen, shop resets, elements, lessons. B: Fathom and Ode, rule-changing upgrades, pairs, relics, events, wagers, unlocks. Next: the user plays B.
+- Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. Glass Conservatory is not started; ask before starting it.
 - There is no shop after the boss yet, because the run ends there until a second area exists.
 
-- The next version is planned in `docs/next-version.md` in two updates. A is done. Ask before starting B. Fathom and Ode's looks are chosen: `docs/concepts/`.
 - Path choice comes after the first boss, once a second area exists. Do not forget it. No daily run.
 
 ## Working with the user
@@ -20,20 +20,21 @@
 `build.sh` joins src/ into `index.html` in the order below. Edit src/, never index.html.
 - `head.html`: markup and CSS
 - `core.js`: clock, sound, pixel rasteriser. `scene.js`: fallback background
-- `heroes.js`: hero drawing and weapon sprites. `bellwarden.js`: boss drawing
+- `heroes.js`: hero drawing and weapon sprites. `heroes2.js`: Fathom, the crow and Ode. `bellwarden.js`: boss drawing
 - `data.js`: heroes, weapons, costs, moves. `foes.js`: enemies (stats, plans, drawing)
 - `combat.js`: rules, hero moves, enemy turns, turn loop
-- `icons.js`: items, level markers, status icons, shop scene
+- `boons.js`: free upgrades, pairs, relics, the song and the crow
+- `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
+- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole run by clicking, `rules.py` parry and enemy rules, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
-- `run_sim.py PARRY DODGE RUNS [first|hard|second]` whole runs, `sim.py` practice boss only
+- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..}']` whole runs, `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
 The page loads three.js and Google Fonts from the internet.
 Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to the user). Only update it when asked.
@@ -57,8 +58,16 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Tallow only restores Ember (recently lost HP): basic 12%, skill 40%, ultimate 50%. Each parry adds 20% to the next heal and each dodge 10%, up to double. 15/45/60 made not defending too viable.
 - Elements: one ring, each beats the next: Flame, Iron, Storm, Tide, Echo, Shade, back to Flame. Strong +25% damage and +50% Cadence drain, weak -20% damage, only on hits against enemies. Heroes: Vesper Shade, Bastion Iron, Hex Storm, Tallow Flame. Ode will be Echo, Fathom Tide. Enemies have `el` in `foes.js`.
 - Shop reset: first one free in each shop, then 10, 20, 30. Pot and chest stay, sold items stay sold, the free pick never changes.
-- Simulated full runs won out of 200 by a bot that ignores elements. First run / later runs / hard: no defence 0 / 20 / 0, 40% dodge 24 / 109 / 0, 30% parry + 40% dodge 140 / 175 / 57, 60% parry + 30% dodge 195 / 199 / 181. Starting Tallow with Bastion's second weapon and never defending wins 34.
+- Simulated full runs won out of 200 by a bot that ignores elements, wagers and events. First run / later runs / hard: no defence 0 / 9 / 0, 40% dodge 14 / 96 / 0, 30% parry + 40% dodge 142 / 178 / 53, 60% parry + 30% dodge 195 / 198 / 175. Starting Tallow with Bastion's second weapon and never defending wins 38. These match the numbers before update B, which the user called fair.
 - Practice Bellwarden wins out of 100, second weapons: no defence 30, 35% dodge 85, 30% parry + 40% dodge 100.
+
+## Update B rules
+- Fathom (Tide): any skill point spent sends the crow after the skill lands: 50% ATK, Waterlogged 2 turns. Dead target: Waterlogged enemies first, then lowest HP, else it stays put. Ultimate, 2 turns: it also dives on every parry and Waterlogged enemies take 20% more. Can join from the second run.
+- Ode (Echo): starts with 3 notes, max 10, each +3% team damage. Parry +2, dodge +1, a hit costs notes. Unlocked by the first boss win.
+- Free picks change rules (`BOON`, levels I and II). Stat upgrades (`UPS` only) are in the shop. Pairs (`p:xx`) only show when both heroes are on the team. Each finished run unlocks 2 of 10 more (`META.unl`), given retroactively.
+- Boss reward: 1 of 3 relics, plus Ode, then Fathom, then a weapon you lack. Phase `prize`, saved, so a reload keeps it. Relics stay in `META.relics`, one per run for 2 budget.
+- Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
+- Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
 ## Controls (chosen by the user)
 - WASD and arrows only ever move: menus, targets, choosing an ally. Never bind anything else to them.
