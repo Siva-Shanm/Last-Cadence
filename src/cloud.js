@@ -1,7 +1,7 @@
 /* ---------- accounts, three save slots and run history, kept in Supabase ---------- */
 /* The key is the public one: the database rules in supabase/migrations decide who can touch what. */
 /* Every save lands on this device first, then goes online. The game never waits for the network. */
-const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.4',SLOTS=[1,2,3];
+const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.5',SLOTS=[1,2,3];
 let auth=LS.get('auth'),lost=false,offline=false,clash={},moving=false;
 const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
 const at=(n,k)=>`u.${auth.uid}.${n}.${k}`,syncOf=n=>LS.get(at(n,'sync'))||{rev:null,next:null,dirty:0,at:0},setSync=(n,s)=>LS.set(at(n,'sync'),s);
@@ -104,7 +104,7 @@ $('acct').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;cons
 function askClash(){const n=+Object.keys(clash)[0];if(!n||!auth||loading||document.querySelector('dialog[open]')||!(sitting()&&$('any').hidden||mode==='camp'))return;const c=clash[n],k=$('clash');if(c.seen)return;
  k.dataset.n=n;k.innerHTML=`<h2>Two versions of slot ${n}</h2><p>${c.save?'This slot was also played somewhere else. Which one do you want to keep? The other one is gone for good.':'This slot was deleted on another device, but this one still has it.'}</p><div id="cl"><div class="sl"><h3>Online</h3>${c.save?saveLine(c.save.data,Date.parse(c.save.updated_at)):'<p>Deleted</p>'}<div class="sb"><button data-keep="net">${c.save?'Keep the online one':'Delete it here too'}</button></div></div><div class="sl"><h3>This device</h3>${saveLine(slotData(n),syncOf(n).at)}<div class="sb"><button data-keep="here">Keep this one</button></div></div></div><button data-keep="">Decide later</button>`;k.showModal()}
 $('clash').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+$('clash').dataset.n,c=clash[n],k=b.dataset.keep;
- if(c&&k==='net'){takeSave(n,c.save);if(n===slotNow()){if(mode==='camp')toTitle();seat()}}
+ if(c&&k==='net'){takeSave(n,c.save);if(n===slotNow()){if(mode==='camp'||mode==='tale')toTitle();seat()}}
  else if(c&&k==='here'){const s=syncOf(n);s.rev=c.save?c.save.rev:null;s.next=null;s.dirty++;setSync(n,s);delete clash[n];push()}
  $('clash').close()};
 $('clash').addEventListener('close',()=>{const c=clash[$('clash').dataset.n];if(c)c.seen=true;paintAcct()});

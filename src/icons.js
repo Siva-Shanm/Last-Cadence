@@ -29,8 +29,8 @@ const ITEM={
   if(o<.3){s.poly([[19,20],[25,20],[27,28],[17,28]],C.brass);s.ell(22,25,1.4,2,BLK)}else s.ell(22,29,2.6,2.6,C.brass)}};
 const mkIcon=(fn,sz=IS)=>{const s=new Spr(sz,sz);fn(s);s.done();return s.c.toDataURL()};
 const ICO={},icon=id=>ICO[id]||(ICO[id]=makeIcon(id));
-function makeIcon(id){if(ITEM[id])return mkIcon(s=>ITEM[id](s,0));
- if(id.startsWith('w:')){const[,h,k]=id.split(':'),a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
+function makeIcon(id){if(id.startsWith('p:'))return pairIcon(id.slice(2));if(ITEM[id])return mkIcon(s=>ITEM[id](s,0));
+ if(id.startsWith('w:')){const[,h,k]=id.split(':'),a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
  if(id.startsWith('m:'))return mkIcon(s=>MARK[id.slice(2)](s));
  if(id.startsWith('s:'))return statusIcon(id.slice(2));return''}
 /* ---------- level markers ---------- */
@@ -53,6 +53,12 @@ const SDEF={
  guard:['Guarded: takes 25% less damage','.sssssssss.','.swwwwwwws.','.swsswsssS.','.swsswsssS.','.swwwwwwwS.','..swswsSS..','..swswsSS..','...swsSS...','....sSS....','.....s.....','...........'],
  rage:['Enraged: hits harder every turn','.....r.....','..r..rr..r.','..rr.rr.rr.','.rrrrerrrr.','.rreeeerrr.','.reeggeerr.','.reggggeer.','.reggwgger.','..regwger..','...rrrrr...','...........'],
  charge:['Charging Final Peal','.....g.....','.g...g...g.','..g.ggg.g..','...gwwwg...','.ggwwwwwgg.','...gwwwg...','..g.ggg.g..','.g...g...g.','.....g.....','...........','...........'],
+ wet:['Waterlogged: the crow has marked it','.....t.....','....ttt....','....ttt....','...twttt...','...twttt...','..twttttt..','..twttttT..','..tttttTT..','...ttTTT...','....TTT....','...........'],
+ Hunt:['Full Fathom Five: the crow also dives on every parry, and Waterlogged enemies take 20% more damage','........bb.','......bbbb.','.b...bbbb..','.bb.bbbb...','.bbbbbbb...','..bbwbbbbb.','...bbbbb...','..bbbb.....','.bb.b......','.b.........','...........'],
+ notes:['Song: each note gives the team 2% more damage','.....uuuuu.','.....uwwwu.','.....u...u.','.....u...u.','.....u...u.','..uuuu.uuu.','.uwuu.uwuu.','.uuuu.uuuu.','..uu...uu..','...........','...........'],
+ Refrain:['Refrain: every note counts double','.....p.....','.p...p...p.','..p..p..p..','.....w.....','....www....','.ppwwwwwpp.','....www....','.....w.....','..p..p..p..','.p...p...p.','.....p.....'],
+ Encore:['Showstopper: the song cannot lose notes','...........','.g...g...g.','.gg.ggg.gg.','.ggggwgggg.','.gwggwggwg.','.gggwwwggg.','.goooooooo.','..ggggggg..','...........','...........','...........'],
+ spring:['Wound Spring: a stronger next attack','...........','..sssssss..','..s.....s..','...ggggg...','.ggwwwwwgg.','...ggggg...','.ggwwwwwgg.','...ggggg...','..s.....s..','..sssssss..','...........'],
  falter:['Faltered: takes 20% more damage','..gg...gg..','.gwwg.gwwo.','.gwwwggwwo.','.gwww#gwwo.','..gw#wwwo..','..gww#wwo..','...g#wwo...','....g#o....','.....o.....','...........','...........'],
  ground:['Cracked ground: loses Cadence each turn','...........','.......o...','..o...o....','...o.oo..o.','.ooooggooo.','.oggwwwggo.','.ooggggooo.','...o..o....','..o....o...','.o......o..','...........'],
  Quicken:['Quicken: more ATK and SPD','.....t.....','....twt....','...twwwt...','..twwtwwt..','.twwt.twwt.','.ttt.t.ttt.','....twt....','...twwwt...','..twwtwwt..','..ttt.ttt..','...........'],
@@ -77,7 +83,7 @@ function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.co
 /* foes and heroes as small faces for the turn order */
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}
-function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='tallow'?48:44,i==='hex'?24:i==='bastion'?35:i==='tallow'?46:38,32,24)}
+function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='tallow'||i==='fathom'?48:44,{hex:24,bastion:35,tallow:46,fathom:36,ode:34}[i]||38,32,24)}
  bspr.clear();drawBoss(bspr,0);bspr.done();FACE.bell=crop(bspr,272,80,48,36);
  const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}

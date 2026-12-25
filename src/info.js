@@ -44,7 +44,7 @@ const DIR={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-
 let byKey=false;addEventListener('pointerdown',()=>byKey=false,true);
 const buttons=r=>[...r.querySelectorAll('button:not([disabled]),input')].filter(b=>b.getClientRects().length);
 const mid=b=>{const r=b.getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,r.width/2,r.height/2]};
-function navRoot(){const o=[...document.querySelectorAll('dialog[open]')].pop();return o||['over','start','menu','camp'].map($).find(e=>!e.hidden&&e.getClientRects().length)||null}
+function navRoot(){const o=[...document.querySelectorAll('dialog[open]')].pop();return o||['over','start','menu','camp','tale'].map($).find(e=>!e.hidden&&e.getClientRects().length)||null}
 function focusOn(b){byKey=true;b.focus({focusVisible:true});b.scrollIntoView({block:'nearest',inline:'nearest'})}
 /* the nearest button that way: distance along the direction, plus a heavy price for drifting off to the side */
 function nav(root,[dx,dy]){const l=buttons(root);if(!l.length)return;const cur=document.activeElement;if(!l.includes(cur))return focusOn(l[0]);const[x0,y0,w0,h0]=mid(cur);let best=null,bs=1e9;

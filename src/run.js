@@ -4,7 +4,7 @@ const ROUTE=[null,[['clapper','clapper']],[['clapper','ringer']],[['clapper','ca
  [['clapper','clapper','cantor'],['ringer','clapper']],[['ringer','clapper','cantor']],[['clapper*','clapper'],['clapper*','cantor']],[['ringer*','cantor'],['clapper','ringer*']],[['clapper','precentor','clapper']],
  [['clapper*','clapper*','cantor'],['ringer','clapper*','cantor']],[['ringer*','clapper*'],['clapper*','ringer','clapper*']],[['ringer','clapper','cantor*'],['clapper*','ringer*','cantor']],[['clapper*','ringer*','cantor*']],[['bell']]];
 const LNAME={5:'The Twin Ringers',10:'The Precentor',15:'The Bellwarden'};
-/* free picks and shop upgrades; each stacks up to three times */
+/* what the shop sells; each stacks up to three times. The free picks are in boons.js */
 const UPS={
  whet:['Whetstone','The team deals 10% more ATK damage.'],rivet:['Iron Rivets','+14% DEF for the team.'],oak:['Oak Heart','+12% max HP for the team, and heals that much now.'],boots:['Worn Boots','+6 SPD for the team.'],eye:['Glass Eye','+8% CRIT Rate for the team.'],thread:['Red Thread','+18% CRIT DMG for the team.'],
  peg:['Tuning Peg','Each parry drains 3 more Cadence.'],metro:['Metronome','A perfect combo gives the whole team 8 energy.'],shell:['Snail Shell','Start each battle with a shield worth 8% of max HP.'],jar:['Storm Jar','Start each battle with 25 more energy.'],key:['Spare Key','Start each battle with 1 more skill point.'],
@@ -26,40 +26,46 @@ const roster=()=>[...RUN.team,...RUN.bench];
 const maxHp=id=>{const k=IDS;const v=stat({id,buffs:[]},'hp');return v};
 const any=a=>a[Math.random()*a.length|0],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-function useRun(){practice=false;IDS=[...RUN.team];for(const i of ALL)gear[i]=RUN.gear[i]||0}
-function newRun(start=[['vesper',0],['bastion',0]],hard=false){RUN={v:1,lvl:1,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,teach:META.runs===0&&!META.noTeach||META.teach?{}:null,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
- if(META.teach){delete META.teach;store.set('meta',META)}useRun();for(const[id,k]of start)gain(id,k);RUN.team=start.map(a=>a[0]);RUN.bench=[];useRun();for(const i of RUN.team)RUN.hp[i]=maxHp(i);route();saveRun()}
+function useRun(){practice=false;IDS=RUN.team.filter(i=>!(RUN.away&&RUN.away.id===i));for(const i of ALL)gear[i]=RUN.gear[i]||0}
+function newRun(start=[['vesper',0],['bastion',0]],hard=false,relic=null){RUN={v:1,relic,tales:planTales(),met:[],tale:null,bet:null,bets:null,away:null,scar:0,lvl:1,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,teach:META.runs===0&&!META.noTeach||META.teach?{}:null,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
+ if(META.teach){delete META.teach;store.set('meta',META)}unlocks();useRun();for(const[id,k]of start)gain(id,k);RUN.team=start.map(a=>a[0]);RUN.bench=[];useRun();for(const i of RUN.team)RUN.hp[i]=maxHp(i);if(rel('purse'))RUN.coins=120;route();saveRun()}
 function gain(id,k=0){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
 function route(){const l=ROUTE[RUN.lvl];RUN.enc=RUN.teach&&RUN.lvl===3?l[0]:any(l)}
 /* how much tougher a level is than the table in foes.js */
 const TUNE={hp:.12,atk:.23,elite:1.4,bossHp:1.65,bossAtk:1.68,hardHp:1.2,hardAtk:1.35};
 function levelScale(l){const h=RUN.hard;return l===LEVELS?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk:1)}}
 function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);
- return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=clamp(3+up('key'),0,SP_MAX);
-  for(const c of alive()){const mx=stat(c,'hp');c.hp=clamp(RUN.hp[c.id]||mx,1,mx);c.e=Math.min(DEF[c.id].maxE,40+25*up('jar'));if(boost('ink'))c.e=DEF[c.id].maxE;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(RUN.teach)coach.start();build0()})}
+ return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=rel('glass')?SP_MAX:clamp(3+up('key'),0,SP_MAX);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor'))for(const f of G.foes)f.dist=5000;
+  for(const c of alive()){const mx=stat(c,'hp');c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(DEF[c.id].maxE,40+25*up('jar'));if(boost('ink'))c.e=DEF[c.id].maxE;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(RUN.teach)coach.start();build0()})}
 let build0=()=>{};
 function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.log[k]||0;
  if(!win||l===LEVELS)return endRun(win);
- for(const i of RUN.team){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*.2)+mx*.06*up('rest'))}
- const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];META.best=Math.max(META.best,l);store.set('meta',META);
+ for(const i of IDS){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*.2)+mx*.06*up('rest'))}
+ const pay=n0((isElite(l)?110:34+l*3)*(1+.25*up('purse')))+Math.min(15,G.log.perfect*3);RUN.coins+=pay;RUN.boosts=[];RUN.note=null;if(G.bet){const w=betWon(G.bet);RUN.note=w?`You won the wager. ${PRIZE} chimes.`:'You lost the wager.';if(w)RUN.coins+=PRIZE;RUN.bet=null}
+ if(RUN.away&&!--RUN.away.n){RUN.note=(RUN.note?RUN.note+' ':'')+DEF[RUN.away.id].name+' is back.';RUN.away=null}META.best=Math.max(META.best,l);store.set('meta',META);
  openCamp(pay);showCamp()}
-function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);store.set('meta',META);store.set('run',null);endScreen(win)}
+function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best=LEVELS}else META.best=Math.max(META.best,RUN.lvl-1);const fresh=unlocks();RUN.fresh=fresh;store.set('meta',META);if(!win){store.set('run',null);return endScreen(false)}
+ /* the reward is part of the save, so closing the page does not lose it */
+ RUN.phase='prize';RUN.prize=prizes();if(RUN.prize.step){if(RUN.prize.who)learn(RUN.prize.who,0);else if(RUN.prize.gun)learn(...RUN.prize.gun)}saveRun();showTale()}
 
 /* ---------- what the camp offers ---------- */
-const missing=()=>ALL.filter(i=>!RUN.own[i]);
-function openCamp(pay=0){const l=RUN.lvl,el=isElite(l);RUN.phase='camp';RUN.pay=pay;const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=deck.slice(0,3);
+/* Fathom can turn up from the second run, Ode once the Bellwarden has fallen */
+const around=i=>!!META.known[i]||(i==='ode'?META.wins>0:i==='fathom'?META.runs>0:true);
+const missing=()=>ALL.filter(i=>!RUN.own[i]&&around(i));
+function openCamp(pay=0){const l=RUN.lvl,el=isElite(l);RUN.phase='camp';RUN.pay=pay;const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=offer(rel('mirror')?4:3);RUN.bet=null;RUN.bets=canBet()?shuffle(Object.keys(BETS)).slice(0,2):null;
  if(l===2){const m=missing();RUN.join=RUN.first&&m.includes('hex')?['hex']:shuffle(m).slice(0,2)}
- RUN.rolls=0;const S0=[{k:'heal',n:el?'Feast pot':'Warm pot',d:`Heals everyone for ${el?50:30}% max HP.`,p:(el?30:40)+l*2,a:el?.5:.3}];
- S0.push({k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:el?55:80});
- RUN.stock=[...S0,...shelf(deck[3])];saveRun()}
+ RUN.rolls=0;const S0=[{k:'heal',n:el?'Feast pot':'Warm pot',d:`Heals everyone for ${el?50:30}% max HP.`,p:dear((el?30:40)+l*2),a:el?.5:.3}];
+ S0.push({k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:dear(el?55:80)});
+ RUN.stock=[...S0,...shelf(deck[0])];saveRun()}
 /* the part of the stock that changes: a recruit sometimes, two boosts and an upgrade */
-const ware={recruit:(id,el)=>({k:'recruit',id,n:DEF[id].name,d:'Joins the roster. Teams stay at three.',p:el?70:100}),boost:id=>({k:'boost',id,n:BOOSTS[id][0],d:BOOSTS[id][1],p:28}),up:(id,el)=>({k:'up',id,n:UPS[id][0],d:UPS[id][1],p:el?45:75})};
+const dear=p=>n0(p*(rel('purse')?1.25:1));
+const ware={recruit:(id,el)=>({k:'recruit',id,n:DEF[id].name,d:'Joins the roster. Teams stay at three.',p:dear(el?70:100)}),boost:id=>({k:'boost',id,n:BOOSTS[id][0],d:BOOSTS[id][1],p:dear(28)}),up:(id,el)=>({k:'up',id,n:UPS[id][0],d:UPS[id][1],p:dear(el?45:75)})};
 const strangers=()=>missing().filter(i=>!(RUN.join||[]).includes(i));
 function shelf(u){const el=isElite(RUN.lvl),m=strangers(),l=[];if(m.length&&(el||RUN.lvl>=3&&Math.random()<.35))l.push(ware.recruit(any(m),el));for(const b of shuffle(Object.keys(BOOSTS)).slice(0,2))l.push(ware.boost(b));if(u)l.push(ware.up(u,el));return l}
 /* one free reset in every shop, then 10 more chimes each time */
-const rollCost=()=>10*(RUN.rolls||0);
+const rollCost=()=>10*((RUN.rolls||0)+(rel('mirror')?1:0));
 /* The pot and the chest always stay, and whatever is sold stays sold, so nothing can be bought twice. The rest becomes something it was not. */
-function restock(){const c=rollCost();if(RUN.phase!=='camp'||!RUN.stock||RUN.coins<c)return false;const el=isElite(RUN.lvl),had=k=>RUN.stock.filter(s=>s.k===k).map(s=>s.id),old={boost:had('boost'),up:[...had('up'),...(RUN.picks||[])],recruit:had('recruit')};
+function restock(){const c=rollCost();if(RUN.phase!=='camp'||!RUN.stock||RUN.coins<c)return false;const el=isElite(RUN.lvl),had=k=>RUN.stock.filter(s=>s.k===k).map(s=>s.id),old={boost:had('boost'),up:had('up'),recruit:had('recruit')};
  const fresh=(k,l)=>{const a=l.filter(i=>!old[k].includes(i));if(!a.length)return null;const id=any(a);old[k].push(id);return ware[k](id,el)};
  const pool={boost:Object.keys(BOOSTS),up:Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3),recruit:strangers()};
  let any1=false;const next=RUN.stock.map(s=>{const n=!s.sold&&pool[s.k]&&fresh(s.k,pool[s.k]);if(n)any1=true;return n||s});
@@ -78,11 +84,11 @@ function buy(i){const s=RUN.stock&&RUN.stock[i];if(!s||s.sold||RUN.coins<s.p)ret
 function enlist(id,out){RUN.bench=RUN.bench.filter(i=>i!==id);if(out){RUN.team[RUN.team.indexOf(out)]=id;RUN.bench.push(out)}else RUN.team.push(id);useRun();saveRun()}
 function joinUp(id){if(!RUN.join||!RUN.join.includes(id))return;gain(id,0);RUN.join=null;enlist(id)}
 function equip(id,k){if(!RUN.own[id]||!RUN.own[id][k])return;const f=RUN.hp[id]/maxHp(id);RUN.gear[id]=gear[id]=k;RUN.hp[id]=f*maxHp(id);saveRun()}
-function climb(){if(RUN.join||RUN.picks)return false;RUN.lvl++;RUN.picks=RUN.stock=null;route();RUN.phase='fight';saveRun();return true}
+function climb(){if(RUN.join||RUN.picks)return false;RUN.lvl++;RUN.picks=RUN.stock=RUN.bets=RUN.note=null;if(RUN.bet){if(RUN.coins<STAKE)RUN.bet=null;else RUN.coins-=STAKE}route();RUN.phase='fight';if(!RUN.tales)RUN.tales=planTales();if(!(RUN.tales.includes(RUN.lvl)&&!(RUN.teach&&RUN.lvl<4)&&startTale()))saveRun();return true}
 
 /* ---------- starting budget, from the second run on ---------- */
-let draft={sel:[],hard:false};
+let draft={sel:[],hard:false,relic:null};
 const knows=()=>ALL.filter(i=>META.known[i]);
-const draftCost=()=>draft.sel.reduce((a,[i,k])=>a+COST[i]+COST.W[i][k],0),draftMax=()=>draft.hard?BUDGET.hard:BUDGET.normal;
+const draftCost=()=>draft.sel.reduce((a,[i,k])=>a+COST[i]+COST.W[i][k],draft.relic?COST.relic:0),draftMax=()=>draft.hard?BUDGET.hard:BUDGET.normal;
 const draftOk=()=>draft.sel.length===2&&draftCost()<=draftMax();
 function draftPick(id,k){const at=draft.sel.findIndex(a=>a[0]===id);if(at>=0){if(draft.sel[at][1]===k)draft.sel.splice(at,1);else draft.sel[at]=[id,k]}else{if(draft.sel.length>1)draft.sel.shift();draft.sel.push([id,k])}}
