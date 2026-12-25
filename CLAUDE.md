@@ -7,6 +7,9 @@
 - Next: the user replays it with the new keys, defend signals, enemy window and Tallow buff. Accounts and cloud saves are built and live on Supabase. Next is Vercel, then password reset once there is an email domain. Glass Conservatory is not started; ask before starting it.
 - There is no shop after the boss yet, because the run ends there until a second area exists.
 
+- The next version is planned in `docs/next-version.md` in two updates, A then B. Ask before starting each. Fathom and Ode's looks are chosen: `docs/concepts/`.
+- Path choice comes after the first boss, once a second area exists. Do not forget it. No daily run.
+
 ## Working with the user
 - Chill tone, short answers, no filler, no emojis. Push back when something is wrong. Never make things up.
 - Give each option a confidence score out of 10.
