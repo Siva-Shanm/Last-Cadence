@@ -2,14 +2,14 @@
 const $=i=>document.getElementById(i),W=400,H=225,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a=1,b=0)=>b+Math.random()*(a-b),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 /* ---------- clock, waits, tweens: everything runs on game time ---------- */
-let now=0,freeze=0,paused=false,waits=[],tweens=[],speed=1;
+let now=0,freeze=0,paused=false,waits=[],tweens=[],speed=1,hold=false,tick=null;
 const wait=s=>new Promise(r=>waits.push({t:now+s,r}));
 const EZ={out:t=>1-(1-t)**3,in:t=>t*t*t,io:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,lin:t=>t};
 function tween(o,to,d,e='out'){tweens=tweens.filter(w=>w.o!==o||!Object.keys(to).some(k=>k in w.to));
  const from={};for(const k in to)from[k]=o[k];return new Promise(r=>tweens.push({o,to,from,s:now,d,e,r}))}
 function step(dt){
- if(paused)return;if(freeze>0){freeze-=dt;return}
- dt*=speed;now+=dt;
+ if(paused||hold)return;if(freeze>0){freeze-=dt;return}
+ dt*=speed;now+=dt;if(tick)tick();
  for(const w of tweens){const t=clamp((now-w.s)/w.d,0,1),e=EZ[w.e](t);for(const k in w.to)w.o[k]=lerp(w.from[k],w.to[k],e);if(t>=1){w.done=1;w.r()}}
  tweens=tweens.filter(w=>!w.done);
  const due=waits.filter(w=>w.t<=now);if(due.length){waits=waits.filter(w=>w.t>now);due.forEach(w=>w.r())}

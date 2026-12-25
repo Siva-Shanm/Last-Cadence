@@ -39,8 +39,14 @@ const MARK={normal(s){smallBell(s,22,23,1.05,C.brass)},
  elite(s){for(const g of[-1,1]){s.cap(22+g*9,14,22+g*17,8,3,2,C.china);s.cap(22+g*17,8,22+g*18,2,2,.8,C.china)}smallBell(s,22,25,1.2,C.ember);s.ell(17,24,2.4,1.6,C.hot);s.ell(27,24,2.4,1.6,C.hot)},
  boss(s){for(const g of[-1,1]){for(let i=0;i<4;i++)s.ell(22+g*(13+i*1.6),18+i*4,i%2?1.4:2,i%2?2:1.4,C.iron);s.ell(22+g*17,35,5,4.4,C.bell.slice(1,4))}smallBell(s,22,24,1.5,C.bell.slice(1,4));s.ell(20,22,6.5,4,BLK);s.ell(19,22,2.6,2.6,C.hot);let q=[25,8];for(const p of[[28,14],[25,19],[29,25],[26,31],[30,36]]){s.line(...q,...p,C.hot[2]);q=p}}};
 /* ---------- status icons, 11x11, drawn pixel by pixel ---------- */
-const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45'};
+const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45',u:'#c79bea',U:'#7d58a8'};
 const SDEF={
+ 'el-flame':['Flame','.....r.....','....rr.....','....rer..r.','..r.reer.r.','..rrreeerr.','.rreeggeer.','.reeggggee.','.reggwwgge.','.reggwwgge.','..reggggr..','...rrrrr...'],
+ 'el-iron':['Iron','...........','..sssssss..','.swwwwwwws.','.swsssssSs.','.swsSSssSs.','.swsSwssSs.','.swssssSSs.','.swsssSSSs.','..sSSSSSs..','...sssss...','...........'],
+ 'el-storm':['Storm','......bbb..','.....bwb...','....bwb....','...bwb.....','..bwwbbbb..','..bbbwwb...','....bwb....','...bwb.....','...bb......','..bb.......','..b........'],
+ 'el-tide':['Tide','...........','....www....','..wwttttw..','.wttTTttt..','.wtT...tt..','wtt....w...','wtT.....w..','wtTT..wwtw.','wttTTttttt.','.ttttttTT..','...........'],
+ 'el-echo':['Echo','.........p.','.....p....p','..p...p...p','...p..p....','w...p.p...p','ww..p.p...p','w...p.p...p','...p..p....','..p...p...p','.....p....p','.........p.'],
+ 'el-shade':['Shade','...uuuuu...','..uUUUUUu..','.uUUwUUUUu.','.uUwUUUUUu.','.uUwUUU....','.uUwUU.....','.uUwUUU....','.uUUwUUUUu.','.uUUUwUUUu.','..uUUUUUu..','...uuuuu...'],
  slow:['Slowed: 15% less speed','...ttttt...','..tTTTTTt..','..twTTTwt..','...twTwt...','....twt....','....tTt....','...tTwTt...','..tTTwTTt..','..twwwwwt..','..ttttttt..','...........'],
  seam:['Seam: the next hits deal extra damage','........pp.','.......pwp.','..w...pwp..','...w.pwp...','....pwp.w..','..w.wp.....','...pwp.w...','..pwp...w..','.pwp.......','.pp........','...........'],
  song:['Hymn: its next attack has one more hit','....ggggg..','....gwwwg..','....g...g..','....g...g..','....g...g..','..ggg.ggg..','.gwgg.gwgg.','.gggg.gggg.','..gg...gg..','...........','...........'],
@@ -63,6 +69,11 @@ const SDEF={
  ink:['Bright Ink: starts with full energy','........ww.','.......wwb.','......wwb..','.....wwb...','..ggwwbgg..','.gwwwwwwwg.','.gggggggg..','.goooooog..','.gggggggg..','...........','...........']};
 function statusIcon(id){const d=SDEF[id];if(!d)return'';const c=document.createElement('canvas');c.width=c.height=11;const g=c.getContext('2d');d.slice(1).forEach((r,y)=>[...r].forEach((k,x)=>{if(SPAL[k]){g.fillStyle=SPAL[k];g.fillRect(x,y,1,1)}}));return c.toDataURL()}
 const stat1=(id,n='')=>`<span class="st" title="${SDEF[id][0]}"><img src="${icon('s:'+id)}" alt="${SDEF[id][0]}">${n}</span>`;
+/* the element, as a small badge with its name, and the whole wheel with one element picked out */
+const elTag=e=>`<span class="el" style="--e:${EL[e].c}"><img src="${icon('s:el-'+e)}" alt="">${EL[e].n}</span>`;
+function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.cos(a)*68,100+Math.sin(a)*68]};
+ return`<svg class="wheel" viewBox="0 0 200 208" role="img" aria-label="${RING.map((e,i)=>EL[e].n+' beats '+EL[RING[(i+1)%6]].n).join(', ')}">${RING.map((e,i)=>{const n=RING[(i+1)%6],a0=(i*60-90+19)*Math.PI/180,a1=(i*60-90+41)*Math.PI/180,p=a=>[100+Math.cos(a)*68,100+Math.sin(a)*68],[x0,y0]=p(a0),[x1,y1]=p(a1),c=on?e===on?'#9be88f':n===on?'#ff8a78':'#7a4a5e':'#ffc46b',w=on&&(e===on||n===on)?6:4,g=(i*60-90+45+90)*Math.PI/180,q=(l,s)=>`${x1+Math.cos(g)*l-Math.sin(g)*s},${y1+Math.sin(g)*l+Math.cos(g)*s}`;
+  return`<path d="M${x0} ${y0}A68 68 0 0 1 ${x1} ${y1}" stroke="${c}" stroke-width="${w}" fill="none"/><polygon points="${q(8,0)} ${q(-3,8)} ${q(-3,-8)}" fill="${c}"/>`}).join('')}${RING.map((e,i)=>{const[X,Y]=at(i);return`<g opacity="${!on||e===on||versus(on,e)?1:.45}"><image href="${icon('s:el-'+e)}" x="${X-15}" y="${Y-17}" width="30" height="30"/><text x="${X}" y="${Y+26}" text-anchor="middle" fill="${EL[e].c}">${EL[e].n}</text></g>`}).join('')}</svg>`}
 /* foes and heroes as small faces for the turn order */
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}

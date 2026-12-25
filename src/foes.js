@@ -117,32 +117,32 @@ const FP={
 const sing=(n,go)=>({act:async f=>{say(n);SFX.bell();pose(f,'cast',.25);look(280,130,1.15);await wait(.4);await go(f);await wait(.6);rest(f);home()}});
 const note=(f,o)=>{const s=spot(o),q={x:f.tip.x,y:f.tip.y};fxAdd('orb',{o:q,c:'#ffd98a',d:.42});return tween(q,{x:s.cx,y:s.cy},.4,'io')};
 const FOE={
- bell:{name:'The Bellwarden',boss:1,rig:'bell',col:'#ff5a4a',hp:10000,cad:90,atk:430,def:60,dr:.65,spd:96,tall:120,bits:['#ffe9a6'],
+ bell:{name:'The Bellwarden',boss:1,rig:'bell',el:'iron',col:'#ff5a4a',hp:10000,cad:90,atk:430,def:60,dr:.65,spd:96,tall:120,bits:['#ffe9a6'],
   plan(b){const L=MOVES[b.phase];
    if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,75);say('Final Peal is charging. Break its Cadence!',2.4);SFX.bell();look(280,110,1.3);B.glow=1;for(let i=0;i<8;i++){const a=i/8*6.28;parts.push({x:B.x+Math.cos(a)*70,y:100+Math.sin(a)*60,vx:-Math.cos(a)*90,vy:-Math.sin(a)*80,l:.7,c:'#ffe9a6',s:2})}await wait(1.3);home()}}}
    if(b.charge){b.charge=0;return{n:'Final Peal',team:1,h:[[1.4,2,1.9,2]]}}
    return L[b.mv++%L.length]}},
- clapper:{name:'Clapper',vname:'Cinder Clapper',rig:'melee',col:'#c98a5a',hp:350,cad:30,atk:82,def:30,spd:118,tall:52,reach:24,wide:14,bits:['#7f6e78','#ff7a45','#dd8b33'],
+ clapper:{name:'Clapper',el:'flame',vname:'Cinder Clapper',rig:'melee',col:'#c98a5a',hp:350,cad:30,atk:82,def:30,spd:118,tall:52,reach:24,wide:14,bits:['#7f6e78','#ff7a45','#dd8b33'],
   info:'Two headbutts. Sometimes it hangs in the air before the second.',vinfo:'Red-hot. Its last headbutt is red.',
   plan(f){const late=f.mv++%3===(f.slot+1)%3;return{n:late?'Late Toll':'Double Toll',h:[[.62,0,1],[late?1.05:.5,0,1,f.v?1:0]]}}},
- ringer:{name:'Drowned Ringer',vname:'Barnacled Ringer',rig:'melee',col:'#66798a',hp:800,cad:60,atk:210,def:70,spd:78,slam:.26,tall:62,reach:54,wide:20,bits:['#66798a','#a9b9d6','#a8774e'],
+ ringer:{name:'Drowned Ringer',el:'tide',vname:'Barnacled Ringer',rig:'melee',col:'#66798a',hp:800,cad:60,atk:210,def:70,spd:78,slam:.26,tall:62,reach:54,wide:20,bits:['#66798a','#a9b9d6','#a8774e'],
   info:'A slow anchor swing that also clips the heroes beside its target. Foes next to it take 25% less damage until it Falters.',vinfo:'Swings twice.',
   plan(f){f.mv++;return{n:f.v?'Double Anchor':'Anchor Drop',splash:1,h:f.v?[[1,0,.62],[.85,0,.62]]:[[1.05,0,1]]}}},
- cantor:{name:'Cantor',vname:'Gilt Cantor',rig:'cast',col:'#d6c1c2',hp:400,cad:40,atk:105,def:30,spd:98,tall:78,bits:['#fff3e4','#eee2dc','#b33f5e'],
+ cantor:{name:'Cantor',el:'echo',vname:'Gilt Cantor',rig:'cast',col:'#d6c1c2',hp:400,cad:40,atk:105,def:30,spd:98,tall:78,bits:['#fff3e4','#eee2dc','#b33f5e'],
   info:'Sings to give an ally one more hit. Every third turn it screams at the whole team: dodge that one.',vinfo:'Its song reaches every ally.',
   plan(f,short){const n=f.mv++;if(n%3===2)return{n:'Open Throat',team:1,h:[[1.1,0,1,1]]};
    if(short)return sing('The Cantor has lost the tune',async()=>{});
    const l=foes().filter(o=>o!==f&&!o.falter);if(!l.length)return{n:'Thin Note',h:[[.8,0,.75]]};
    const to=f.v?l:[l.sort((a,b)=>a.song-b.song||b.atk-a.atk)[0]];
    return sing('Hymn · '+(to.length>1?'every ally':to[0].name)+' hits once more',async()=>{await Promise.all(to.map(o=>note(f,o)));for(const o of to){o.song=1;const s=spot(o);pop(s.cx,s.ty,'+1 hit','#ffd98a',24,1.2);fxAdd('ring',{x:s.cx,y:s.cy,c:'#ffd98a',d:.5,r:34})}SFX.cast()})}},
- treble:{name:'Treble',rig:'melee',elite:1,col:'#ffd98a',hp:950,cad:60,atk:165,def:60,dr:.85,spd:112,tall:86,reach:32,wide:14,bits:['#ffd98a','#66798a','#a8774e'],
+ treble:{name:'Treble',el:'storm',rig:'melee',elite:1,col:'#ffd98a',hp:950,cad:60,atk:165,def:60,dr:.85,spd:112,tall:86,reach:32,wide:14,bits:['#ffd98a','#66798a','#a8774e'],
   info:'The tall twin. Pulls the rope and Tenor answers, so hits come from both.',
   plan(f){const o=partner(f);f.mv++;if(o&&!o.falter)return f.mv%3===0?{n:'Rope Snap',team:1,h:[[1.05,0,.55,1]]}:{n:'Change Ringing',h:[[.6,0,.45],[.55,1,.55],[.42,0,.45],[.8,1,.55]]};
    return o?{n:'Single Pull',h:[[.7,0,.6],[.55,0,.6]]}:{n:'Half-Muffled',h:[[.5,0,.42],[.34,0,.42],[.34,0,.42],[.92,0,.6]]}}},
- tenor:{name:'Tenor',rig:'melee',elite:1,col:'#e2b07a',hp:1150,cad:75,atk:200,def:80,dr:.85,spd:84,slam:.26,tall:58,reach:34,wide:20,bits:['#e2b07a','#75505a','#a8774e'],
+ tenor:{name:'Tenor',el:'iron',rig:'melee',elite:1,col:'#e2b07a',hp:1150,cad:75,atk:200,def:80,dr:.85,spd:84,slam:.26,tall:58,reach:34,wide:20,bits:['#e2b07a','#75505a','#a8774e'],
   info:'The broad twin. Slow, heavy fists that clip the heroes beside its target.',
   plan(f){const o=partner(f);f.mv++;if(o)return{n:'Tenor Behind',splash:1,h:[[1,0,.95]]};return f.mv%2?{n:'Hammer and Rope',h:[[.7,0,.6],[.95,0,.8]]}:{n:'Ground Bass',team:1,h:[[1.1,0,.6,1]]}}},
- precentor:{name:'The Precentor',rig:'cast',elite:1,col:'#ff9a6a',hp:1900,cad:95,atk:172,def:70,dr:.85,spd:96,tall:98,bits:['#fff6dc','#b33f5e','#ffd98a'],
+ precentor:{name:'The Precentor',el:'shade',rig:'cast',elite:1,col:'#ff9a6a',hp:1900,cad:95,atk:172,def:70,dr:.85,spd:96,tall:98,bits:['#fff6dc','#b33f5e','#ffd98a'],
   info:'Leads the choir. Cues every Clapper to strike at once, and calls new ones when they fall.',
   plan(f,short){const n=f.mv++,l=foes().filter(o=>o!==f);
    if(n%4===1&&l.length<2&&!short)return sing('The Precentor calls the choir',async()=>{const back=G.foes.filter(o=>!o.alive&&o.id==='clapper').slice(0,1);for(const o of back){o.alive=true;o.hp=n0(o.max*.6);o.cad=o.maxCad;o.falter=false;o.dist=9000;o.po={...FP.clapper.idle,die:0,y:70};o.x=o.hx;tween(o.po,{y:0},.35,'in');SFX.heavy();burst(o.x,o.y,['#ff7a45','#ffe9a6'],16,90)}ui()});

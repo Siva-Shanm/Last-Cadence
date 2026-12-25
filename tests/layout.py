@@ -1,0 +1,94 @@
+"""Every screen at every size: no text cut off, hidden behind something else, off the edge, or on top of other text.
+layout.py [WxH ...] for some sizes only, add a folder name to also save screenshots there."""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from playwright.sync_api import sync_playwright
+from harness import setup, HELP
+
+SIZES = [(1920, 1080), (1357, 554), (1366, 768), (1280, 600), (1024, 768), (932, 430), (844, 390), (667, 375),
+         (768, 1024), (820, 1180), (1180, 820), (430, 932), (390, 844), (360, 640)]
+
+# Walks all visible text. A scrolling box may hide text (you can scroll to it), any other box may not.
+CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...document.querySelectorAll('dialog[open]')].pop();
+ const root=top||document.body,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),name=n=>n.data.trim().slice(0,30);
+ const scrolls=(e,cs)=>/auto|scroll/.test(cs.overflowY)||e===top;
+ while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;const e=n.parentElement;if(e.closest('script,style,#say,#pops,svg,h1'))continue;if(!e.checkVisibility({visibilityProperty:true,opacityProperty:true}))continue;
+  const g=document.createRange();g.selectNodeContents(n);for(const b of g.getClientRects()){if(b.width<2||b.height<2)continue;
+  let r={l:b.left,r:b.right,t:b.top,b:b.bottom},scrolled=getComputedStyle(document.documentElement).overflowY!=='hidden',cut='';
+  for(let a=e;a&&a!==document.documentElement;a=a.parentElement){const cs=getComputedStyle(a),q=a.getBoundingClientRect(),fix=cs.position==='fixed';
+   if(cs.overflowY!=='visible'||cs.overflowX!=='visible'||a===top){if(b.left<q.left-2||b.right>q.right+2)cut='sideways by '+(a.id||a.className||a.tagName);
+     if(scrolls(a,cs)){r.t=Math.max(r.t,q.top);r.b=Math.min(r.b,q.bottom);scrolled=true}else if(!scrolled&&(b.top<q.top-3||b.bottom>q.bottom+3))cut='by '+(a.id||a.className||a.tagName)}
+   if(fix&&!scrolled&&(b.top<-1||b.bottom>vh+1))cut='by the screen';if(fix)break}
+  if(b.left<-1||b.right>vw+1)cut='by the side of the screen';
+  if(cut)bad.push(`"${name(n)}" cut ${cut}`);
+  r.t=Math.max(r.t,0);r.b=Math.min(r.b,vh);if(r.b-r.t<b.height*.7){const m=e.closest(must||'#none');if(m)bad.push(`"${name(n)}" needs scrolling`);continue}
+  const px=(r.l+r.r)/2,py=(r.t+r.b)/2,hit=document.elementFromPoint(px,py);
+  if(hit&&hit!==e&&!e.contains(hit)&&!hit.contains(e)&&!hit.closest('#ov,#cv,.hit'))bad.push(`"${name(n)}" is behind ${hit.id||hit.className||hit.tagName}`);
+  items.push({n:name(n),r,e,h:e.closest('.foe')})}}
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(a.h&&b.h)continue;const x=Math.min(a.r.r,b.r.r)-Math.max(a.r.l,b.r.l),y=Math.min(a.r.b,b.r.b)-Math.max(a.r.t,b.r.t);
+  if(x>3&&y>Math.min(a.r.b-a.r.t,b.r.b-b.r.t)*.12)bad.push(`"${a.n}" is on top of "${b.n}"`)}
+ if(document.documentElement.scrollWidth>vw+1)bad.push('the page is wider than the screen');return[...new Set(bad)]}"""
+
+BASE = """()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('menu').hidden=true;coach.clear();
+ store.set('run',null);META={runs:1,wins:0,best:5,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};document.body.className='';mode='battle';scrollTo(0,0)}"""
+CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
+FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
+LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
+# name: (setup, seconds of fight to play, what must be visible without scrolling on a laptop)
+SCREENS = {
+    'title': ("RUN=null;toTitle()", 0, ''),
+    'budget': ("mode='title';document.body.classList.add('title');size();openStart()", 0, '#sbar'),
+    'shop': (CAMP + "showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
+    'shop after gift': (CAMP + "RUN.picks=null;RUN.rolls=3;RUN.stock[0].sold=RUN.stock[4].sold=1;showCamp()", 0, '.pr,#cgo,#croll,.h3'),
+    'shop, someone new': (CAMP + "RUN.join=['tallow','bastion'];showCamp()", 0, '.pr,.h3'),
+    'your turn': (FIGHT % "['clapper','ringer','cantor']", 1.5, '#btns'),
+    'boss': (FIGHT % "['bell']", 1.5, 'button'),
+    'elite': (FIGHT % "['treble','tenor']", 1.5, 'button'),
+    'enemy info': (FIGHT % "['clapper','ringer','cantor']" + "setTimeout(()=>0)", 1.5, ''),
+    'characters': (FIGHT % "['clapper','ringer','cantor']", 1.5, ''),
+    'lesson card': (LEARN + "RUN.teach.elements=RUN.teach.basic=1;", 0, ''),
+    'lesson turn': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1};G.h.vesper.dist=0;taughtTurn=-1;", 1.8, '#btns'),
+    'lesson, defending': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1,basic:1,skill:1,sig:1};for(const f of G.foes)f.dist=0;", 3.2, '#btns'),
+    'end': ("newRun();RUN.lvl=7;endScreen(false)", 0, ''),
+    'help': ("RUN=null;toTitle();$('mh').onclick()", 0, ''),
+    'account': ("RUN=null;toTitle();openAcct()", 0, ''),
+}
+AFTER = {'enemy info': "openFoes()", 'characters': "openWin()",
+         'lesson card': "readCard('Elements',TURNS.find(t=>t.k==='elements').run+'').then(()=>0);unbox();TURNS.find(t=>t.k==='elements').run(G.h.vesper)"}
+
+
+def part(job):
+    sizes, out = job
+    bad = []
+    with sync_playwright() as p:
+        b, pg = setup(p, *sizes[0])
+        ev = pg.evaluate
+        ev('()=>{fast=true;mute=true;const m={};store.get=k=>m[k]??null;store.set=(k,v)=>{m[k]=v}}')
+        ev(HELP)
+        pg.add_style_tag(content='*{pointer-events:auto!important;animation:none!important;transition:none!important}#veil,#ov,#cv,#hud,#foes,.foe,#act{pointer-events:none!important}#load{display:none!important}')
+        for w, h in sizes:
+            pg.set_viewport_size({'width': w, 'height': h})
+            for n, (js, t, must) in SCREENS.items():
+                ev(BASE)
+                ev(f'()=>{{{js}}}')
+                if t: ev(f'run({t})')
+                if n in AFTER: ev(f'()=>{{{AFTER[n]}}}')
+                ev("()=>{size();if(!$('camp').hidden)campFrame(1);else if(G.on){step(1/60);render();ui();live()}}")
+                if must == '#btns': assert ev("!!$('btns').children.length&&(!RUN||!$('coach').hidden)"), f'{n} did not come up'
+                if out: pg.screenshot(path=f"{out}/{w}x{h}_{n.replace(' ', '_').replace(',', '')}.png")
+                bad += [f'{w}x{h} {n}: {x}' for x in ev(CHECK, must if w > h and w > 1000 or must == '#btns' else '')]
+        bad += pg.errs
+        b.close()
+    return bad
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    out = next((x for x in a if '/' in x), None)
+    sizes = [tuple(map(int, x.split('x'))) for x in a if '/' not in x] or SIZES
+    n = min(3, len(sizes))
+    with ProcessPoolExecutor(n) as ex:
+        bad = [x for l in ex.map(part, [(sizes[i::n], out) for i in range(n)]) for x in l]
+    print('\n'.join(bad))
+    assert not bad, f'{len(bad)} layout problems'
+    print(f'layout ok: {len(SCREENS)} screens at {len(sizes)} sizes')

@@ -27,16 +27,16 @@ const maxHp=id=>{const k=IDS;const v=stat({id,buffs:[]},'hp');return v};
 const any=a=>a[Math.random()*a.length|0],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function useRun(){practice=false;IDS=[...RUN.team];for(const i of ALL)gear[i]=RUN.gear[i]||0}
-function newRun(start=[['vesper',0],['bastion',0]],hard=false){RUN={v:1,lvl:1,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
- useRun();for(const[id,k]of start)gain(id,k);RUN.team=start.map(a=>a[0]);RUN.bench=[];useRun();for(const i of RUN.team)RUN.hp[i]=maxHp(i);route();saveRun()}
+function newRun(start=[['vesper',0],['bastion',0]],hard=false){RUN={v:1,lvl:1,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,teach:META.runs===0&&!META.noTeach||META.teach?{}:null,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
+ if(META.teach){delete META.teach;store.set('meta',META)}useRun();for(const[id,k]of start)gain(id,k);RUN.team=start.map(a=>a[0]);RUN.bench=[];useRun();for(const i of RUN.team)RUN.hp[i]=maxHp(i);route();saveRun()}
 function gain(id,k=0){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
-function route(){RUN.enc=any(ROUTE[RUN.lvl])}
+function route(){const l=ROUTE[RUN.lvl];RUN.enc=RUN.teach&&RUN.lvl===3?l[0]:any(l)}
 /* how much tougher a level is than the table in foes.js */
 const TUNE={hp:.12,atk:.23,elite:1.4,bossHp:1.65,bossAtk:1.68,hardHp:1.2,hardAtk:1.35};
 function levelScale(l){const h=RUN.hard;return l===LEVELS?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk:1)}}
 function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);
  return fight({foes:RUN.enc,intro:l===LEVELS?'The Bellwarden wakes':LNAME[l]||'Level '+l,mood:Math.min(1,(l-1)/14)},()=>{G.sp=clamp(3+up('key'),0,SP_MAX);
-  for(const c of alive()){const mx=stat(c,'hp');c.hp=clamp(RUN.hp[c.id]||mx,1,mx);c.e=Math.min(DEF[c.id].maxE,40+25*up('jar'));if(boost('ink'))c.e=DEF[c.id].maxE;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}build0()})}
+  for(const c of alive()){const mx=stat(c,'hp');c.hp=clamp(RUN.hp[c.id]||mx,1,mx);c.e=Math.min(DEF[c.id].maxE,40+25*up('jar'));if(boost('ink'))c.e=DEF[c.id].maxE;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(RUN.teach)coach.start();build0()})}
 let build0=()=>{};
 function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.log[k]||0;
  if(!win||l===LEVELS)return endRun(win);
@@ -49,13 +49,22 @@ function endRun(win){onRunEnd(win,RUN);META.runs++;if(win){META.wins++;META.best
 const missing=()=>ALL.filter(i=>!RUN.own[i]);
 function openCamp(pay=0){const l=RUN.lvl,el=isElite(l);RUN.phase='camp';RUN.pay=pay;const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=deck.slice(0,3);
  if(l===2){const m=missing();RUN.join=RUN.first&&m.includes('hex')?['hex']:shuffle(m).slice(0,2)}
- const S0=[{k:'heal',n:el?'Feast pot':'Warm pot',d:`Heals everyone for ${el?50:30}% max HP.`,p:(el?30:40)+l*2,a:el?.5:.3}];
+ RUN.rolls=0;const S0=[{k:'heal',n:el?'Feast pot':'Warm pot',d:`Heals everyone for ${el?50:30}% max HP.`,p:(el?30:40)+l*2,a:el?.5:.3}];
  S0.push({k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:el?55:80});
- const m=missing().filter(i=>!(RUN.join||[]).includes(i));if(m.length&&(el||l>=3&&Math.random()<.35))S0.push({k:'recruit',id:any(m),n:'',d:'',p:el?70:100});
- for(const b of shuffle(Object.keys(BOOSTS)).slice(0,2))S0.push({k:'boost',id:b,n:BOOSTS[b][0],d:BOOSTS[b][1],p:28});
- if(deck[3])S0.push({k:'up',id:deck[3],n:UPS[deck[3]][0],d:UPS[deck[3]][1],p:el?45:75});
- for(const s of S0)if(s.k==='recruit'){s.n=DEF[s.id].name;s.d='Joins the roster. Teams stay at three.'}
- RUN.stock=S0;saveRun()}
+ RUN.stock=[...S0,...shelf(deck[3])];saveRun()}
+/* the part of the stock that changes: a recruit sometimes, two boosts and an upgrade */
+const ware={recruit:(id,el)=>({k:'recruit',id,n:DEF[id].name,d:'Joins the roster. Teams stay at three.',p:el?70:100}),boost:id=>({k:'boost',id,n:BOOSTS[id][0],d:BOOSTS[id][1],p:28}),up:(id,el)=>({k:'up',id,n:UPS[id][0],d:UPS[id][1],p:el?45:75})};
+const strangers=()=>missing().filter(i=>!(RUN.join||[]).includes(i));
+function shelf(u){const el=isElite(RUN.lvl),m=strangers(),l=[];if(m.length&&(el||RUN.lvl>=3&&Math.random()<.35))l.push(ware.recruit(any(m),el));for(const b of shuffle(Object.keys(BOOSTS)).slice(0,2))l.push(ware.boost(b));if(u)l.push(ware.up(u,el));return l}
+/* one free reset in every shop, then 10 more chimes each time */
+const rollCost=()=>10*(RUN.rolls||0);
+/* The pot and the chest always stay, and whatever is sold stays sold, so nothing can be bought twice. The rest becomes something it was not. */
+function restock(){const c=rollCost();if(RUN.phase!=='camp'||!RUN.stock||RUN.coins<c)return false;const el=isElite(RUN.lvl),had=k=>RUN.stock.filter(s=>s.k===k).map(s=>s.id),old={boost:had('boost'),up:[...had('up'),...(RUN.picks||[])],recruit:had('recruit')};
+ const fresh=(k,l)=>{const a=l.filter(i=>!old[k].includes(i));if(!a.length)return null;const id=any(a);old[k].push(id);return ware[k](id,el)};
+ const pool={boost:Object.keys(BOOSTS),up:Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3),recruit:strangers()};
+ let any1=false;const next=RUN.stock.map(s=>{const n=!s.sold&&pool[s.k]&&fresh(s.k,pool[s.k]);if(n)any1=true;return n||s});
+ if(!had('recruit').length&&RUN.lvl>=3&&pool.recruit.length&&Math.random()<.35){next.splice(2,0,ware.recruit(any(pool.recruit),el));any1=true}
+ if(!any1)return false;RUN.stock=next;RUN.coins-=c;RUN.rolls=(RUN.rolls||0)+1;saveRun();return true}
 function addUp(u){const before={};for(const i of roster())before[i]=maxHp(i);RUN.ups[u]=(RUN.ups[u]||0)+1;for(const i of roster())RUN.hp[i]=Math.min(maxHp(i),RUN.hp[i]+Math.max(0,maxHp(i)-before[i]))}
 function takePick(i){if(!RUN.picks||!RUN.picks[i])return false;addUp(RUN.picks[i]);RUN.picks=null;saveRun();return true}
 function chestLoot(){const l=[];for(const i of roster())for(const k of[0,1]){if(!RUN.own[i][k])l.push([i,k,0],[i,k,0],[i,k,0]);else if((RUN.rank[i+k]||0)<3)l.push(...Array(RUN.gear[i]===k?2:1).fill([i,k,1]))}return l.length?any(l):null}

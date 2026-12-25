@@ -1,6 +1,6 @@
 # Last Cadence: next version
 
-Status: characters are chosen. Update A and Update B each need their own go-ahead from the user.
+Status: Update A (steps 1 to 4) is built. Characters are chosen. Update B (steps 5 to 8) needs its own go-ahead from the user.
 
 ## Context
 The user played the build with accounts and slots. Shop prices are cut off on their laptop (about 1357x554) and phones look worse. New players are not taught anything. Replays feel tight on budget, and most upgrades are flat bonuses. They want this fixed, plus new characters, a boss reward and elements, before a second area.
