@@ -3,7 +3,7 @@
 const RULE={streak:[6,9,12],perfectSP:1,gold:.35,halfHit:true};
 const RULE_OLD={streak:[6,6,6],perfectSP:0,gold:0,halfHit:false};
 const G={foes:[],h:{},target:null,sp:3,streak:0,flame:0,on:false,busy:false,active:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0},get boss(){return this.foes[0]}};
-let parts=[],pops=[],fx=[],shake=0,cam={x:200,y:112,z:1},ultQ=[],pick=null,fightId=0,onEnd=null,encounter=null,diff={hp:1,atk:1};
+let parts=[],pops=[],fx=[],shake=0,cam={x:200,y:112,z:1},ultQ=[],pick=null,fightId=0,sig=null,onEnd=null,encounter=null,diff={hp:1,atk:1};
 
 /* ---------- stats, including weapon ranks, run upgrades and battle boosts ---------- */
 const wp=c=>DEF[c.id].W[gear[c.id]],has=(id,k)=>!!G.h[id]&&G.h[id].alive&&gear[id]===k;
@@ -26,7 +26,7 @@ function mkHero(id,slot=0){const h=SLOT[slot],c={id,buffs:[],x:h.x,y:h.y,hx:h.x,
 function mkFoe(id,slot,n,v){const d=FOE[id],s=(d.boss?{x:305,y:186}:FSLOT[n][slot]),hp=n0(d.hp*(v?1.25:1)*diff.hp);
  return{foe:true,id,d,v:!!v,name:v?d.vname:d.name,tag:'',slot,hp,max:hp,cad:d.cad,maxCad:d.cad,atk:d.atk*(v?1.1:1)*diff.atk,def:d.def,spd:d.spd,dr:d.dr||1,alive:true,phase:1,falter:false,dist:10000,slow:0,mark:0,ground:0,charge:0,mv:0,cut:false,late:0,song:0,rage:0,turns:0,solo:false,flash:0,x:s.x,y:s.y,hx:s.x,hy:s.y,gy:s.y,po:d.boss?{}:{...FP[id].idle},tip:{x:s.x-14,y:s.y-30},hand:{x:s.x-10,y:s.y-30},spr:fsprs[slot],seed:slot*1.7}}
 const BELL={foes:['bell'],intro:'The Bellwarden wakes'};
-function reset(enc=BELL){fightId++;waits=[];tweens=[];parts=[];pops=[];fx=[];ultQ=[];pick=null;freeze=0;cam={x:200,y:112,z:1};encounter=enc;
+function reset(enc=BELL){fightId++;waits=[];tweens=[];parts=[];pops=[];fx=[];ultQ=[];pick=null;sig=null;freeze=0;cam={x:200,y:112,z:1};encounter=enc;
  G.h={};IDS.forEach((i,k)=>G.h[i]=mkHero(i,k));
  G.foes=enc.foes.map((e,k)=>{const v=e.endsWith('*');return mkFoe(v?e.slice(0,-1):e,k,enc.foes.length,v)});
  const seen={};for(const f of G.foes){const same=G.foes.filter(o=>o.id===f.id);if(same.length>1){seen[f.id]=(seen[f.id]||0)+1;f.tag=['','I','II','III'][seen[f.id]]}}
@@ -137,21 +137,21 @@ function debuff(c){if(!c.alive)return;const ch=1.1*(1-stat(c,'res')/100);if(Math
 const FLASH=[{c:'#ffffff',s:'glint'},{c:'#ff4a3a',s:'red'},{c:'#ffc93c',s:'gold'}];
 /* how each kind of foe moves through one hit: wind-up, flash, slam, recoil */
 const RIG={
- bell:{slam:f=>PH[f.phase].slam,
+ bell:{slam:f=>PH[f.phase].slam,from:(f,h)=>h[1]===2?B.f:[B.f[h[1]]],
   wind(f,h){const arm=h[1],arms=arm===2?[0,1]:[arm];for(const i of arms)tween(B.f[i],{x:arm===2?B.x+(i?30:-60):(i?300:262),y:arm===2?38:70+i*8},h[0]*.6);tween(B,{lean:10},h[0]*.6)},
   flash(f,h,type){const arms=h[1]===2?[0,1]:[h[1]];for(const i of arms){B.gl[i]=type+1;fxAdd(type===2?'gold':'star',{o:B.f[i],c:FLASH[type].c,d:type===2?.34:.2})}},
   hit(f,h,tg,team,sl){const p=team?{x:0,y:190}:{x:tg[0].x+14,y:tg[0].y-24},arms=h[1]===2?[0,1]:[h[1]];tween(B,{lean:-16},sl,'in');for(const i of arms)tween(B.f[i],team?{x:190+i*34,y:186}:p,sl,'in')},
   end(){B.gl=[0,0]},parried(f,h,tg){const p={x:tg[0].x+14,y:tg[0].y-24};if(h[1]<2)tween(B.f[h[1]],{x:p.x+60,y:p.y-34},.2)},
   rest(f){if(!f.falter)for(const i of[0,1])tween(B.f[i],{...REST[i]},.4);tween(B,{lean:0},.4)}},
  /* walks up and hits */
- melee:{slam:f=>f.d.slam||.24,
+ melee:{slam:f=>f.d.slam||.24,from:(f,h)=>[(h[1]===1&&partner(f)||f).tip],
   wind(f,h,tg){const a=h[1]===1&&partner(f)||f,r=a.d.reach;pose(a,h[0]>=.9&&FP[a.id].hang?'hang':'wind',h[0]*.55);tween(a,{x:Math.min(a.hx,tg[0].x+r+44),y:lerp(a.hy,tg[0].y,.7)},h[0]*.7,'io');if(a!==f)tween(f,{x:Math.min(f.hx,tg[0].x+f.d.reach+70)},.25)},
   flash(f,h,type){const a=h[1]===1&&partner(f)||f;a.glint=type+1;fxAdd(type===2?'gold':'star',{s:1,o:a.tip,c:FLASH[type].c,d:.2})},
   hit(f,h,tg,team,sl){const a=h[1]===1&&partner(f)||f;pose(a,'strike',sl,'in');tween(a,{x:tg[0].x+a.d.reach,y:tg[0].y},sl,'in');SFX.whoosh()},
   end(f,h){const a=h[1]===1&&partner(f)||f;a.glint=0},parried(f,h){const a=h[1]===1&&partner(f)||f;tween(a,{x:a.x+26},.2);if(!a.falter)pose(a,'hit',.08)},
   rest(f){for(const a of[f,partner(f)])if(a&&a.alive&&(a===f||f.id==='treble'||f.id==='tenor')){rest(a);tween(a,{x:a.hx,y:a.hy},.4,'io')}}},
  /* stays back and sings */
- cast:{slam:f=>f.d.slam||.3,
+ cast:{slam:f=>f.d.slam||.3,from:f=>[f.tip],
   wind(f,h){pose(f,'wind',h[0]*.6);tween(f,{x:f.hx-10},h[0]*.6)},
   flash(f,h,type){f.glint=type+1;fxAdd(type===2?'gold':'star',{s:1,o:f.tip,c:FLASH[type].c,d:.22})},
   hit(f,h,tg,team,sl){pose(f,'strike',.08);const c=h[3]===1?'#ff4a3a':'#ffe9a6';if(team)for(let i=0;i<3;i++)fxAdd('wave',{x:f.tip.x,y:f.tip.y+8,x1:70,c,d:sl+i*.09,r:20+i*8});else{const o={x:f.tip.x,y:f.tip.y};fxAdd('orb',{o,c,d:sl+.03});tween(o,{x:tg[0].x+6,y:tg[0].y-24},sl,'in')}},
@@ -160,11 +160,11 @@ const RIG={
 function parried(c,first){fxAdd('ring',{x:c.x+16,y:c.y-26,c:'#fff6ea',d:.3,r:40});fxAdd('star',{o:{x:c.x+16,y:c.y-26},c:'#fff6ea',d:.25});burst(c.x+16,c.y-26,['#fff6ea',DEF[c.id].col,'#ffd15c'],26,190);if(first)pop(c.x+10,c.y-56,G.streak>1?'Parry x'+G.streak:'Parry','#fff6ea',30);energy(c,5);if(c.id==='vesper')c.flow=Math.min(3,c.flow+1)}
 async function strike(f,h,tg,m,weak){const[wind,,mult,t0]=h,type=t0===2&&!RULE.gold?1:t0||0,rig=RIG[f.d.rig],sl=rig.slam(f),team=m.team;
  rig.wind(f,h,tg);await wait(wind);
- if(!alive().length)return false;const ti=now+sl;rig.flash(f,h,type);react.type=type;SFX[FLASH[type].s]();rig.hit(f,h,tg,team,sl);
- await wait(sl);await wait(GR);rig.end(f,h);const r=judge(ti,type),k=weak?.5:1;
+ if(!alive().length)return false;const ti=now+sl;rig.flash(f,h,type);sig={type,t:now,ti,tg,at:rig.from(f,h)};react.type=type;SFX[FLASH[type].s]();rig.hit(f,h,tg,team,sl);
+ await wait(sl);await wait(GR);rig.end(f,h);sig=null;const r=judge(ti,type),k=weak?.5:1;
  const dmg=(c,i,miss)=>hurt(c,mult*k*(m.splash&&i?.5:1),miss,f);
  if(r==='parry'){react.lock=0;SFX.parry();freeze=.09;quake(5);const v=RULE.streak[Math.min(G.streak,2)]+3*up('peg');G.streak++;G.flame=Math.min(5,G.flame+1);G.log.parry++;tg.forEach((c,i)=>parried(c,!i));rig.parried(f,h,tg);drain(f,v)}
- else if(r==='dodge'){react.lock=0;G.log.dodge++;SFX.whoosh();pop(tg[0].x-8,tg[0].y-52,'Dodge','#cba9b4',24);if(up('cloak'))for(const c of tg)energy(c,4*up('cloak'));if(type===2)tg.forEach(c=>c.alive&&hurt(c,mult*k*RULE.gold,false,f));if(team)quake(4)}
+ else if(r==='dodge'){react.lock=0;G.log.dodge++;G.flame=Math.min(5,G.flame+.5);SFX.whoosh();pop(tg[0].x-8,tg[0].y-52,'Dodge','#cba9b4',24);if(up('cloak'))for(const c of tg)energy(c,4*up('cloak'));if(type===2)tg.forEach(c=>c.alive&&hurt(c,mult*k*RULE.gold,false,f));if(team)quake(4)}
  else{G.streak=0;SFX[team?'heavy':'hit']();freeze=.07;quake(team?9:6);if(r==='miss')pop(tg[0].x,tg[0].y-66,type===1?"Can't parry red":'Mistimed','#ff8a78',20,1.1);tg.forEach((c,i)=>{if(c.alive){dmg(c,i,r==='miss');burst(c.x+6,c.y-24,['#ff6a5a','#fff6ea'],14,120)}})}
  if(team)fxAdd('ring',{x:206,y:190,c:type===2?'#ffc93c':'#ff7a45',d:.5,r:190,flat:1});
  return r}

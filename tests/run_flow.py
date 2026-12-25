@@ -10,7 +10,7 @@ with sync_playwright() as p:
         ev("w=>{if(w){for(const f of G.foes){f.hp=1;f.dist=1e6}}else for(const i of IDS){G.h[i].hp=1;G.h[i].dist=1e6;G.h[i].shield=0}}", win)
         for _ in range(60):
             if not ev('G.on'): break
-            if ev('!!pick'): pg.keyboard.press('ArrowRight'); pg.keyboard.press('1')
+            if ev('!!pick'): pg.keyboard.press('ArrowRight'); pg.keyboard.press('q')
             ev('run(1.5)')
         ev('run(2.5)'); assert not ev('G.on'), 'fight never ended'; ev('auto=true')
     fast(); pg.keyboard.press('Enter'); assert not pg.is_visible('#mr'); pg.click('#mb')

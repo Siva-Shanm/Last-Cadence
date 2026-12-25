@@ -26,7 +26,7 @@ with sync_playwright() as p:
         adv(2.4); shot('turn'); got = set()
         for i in range(400):
             st = pg.evaluate("[!!pick,react.on,react.on?react.src[0].id+(react.src[0].v?'x':''):'',G.foes.some(f=>f.glint),sel]")
-            if st[0]: pg.keyboard.press('1' if i % 3 or st[4] else '2'); adv(.55); (shot('hero') if 'hero' not in got else None); got.add('hero'); continue
+            if st[0]: pg.keyboard.press('e' if st[4] or not i % 3 else 'q'); adv(.55); (shot('hero') if 'hero' not in got else None); got.add('hero'); continue
             k = st[2]
             if st[3] and k and k not in got: got.add(k); adv(.04); shot('flash_' + k); adv(.17); shot('strike_' + k)
             adv(.06)

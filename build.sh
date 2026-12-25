@@ -2,5 +2,5 @@
 # Joins src/ into the single-page game, index.html
 set -e
 cd "$(dirname "$0")"
-{ cat src/head.html; echo "<script>"; for f in core scene heroes bellwarden data foes combat icons run view camp flow; do cat "src/$f.js"; echo; done; printf "</script>\n</body>\n</html>\n"; } > index.html
+{ cat src/head.html; echo "<script>"; for f in core scene heroes bellwarden data foes combat icons run view camp info flow; do cat "src/$f.js"; echo; done; printf "</script>\n</body>\n</html>\n"; } > index.html
 echo "built index.html"

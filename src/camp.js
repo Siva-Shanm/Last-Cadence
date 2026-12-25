@@ -8,7 +8,8 @@ function track(){return Array.from({length:LEVELS},(_,i)=>{const l=i+1,k=kindOf(
 const card1=(ic,n,d,x='')=>`<img class="ico" src="${ic}" alt=""><span><b class="h3">${n}</b>${d}${x}</span>`;
 const heroShot={};
 function shot1(id){const k=id+gear[id];if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=crop(s,28,30,72,64)}
-function paintCamp(){if(mode!=='camp')return;const r=RUN,left=r.picks;
+function paintCamp(){if(mode==='camp')keep($('camp'),drawCamp)}
+function drawCamp(){const r=RUN,left=r.picks;
  $('ctrack').innerHTML=track();$('cpurse').innerHTML=coins(r.coins)+(r.hard?'<span class="hard">Hard</span>':'');
  $('cline').textContent=line;
  $('cpick').innerHTML=r.join?`<h2>${r.join.length>1?'Someone wants to join. Pick one':'You are not climbing alone'}</h2>`+r.join.map(i=>`<button class="up who" data-join="${i}" style="--c:${DEF[i].col}">${card1(shot1(i),DEF[i].name,CARD[i][0]+'. '+DEF[i].weap+'.')}</button>`).join('')
@@ -33,7 +34,8 @@ $('chest').addEventListener('cancel',e=>{if(!$('chok'))e.preventDefault();else r
 function newcomer(id){if(RUN.team.includes(id)){paintCamp();return}reveal={id};const c=$('chest');c.style.setProperty('--c',DEF[id].col);c.className='open';c.innerHTML=`<div id="chw"><img class="ico wide" src="${shot1(id)}" alt=""><h2>${DEF[id].name}</h2><p>${CARD[id][0]}. ${CARD[id][1]} Teams stay at three, so who sits out? You can change this in any shop.</p><div class="row">${RUN.team.map(i=>`<button data-out="${i}" style="--c:${DEF[i].col}">${DEF[i].name}</button>`).join('')}<button id="chok">${DEF[id].name} waits</button></div></div>`;c.showModal();c.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{enlist(id,b.dataset.out);c.close()});$('chok').onclick=()=>c.close()}
 function campFrame(t){const cv=$('ccv'),g=cv.getContext('2d');drawShop(g,t,{happy:performance.now()<happy,party:RUN&&!RUN.picks&&!RUN.join?RUN.team:[]})}
 
-function paintStart(){const c=draftCost(),m=draftMax();
+function paintStart(){keep($('start'),drawStart)}
+function drawStart(){const c=draftCost(),m=draftMax();
  $('slist').innerHTML=knows().map(i=>{const s=draft.sel.find(a=>a[0]===i);return`<div class="pick${s?' on':''}" style="--c:${DEF[i].col}"><img class="ico wide" src="${shot1(i)}" alt=""><h3>${DEF[i].name}<span>${COST[i]}</span></h3>${[0,1].map(k=>{const o=META.known[i][k];return`<button data-h="${i}" data-k="${k}" aria-pressed="${!!s&&s[1]===k}" ${o?'':'disabled'}><img class="ico${o?'':' lock'}" src="${icon('w:'+i+':'+k)}" alt=""><span>${o?DEF[i].W[k].n:'Not found'}</span><b>${COST.W[i][k]}</b></button>`}).join('')}</div>`}).join('');
  $('sbud').innerHTML=Array.from({length:m},(_,i)=>`<i class="${i<Math.min(c,m)?'f':''}"></i>`).join('')+`<span class="${c>m?'over':''}">${c} of ${m}${c>m?', too much':''}</span>`;
  $('shard').setAttribute('aria-pressed',draft.hard);$('shard').textContent=draft.hard?'Hard mode on':'Hard mode off';$('sgo').disabled=!draftOk()}

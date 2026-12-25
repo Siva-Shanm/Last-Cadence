@@ -4,7 +4,7 @@
 
 ## Status
 - Built: the first area, the Drowned Belfry. 15 levels, 3 normal enemies plus late variants, elites at 5 and 10, the Bellwarden at 15, shop, free picks, saves, Tallow the healer, cost budget, hard mode. The single Bellwarden fight is still there as practice.
-- Next: get the user's feedback from playing it. Glass Conservatory is not started; ask before starting it.
+- Next: the user replays it with the new keys, defend signals, enemy window and Tallow buff. Then accounts and cloud saves (Supabase), then Vercel, both through Composio; see Planned. Glass Conservatory is not started; ask before starting it.
 - There is no shop after the boss yet, because the run ends there until a second area exists.
 
 ## Working with the user
@@ -22,10 +22,10 @@
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `icons.js`: items, level markers, status icons, shop scene
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `flow.js`: menus and boot
+- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `info.js`: defend signal, enemy window, keyboard movement in menus. `flow.js`: menus and boot
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole run by clicking, `rules.py` parry and enemy rules
+- `flow.py` practice fight, `run_flow.py` a whole run by clicking, `rules.py` parry and enemy rules, `keys.py` every key and menu movement
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
 - `run_sim.py PARRY DODGE RUNS [first|hard|second]` whole runs, `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
@@ -48,9 +48,20 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Streak drains 6, 9, 12. A dodge keeps the streak but does not add to it. A hit resets it.
 - Gold flash (Final Peal): parry saves everyone, dodge still costs 35%. Red stays dodge only.
 - Falter on a one-hit attack halves it, and breaks a Cantor's song. Normal enemies enrage after 8 turns.
-- Tallow only restores Ember (recently lost HP): basic 10%, skill 35%, ultimate 50%, up to double after parries. Higher base values made not defending viable.
-- Simulated full runs won out of 200 by a bot. First run / later runs / hard: no defence 1 / 10 / 0, 40% dodge 21 / 78 / 1, 30% parry + 40% dodge 155 / 178 / 50, 60% parry + 30% dodge 199 / 199 / 178.
+- Tallow only restores Ember (recently lost HP): basic 12%, skill 40%, ultimate 50%. Each parry adds 20% to the next heal and each dodge 10%, up to double. 15/45/60 made not defending too viable.
+- Simulated full runs won out of 200 by a bot. First run / later runs / hard: no defence 2 / 15 / 0, 40% dodge 32 / 93 / 0, 30% parry + 40% dodge 149 / 179 / 51, 60% parry + 30% dodge 197 / 199 / 180. Starting Tallow with Bastion's second weapon and never defending wins 59, the weak spot to watch.
 - Practice Bellwarden wins out of 100, first / second weapons: no defence 13 / 35, 35% dodge 59 / 77, 30% parry + 40% dodge 96 / 100.
+
+## Controls (chosen by the user)
+- WASD and arrows only ever move: menus, targets, choosing an ally. Never bind anything else to them.
+- Q basic, E skill (E again confirms an ally, Q or Escape backs out), 1-3 ultimates (4 is free), Space parry, F dodge, I enemy info, C characters. No Shift: it triggers Sticky Keys on Windows.
+- Defend signals: white circle either, red triangle dodge only, gold diamond parry. The ring on the target closes at the moment of impact.
+- Enemy info pauses, and will not open while defending. `FMOVES` describes the attacks; `rules.py` compares it with the real plans.
+
+## Planned: accounts and saves (agreed, not started)
+- Supabase username and password, plus a clearly optional recovery email. Guest play stays, and a guest save moves into an empty slot on login.
+- 3 save slots per account, each a separate playthrough with its own unlocks. Never silently overwrite a newer save from another device.
+- No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
 
 ## Decided by the user
 - Teams of 3. Parry streaks and +1 skill point for a perfect combo are approved.
