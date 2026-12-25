@@ -5,6 +5,21 @@ Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are 
 ## After B
 - **Phase 1, built:** Vigil and Maul with 2 weapons and 13 pairs, turn order preview, join and buy pop-ups, shop keyboard focus, third Spare Key, hard mode rules, Hungry Edge, Ode's shield, Tallow and Bastion buffs, shared names without bells.
 - **Phase 2, needs its own go-ahead:** the Glass Conservatory (all its art is locked), path choice after the first boss, Keepsakes (permanent upgrades with a limit, paid even by lost runs), weapons earned by deeds, more wagers and shop goods, parry-only attacks.
+  - Asked for by the user after phase 1, part of the same version:
+    - More things about skill points in the shop, relics and the rest (upgrades, wagers, events).
+    - Shopkeeper dialogue that means something. Today it is 8 lines, picked at random.
+    - The shopkeeper can look different in the new area, but must not look weird or dystopian. Show pictures before building.
+  - Ideas for it, NOT approved yet:
+    - Skill points: reward spending and timing, not only free points, or basics stop mattering. The limit of 8 stays.
+      - Upgrade, Last Match: the skill that spends your last point deals 40% more damage.
+      - Upgrade, Loose Change: every fifth point spent comes back.
+      - One-fight item, Packed Lunch: start the next fight with 3 more points.
+      - Relic, Open Tab: skills can go 2 points into debt. While in debt, hits taken hurt 20% more.
+      - Relic, Pawned Ring: basics give 2 points, but deal half damage.
+      - Wagers: Big Spender (spend 12 points in one fight), Empty Pockets (win holding 0 points).
+      - Event: give up 1 of the point limit for the run, for a large sum of coins.
+    - Dialogue: at most two short sentences, chosen by what just happened (close call, clean win, someone fell, lost wager), who is on the team, what comes next (a real hint), and the last run. A small story of who they are, one piece per run.
+    - Look: the same person in both areas, dressed for a sunny glasshouse: straw hat, rolled sleeves, apron, a friendly face you can see, plants on the counter.
 - **Later:** 12 new weapons (2 per hero, pictures first), the Silent Theatre, one or two evening areas.
 
 ## Context

@@ -110,6 +110,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 ## Phase 2 and later, agreed so far (not built, wait for the go-ahead)
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
 - Area 2, the Glass Conservatory: Shearbill, Douser, Glazier, elites The Topiary and The Head Gardener, boss The Perennial. All art is locked, in `docs/concepts/conservatory`.
+- The same version also needs: more skill point items, relics and the like; shopkeeper dialogue that means something; a shopkeeper look for the new area that is not weird or dystopian (pictures first). Ideas, not approved yet, are in `docs/next-version.md`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 
 ## Decided by the user
