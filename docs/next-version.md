@@ -11,6 +11,9 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
     - At most 4 heroes can turn up in one run (joining and shop), with ones you have never had first.
     - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
     - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
+- **Next version, being discussed. Do not build before the user says so:**
+  - Title screens: The Road Out on the first visit, The Last Fire after that, both in settings (`docs/concepts/title/`).
+  - Settings window: sound, video, title background and more. The user wants audio, video and the background in it; the rest is open.
 - **Later:** 12 new weapons (2 per hero, pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context
