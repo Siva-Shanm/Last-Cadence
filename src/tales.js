@@ -13,14 +13,14 @@ const EVENT={
  scales:{n:'The Honest Scales',t:'Brass scales, taller than you. One pan is already loaded.',set(){const o=Object.keys(RUN.ups).filter(u=>BOON[u]||isPair(u));if(!o.length||spare()<4)return null;const top=Math.max(...o.map(u=>RUN.ups[u]));return{u:any(o.filter(u=>RUN.ups[u]===top))}},
   o:a=>{const n=(RUN.ups[a.u]||1)+1;return[{n:'Put it on the pan',d:`Lose ${gname(a.u,RUN.ups[a.u])} for good. Get ${n===2?'two':'three'} random upgrades.`,go(){const was=gname(a.u,RUN.ups[a.u]);delete RUN.ups[a.u];const l=[];for(let i=0;i<n;i++){const p=pool().filter(u=>u!==a.u&&!l.some(x=>x.ic===u));if(p.length)l.push(got1(any(p)))}return{t:`${was} is gone. The other pan comes down.`,l}}}]}},
  cracked:{in:0,n:'The Cracked Bell',t:'A small bell hangs by one bolt. Ring it, and something will hear.',set:()=>RUN.enc.length<3&&newBoon()?{}:null,
-  o:()=>[{n:'Ring it',d:'A random upgrade. One more enemy joins the next fight.',go(){RUN.enc=[...RUN.enc,RUN.lvl<8?'clapper':'clapper*'];return{t:'It sounds lovely. Below you, a second bell answers.',l:[got1(newBoon())]}}}]},
+  o:()=>[{n:'Ring it',d:'A random upgrade. One more enemy joins the next fight.',go(){RUN.enc=[...RUN.enc,RUN.lvl<7?'clapper':'clapper*'];return{t:'It sounds lovely. Below you, a second bell answers.',l:[got1(newBoon())]}}}]},
  gambler:{in:0,n:'The Drowned Gambler',t:'"Double or nothing," says the water. Two dice float up.',set:()=>RUN.coins>=30?{}:null,
   o:()=>[{n:'Stake everything',d:`All ${RUN.coins} of your coins. Half the time they double, half the time they are gone.`,go(){const w=Math.random()<.5,c=RUN.coins;RUN.coins=w?c*2:0;return{t:w?`Two sixes. You now have ${c*2} coins.`:'Snake eyes. The water keeps every last coin.',l:[]}}}]},
  pool:{in:0,n:'The Warm Pool',t:'Steam, candles, clean water. It is the first warm thing in this whole tower. That should worry you.',set:()=>(RUN.scar||0)<2&&mates().some(i=>RUN.hp[i]<maxHp(i)*.75)?{}:null,
   o:()=>[{n:'Get in',d:'Everyone heals to full. Everyone has 15% less max HP for the rest of the run.',go(){RUN.scar=(RUN.scar||0)+1;for(const i of roster())RUN.hp[i]=maxHp(i);return{t:'You climb out rested, and a little less than you were.',l:[]}}}]},
  till:{in:1,n:'The Honour Box',t:'A tin box on a stool. The sign says: take what you need, leave what you can. Nobody is watching, except everything.',set:()=>RUN.capd?null:{},
   o:()=>[{n:'Take it all',d:'120 coins. The team can hold 1 fewer skill point for the rest of the run.',go(){RUN.capd=1;RUN.coins+=120;return{t:'The lid closes on its own, very quietly. Your hands feel slower.',l:[]}}}]},
- bed:{in:1,n:'The Empty Bed',t:'One flower bed has nothing in it. The label says: patience.',set:()=>RUN.coins>=60&&RUN.lvl<27&&!RUN.bed?{}:null,
+ bed:{in:1,n:'The Empty Bed',t:'One flower bed has nothing in it. The label says: patience.',set:()=>RUN.coins>=60&&RUN.lvl<LEVELS-3&&!RUN.bed?{}:null,
   o:()=>[{n:'Bury 60 coins',d:`Win 3 fights without anyone falling and ${BEDPAY} coins come up. If somebody falls, they are gone.`,go(){RUN.coins-=60;RUN.bed={n:3};return{t:'You pat the soil flat. It feels warm, and a bit too eager.',l:[]}}}]},
  rose:{in:1,n:'The Locked Rose',t:'A rose in a glass case. The key is in the lock, and everything in the room has turned to look at you.',set:()=>pool().some(u=>!RUN.ups[u])?{}:null,
   o:()=>[{n:'Cut the rose',d:'A random upgrade at level II. In the next 2 fights, enemies start half a turn ahead.',go(){const u=any(pool().filter(x=>!RUN.ups[x]));addUp(u);RUN.early=2;return{t:'Snip. Somewhere above you, a great many leaves stop moving.',l:[got1(u)]}}}]},
@@ -30,13 +30,13 @@ const EVENT={
   o:()=>[{n:'Climb it',d:`Skip level ${RUN.lvl}. No fight, but no coins, no free upgrade and no shop either.`,go(){RUN.lvl++;RUN.next=null;RUN.paid=reach(RUN.lvl);route();return{t:`You come out on level ${RUN.lvl}. The vine lets go of your ankle, politely.`,l:[]}}}]},
  wheel:{n:'The Grinding Wheel',t:'A whetstone turns by itself. It wants a hand on it, not only a blade.',set(){const l=shuffle(mates().filter(i=>(RUN.rank[i+RUN.gear[i]]||0)<3)).slice(0,2);return l.length?{who:l}:null},
   o:a=>a.who.map(i=>{const k=RUN.gear[i],v=DEF[i].W[k].n;return{n:`${DEF[i].name}'s ${v}`,ic:'w:'+i+':'+k,d:`${v} gains 2 ranks. ${DEF[i].name} drops to 1 HP.`,go(){RUN.rank[i+k]=Math.min(3,(RUN.rank[i+k]||0)+2);RUN.hp[i]=1;return{t:`The wheel stops. ${v} is now +${RUN.rank[i+k]}, and ${DEF[i].name} can barely stand.`,l:[]}}}})}};
-/* three a run, one in each stretch between the elites */
+/* three in each area, one in each stretch between the elites. Wandering Feet adds one */
 const BEDPAY=180;
-const planTales=()=>[3+(Math.random()*2|0),6+(Math.random()*4|0),11+(Math.random()*4|0)];
+const planTales=(a=0)=>{const l=a?[15+(Math.random()*2|0),18+(Math.random()*3|0),22+(Math.random()*3|0)]:[3+(Math.random()*2|0),6+(Math.random()*3|0),10+(Math.random()*3|0)];if(kept('wander'))l.push(any((a?[15,16,18,19,20,22,23,24]:[4,6,7,8,10,11,12]).filter(x=>!l.includes(x))));return l};
 function startTale(){const l=shuffle(Object.keys(EVENT).filter(k=>!(RUN.met||[]).includes(k)&&(EVENT[k].in===undefined||EVENT[k].in===areaOf(RUN.lvl))));for(const id of l){const a=EVENT[id].set();if(a){RUN.tale={id,a};(RUN.met=RUN.met||[]).push(id);RUN.phase='tale';saveRun();return true}}return false}
 
 /* ---------- wagers: made in the shop, before a normal fight ---------- */
-const STAKE=25,PRIZE=100;
+const STAKE=25,PRIZE=100,prize=()=>kept('dice')?150:PRIZE;
 const BETS={
  clean:['Untouched','Win without anyone losing HP.','hurt'],nododge:['Flat Feet','Win without a single dodge.','dodge'],noskill:['Bare Hands','Win without spending a skill point.','skill'],noult:['Hold Your Breath','Win without an ultimate.','ult'],
  whole:['Note for Note','Parry every hit that can be parried in one enemy turn. Do it 3 times.','',3],
@@ -47,12 +47,12 @@ function betLine(){const b=G.on&&G.bet;$('bet').hidden=!b;if(b)setHTML('bet',`<b
 const canBet=()=>kindOf(RUN.lvl+1)==='normal'&&!(RUN.teach&&RUN.lvl<3);
 
 /* ---------- after a boss: a relic, then a new face ---------- */
-function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode','fathom','vigil','maul',...ALL].filter(i=>!META.known[i]),w=[];if(!un.length)for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,step:r.length?0:1}}
+function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode'].filter(i=>!META.known[i]),w=[];if(ALL.every(i=>META.known[i]))for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,tix:RUN.tixGot||0,step:r.length?0:1}}
 /* halfway through a run, whoever turns up comes along at once. In hard mode nobody joins for free, so they are only remembered */
 const comesNow=()=>RUN.lvl<LEVELS&&!RUN.hard;
-function meetPrize(){const{who,gun}=RUN.prize;if(who){if(comesNow()&&!RUN.own[who]){gain(who,0);if(RUN.team.length<3)enlist(who)}else learn(who,0)}else if(gun){if(RUN.own[gun[0]])gain(...gun);else learn(...gun)}}
+function meetPrize(){const{who,gun}=RUN.prize;if(who){if(comesNow()&&!RUN.own[who]){gain(who,0);if(RUN.team.length<3)enlist(who)}else if(!RUN.skip)learn(who,0)}else if(gun){if(RUN.own[gun[0]])gain(...gun);else if(!RUN.skip)learn(...gun)}}
 function wear(k){RUN.relic=k;if(k==='purse')RUN.coins+=120}
-function takeRelic(k){(META.relics=META.relics||[]).push(k);const p=RUN.prize;p.got=k;p.step=1;store.set('meta',META);if(RUN.lvl<LEVELS){if(RUN.relic)p.step='swap';else wear(k)}meetPrize();saveRun()}
+function takeRelic(k){if(!RUN.skip)(META.relics=META.relics||[]).push(k);const p=RUN.prize;p.got=k;p.step=1;store.set('meta',META);if(RUN.lvl<LEVELS){if(RUN.relic)p.step='swap';else wear(k)}meetPrize();saveRun()}
 function swapRelic(yes){if(yes)wear(RUN.prize.got);RUN.prize.step=1;saveRun()}
 function endPrize(){if(RUN.lvl<LEVELS){if(!RUN.past&&!RUN.back){RUN.back=1;RUN.coins+=170}RUN.prize=null;$('tale').hidden=true;openCamp();return showCamp()}
  store.set('run',null);$('tale').hidden=true;mode='battle';document.body.classList.remove('camping');size();if(IDS.some(i=>!G.h[i]))reset();endScreen(true)}
@@ -63,10 +63,10 @@ const optBtn=(i,ic,n,d,x='')=>`<button class="up" data-o="${i}">${card1(ic,n,d,x
 function showTale(){mode='tale';paused=false;practice=false;useRun();document.body.classList.remove('title');document.body.classList.add('camping');$('camp').hidden=$('over').hidden=true;$('say').textContent='';$('tale').hidden=false;$('tale').scrollTop=0;paintTale();seeAgain()}
 function paintTale(){if(mode==='tale')keep($('tale'),drawTale)}
 function drawTale(){let n,t,o='';const c=$('tale');c.style.setProperty('--c','#ffc46b');
- if(RUN.phase==='prize'){const p=RUN.prize;if(!p.step){taleArt='m:boss';n=`${LNAME[RUN.lvl]} leaves something behind`;t=`Pick one relic. It is yours for good, and you can bring one into any later run for 2 of your budget.${RUN.lvl<LEVELS&&!RUN.relic?' It also works right away.':''}`;o=p.relics.map(k=>optBtn(k,icon('r-'+k),RELIC[k][0],RELIC[k][1],`<br><i class="dn">${RELIC[k][2]}</i>`)).join('')}
+ if(RUN.phase==='prize'){const p=RUN.prize;if(!p.step){taleArt=markOf(RUN.lvl);n=`${LNAME[RUN.lvl]} leaves something behind`;t=`Pick one relic. It is yours for good, and you can bring one into any later run for ${relCost()} of your budget.${RUN.lvl<LEVELS&&!RUN.relic?' It also works right away.':''}`;o=p.relics.map(k=>optBtn(k,icon('r-'+k),RELIC[k][0],RELIC[k][1],`<br><i class="dn">${RELIC[k][2]}</i>`)).join('')}
   else if(p.step==='swap'){taleArt='r-'+p.got;n='One at a time';t='A run only has room for one relic. Which one do you carry from here? You keep both for later runs.';o=[[p.got,'take'],[RUN.relic,'stay']].map(([k,a])=>optBtn(a,icon('r-'+k),RELIC[k][0]+(a==='stay'?', the one you have':''),RELIC[k][1],`<br><i class="dn">${RELIC[k][2]}</i>`)).join('')}
   else if(p.who){taleArt=null;c.style.setProperty('--c',DEF[p.who].col);n=DEF[p.who].name+' will climb with you';t=`${CARD[p.who][0]}. ${CARD[p.who][1]} ${RUN.lvl<LEVELS&&!RUN.hard?`${DEF[p.who].name} comes with you now, and you can swap them in from Characters in any shop. `:''}From now on you can start a run with ${DEF[p.who].name}.`;o=`<img class="ico big" src="${shot1(p.who)}" alt="">`+'<button class="go" data-o="end">Onwards</button>'}
-  else{const[i,k]=p.gun||[],v=p.gun&&DEF[i].W[k];taleArt=p.gun?'w:'+i+':'+k:'m:boss';n=v?v.n:'The hour moves on';t=v?`A ${DEF[i].weap.toLowerCase()} for ${DEF[i].name}. ${v.t} You can start a run with it from now on.`:'You already have everything it kept.';o='<button class="go" data-o="end">Onwards</button>'}}
+  else{const[i,k]=p.gun||[],v=p.gun&&DEF[i].W[k];taleArt=p.gun?'w:'+i+':'+k:p.tix?'ticket':markOf(RUN.lvl);n=v?v.n:p.tix?p.tix>1?'Two tickets':'A ticket':'The hour moves on';t=v?`A ${DEF[i].weap.toLowerCase()} for ${DEF[i].name}. ${v.t} You can start a run with it from now on.${p.tix?` You also found ${p.tix>1?'2 tickets':'a ticket'}.`:''}`:p.tix?`Somebody dropped ${p.tix>1?'these':'this'} on the way out. Use ${p.tix>1?'them':'it'} on the title screen, under Keepsakes, to choose a hero.`:'You already have everything it kept.';o='<button class="go" data-o="end">Onwards</button>'}}
  else if(RUN.phase==='path'){taleArt='m:path';n='Two ways through the glass';t='It is still noon in here, and very warm. Both ways end at the same place, and you only get to walk one of them.';o=WAYS.map((v,i)=>optBtn(i,icon('m:way'+i),v.n,v.t)).join('')+'<button class="up plain" data-o="shop"><span><b class="h3">Back to the shop</b>Nothing is decided yet.</span></button>'}
  else{const{id,a,out}=RUN.tale,e=EVENT[id];taleArt='e-'+id;n=e.n;
   if(out){t=out.t;o=out.l.map(x=>`<div class="up got"><img class="ico" src="${pic(x.ic)}" alt=""><span>${x.t.replace('<b>','<b class="h3">')}</span></div>`).join('')+`<button class="go" data-o="on">Climb on</button>`}

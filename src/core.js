@@ -1,6 +1,9 @@
 'use strict';
 const $=i=>document.getElementById(i),W=400,H=225,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a=1,b=0)=>b+Math.random()*(a-b),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+/* ---------- settings: they belong to this device, not to a save. settings.js has the window ---------- */
+/* vol 0 to 1, shake 1/0, soft: weaker full-screen flashes, quality auto/high/low, bg: title picture auto/road/fire, speed: how fast attacks play out */
+const SET={vol:.8,shake:1,soft:0,quality:'auto',bg:'auto',speed:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('lastcadence.settings')))}catch(e){}
 /* ---------- clock, waits, tweens: everything runs on game time ---------- */
 let now=0,freeze=0,paused=false,waits=[],tweens=[],speed=1,hold=false,tick=null;
 const wait=s=>new Promise(r=>waits.push({t:now+s,r}));
@@ -9,16 +12,16 @@ function tween(o,to,d,e='out'){tweens=tweens.filter(w=>w.o!==o||!Object.keys(to)
  const from={};for(const k in to)from[k]=o[k];return new Promise(r=>tweens.push({o,to,from,s:now,d,e,r}))}
 function step(dt){
  if(paused||hold)return;if(freeze>0){freeze-=dt;return}
- dt*=speed;now+=dt;if(tick)tick();
+ /* the speed setting never touches a defence, a lesson or a choice */if(speed===1&&SET.speed>1&&G.busy&&!react.on)dt*=SET.speed;dt*=speed;now+=dt;if(tick)tick();
  for(const w of tweens){const t=clamp((now-w.s)/w.d,0,1),e=EZ[w.e](t);for(const k in w.to)w.o[k]=lerp(w.from[k],w.to[k],e);if(t>=1){w.done=1;w.r()}}
  tweens=tweens.filter(w=>!w.done);
  const due=waits.filter(w=>w.t<=now);if(due.length){waits=waits.filter(w=>w.t>now);due.forEach(w=>w.r())}
  for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt}parts=parts.filter(p=>p.l>0);
  pops=pops.filter(p=>now-p.t<p.d);fx=fx.filter(f=>now-f.t<f.d);shake=Math.max(0,shake-dt*22);whiteout=Math.max(0,whiteout-dt*4)}
 /* ---------- sound ---------- */
-let ac,mute=false;
-function tone(f,d,v=.12,type='sine',to){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
-function noise(d,v=.2,f=1200){if(!ac||mute)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start()}
+let ac,mute=false;const out=()=>{const g=ac.vol=ac.vol||ac.createGain();if(!g.on){g.on=1;g.connect(ac.destination)}g.gain.value=SET.vol*1.25;return g};
+function tone(f,d,v=.12,type='sine',to){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out());o.start(t);o.stop(t+d)}
+function noise(d,v=.2,f=1200){if(!ac||mute)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(out());s.start()}
 const SFX={gold(){tone(784,.16,.12,'triangle');setTimeout(()=>tone(1175,.16,.12,'triangle'),70);setTimeout(()=>tone(1568,.3,.12,'triangle'),140)},coin(){tone(1320,.08,.08,'square');setTimeout(()=>tone(1760,.18,.07,'square'),70)},chest(){noise(.3,.25,500);[330,440,554,660].forEach((f,i)=>setTimeout(()=>tone(f,.5,.09,'triangle'),180+i*90))},pick(){tone(660,.12,.1,'triangle',990)},hit(){noise(.16,.35,1800);tone(150,.15,.2,'square',50)},heavy(){noise(.4,.5,700);tone(90,.45,.35,'sine',35)},parry(){tone(1900,.35,.14,'triangle');tone(2850,.25,.08);noise(.06,.2,8000)},glint(){tone(1250,.11,.13,'square')},red(){tone(330,.22,.15,'sawtooth',220)},bell(){[110,221,277,415,560].forEach((f,i)=>tone(f,2.2-i*.3,.1/(1+i*.4)))},cast(){tone(420,.4,.09,'triangle',980)},caw(){tone(620,.09,.07,'sawtooth',380);setTimeout(()=>tone(700,.13,.07,'sawtooth',330),90);noise(.2,.1,2600)},sing(){[660,880,1320].forEach((f,i)=>setTimeout(()=>tone(f,.4,.07,'triangle'),i*70))},whoosh(){noise(.18,.12,3000)},falter(){[660,440,220,110].forEach((f,i)=>tone(f,.9,.1,'triangle',f/2));noise(.6,.4,900)}};
 /* ---------- pixel rasteriser: shapes shade themselves, light from the right ---------- */
 const hex=h=>{const n=parseInt(h.slice(1),16);return(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};

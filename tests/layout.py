@@ -29,13 +29,13 @@ CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...
   if(x>3&&y>Math.min(a.r.b-a.r.t,b.r.b-b.r.t)*.12)bad.push(`"${a.n}" is on top of "${b.n}"`)}
  if(document.documentElement.scrollWidth>vw+1)bad.push('the page is wider than the screen');return[...new Set(bad)]}"""
 
-BASE = """()=>{RUN=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
- store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
+BASE = """()=>{RUN=null;auth=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
+ store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,tix:{},gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
 TALE = "newRun();RUN.teach=null;RUN.lvl=6;gain('hex');enlist('hex');gain('tallow');RUN.coins=130;RUN.ups={third:2,slip:1,'p:vb':1};for(const i in RUN.hp)RUN.hp[i]=maxHp(i)*.3;"
 CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
-TALE2 = TALE.replace('RUN.lvl=6','RUN.lvl=17;RUN.chosen=1;RUN.path=1')
-CAMP2 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=20;RUN.chosen=1;RUN.path=1;')
+TALE2 = TALE.replace('RUN.lvl=6','RUN.lvl=15;RUN.chosen=1;RUN.path=1')
+CAMP2 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=17;RUN.chosen=1;RUN.path=1;')
 LONG = '()=>{const l=[];for(const K of KEEPER)l.push(...K.story,...K.close,...K.clean,K.won,K.lost,K.rich,...Object.values(K.hero),...K.after,K.back(20),K.back(3));l.push(...Object.values(HINT));return l.sort((a,b)=>b.length-a.length)[0]}'
 LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
 # name: (setup, seconds of fight to play, what must be visible without scrolling on a laptop)
@@ -61,13 +61,13 @@ SCREENS = {
     'choosing an ally': (TALE + "gain('maul');gain('vigil');RUN.team=['maul','vigil','vesper'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.vigil.dist=0;G.sp=8;", 1.6, '#btns'),
     'new heroes, wager': (TALE + "gain('fathom');gain('ode');RUN.team=['vesper','fathom','ode'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.fathom.dist=0;for(const f of G.foes)f.wet=2;", 1.5, '#btns'),
     **{f'event {k}': (TALE2 + f"RUN.tale=null;for(let i=0;i<400&&!(RUN.tale&&RUN.tale.id==='{k}');i++){{RUN.met=[];RUN.tale=null;startTale()}}if(RUN.tale.id!=='{k}')throw Error('no {k}');showTale()", 0, '#to') for k in ('till', 'bed', 'rose', 'hammock', 'vine')},
-    'two ways': (TALE2 + "RUN.lvl=15;RUN.phase='path';showTale()", 0, '#to'),
+    'two ways': (TALE2 + "RUN.lvl=13;RUN.phase='path';showTale()", 0, '#to'),
     'reward, swap': (TALE + "RUN.phase='prize';RUN.relic='anchor';RUN.prize={relics:[],who:'ode',step:'swap',got:'pawn'};showTale()", 0, '#to'),
     "Potter's shop": (CAMP2 + f"RUN.line=({LONG})();showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
     "Potter's shop, five gifts": (CAMP2 + "RUN.picks=['p:vb','silence','riposte','dancer','lastm','loose'];showCamp()", 0, '#cgo'),
-    'best shop': (CAMP2 + "RUN.lvl=15;openCamp(0);showCamp()", 0, '.pr,#cgo'),
+    'best shop': (CAMP2 + "RUN.lvl=13;openCamp(0);showCamp()", 0, '.pr,#cgo'),
     'Keepsakes': ("RUN=null;META.sparks=30;META.runs=2;META.keep={coat:1,pocket:2};toTitle();openKeep()", 0, ''),
-    'title, everything': ("RUN=null;META.sparks=30;META.mile=30;META.runs=9;newRun();saveRun();toTitle()", 0, '#opts'),
+    'title, everything': ("RUN=null;META.sparks=30;META.mile=25;META.runs=9;META.tix={1:2};newRun();RUN.lvl=22;saveRun();toTitle()", 0, '#opts'),
     'Conservatory': (FIGHT.replace("intro:''", "intro:'',place:1") % "['shearbill*','douser*','glazier*']", 1.5, '#btns'),
     'Head Gardener': (FIGHT.replace("intro:''", "intro:'',place:1") % "['douser','headgardener','shearbill']", 1.5, 'button'),
     'Perennial': (FIGHT.replace("intro:''", "intro:'',place:1") % "['perennial']", 1.5, 'button'),
@@ -81,13 +81,27 @@ SCREENS = {
     'lesson card': (LEARN + "RUN.teach.elements=RUN.teach.basic=1;", 0, ''),
     'lesson turn': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1};G.h.vesper.dist=0;taughtTurn=-1;", 1.8, '#btns'),
     'lesson, defending': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1,basic:1,skill:1,sig:1};for(const f of G.foes)f.dist=0;", 3.2, '#btns'),
-    'end, won': ("newRun();RUN.lvl=30;RUN.sparks=9;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(true)", 0, ''),
+    'end, won': ("newRun();RUN.lvl=25;RUN.sparks=9;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(true)", 0, ''),
     'end': ("newRun();RUN.lvl=7;endScreen(false)", 0, ''),
     'end, unlocks': ("newRun();RUN.lvl=7;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
     'help': ("RUN=null;toTitle();$('mh').onclick()", 0, ''),
+    'title, first visit': ("RUN=null;META=freshMeta();toTitle()", 0, '#opts'),
+    'where to save': ("RUN=null;toTitle();hello()", 0, ''),
+    'practice, choose': ("RUN=null;META.mile=25;toTitle();openPractice()", 0, ''),
+    'settings': ("RUN=null;toTitle();openSet()", 0, ''),
+    'tickets': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};RUN=null;toTitle();openKeep('tix')", 0, ''),
+    'tickets, few': ("RUN=null;toTitle();openKeep('tix')", 0, ''),
+    'ticket, choose': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};delete META.known.maul;META.keep={stub:1};META.hand={t:1,l:['maul','hex','vesper','ode']};RUN=null;toTitle();openKeep('tix')", 0, ''),
+    'achievements': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};META.known.hex=[1,0];RUN=null;toTitle();openKeep('ach')", 0, ''),
+    'budget, skipping': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};auth={uid:'x',skip:true};const s0=SEAT.n;SEAT.n=1;mode='title';document.body.classList.add('title');size();openStart();draft.skip=21;draft.relic='crack';paintStart();SEAT.n=s0", 0, '#sbar,#stext'),
+    'restart?': ("newRun();RUN.lvl=7;fallen()", 0, ''),
+    'end, not logged in': ("LS.set('nagged',0);newRun();RUN.lvl=7;RUN.sparks=5;META.runs=1;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
+    'settings in a fight': (LEARN, 1.5, ''),
+    'shop, second look': (CAMP + "META.keep={lock:1,map:1};showCamp()", 0, '.pr,#cgo'),
+    'boss reward, ticket': (TALE + "RUN.phase='prize';RUN.lvl=13;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),
     'account': ("RUN=null;toTitle();openAcct()", 0, ''),
 }
-AFTER = {'enemy info': "openFoes()", 'characters': "openWin()",
+AFTER = {'enemy info': "openFoes()", 'characters': "openWin()", 'settings in a fight': "openSet()",
          'choosing an ally': "act('skill')", 'Maul charging': "()=>0;ultQ.push(G.h.vesper)",
          'lesson card': "readCard('Elements',TURNS.find(t=>t.k==='elements').run+'').then(()=>0);unbox();TURNS.find(t=>t.k==='elements').run(G.h.vesper)"}
 
@@ -100,7 +114,7 @@ def part(job):
         ev = pg.evaluate
         ev('()=>{fast=true;mute=true;const m={};store.get=k=>m[k]??null;store.set=(k,v)=>{m[k]=v}}')
         ev(HELP)
-        pg.add_style_tag(content='*{pointer-events:auto!important;animation:none!important;transition:none!important}#veil,#ov,#cv,#hud,#foes,.foe,#act{pointer-events:none!important}#load{display:none!important}')
+        pg.add_style_tag(content='*{pointer-events:auto!important;animation:none!important;transition:none!important}#veil,#veil *,#toast,#ov,#cv,#hud,#foes,.foe,#act{pointer-events:none!important}#toast{display:none!important}')
         for w, h in sizes:
             pg.set_viewport_size({'width': w, 'height': h})
             for n, (js, t, must) in SCREENS.items():

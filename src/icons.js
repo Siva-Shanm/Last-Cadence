@@ -38,6 +38,10 @@ const smallBell=(s,x,y,k,m)=>{const q=(u,v)=>[x+u*k,y+v*k];s.ell(...q(0,-12),2.6
 const MARK={normal(s){for(const g of[-1,1]){s.cap(22-g*11,35,22+g*11,8,2.4,1,C.steel);s.line(22-g*10,34,22+g*10,9,WHITE);s.line(22-g*11,27,22-g*4,32,C.brass[2],3);s.cap(22-g*11,35,22-g*13,39,2,2,WOOD)}},
  elite(s){for(const g of[-1,1]){s.cap(22+g*9,14,22+g*17,8,3,2,C.china);s.cap(22+g*17,8,22+g*18,2,2,.8,C.china)}s.poly([[9,13],[35,13],[36,24],[29,36],[22,41],[15,36],[8,24]],C.ember);s.line(22,16,22,38,C.ember[0]);for(const g of[-1,1])s.poly([[22+g*3,24],[22+g*11,19],[22+g*11,24],[22+g*5,27]],C.hot);s.line(17,33,27,33,C.ember[0],2)},
  boss(s){for(const g of[-1,1]){for(let i=0;i<4;i++)s.ell(22+g*(13+i*1.6),18+i*4,i%2?1.4:2,i%2?2:1.4,C.iron);s.ell(22+g*17,35,5,4.4,C.bell.slice(1,4))}smallBell(s,22,24,1.5,C.bell.slice(1,4));s.ell(20,22,6.5,4,BLK);s.ell(19,22,2.6,2.6,C.hot);let q=[25,8];for(const p of[[28,14],[25,19],[29,25],[26,31],[30,36]]){s.line(...q,...p,C.hot[2]);q=p}}};
+/* the Perennial, for the end of the Conservatory */
+MARK.boss2=s=>{const P=typeof V!=='undefined'?V:null;for(let i=0;i<5;i++){const a=-1.5708+(i-2)*.86;const b=[22,25],t=[22+Math.cos(a)*20,25+Math.sin(a)*21],n=a+1.5708;s.poly([b,[22+Math.cos(a)*11+Math.cos(n)*6.4,25+Math.sin(a)*11+Math.sin(n)*6.4],t,[22+Math.cos(a)*11-Math.cos(n)*6.4,25+Math.sin(a)*11-Math.sin(n)*6.4]],P.petal);s.line(...b,...t,P.petal[0]);s.line(22+Math.cos(a)*11+Math.cos(n)*6,25+Math.sin(a)*11+Math.sin(n)*6,22+Math.cos(a)*11-Math.cos(n)*6,25+Math.sin(a)*11-Math.sin(n)*6,P.petal[0])}
+ s.poly([[13,31],[31,31],[36,43],[8,43]],P.leaf);for(const x of[15,22,29])s.line(22+(x-22)*.6,31,x,43,P.leaf[0]);s.ell(22,25,8.6,9,P.sun);s.ell(22,26,6,6.6,BLK);s.ell(22,26,3.4,3.8,C.hot);s.ell(21.4,25,1.3,1.6,[WHITE,WHITE,WHITE])};
+const markOf=l=>'m:'+(l>PER&&isBoss(l)?'boss2':kindOf(l));
 /* ---------- status icons, 11x11, drawn pixel by pixel ---------- */
 const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45',u:'#c79bea',U:'#7d58a8'};
 const SDEF={
@@ -78,6 +82,7 @@ const SDEF={
  tonic:['Fury Tonic: 25% more ATK','....www....','.....w.....','....www....','...wprpw...','..wprrrpw..','..wrrrrrw..','..wrrwrrw..','..wprrrpw..','...wwwww...','...........','...........'],
  broth:['Stone Broth: 30% more DEF','...w.w.w...','..w.w.w....','...w.w.w...','...........','.sssssssss.','.sgggggggS.','..swsssSS..','...sssSS...','....sSS....','...........','...........'],
  draught:['Swift Draught: 12 more SPD','.....w.....','....www....','....wtw....','..w.wtw.w..','.ww.wtw.ww.','..wwwtwww..','....wtw....','....wtw....','....www....','...........','...........'],
+ dress:['Field Dressing: heals 25% the first time HP drops below 35%','...........','..wwwwwww..','.wwwwwwwww.','.wwwrrrwww.','.wrrrrrrrw.','.wrrrrrrrw.','.wwwrrrwww.','.wwwwwwwww.','..wwwwwww..','...........','...........'],
  ink:['Bright Ink: starts with full energy','........ww.','.......wwb.','......wwb..','.....wwb...','..ggwwbgg..','.gwwwwwwwg.','.gggggggg..','.goooooog..','.gggggggg..','...........','...........']};
 function statusIcon(id){const d=SDEF[id];if(!d)return'';const c=document.createElement('canvas');c.width=c.height=11;const g=c.getContext('2d');d.slice(1).forEach((r,y)=>[...r].forEach((k,x)=>{if(SPAL[k]){g.fillStyle=SPAL[k];g.fillRect(x,y,1,1)}}));return c.toDataURL()}
 const stat1=(id,n='')=>`<span class="st" title="${SDEF[id][0]}"><img src="${icon('s:'+id)}" alt="${SDEF[id][0]}">${n}</span>`;

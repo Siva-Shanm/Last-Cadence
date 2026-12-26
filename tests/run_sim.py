@@ -1,5 +1,5 @@
 """Plays whole runs with a bot. usage: run_sim.py PARRY DODGE RUNS [first|hard|second|late (every upgrade unlocked)|tales (takes events)|pair:tallow1,bastion0] [TUNE overrides as JSON]
-The JSON also takes "path" 0 or 1 (the way through the Conservatory, else random), "keep":1 (every Keepsake) and "from":16 (start after the Bellwarden, with a build from 15 levels of shops).
+The JSON also takes "path" 0 or 1 (the way through the Conservatory, else random), "keep":1 (every Keepsake), "bond":3 (that many bond steps for all), "all":1 (everyone met) and "from":1 (start after the Bellwarden, with a build from 13 levels of shops).
 Prints how many get past the Bellwarden, how many win, and where runs end. The bot shops sensibly but does not plan builds."""
 import sys, json
 from playwright.sync_api import sync_playwright
@@ -15,18 +15,18 @@ JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice
   if(u.id==='maul')return{k:G.sp>0&&u.ch<3?'skill':'basic'};if(u.id==='vigil'){const v=['maul','vesper','fathom'].map(i=>G.h[i]).find(a=>a&&a.alive&&!a.buffs.some(b=>b.n==='Burning Late'));return v&&G.sp>1?{k:'skill',t:v}:{k:'basic'}}
   const o=alive().filter(a=>a!==u);const v=o.find(a=>a.id==='vesper')||o[0];return{k:G.sp>2&&v?'skill':'basic',t:v}};
  judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
- for(let n=0;n<N;n++){META={runs:opt===''||opt==='first'?0:1,wins:/ode/.test(opt)?1:0,best:0,known:{},gold:1,mile:30,sparks:0,old:1,keep:tune.keep?{coat:2,edge:2,pocket:2,regular:1,open:1,wind:1}:{},unl:opt==='late'?Object.keys(BOON).filter(u=>BOON[u][2]):[]};store.set=()=>{};
-  newRun(opt.startsWith('pair:')?opt.slice(5).split(',').map(x=>[x.slice(0,-1),+x.slice(-1)]):['second','late','tales'].includes(opt)?any([[['vesper',1],['bastion',0]],[['tallow',0],['bastion',1]],[['vesper',0],['tallow',0]],[['hex',0],['bastion',0]]]):[['vesper',0],['bastion',0]],opt==='hard');RUN.first=!['second','late','tales'].includes(opt)&&!opt.startsWith('pair');let end=null;getUp=()=>{RUN.wind=1;for(const i of RUN.team)RUN.hp[i]=n0(maxHp(i)*.5);RUN.phase='again'};
+ for(let n=0;n<N;n++){META={runs:opt===''||opt==='first'?0:1,wins:/ode/.test(opt)||tune.all?1:0,best:0,known:tune.all||opt==='second'||opt==='late'||opt==='tales'?Object.fromEntries(ALL.map(i=>[i,[1,1]])):{},gold:1,mile:LEVELS+1,sparks:0,tix:{},ach:{},tot:{},bond:tune.bond?Object.fromEntries(ALL.map(i=>[i,tune.bond])):{},keep:tune.keep?Object.fromEntries(Object.keys(KEEPS).filter(k=>k!=='wind').map(k=>[k,KEEPS[k][2].length])):{},unl:opt==='late'?Object.keys(BOON).filter(u=>BOON[u][2]):[]};store.set=()=>{};
+  newRun(opt.startsWith('pair:')?opt.slice(5).split(',').map(x=>[x.slice(0,-1),+x.slice(-1)]):['second','late','tales'].includes(opt)?any([[['vesper',1],['bastion',0]],[['tallow',0],['bastion',1]],[['vesper',0],['tallow',0]],[['hex',0],['bastion',0]]]):[['vesper',0],['bastion',0]],opt==='hard');RUN.first=!['second','late','tales'].includes(opt)&&!opt.startsWith('pair');let end=null;RUN.tries=0;toast=()=>{};
   endRun=win=>{end=win};
-  while(end===null){if(RUN.phase==='again')RUN.phase='fight';const l=RUN.lvl;now=0;runFight();if(tune.from&&l<=PER)for(const f of G.foes)f.hp=n0(f.hp*.04);let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}if(k>=40000){stuck++;break}secs+=now;(turnsAt[l]=turnsAt[l]||[]).push(G.log.turns);
+  while(end===null){const l=RUN.lvl;now=0;runFight();if(tune.from&&l<=PER)for(const f of G.foes)f.hp=n0(f.hp*.04);let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}if(k>=40000){stuck++;break}secs+=now;(turnsAt[l]=turnsAt[l]||[]).push(G.log.turns);
    if(end!==null)break;
-   if(RUN.phase==='again')continue;if(RUN.phase==='prize'){if(l===LEVELS){end=true;break}if(!RUN.prize.step)takeRelic(any(RUN.prize.relics));if(RUN.prize.step==='swap')swapRelic(false);endPrize()}
+   if(RUN.phase==='prize'){if(l===LEVELS){end=true;break}if(!RUN.prize.step)takeRelic(any(RUN.prize.relics));if(RUN.prize.step==='swap')swapRelic(false);endPrize()}
    if(RUN.join)joinUp(any(RUN.join));if(RUN.team.length<3)buy(RUN.stock.findIndex(s=>s.k==='recruit'));if(RUN.picks){const u=RUN.picks[Math.random()*RUN.picks.length|0];takePick(RUN.picks.indexOf(u))}
    const frac=()=>RUN.team.reduce((a,i)=>a+RUN.hp[i]/maxHp(i),0)/RUN.team.length;(hpAt[l]=hpAt[l]||[]).push(frac());
-   const idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));if(RUN.lvl%5===4||frac()>.6)for(const s of[idx('up'),idx('boost')])buy(s);
+   const idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));if(kindOf(RUN.lvl+1)!=='normal'||frac()>.6)for(const s of[idx('up'),idx('boost')])buy(s);
    buy(idx('chest'));climb();if(RUN.phase==='path')takeWay(tune.path===undefined?n%2:tune.path);ways[n]=RUN.path;if(RUN.phase==='tale'){const o=EVENT[RUN.tale.id].o(RUN.tale.a);/* the bot walks away from events unless told otherwise */if(opt==='tales'&&frac()>.5)o[0].go();RUN.tale=null;RUN.phase='fight'}}
-  res.push(end?31:RUN.lvl)}
- const w=res.filter(x=>x===31).length,past=res.filter(x=>x>15).length,by=[0,1].map(p=>res.filter((x,i)=>x>15&&ways[i]===p)).map(l=>l.filter(x=>x===31).length+'/'+l.length),h={};for(const r of res)if(r<31)h[r]=(h[r]||0)+1;const av=o=>Object.entries(o).map(([k,v])=>k+':'+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(k&&v[0]<1.01?2:0)).join(' ');
+  res.push(end?99:RUN.lvl)}
+ const w=res.filter(x=>x===99).length,past=res.filter(x=>x>PER).length,by=[0,1].map(p=>res.filter((x,i)=>x>PER&&ways[i]===p)).map(l=>l.filter(x=>x===99).length+'/'+l.length),h={};for(const r of res)if(r<99)h[r]=(h[r]||0)+1;const av=o=>Object.entries(o).map(([k,v])=>k+':'+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(k&&v[0]<1.01?2:0)).join(' ');
  return `parry ${pa} dodge ${dg} ${opt||'first'}: past the Bellwarden ${past}/${N}, win ${w}/${N}, by way ${by} | ended at ${JSON.stringify(h)} | min/run ${(secs/N/60).toFixed(0)} | hp ${av(hpAt)} | turns ${av(turnsAt)} | stuck ${stuck}`}"""
 with sync_playwright() as p:
     a = sys.argv[1:]; b, pg = setup(p, 320, 200)

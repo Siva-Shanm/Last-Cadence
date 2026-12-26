@@ -6,7 +6,7 @@ function sigPath(g,type,X,Y,r){g.beginPath();if(type===0)g.arc(X,Y,r,0,7);else i
 function sigBadge(g,type,X,Y,r){const[c,c2]=SIGC[type];g.lineJoin='miter';sigPath(g,type,X,Y,r);g.strokeStyle='#170a18';g.lineWidth=Math.max(4,r*.75);g.stroke();g.fillStyle='#170a18';g.fill();g.strokeStyle=c;g.lineWidth=Math.max(2,r*.3);g.stroke();sigPath(g,type,X,Y,r*.5);g.fillStyle=type?c2:c;g.fill()}
 const sigUrl={};function sigIcon(type){if(sigUrl[type])return sigUrl[type];const c=mk(20,20);sigBadge(c.getContext('2d'),type,10,type===1?9:10,6);return sigUrl[type]=c.toDataURL()}
 function drawSignal(ox,oy,z){const s=sig;if(!s||!react.on)return;const k=clamp((now-s.t)/(s.ti-s.t),0,1),[c,c2]=SIGC[s.type];
- const d=Math.hypot(view.w,view.h)/2,e=x.createRadialGradient(view.w/2,view.h/2,d*.5,view.w/2,view.h/2,d);e.addColorStop(0,c+'00');e.addColorStop(1,c+(calm||!s.type?'60':'a8'));x.fillStyle=e;x.fillRect(0,0,view.w,view.h);
+ const d=Math.hypot(view.w,view.h)/2,e=x.createRadialGradient(view.w/2,view.h/2,d*.5,view.w/2,view.h/2,d);e.addColorStop(0,c+'00');e.addColorStop(1,c+(calm||SET.soft||!s.type?'60':'a8'));x.fillStyle=e;x.fillRect(0,0,view.w,view.h);
  sg.clearRect(0,0,W,H);
  for(const o of s.tg)if(o.alive){const X=Math.round(o.x),Y=Math.round(o.y-24),r=s.tg.length>1?lerp(34,15,k):lerp(56,20,k);for(const[a,b]of[['#170a18',7],[c,3]]){sigPath(sg,s.type,X,Y,r);sg.strokeStyle=a;sg.lineWidth=b;sg.stroke()}}
  for(const o of s.at)sigBadge(sg,s.type,clamp(Math.round(o.x),22,W-22),clamp(Math.round(o.y),24,H-60),15+8*(1-Math.min(1,k*3)));

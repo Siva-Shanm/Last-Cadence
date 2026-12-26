@@ -32,7 +32,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- the song ---------- */
  start(['ringer'],['ode','vesper']);ok('starts with 3 notes',G.notes===3);await parry();ok('a parry adds 2',G.notes===5,G.notes);await dodge();ok('a dodge adds 1',G.notes===6);await hit(0,null,0);ok('Long Breath: a hit costs 1',G.notes===5);
- start(['ringer'],['ode','vesper'],{gear:{ode:1}});G.notes=6;await parry();ok('Feedback: a parry adds 3',G.notes===9);await hit(0,null,0);ok('and a hit costs 5',G.notes===4);
+ start(['ringer'],['ode','vesper'],{gear:{ode:1}});G.notes=6;let fb=lost(0);await parry();ok('Feedback: a parry adds 3',G.notes===9&&lost(0)===fb);await parry();ok('and the one that fills the song does not blast yet',G.notes===10&&lost(0)===fb);await parry();ok('a parry on a full song blasts the attacker',lost(0)-fb===n0(stat(H('ode'),'atk')*BLAST*100/130*1.3*(versus('echo','tide')<0?.8:1)*(100+30)/(100+F(0).def)),[lost(0)-fb,F(0).def]);await hit(0,null,0);ok('a hit costs 3',G.notes===7,G.notes);start(['ringer'],['ode','vesper']);G.notes=10;fb=lost(0);await parry();ok('not with Long Breath',lost(0)===fb);
  {const v=()=>{const h=F(0).hp;deal(H('vesper'),F(0),500);return h-F(0).hp};start(['ringer'],['ode','vesper']);G.notes=0;const x=v();G.notes=10;const y=v();ok('10 notes are 30% more damage',Math.abs(y/x-1.3)<.01,y/x);buff(H('ode'),{n:'Refrain',t:2});ok('double during Refrain',Math.abs(v()/x-1.6)<.01);H('ode').alive=false;ok('silent when Ode is down',v()===x)}
  start(['ringer'],['ode','vesper']);G.notes=4;await turn('ode','basic');ok('Grace Note adds one',G.notes===5);await turn('ode','skill');ok('Refrain adds three',G.notes===8&&H('ode').buffs.some(b=>b.n==='Refrain'));await pump(DO.ode.ult(H('ode')));ok('Showstopper fills the song',G.notes===10);await hit(0,null,0);ok('which then cannot drop',G.notes===10);
 
@@ -51,17 +51,17 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  start(['ringer'],T,one('step'));const bs=[];for(let i=0;i<3;i++){const h=F(0).hp;H('bastion').flow=0;await turn('bastion','basic');bs.push(h-F(0).hp)}ok('Double Step on the third basic',bs[0]===bs[1]&&bs[2]>bs[0]*1.5,bs);
  start(['ringer'],T,one('hoard'));G.sp=5;H('hex').e=0;point1();ok('Full House',G.sp===5&&H('hex').e>6);
  start(['ringer'],T,one('last'));H('vesper').hp=5;await hit(0,null,0);ok('Last Light holds at 1 HP',H('vesper').alive&&H('vesper').hp>=1&&H('vesper').hp<2,H('vesper').hp);await hit(0,null,0);ok('once per battle',!H('vesper').alive);
- start(['ringer'],T,two('last'));H('vesper').hp=5;await hit(0,null,0);ok('Last Light II holds at 25%',Math.abs(H('vesper').hp-225)<2,H('vesper').hp);
+ start(['ringer'],T,two('last'));H('vesper').hp=5;await hit(0,null,0);ok('Last Light II holds at 25%',Math.abs(H('vesper').hp-250)<2,H('vesper').hp);
  start(['bell'],T);G.on=true;await pump(DO.vesper.ult(H('vesper')));c=F(0).maxCad-F(0).cad;start(['bell'],T,one('pause'));await pump(DO.vesper.ult(H('vesper')));ok('Grand Pause',F(0).maxCad-F(0).cad-c===16,F(0).maxCad-F(0).cad-c);
  start(['ringer'],T,one('refund'));G.sp=1;H('hex').e=120;await pump(runUlt(H('hex')));ok('Curtain Call',G.sp===2);
- start(['ringer'],T,one('ribbon'));H('vesper').hp=500;for(let i=0;i<3;i++)await parry();ok('Red Ribbon from the third parry',H('vesper').hp===518,H('vesper').hp);
+ start(['ringer'],T,one('ribbon'));H('vesper').hp=500;for(let i=0;i<3;i++)await parry();ok('Red Ribbon from the third parry',H('vesper').hp===520,H('vesper').hp);
  start(['ringer'],T);F(0).dist=0;falter(F(0));c=F(0).dist;start(['ringer'],T,one('silence'));F(0).dist=0;falter(F(0));ok('Long Silence',Math.abs(F(0).dist/c-1.25)<.01);
  {const v=(f,o={},x={})=>{start(['ringer'],T,x);F(0).hp=F(0).max*f;const h=F(0).hp;deal(H('bastion'),F(0),500,o);return h-F(0).hp};const x=v(.5);ok('Finishing Note only near the end',Math.abs(v(.15,{},one('finish'))/x-1.4)<.01&&Math.abs(v(.5,{},one('finish'))-x)<=1);ok('First Impression only at full HP',Math.abs(v(1,{},one('first'))/x-1.6)<.01&&Math.abs(v(.9,{},one('first'))-x)<=1);
   ok('Black Candle: 20% more damage',Math.abs(v(.5,{},{relic:'candle'})/x-1.2)<.01)}
  start(['ringer'],T);H('vesper').e=0;await hit(0,null,0);c=H('vesper').e;start(['ringer'],T,one('bitter'));H('vesper').e=0;await hit(0,null,0);ok('Bitter Medicine',Math.abs(H('vesper').e-c-9)<.1);
  start(['ringer'],T,one('dancer'));await dodge();await dodge();ok('Light Feet',G.streak===2);
  start(['bell'],['tallow','hex'],one('vane'));H('tallow').e=0;deal(H('tallow'),F(0),10);ok('Weather Vane',H('tallow').e===5,H('tallow').e);
- start(['ringer'],T);await hit(0,null,0,{team:1});c=900-H('vesper').hp;start(['ringer'],T,one('wall'));await hit(0,null,0,{team:1});ok('Thick Walls',Math.abs((900-H('vesper').hp)/c-.8)<.02);
+ start(['ringer'],T);await hit(0,null,0,{team:1});c=1000-H('vesper').hp;start(['ringer'],T,one('wall'));await hit(0,null,0,{team:1});ok('Thick Walls',Math.abs((1000-H('vesper').hp)/c-.8)<.02);
 
  /* ---------- pairs ---------- */
  const P=(k,foes=['ringer','clapper'],o={})=>{start(foes,PAIR[k].slice(2),{ups:{['p:'+k]:1},...o});return duo(k)};
@@ -91,18 +91,18 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  start(['ringer'],T,{relic:'glass'});H('vesper').e=0;energy(H('vesper'),10);ok('Flooded Hourglass: slower energy',H('vesper').e===8);
  start(['ringer'],T,{relic:'mute'});ok('Stopped Watch: 15% more Cadence',Math.abs(F(0).maxCad-69)<.01);
  const go=async rel1=>{META=freshMeta();META.runs=1;newRun([['vesper',0],['bastion',0]],false,rel1);RUN.teach=null;runFight();await run(.2)};
- await go('glass');ok('Flooded Hourglass: full points',G.sp===5);await go('candle');ok('Black Candle: 75% HP',H('vesper').hp===675,H('vesper').hp);await go('anchor');ok('Little Anchor: enemies ahead',F(0).dist<=5000);await hit(0,null,0);ok('Little Anchor: first hit is nothing',H('vesper').hp===900);await hit(0,null,0);ok('the second is not',H('vesper').hp<900);
+ await go('glass');ok('Flooded Hourglass: full points',G.sp===5);await go('candle');ok('Black Candle: 75% HP',H('vesper').hp===750,H('vesper').hp);await go('anchor');ok('Little Anchor: enemies ahead',F(0).dist<=5000);await hit(0,null,0);ok('Little Anchor: first hit is nothing',H('vesper').hp===1000);await hit(0,null,0);ok('the second is not',H('vesper').hp<1000);
  G.on=false;newRun([['vesper',0],['bastion',0]],false,'purse');ok('Drowned Purse: coins',RUN.coins===120);RUN.lvl=4;openCamp(0);const pp=RUN.stock[1].p;RUN.relic=null;openCamp(0);ok('and dearer shops',pp===n0(RUN.stock[1].p*1.25));RUN.relic='mirror';openCamp(0);ok('Second Mirror',RUN.picks.length===4&&rollCost()===10);
 
  /* ---------- boss reward, gating, budget ---------- */
- META=freshMeta();newRun();ok('first run: no Fathom, no Ode',!missing().includes('fathom')&&!missing().includes('ode'));META.runs=1;ok('second run: Fathom',missing().includes('fathom')&&!missing().includes('ode'));META.wins=1;ok('after a win: Ode',missing().includes('ode'));
- const beat=l=>{useRun();RUN.lvl=l;reset({foes:['clapper']});afterFight(true)};META=freshMeta();newRun();beat(15);ok('a win offers 3 relics and Ode',RUN.phase==='prize'&&RUN.prize.relics.length===3&&RUN.prize.who==='ode'&&META.wins===1&&mem.run.phase==='prize');const rk=RUN.prize.relics[1];takeRelic(rk);ok('both are kept',META.relics.join()===rk&&!!META.known.ode&&mem.meta.relics.join()===rk);endPrize();ok('and the run goes on, in the best shop',RUN.phase==='camp'&&RUN.lvl===15&&RUN.stock.filter(s=>s.k==='chest').length===2&&RUN.relic===rk&&!!RUN.own.ode);
- META.known=Object.fromEntries(ALL.map(i=>[i,[1,1]]));newRun();beat(15);ok('no relic twice',!RUN.prize.relics.includes(rk)&&RUN.prize.who===null);META.relics=Object.keys(RELIC);newRun();beat(15);ok('nothing left to win still ends well',RUN.prize.step===1);endPrize();
+ META=freshMeta();newRun();ok('first run: no Fathom, no Ode',!missing().includes('fathom')&&!missing().includes('ode'));
+ const beat=l=>{useRun();RUN.lvl=l;reset({foes:['clapper']});afterFight(true)};META=freshMeta();newRun();beat(PER);ok('a win offers 3 relics and Ode',RUN.phase==='prize'&&RUN.prize.relics.length===3&&RUN.prize.who==='ode'&&META.wins===1&&mem.run.phase==='prize');const rk=RUN.prize.relics[1];takeRelic(rk);ok('both are kept',META.relics.join()===rk&&!!META.known.ode&&mem.meta.relics.join()===rk);endPrize();ok('and the run goes on, in the best shop',RUN.phase==='camp'&&RUN.lvl===PER&&RUN.stock.filter(s=>s.k==='chest').length===2&&RUN.relic===rk&&!!RUN.own.ode);
+ META.known=Object.fromEntries(ALL.map(i=>[i,[1,1]]));newRun();beat(PER);ok('no relic twice',!RUN.prize.relics.includes(rk)&&RUN.prize.who===null&&RUN.prize.tix===1);META.relics=Object.keys(RELIC);newRun();beat(PER);ok('nothing left to win still ends well',RUN.prize.step===1);endPrize();
  draft={sel:[['vesper',0],['bastion',0]],hard:false,relic:null};c=draftCost();draft.relic='crack';ok('a relic costs 2',draftCost()===c+2);
 
  /* ---------- events ---------- */
  Math.random=MR;const bad=[],count={};
- for(let n=0;n<400;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=n&1?17+n%12:3+n%11;if(RUN.lvl%5===0)RUN.lvl++;RUN.chosen=1;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
+ for(let n=0;n<400;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=any(n&1?[15,16,18,19,20,22,23,24]:[3,4,6,7,8,10,11,12]);RUN.chosen=1;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
   const id=RUN.tale.id;count[id]=(count[id]||0)+1;const s=JSON.stringify(mem.run.tale);if(s!==JSON.stringify(RUN.tale))bad.push('not saved');const was=JSON.parse(JSON.stringify(RUN)),mh=Object.fromEntries(roster().map(i=>[i,maxHp(i)])),op=EVENT[id].o(RUN.tale.a);if(op.length<1||op.length>2||op.some(o=>!o.d))bad.push(id+' options');const res=op[n%op.length].go();if(!res.t)bad.push(id+' says nothing');
   for(const i of roster()){if(!(RUN.hp[i]>=1))bad.push(id+' killed '+i);if(RUN.hp[i]>maxHp(i)+.01)bad.push(id+' overheals')}
   const lv=o=>Object.entries(o.ups).reduce((q,[k,v])=>q+v,0);
@@ -125,13 +125,13 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  for(const want of[1,undefined]){RUN.lvl=RUN.lvl<3?3:4;route();runFight();await run(.1);if(want===1)ok('whoever is away does not fight',IDS.join()==='bastion,hex'&&!H('vesper'));G.on=false;afterFight(true);ok(want?'one fight later: still away':'two fights later: back',want?RUN.away&&RUN.away.n===1:RUN.away===null&&RUN.team.includes('vesper'))}
 
  /* ---------- wagers ---------- */
- const bet=async(id,f)=>{META={...freshMeta(),runs:1};newRun();RUN.teach=null;RUN.lvl=5;openCamp(0);RUN.coins=60;RUN.picks=RUN.join=null;RUN.bet=id;RUN.tales=[];climb();const paid=RUN.coins===35;runFight();await run(.1);waits=[];await f();RUN.coins=0;G.on=false;const L=RUN.lvl,pay=n0(34+L*3)+Math.min(15,G.log.perfect*3);afterFight(true);return[paid,RUN.coins-pay]};
+ const bet=async(id,f)=>{META={...freshMeta(),runs:1};newRun();RUN.teach=null;RUN.lvl=5;openCamp(0);RUN.coins=60;RUN.picks=RUN.join=null;RUN.bet=id;RUN.tales=[];climb();const paid=RUN.coins===35;runFight();await run(.1);waits=[];await f();RUN.coins=0;G.on=false;const L=RUN.lvl,pay=n0(40+L*3.6)+Math.min(15,G.log.perfect*3);afterFight(true);return[paid,RUN.coins-pay]};
  const none=async()=>{},P1=FOE.ringer.plan;
  ok('no harm done: 100 coins',(await bet('clean',none)).join()==='true,100');ok('someone hurt: lost',(await bet('clean',()=>hit(0,null,0))).join()==='true,0');
  ok('no dodging',(await bet('nododge',dodge))[1]===0&&(await bet('nododge',parry))[1]===100);ok('no skill points',(await bet('noskill',()=>turn('vesper','skill')))[1]===0);ok('no ultimates',(await bet('noult',async()=>{H('vesper').e=110;await pump(runUlt(H('vesper')))}))[1]===0);
  {const j=judge;const full=(n,js)=>async()=>{const P=F(0).d.plan;F(0).d.plan=()=>({n:'x',h:[[.4,0,.1],[.4,0,.1,1]]});F(0).hp=F(0).max=9e5;for(let i=0;i<n;i++)await(judge=(ti,t)=>js[t],pump(foeTurn(F(0))));F(0).d.plan=P;judge=j};
   ok('Note for Note: three whole turns, red ones dodged',(await bet('whole',full(3,['parry','dodge'])))[1]===100);{const z=await bet('whole',full(2,['parry','dodge']));ok('two are not enough',z[1]===0,z)};ok('a dodged white hit does not count',(await bet('whole',full(3,['dodge','dodge'])))[1]===0)}
- META={...freshMeta(),runs:1};newRun();for(const[l,w]of[[4,false],[9,false],[14,false],[5,true],[6,true]]){RUN.lvl=l;openCamp(0);if(!!RUN.bets!==w)ok('wagers only before normal fights',false,l)}ok('wagers only before normal fights',true);
+ META={...freshMeta(),runs:1};newRun();for(const[l,w]of[[4,false],[8,false],[12,false],[5,true],[6,true]]){RUN.lvl=l;openCamp(0);if(!!RUN.bets!==w)ok('wagers only before normal fights',false,l)}ok('wagers only before normal fights',true);
  RUN.lvl=5;openCamp(0);RUN.coins=10;RUN.picks=RUN.join=null;RUN.bet='clean';climb();ok('no stake, no wager',RUN.bet===null&&RUN.coins===10);
  /* a run saved by the version before this one, in the middle of a shop */
  META={...freshMeta(),runs:1,known:{vesper:[1,0],bastion:[1,0]}};newRun();RUN.lvl=6;openCamp(9);for(const k of['relic','tales','met','tale','bet','bets','away','scar'])delete RUN[k];RUN.picks=['oak','peg','thread'];RUN.ups={whet:2};delete META.unl;

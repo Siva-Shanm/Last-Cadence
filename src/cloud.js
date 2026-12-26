@@ -1,7 +1,7 @@
 /* ---------- accounts, three save slots and run history, kept in Supabase ---------- */
 /* The key is the public one: the database rules in supabase/migrations decide who can touch what. */
 /* Every save lands on this device first, then goes online. The game never waits for the network. */
-const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.6',SLOTS=[1,2,3];
+const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.7',SLOTS=[1,2,3];
 let auth=LS.get('auth'),lost=false,offline=false,clash={},moving=false;
 const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
 const at=(n,k)=>`u.${auth.uid}.${n}.${k}`,syncOf=n=>LS.get(at(n,'sync'))||{rev:null,next:null,dirty:0,at:0},setSync=(n,s)=>LS.set(at(n,'sync'),s);
@@ -14,7 +14,9 @@ async function http(path,{method='GET',body,token,prefer}={}){const c=new AbortC
  try{r=await fetch(CLOUD.url+path,{method,signal:c.signal,headers:{apikey:CLOUD.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(prefer?{Prefer:prefer}:{})},body:body===undefined?undefined:JSON.stringify(body)});const s=await r.text();offline=false;let j=null;try{j=s?JSON.parse(s):null}catch(e){}
   if(!r.ok)throw{status:r.status,code:j&&(j.error_code||j.code)};return j}
  catch(e){if(e&&e.status)throw e;offline=true;throw{status:0}}finally{clearTimeout(t)}}
-const keepAuth=(r,name)=>{auth={uid:r.user.id,name:r.user.user_metadata&&r.user.user_metadata.username||name,t:r.access_token,rt:r.refresh_token,exp:Date.now()+r.expires_in*1000};lost=false;LS.set('auth',auth)};
+const keepAuth=(r,name)=>{auth={uid:r.user.id,skip:!!(r.user.app_metadata&&r.user.app_metadata.skip),name:r.user.user_metadata&&r.user.user_metadata.username||name,t:r.access_token,rt:r.refresh_token,exp:Date.now()+r.expires_in*1000};lost=false;LS.set('auth',auth)};
+/* starting anywhere is a flag on the account, in the part only the server can write */
+const maySkip=()=>!!(auth&&auth.skip);
 /* refresh tokens work once, so only one tab may use one at a time */
 const alone=f=>navigator.locks?navigator.locks.request('lastcadence.auth',f):f();
 async function token(){if(!auth||lost)throw{status:401};if(auth.exp-Date.now()>60000)return auth.t;
@@ -24,7 +26,7 @@ const api=async(path,o={})=>http('/rest/v1/'+path,{...o,token:await token()});
 
 /* ---------- keeping a slot in step ---------- */
 let pushT=0,pushing=null;
-onSave=()=>{const n=slotNow();if(!n)return;const s=syncOf(n);s.dirty++;s.at=Date.now();setSync(n,s);later(900)};
+onSave=(ms=900)=>{const n=slotNow();if(!n)return;const s=syncOf(n);s.dirty++;s.at=Date.now();setSync(n,s);later(ms)};
 const later=ms=>{clearTimeout(pushT);pushT=setTimeout(push,ms)};
 const unsaved=()=>auth?SLOTS.filter(n=>syncOf(n).dirty):[];
 function push(){if(pushing)return pushing;clearTimeout(pushT);return pushing=(async()=>{await 0;/* or an empty push would clear the flag before it is set */const who=auth&&auth.uid;try{
@@ -64,7 +66,7 @@ onRunEnd=(won,r)=>{const g=r.log,l=LS.get(runKey())||[];l.push({id:uuid(),slot:s
 /* ---------- the account window ---------- */
 let acctTab='in',acctNote='',busy=false,sure=null,err='',mustPick=false;
 const ago=t=>{const m=(Date.now()-t)/6e4;return!t?'':m<2?'just now':m<60?n0(m)+' min ago':m<1440?n0(m/60)+(n0(m/60)===1?' hour ago':' hours ago'):n0(m/1440)+(n0(m/1440)===1?' day ago':' days ago')};
-function saveLine(d,t){const r=d&&d.run,m=d&&d.meta;if(!r&&!okMeta(m))return'<p>Empty</p>';
+function saveLine(d,t){const r=relay(d&&d.run),m=d&&d.meta;if(!r&&!okMeta(m))return'<p>Empty</p>';
  const team=r&&Array.isArray(r.team)?r.team.filter(i=>DEF[i]):[];
  return`<p>${r?`Level ${+r.lvl||1} of ${LEVELS}${r.hard?', hard':''}`:'Between runs'}</p>${team.length?`<div class="tm">${team.map(i=>`<img class="ico" src="${shot1(i,r.gear&&r.gear[i]===1?1:0)}" alt="${DEF[i].name}">`).join('')}</div>`:''}<small>${r?`${n0(+r.coins||0)} coins<br>`:''}${okMeta(m)?`${+m.runs||0} ${+m.runs===1?'run':'runs'} finished, ${+m.wins||0} past the Bellwarden<br>`:''}${t?'Played '+ago(t):''}</small>`}
 function paintAcct(){const b=$('ma'),n=slotNow();b.textContent=auth?(n?`Save slots (slot ${n})`:'Save slots'):'Log in';if($('acct').open&&auth&&!busy)keep($('acct'),drawAcct)}
@@ -78,7 +80,7 @@ function drawAcct(){const a=$('acct');a.setAttribute('aria-label',auth?'Save slo
  a.innerHTML=`<div class="row"><h2>${full?'All 3 slots are taken':'Save slots'}</h2><button data-x>Close</button></div>${acctNote?`<p role="status"><b>${acctNote}</b></p>`:''}${full?'<p>Which one should your guest save replace? That slot would be gone for good. Or keep it on this device, for when you are logged out.</p>':mustPick&&!cur?'<p>Pick a slot. Each one is its own playthrough with its own unlocks.</p>':''}
  <div id="sl">${SLOTS.map(n=>{const d=slotData(n),e=emptySlot(n);return`<div class="sl${n===cur?' on':''}"><h3>Slot ${n}</h3>${saveLine(d,syncOf(n).at)}<div class="sb">${sure===n?`<p>${full?'Replace':'Delete'} slot ${n} for good?</p><button class="bad" data-yes="${n}">${full?'Replace it':'Delete it'}</button><button data-no>${full?'Go back':'Keep it'}</button>`:full?`<button data-del="${n}">Replace this</button>`:clash[n]?`<button data-fix="${n}">Sort out saves</button>`:`<button class="go" data-sit="${n}">${n===cur?'Playing this':e?'Start here':'Play'}</button>${e?'':`<button data-del="${n}">Delete</button>`}`}</div></div>`}).join('')}</div>
  <p id="ae" role="alert">${err}</p><div class="row ft"><span>${auth.name}. ${st}</span>${full?'<button data-stay>Keep it on this device</button>':''}${lost?'<button data-re>Log in again</button>':''}<button data-out>${sure==='out'?'Log out anyway':'Log out'}</button></div>`}
-function openAcct(){if(loading)return;err='';acctNote='';sure=null;acctTab=auth||guestHas()||LS.get('known')?'in':'up';drawAcct();$('acct').showModal();if(auth&&!lost)fetchSaves();else if(!auth)$('au').focus()}
+function openAcct(t){if(loading)return;err='';acctNote='';sure=null;acctTab=typeof t==='string'?t:auth||LS.get('known')?'in':'up';drawAcct();$('acct').showModal();if(auth&&!lost)fetchSaves();else if(!auth)$('au').focus()}
 const WHY={user_already_exists:'That username is taken.',email_exists:'That username is taken.',invalid_credentials:'Wrong username or password.',weak_password:'That password is too easy to guess. Use at least 8 characters.',over_request_rate_limit:'Too many tries. Wait a few minutes.'};
 async function submitAcct(){if(busy)return;const name=$('au').value.trim(),pw=$('ap').value,up=acctTab==='up',fail=t=>{err=t;$('ae').textContent=t};
  if(!/^[A-Za-z0-9_]{3,16}$/.test(name))return fail('Usernames are 3 to 16 letters, numbers or underscores.');if(up&&pw.length<8)return fail('Use at least 8 characters for the password.');

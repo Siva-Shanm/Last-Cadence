@@ -3,9 +3,8 @@
 2D pixel-art, turn-based roguelike (PokeRogue loop, Star Rail / Expedition 33 combat). "Last Cadence" is a working title; the user rejected "Hollow Toll".
 
 ## Status
-- Built: the first area, the Drowned Belfry. 15 levels, 3 normal enemies plus late variants, elites at 5 and 10, the Bellwarden at 15, shop, free picks, saves, Tallow the healer, cost budget, hard mode. The single Bellwarden fight is still there as practice.
-- Updates A and B of `docs/next-version.md` are both built. A: layout for every screen, shop resets, elements, lessons. B: Fathom and Ode, rule-changing upgrades, pairs, relics, events, wagers, unlocks. The user played B.
-- Phase 1 (Vigil, Maul, fixes) and phase 2 (levels 16 to 30, the Glass Conservatory, section "Phase 2 rules") are built. The user has not played phase 2 yet.
+- Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 (section "Version 0.7 rules", on top of all older sections) is built, the user has not played it yet.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -26,17 +25,17 @@
 - `pride.js`: Maul's and Vigil's moves, charging, and `sol`/`solB` (solid shapes drawn over or behind the fighters)
 - `boons.js`: free upgrades, pairs, relics, the song and the crow
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
-- `keep.js`: sparks, Keepsakes, when heroes turn up, deeds, and `ready()`, which brings old saves up to date. `talk.js`: everything the shopkeepers say
+- `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, tickets, bonds and the window for all of it. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
+- `title.js`: the two title pictures. `settings.js`: the settings and pause window. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` all of version 0.7, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
-- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"from":16}']` whole runs, `sim.py` practice boss only
+- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"bond":3,"from":1}']` whole runs, `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
 The page loads three.js and Google Fonts from the internet.
 Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to the user). Only update it when asked.
@@ -60,25 +59,45 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Tallow restores Ember (recently lost HP): basic 12%, skill 40%, ultimate 50%. Each parry adds 20% to the next heal and each dodge 10%, up to double. Each parry since the last heal also heals normal HP, 1.5 / 4 / 3% of Tallow's max HP (`MEND`, dodge half, up to 5). Without defending there is none, on purpose: even tiny flat heals doubled the wins of runs that never defend. 15/45/60 made not defending too viable.
 - Elements: one ring, each beats the next: Flame, Iron, Storm, Tide, Echo, Shade, back to Flame. Strong +25% damage and +50% Cadence drain, weak -20% damage, only on hits against enemies. Heroes: Vesper Shade, Bastion Iron, Hex Storm, Tallow Flame. Vigil Storm, Maul Flame, Ode Echo, Fathom Tide. Enemies have `el` in `foes.js`.
 - Shop reset: first one free in each shop, then 10, 20, 30. Pot and chest stay, sold items stay sold, the free pick never changes.
-- Simulated runs (100 each, give or take 5) by a bot that ignores elements, wagers and events. Percent past the Bellwarden / percent winning at level 30:
+- Simulated runs (100 each, give or take 5) by a bot that ignores elements, wagers, events and restarts. Percent past the Bellwarden / percent winning at level 25:
 
 | | first run | later runs | hard |
 |---|---|---|---|
-| no defence | 0 / 0 | 12 / 1 | 0 / 0 |
-| 40% dodge | 17 / 3 | 46 / 21 | 0 / 0 |
-| 30% parry + 40% dodge | 83 / 47 | 91 / 77 | 35 / 10 |
-| 60% parry + 30% dodge | 99 / 98 | 100 / 100 | 92 / 85 |
+| no defence | 1 / 0 | 12 / 1 | 0 / 0 |
+| 40% dodge | 27 / 1 | 48 / 23 | 1 / 0 |
+| 30% parry + 40% dodge | 79 / 54 | 88 / 72 | 39 / 24 |
+| 60% parry + 30% dodge | 100 / 99 | 98 / 96 | 89 / 83 |
 
-  With every Keepsake, later runs: 40% dodge 67 / 42, 30% parry + 40% dodge 97 / 84. Tallow with Bastion's second weapon and never defending: 33 / 6, do not let that grow.
+  Later runs with every Keepsake (but no restarts) and every bond: no defence 44 / 21, 40% dodge 82 / 69, 30% parry + 40% dodge 96 / 93. Tallow with Bastion's second weapon and never defending: 21 / 1, do not let that grow.
+- Perennial at full HP, ordinary build, 30% parry + 40% dodge, wins out of 100: Vesper with Bastion and Hex 86, with Hex and Tallow 82, with Hex and Ode 58, with Bastion and Tallow 98. Hard about half that.
 - Practice Bellwarden wins out of 100, second weapons: no defence 37, 35% dodge 93, 30% parry + 40% dodge 100.
 
 ## Update B rules
-- Fathom (Tide): any skill point spent sends the crow after the skill lands: 50% ATK, Waterlogged 2 turns. Dead target: Waterlogged enemies first, then lowest HP, else it stays put. Ultimate, 2 turns: it also dives on every parry and Waterlogged enemies take 20% more. Can join from the second run.
+- Fathom (Tide): any skill point spent sends the crow after the skill lands: 50% ATK, Waterlogged 2 turns. Dead target: Waterlogged enemies first, then lowest HP, else it stays put. Ultimate, 2 turns: it also dives on every parry and Waterlogged enemies take 20% more. 
 - Ode (Echo): starts with 3 notes, max 10, each +3% team damage. Parry +2, dodge +1, a hit costs notes. Unlocked by the first boss win.
 - Free picks change rules (`BOON`, levels I and II). Stat upgrades (`UPS` only) are in the shop. Pairs (`p:xx`) only show when both heroes are on the team. Each finished run unlocks 2 of 10 more (`META.unl`), given retroactively.
 - Boss reward, after both bosses: 1 of 3 relics, plus Ode, then Fathom, Vigil, Maul, then a weapon you lack. Phase `prize`, saved, so a reload keeps it. Relics stay in `META.relics`, one per run for 2 budget.
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
+
+## Version 0.7 rules (newest, they win over anything older here)
+- 25 levels: `PER` 13, `LEVELS` 25, `ELITES`. Runs are `v:2`; `relay()` moves a 30-level run over (`OLD30`) and `META.lay` marks a slot that was moved. Never change the numbers without a new map.
+- Vesper, Bastion, Hex and Tallow turn up in runs. Fathom, Vigil and Maul come from tickets, Maul only after the first Bellwarden win. Ode is still the Bellwarden's reward. Once met, everyone turns up in runs.
+- Tickets (`TIER`, `useTicket`): one for each boss beaten, two in hard, or 10 sparks. 3 heroes, keep one, at least one new while there is any. The cards are saved in `META.hand`. No weapons in it. With nothing left, bosses pay 10 sparks. A second tier is one more line in `TIER`: heroes from later places, never stronger ones.
+- Extra copies are bond steps (`META.bond`, at most 3): 1 less budget, weapons start at +1, half energy at the start of a fight. Hard counts only the first. The user rejected different moves for copies.
+- 22 Keepsakes for about 170 sparks, mostly new options. Hard ignores those in `SOFT` and pays double sparks. A finished run pays 1 for every 4 levels, 6 more for winning.
+- Achievements: `FEATS`, checked by `feat(kind, value)`. Not in practice or skipped runs.
+- Restarts: 2 a run, 1 in hard, +1 with Second Wind. Also offered after a defeat. A fight left halfway goes on from the same turn (`RUN.mid`, saved by `midSave` at the start of every turn), so leaving is no free restart. A new number or flag on a fighter is saved by itself; anything else has to be added to `midSave` and `resume`.
+- Turn order: `foretell()` says who a move is sure to defeat (no lucky crits), crossed out in the order. A new or changed move must be added there; `rules_e.py` compares it with real fights.
+- Maul's ultimate: +4% damage for each skill point the team used this fight (`G.used`), at most 80%. Feedback: a hit costs 3 notes, a parry on a full song hits the attacker for 90% ATK (`BLAST`).
+- The thin heroes got more HP and DEF, and `TUNE.hardy` (20% max HP) past the Bellwarden for everyone but Bastion and Tallow. Old numbers are in `RULE_OLD.st`.
+- The pot before a boss heals to full at the normal price. For teams without a defender or healer (`bold()`): Second Breath, Light Armour, Victory Lap, and Field Dressing.
+- Bosses are tuned for ordinary builds, not scaled to the player: Vesper, Bastion, Hex and Tallow must always be able to win without Keepsakes or bonds.
+- `SET` holds the settings of this device (`lastcadence.settings`), not of the save. Attack speed never changes a defence. Title: The Road Out until a run is finished, then The Last Fire. Heroes not met yet are shadows.
+- No loading screen: a short fade. What it said is the Story tab of the character window.
+- First start asks: account (recommended) or guest, and says a guest save can be lost. One reminder after the first run.
+- Skipping ahead: only accounts with `skip` in Supabase `app_metadata` (set for the user's own). Such a run (`RUN.skip`) changes nothing outside itself.
+- `Escape` in a fight: `preventDefault` before opening the window, or the browser closes it again at once.
 
 ## Phase 1 rules
 - Point cap: 5, +3 while Vigil stands, +1 with three Spare Keys, never above 8. Points already held are kept if Vigil falls.
@@ -92,20 +111,20 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Shared things have no bells: coins, not chimes. Bells belong to the Belfry only. Ids kept their old names (`toll`, `mute`), because saves use them.
 
 ## Phase 2 rules
-- `PER` 15 levels an area, `LEVELS` 30. `isBoss`, `isElite`, `kindOf`, `areaOf`. The Bellwarden counts as a win right away (`META.wins`), a finished level 30 is `META.full`, and `META.runs` goes up only when the run ends.
-- After level 15: relic (worn at once, or a swap), a hero who comes along (hard: only remembered), everyone healed, the best shop, then phase `path`. Long Gallery: small groups, 10% heal after fights. Overgrown Wing: more enemies, 50% more coins, one more free pick, free chest after elites. Bots win both about equally often.
+- `isBoss`, `isElite`, `kindOf`, `areaOf`. The Bellwarden counts as a win right away (`META.wins`), a finished run is `META.full`, and `META.runs` goes up only when the run ends.
+- After the Bellwarden: relic (worn at once, or a swap), a hero who comes along (hard: only remembered), everyone healed, the best shop, then phase `path`. Long Gallery: small groups, 10% heal after fights. Overgrown Wing: more enemies, 50% more coins, one more free pick, free chest after elites. Bots win both about equally often.
 - The next fight (`RUN.next`) is rolled when the shop opens, so shopkeeper hints are always true.
 - `setPlace(n)` swaps light, background and embers. Every boss-specific thing hangs on its `FOE` entry (`ph, at, soak, drained, down, up, next, wake, words, big`), the Bellwarden is the default.
 - Perennial: five petals follow her Cadence, each soaks 10%. Gold is about 1 attack in 6 in the area (`rules_d.py` keeps it between 10 and 25%). `META.gold` marks the one-time gold card.
-- Sparks: `SPARK` for reaching a level the first time, 1 for each elite or boss passed again, 6 for winning. `KEEPS` is finite, HP and ATK end at 5% each, hard ignores those two.
-- Heroes: `MEET` (Fathom after a run, Maul level 10 or 3 runs, Vigil a run with Maul or 5 runs, Ode the Bellwarden). `META.old` marks slots from before, which keep everyone. `RUN.cast` is at most 4 new faces a run.
+- Sparks: `SPARK` for reaching a level the first time, 1 for each elite passed again, 3 for the Bellwarden.
+- `META.old` marks slots from before phase 2. `RUN.cast` is at most 4 new faces a run.
 - Deeds (`DEED`) earn the existing second weapons. Goals were set from simulated fights: rare in a normal fight, likely in a boss fight.
 - Dialogue: `KEEPER[area]`, two short sentences at most, one piece of story a run (`META.tell`). Potter and Verger know each other.
 - `spent(n)` is called for every skill point used, `canSpend()` says if a skill is possible (Open Tab goes to -2).
 
 ## Controls (chosen by the user)
 - WASD and arrows only ever move: menus, targets, choosing an ally. Never bind anything else to them.
-- Q basic, E skill (E again confirms an ally, Q or Escape backs out), 1-3 ultimates (4 is free), Space parry, F dodge, I enemy info, C characters. No Shift: it triggers Sticky Keys on Windows.
+- Q basic, E skill (E again confirms an ally, Q or Escape backs out), 1-3 ultimates (4 is free), Space parry, F dodge, I enemy info, C characters, Escape steps back or opens the menu. No Shift: it triggers Sticky Keys on Windows.
 - Defend signals: white circle either, red triangle dodge only, gold diamond parry. The ring on the target closes at the moment of impact.
 - Enemy info pauses, and will not open while defending. `FMOVES` describes the attacks; `rules.py` compares it with the real plans.
 
@@ -140,7 +159,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - All 6 weapons need visibly different looks, not only the swords.
 - Mix of single-target, splash (main target plus partial damage to neighbours) and AoE attacks.
 - Start a run with 2 characters; the third joins after 2 normal battles.
-- Elite every 5 levels, boss every 15-20. Shop after every battle: better after elites, best after bosses.
+- 12 to 13 levels an area, two elites and a boss each. Shop after every battle: better after elites, best after bosses.
 - Shops sell upgrades for currency: weapon chest, new character, party heal, stat boosts for the next battle.
 - Each area has its own background and theme, same art style.
 - No starter characters carried over as a free unlock. After the first run, a cost budget limits what characters and weapons you can bring, plus an optional hard mode.
@@ -150,10 +169,10 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 Confirmed by the user. These were starting points; `foes.js`, `data.js` and `run.js` hold the tuned numbers.
 - Streak drains 6, 9, 12 Cadence and resets on hit.
 - Gold flash for the parry ultimate (Final Peal): parry no damage, dodge about 35%, miss full.
-- 15 levels per area: elites at 5 and 10, boss at 15. Start with Vesper and Bastion, Hex joins after level 2. Save between levels.
+- Start with Vesper and Bastion, Hex joins after level 2. Save between levels.
 - Free pick of 1 from 3 upgrades after each fight, on top of the shop.
 - Cost budget of 13 (9 in hard mode) for 2 starters and weapons (characters 3-5, second weapons 1-3); run finds ignore it.
-- Areas: Drowned Belfry (built, boss is the Bellwarden). Later: Glass Conservatory (greens, enemies heal each other), Silent Theatre (cold blue and gold, fake-out attacks).
+- Areas: Drowned Belfry and Glass Conservatory (built). Later: Silent Theatre (cold blue and gold, fake-out attacks).
 - Bastion's basic splashes about 50%; Faultline becomes AoE.
 - Normal enemies, damage is roughly what Vesper takes, no damage reduction before Falter:
 
@@ -166,4 +185,4 @@ Confirmed by the user. These were starting points; `foes.js`, `data.js` and `run
 - Encounters: level 1 two Clappers, level 2 adds a Ringer, Cantors from level 3.
 - First elite: Twin Ringers sharing a rope. When one dies, the other gets faster and stronger.
 - Healer: Tallow, moss robe and a censer. Restores only recently lost HP, and parries boost the healing. Joins as a recruit; teams stay at 3, so it is a swap. Must not copy Hex's buffer role.
-- Defaults the user accepted: fallen heroes return at 20% HP after a fight, duplicate weapons rank up, losing ends the run, level 10 elite is the Precentor with 2 Clappers.
+- Defaults the user accepted: fallen heroes return at 20% HP after a fight, duplicate weapons rank up, losing ends the run, the second elite is the Precentor with 2 Clappers.

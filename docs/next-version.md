@@ -1,6 +1,6 @@
 # Last Cadence: next version
 
-Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built. Current rules and numbers are in CLAUDE.md.
+Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built, and so is version 0.7. Current rules and numbers are in CLAUDE.md.
 
 ## After B
 - **Phase 1, built:** Vigil and Maul with 2 weapons and 13 pairs, turn order preview, join and buy pop-ups, shop keyboard focus, third Spare Key, hard mode rules, Hungry Edge, Ode's shield, Tallow and Bastion buffs, shared names without bells.
@@ -11,9 +11,7 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
     - At most 4 heroes can turn up in one run (joining and shop), with ones you have never had first.
     - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
     - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
-- **Next version, being discussed. Do not build before the user says so:**
-  - Title screens: The Road Out on the first visit, The Last Fire after that, both in settings (`docs/concepts/title/`).
-  - Settings window: sound, video, title background and more. The user wants audio, video and the background in it; the rest is open.
+- **Version 0.7, built:** 25 levels instead of 30, two title pictures, settings and pause window, restarts, fights that go on where they were left, turn order that shows kills and delays, tickets and bonds, 22 Keepsakes, 23 achievements, tougher heroes, goods for teams that only attack, a full heal before bosses, Feedback and Maul's ultimate reworked, no loading screen, a login prompt. Rules are in CLAUDE.md, "Version 0.7 rules". How heroes appear, above, is replaced by tickets.
 - **Later:** 12 new weapons (2 per hero, pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context

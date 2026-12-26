@@ -9,7 +9,7 @@ with sync_playwright() as p:
     # character window
     K('s'); K('s'); K('Enter'); assert ev("$('dlg').open"); K('d'); K('d'); K('Enter'); assert ev('who') in ('bastion', 'hex'), ev('who'); assert '"i"' in foc(), foc(); K('s'); K('Escape'); assert not ev("$('dlg').open")
     # practice fight, three foes
-    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=60000); ev('auto=false')
+    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000); ev('auto=false')
     ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
     def turn(who, n=40):
         for _ in range(n):
@@ -31,14 +31,14 @@ with sync_playwright() as p:
     for key, want in (('f', 'dodge'), (' ', 'parry'), ('d', None), ('Shift', None), ('q', None)):
         ev("()=>{react.on=true;react.tg=[];react.press=null;react.lock=0}"); K(key); got = ev('react.press&&react.press.k'); assert got == want, (key, got)
         if key == 'f': K('i'); assert not ev("$('foe').open"), 'no pausing mid-defence'
-    ev("react.on=false"); ev("auto=true"); pg.click('#quit')
+    ev("react.on=false"); ev("auto=true"); (pg.click('#opt'), pg.click('#quit'))
     # Maul: charge with E, take it back with Escape, or with the button
-    ev("practiceTeam=['maul','hex','vigil']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=60000); ev('auto=false'); ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
+    ev("practiceTeam=['maul','hex','vigil']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000); ev('auto=false'); ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
     turn('maul'); ev('()=>{G.sp=4;ui()}'); K('e'); ev('run(.4)'); K('e'); ev('run(.4)'); assert ev('[G.sp,G.h.maul.ch]') == [2, 2]; assert pg.locator('#sp i').count() == 8
     K('Escape'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch]') == [4, 0]; K('e'); ev('run(.4)'); pg.eval_on_selector('[data-m=undo]', 'b=>b.click()'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch,G.active.id]') == [4, 0, 'maul']
     # the turn order follows the ally being picked, and an ultimate waiting to go off is in it
     turn('hex'); ev('()=>{G.sp=4;for(const u of units())if(u!==G.active)u.dist=9000;G.h.maul.dist=9900;ui()}'); was = pg.inner_html('#order'); K('e'); assert pg.inner_html('#order') != was and pg.locator('#order .mu1').count() == 1, 'preview'; K('q'); assert pg.inner_html('#order') == was
-    ev("()=>{G.h.vigil.e=999;ultQ.push(G.h.vigil);ui()}"); assert pg.locator('#order .ul').count() == 1, 'queued ultimate shown'; ev("()=>{ultQ=[];ui()}"); ev('auto=true'); pg.click('#quit')
+    ev("()=>{G.h.vigil.e=999;ultQ.push(G.h.vigil);ui()}"); assert pg.locator('#order .ul').count() == 1, 'queued ultimate shown'; ev("()=>{ultQ=[];ui()}"); ev('auto=true'); (pg.click('#opt'), pg.click('#quit'))
     # the shop, keyboard only
     ev("()=>{newRun();RUN.lvl=5;RUN.team.push('hex');RUN.own.hex=[1,0];RUN.hp.hex=900;RUN.coins=300;$('menu').hidden=true;openCamp(9);RUN.join=null;showCamp()}"); pg.wait_for_timeout(200)
     assert foc() == '{"pick":"0"}', 'the first gift is picked out already: ' + foc(); K('s'); assert 'pick' in foc(), foc(); K('s'); K('Enter'); assert ev('RUN.picks===null'); assert foc() != '{}', 'focus kept after a pick'

@@ -47,11 +47,11 @@ const BG3=T_BG+`void main(){vec2 p=floor(vec2(vUv.x*400.,(1.-vUv.y)*225.))+.5;ve
  float band=exp(-pow((s.y-28.-s.x*.12+sin(s.x*.02)*9.)/24.,2.));float mw=fbm(vec2(s.x*.022,s.y*.05)+3.);k+=mix(vec3(.10,.22,.60),vec3(.60,.22,.62),mw)*band*mw*1.25;
  float au=0.;for(int i=0;i<3;i++){float f=float(i);float c=46.+f*13.+sin(s.x*.021+t*.16+f*2.)*13.+sin(s.x*.05-t*.1+f)*5.;float h=c-s.y;au+=smoothstep(0.,9.,h)*exp(-h/20.)*(.5+.5*ns(vec2(s.x*.16+f*9.,t*.35)));}k+=vec3(.03,.95,.62)*au*.42;
  float st=h1(floor(s));if(st>.988)k+=mix(vec3(.7,.85,1.2),vec3(1.2,.9,.7),h1(floor(s)+7.))*(st>.9965?1.5:.75)*(1.-y)*(.55+.45*sin(t*2.4+s.x*2.));
- /* the sun that never finished setting. It is also a clock, one second short of the hour, and the second hand keeps trying */
+ /* the sun that never finished setting. It is also a clock, one second short of twelve, and the second hand keeps trying */
  vec2 v=s-vec2(281.,111.);float sr=length(v);k+=vec3(1.,.34,.22)*exp(-max(0.,sr-46.)/30.)*.62;
  if(sr<48.){vec3 c=mix(vec3(1.32,.95,.40),vec3(1.25,.30,.26),smoothstep(-40.,44.,v.y));if(sr>45.)c=vec3(1.5,1.15,.62);float a=atan(v.x,-v.y);vec3 dk=vec3(.13,.01,.13);
   if(abs(sr-42.)<.6)c=dk;float n=a/6.28318*12.,e=abs(n-floor(n+.5))*6.28318/12.*sr;bool big=mod(floor(n+.5),3.)<.5;if(sr<40.&&sr>(big?32.:35.)&&e<(big?1.7:.9))c=dk;
-  vec2 h=vec2(-.866,-.5),m=vec2(0.,-1.);float u=dot(v,h),w=abs(v.x*h.y-v.y*h.x);if(u>-6.&&u<21.&&w<(u>14.?(21.-u)*.55:1.5))c=dk;u=dot(v,m);w=abs(v.x);if(u>-7.&&u<33.&&w<(u>26.?(33.-u)*.5:1.3))c=dk;
+  float u=-v.y,w=abs(v.x);if(u>-6.&&u<24.&&w<(u>14.?(24.-u)*.62:2.2))c=dk;if(u>-9.&&u<37.&&w<(u>31.?(37.-u)*.4:1.1))c=dk;
   float f=fract(t),g=-.16+(f<.14?sin(f/.14*3.14159)*.11:0.);vec2 z2=vec2(sin(g),-cos(g));u=dot(v,z2);w=abs(v.x*z2.y-v.y*z2.x);if(u>-10.&&u<37.&&w<.75)c=vec3(1.7,.10,.16);if(sr<3.6)c=dk;if(sr<1.8)c=vec3(1.6,1.2,.6);k=c;}
  k=floor(k*17.+bay(p))/17.;
  vec4 q=lay(far,p-d*.7);float lit=step(.93,max(q.r,q.g))*step(.5,q.g);k=mix(k,q.rgb*mix(1.05,1.7,lit),q.a);

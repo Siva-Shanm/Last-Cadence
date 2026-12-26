@@ -23,7 +23,7 @@ const erupt=(x,y,n,h,sp,d=.9,wd=6)=>sol(d,(s,k,t)=>{const L=[...Array(n).keys()]
 const shove=(f,to,d,then)=>{if(f.d.boss||!f.alive)return;tween(f,to,d,'out').then(()=>{if(then&&f.alive)tween(f,{x:f.hx,y:f.hy},then,'in')})};
 
 /* ---------- Rend: one row for each number of charges. m: ATK of each blow, c: Cadence, w: the last blow also hits everyone else for half ---------- */
-const REND=[{m:[1],c:[10]},{m:[.7,1.1],c:[6,12]},{m:[.65,.65,1.3],c:[6,6,14],w:1},{m:[3.8],c:[40],w:1}],PRIDE={n:14,blow:.08,last:1};
+const REND=[{m:[1],c:[10]},{m:[.7,1.1],c:[6,12]},{m:[.65,.65,1.3],c:[6,6,14],w:1},{m:[3.8],c:[40],w:1}],PRIDE={n:14,blow:.08,last:1,per:4,top:80},prideUp=()=>Math.min(PRIDE.top,PRIDE.per*(G.used||0));
 const rendCad=ch=>ch&&gear.maul===0?1.5:1,rendAll=ch=>REND[ch].m.reduce((a,b)=>a+b,0);
 const rend=(c,f,ch,i,o={})=>{if(!f||f.hp<=0)return;const s=spot(f),r=REND[ch],k=o.splash?.5:1;deal(c,f,stat(c,'atk')*r.m[i]*k,{cad:r.c[i]*rendCad(ch)*k,...o});burst(s.bx,s.by,bits(),14,120,160);fxAdd('ring',{x:s.sx,y:s.sy,c:wc(c).c,d:.2,r:22})};
 const rendWide=(c,f,ch,i,o={})=>{const l=foes();rend(c,f,ch,i,o);for(const e of l)if(e!==f)rend(c,e,ch,i,{...o,splash:1})};
