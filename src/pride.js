@@ -28,7 +28,7 @@ const rendCad=ch=>ch&&gear.maul===0?1.5:1,rendAll=ch=>REND[ch].m.reduce((a,b)=>a
 const rend=(c,f,ch,i,o={})=>{if(!f||f.hp<=0)return;const s=spot(f),r=REND[ch],k=o.splash?.5:1;deal(c,f,stat(c,'atk')*r.m[i]*k,{cad:r.c[i]*rendCad(ch)*k,...o});burst(s.bx,s.by,bits(),14,120,160);fxAdd('ring',{x:s.sx,y:s.sy,c:wc(c).c,d:.2,r:22})};
 const rendWide=(c,f,ch,i,o={})=>{const l=foes();rend(c,f,ch,i,o);for(const e of l)if(e!==f)rend(c,e,ch,i,{...o,splash:1})};
 /* a point goes into the fists. It can be taken back until the blow lands */
-async function chargeUp(u){if(u.ch>=3||G.sp<1)return;G.sp--;if(G.free>0){G.free--;G.sp++;u.gave++}else u.paid++;u.ch++;ui();pose(u,u.ch%2?'cast':'roar',.1);SFX.cast();quake(1+u.ch);fxAdd('ring',{x:u.x,y:u.y-26,c:wc(u).c,d:.35,r:20+u.ch*12});burst(...handOf(u),bits(),10+u.ch*8,50+u.ch*20,-80);pop(u.x,u.y-62,n0(rendAll(u.ch)*100)+'% ATK'+(u.ch===2?', reaches everyone':''),wc(u).c2,22,1);await wait(.2);pose(u,'idle',.25)}
+async function chargeUp(u){if(u.ch>=3||!canSpend())return;G.sp--;if(G.free>0){G.free--;G.sp++;u.gave++}else u.paid++;u.ch++;ui();pose(u,u.ch%2?'cast':'roar',.1);SFX.cast();quake(1+u.ch);fxAdd('ring',{x:u.x,y:u.y-26,c:wc(u).c,d:.35,r:20+u.ch*12});burst(...handOf(u),bits(),10+u.ch*8,50+u.ch*20,-80);pop(u.x,u.y-62,n0(rendAll(u.ch)*100)+'% ATK'+(u.ch===2?', reaches everyone':''),wc(u).c2,22,1);await wait(.2);pose(u,'idle',.25)}
 function uncharge(u){const n=u.paid+u.gave;if(!n)return;G.sp=Math.min(Math.max(G.sp,spMax()),G.sp+u.paid);G.free+=u.gave;u.ch-=n;u.paid=u.gave=0;SFX.pick();pose(u,'idle',.2)}
 
 const lunge=async(c,x,y,T=.16)=>{SFX.whoosh();pose(c,'wind',T*.8);trail(c,T,5);await tween(c,{x,y},T,'io')};

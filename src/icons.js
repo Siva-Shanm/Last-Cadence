@@ -47,12 +47,15 @@ const SDEF={
  'el-tide':['Tide','...........','....www....','..wwttttw..','.wttTTttt..','.wtT...tt..','wtt....w...','wtT.....w..','wtTT..wwtw.','wttTTttttt.','.ttttttTT..','...........'],
  'el-echo':['Echo','.........p.','.....p....p','..p...p...p','...p..p....','w...p.p...p','ww..p.p...p','w...p.p...p','...p..p....','..p...p...p','.....p....p','.........p.'],
  'el-shade':['Shade','...uuuuu...','..uUUUUUu..','.uUUwUUUUu.','.uUwUUUUUu.','.uUwUUU....','.uUwUU.....','.uUwUUU....','.uUUwUUUUu.','.uUUUwUUUu.','..uUUUUUu..','...uuuuu...'],
+ lunch:['Packed Lunch: started with 3 more skill points','...........','...ooooo...','..o.....o..','.o.......o.','.rwrwrwrwr.','.wrwrwrwrw.','.oooooooo#.','.o#o#o#oo#.','.oooooooo#.','.o#o#o#oo#.','..#######..'],
+ pepper:['Red Pepper: 40% more ATK, 20% less DEF','......l....','.....l.....','...lllll...','..rrrlrrr..','..rwrrrrd..','..rwrrrrd..','..rrrrrd...','...rrrrd...','...rrrd....','..rrrd.....','.rrd.......'],
+ sand:['Pocket Sand: the enemies started late','...ggggg...','....ooo....','...rrrrr...','...ooooo...','..oogoooo..','.ooggooooo.','.oogoooooo.','.ooooooooo.','.ooooooooo.','..ooooooo..','...........'],
  slow:['Slowed: 15% less speed','...ttttt...','..tTTTTTt..','..twTTTwt..','...twTwt...','....twt....','....tTt....','...tTwTt...','..tTTwTTt..','..twwwwwt..','..ttttttt..','...........'],
  seam:['Seam: the next hits deal extra damage','........pp.','.......pwp.','..w...pwp..','...w.pwp...','....pwp.w..','..w.wp.....','...pwp.w...','..pwp...w..','.pwp.......','.pp........','...........'],
  song:['Hymn: its next attack has one more hit','....ggggg..','....gwwwg..','....g...g..','....g...g..','....g...g..','..ggg.ggg..','.gwgg.gwgg.','.gggg.gggg.','..gg...gg..','...........','...........'],
  guard:['Guarded: takes 25% less damage','.sssssssss.','.swwwwwwws.','.swsswsssS.','.swsswsssS.','.swwwwwwwS.','..swswsSS..','..swswsSS..','...swsSS...','....sSS....','.....s.....','...........'],
  rage:['Enraged: hits harder every turn','.....r.....','..r..rr..r.','..rr.rr.rr.','.rrrrerrrr.','.rreeeerrr.','.reeggeerr.','.reggggeer.','.reggwgger.','..regwger..','...rrrrr...','...........'],
- charge:['Charging Final Peal','.....g.....','.g...g...g.','..g.ggg.g..','...gwwwg...','.ggwwwwwgg.','...gwwwg...','..g.ggg.g..','.g...g...g.','.....g.....','...........','...........'],
+ charge:['Charging its biggest attack','.....g.....','.g...g...g.','..g.ggg.g..','...gwwwg...','.ggwwwwwgg.','...gwwwg...','..g.ggg.g..','.g...g...g.','.....g.....','...........','...........'],
  wet:['Waterlogged: the crow has marked it','.....t.....','....ttt....','....ttt....','...twttt...','...twttt...','..twttttt..','..twttttT..','..tttttTT..','...ttTTT...','....TTT....','...........'],
  Hunt:['Full Fathom Five: the crow also dives on every parry, and Waterlogged enemies take 20% more damage','........bb.','......bbbb.','.b...bbbb..','.bb.bbbb...','.bbbbbbb...','..bbwbbbbb.','...bbbbb...','..bbbb.....','.bb.b......','.b.........','...........'],
  notes:['Song: each note gives the team 3% more damage','.....uuuuu.','.....uwwwu.','.....u...u.','.....u...u.','.....u...u.','..uuuu.uuu.','.uwuu.uwuu.','.uuuu.uuuu.','..uu...uu..','...........','...........'],
@@ -87,9 +90,9 @@ function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.co
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}
 function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36}[i]||38,32,24)}
- bspr.clear();drawBoss(bspr,0);bspr.done();FACE.bell=crop(bspr,272,80,48,36);
- const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28]};
- for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}
+ for(const[id,...a]of[['bell',272,80,48,36],['perennial',276,72,44,33]]){bspr.clear();drawBoss(bspr,0,id);bspr.done();FACE[id]=crop(bspr,...a)}
+ const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20]};
+ for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});if(v&&FOE[id].scorch)scorch(s);s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}
 const faceOf=u=>FACE[u.foe?u.id+(u.v?'*':''):u.id];
 /* ---------- the shop: a dry room halfway up the belfry, painted once, then lit candles and the keeper move ---------- */
 function paintShop(){const s=new Spr(W,H),bay=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dith=(x,y)=>bay[(y&3)*4+(x&3)]/16;let z=11;const r=()=>(z=z*16807%2147483647)/2147483647;
@@ -133,9 +136,10 @@ function drawVerger(t,happy){const s=vspr;s.clear();const b=Math.sin(t*1.6),nod=
  const k=Math.sin(t*2)*1.5;s.ell(x+14+k*.3,y+20,4,4,C.brass);s.ell(x+14+k*.3,y+20,2.4,2.4,sh);for(const a of[-3,0,3])s.cap(x+14+a+k*.4,y+24,x+14+a*1.4+k,y+31,1,1.2,C.brass);
  s.done();return s}
 let shopBG=null;
-function drawShop(g,t,o={}){if(!shopBG)shopBG=paintShop();g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(shopBG,0,0);
- g.save();g.beginPath();g.rect(0,0,W,147);g.clip();g.drawImage(drawVerger(t,o.happy).c,262,41);g.restore();g.save();g.beginPath();g.rect(262,140,110,12);g.clip();g.drawImage(vspr.c,262,45);g.restore();
+function drawShop(g,t,o={}){if(!shopBG)shopBG=paintShop();g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';if(o.area)drawShed(g,t,o);else g.drawImage(shopBG,0,0);
+ if(!o.area){g.save();g.beginPath();g.rect(0,0,W,147);g.clip();g.drawImage(drawVerger(t,o.happy).c,262,41);g.restore();g.save();g.beginPath();g.rect(262,140,110,12);g.clip();g.drawImage(vspr.c,262,45);g.restore()}
  (o.party||[]).forEach((i,k)=>{const s=c0[i],X=[118,84,50][k],Y=[190,199,188][k];s.clear();HERO[i](s,POSE[i].idle,t+k*3);s.done();g.save();g.globalAlpha=.28;g.translate(0,Y*2+2);g.scale(1,-1);g.drawImage(s.c,X-60,Y-88);g.restore();g.fillStyle='#0008';g.fillRect(X-12,Y,24,2);g.drawImage(s.c,X-60,Y-88)});
+ if(o.area)return;
  const lamp=(x,y,len,k)=>{const a=Math.sin(t*.9+k)*2.2,X=Math.round(x+a);g.fillStyle='#1c0d1b';for(let i=0;i<len;i++)g.fillRect(Math.round(x+a*i/len),y-len+i,1,1);g.fillStyle='#8c4a22';g.fillRect(X-5,y,11,2);g.fillStyle='#1c0d1b';g.fillRect(X-5,y+2,11,12);g.fillStyle='#ff9a45';g.fillRect(X-4,y+3,9,10);g.fillStyle='#ffe9a6';const f=Math.sin(t*8+k)>0?1:0;g.fillRect(X-1,y+5-f,3,6+f);g.fillStyle='#dd8b33';g.fillRect(X-5,y+14,11,2);
   g.globalCompositeOperation='lighter';for(const[r,al]of[[52,.05],[36,.07],[20,.12]]){g.globalAlpha=al+(f?.01:0);g.fillStyle='#ff9a45';g.beginPath();g.arc(X,y+8,r,0,7);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over'};
  lamp(238,40,30,0);lamp(384,46,36,2);

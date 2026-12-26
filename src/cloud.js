@@ -1,7 +1,7 @@
 /* ---------- accounts, three save slots and run history, kept in Supabase ---------- */
 /* The key is the public one: the database rules in supabase/migrations decide who can touch what. */
 /* Every save lands on this device first, then goes online. The game never waits for the network. */
-const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.5',SLOTS=[1,2,3];
+const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.6',SLOTS=[1,2,3];
 let auth=LS.get('auth'),lost=false,offline=false,clash={},moving=false;
 const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
 const at=(n,k)=>`u.${auth.uid}.${n}.${k}`,syncOf=n=>LS.get(at(n,'sync'))||{rev:null,next:null,dirty:0,at:0},setSync=(n,s)=>LS.set(at(n,'sync'),s);
@@ -48,7 +48,7 @@ async function fetchSaves(){const who=auth&&auth.uid;if(!who)return false;let l;
  if(sitting())seat();await guestMove();push();paintAcct();return true}
 const takeSave=(n,r)=>{delete clash[n];if(!r)return wipeSlot(n);putSlot(n,r.data);setSync(n,{rev:r.rev,next:null,dirty:0,at:Date.parse(r.updated_at)||0})};
 /* point the game at whoever is playing: a slot, or the guest save */
-function seat(){META=store.get('meta');if(!okMeta(META))META=freshMeta();if(mode==='title')titleMenu();paintAcct()}
+function seat(){META=store.get('meta');META=ready(okMeta(META)?META:freshMeta());if(mode==='title')titleMenu();paintAcct()}
 function sitAt(n){SEAT={uid:auth?auth.uid:null,n};LS.set('seat',n);mySeat(SEAT.uid,n);seat()}
 
 /* ---------- moving a guest save into an account ---------- */
@@ -66,7 +66,7 @@ let acctTab='in',acctNote='',busy=false,sure=null,err='',mustPick=false;
 const ago=t=>{const m=(Date.now()-t)/6e4;return!t?'':m<2?'just now':m<60?n0(m)+' min ago':m<1440?n0(m/60)+(n0(m/60)===1?' hour ago':' hours ago'):n0(m/1440)+(n0(m/1440)===1?' day ago':' days ago')};
 function saveLine(d,t){const r=d&&d.run,m=d&&d.meta;if(!r&&!okMeta(m))return'<p>Empty</p>';
  const team=r&&Array.isArray(r.team)?r.team.filter(i=>DEF[i]):[];
- return`<p>${r?`Level ${+r.lvl||1} of ${LEVELS}${r.hard?', hard':''}`:'Between runs'}</p>${team.length?`<div class="tm">${team.map(i=>`<img class="ico" src="${shot1(i,r.gear&&r.gear[i]===1?1:0)}" alt="${DEF[i].name}">`).join('')}</div>`:''}<small>${r?`${n0(+r.coins||0)} chimes<br>`:''}${okMeta(m)?`${+m.runs||0} ${+m.runs===1?'run':'runs'} finished, ${+m.wins||0} won<br>`:''}${t?'Played '+ago(t):''}</small>`}
+ return`<p>${r?`Level ${+r.lvl||1} of ${LEVELS}${r.hard?', hard':''}`:'Between runs'}</p>${team.length?`<div class="tm">${team.map(i=>`<img class="ico" src="${shot1(i,r.gear&&r.gear[i]===1?1:0)}" alt="${DEF[i].name}">`).join('')}</div>`:''}<small>${r?`${n0(+r.coins||0)} coins<br>`:''}${okMeta(m)?`${+m.runs||0} ${+m.runs===1?'run':'runs'} finished, ${+m.wins||0} past the Bellwarden<br>`:''}${t?'Played '+ago(t):''}</small>`}
 function paintAcct(){const b=$('ma'),n=slotNow();b.textContent=auth?(n?`Save slots (slot ${n})`:'Save slots'):'Log in';if($('acct').open&&auth&&!busy)keep($('acct'),drawAcct)}
 function drawAcct(){const a=$('acct');a.setAttribute('aria-label',auth?'Save slots':'Account');
  if(!auth){const up=acctTab==='up';a.innerHTML=`<div class="row"><button data-tab="in" aria-pressed="${!up}">Log in</button><button data-tab="up" aria-pressed="${up}">Create account</button><button data-x>Close</button></div>

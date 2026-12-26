@@ -1,32 +1,17 @@
 # Last Cadence: next version
 
-Status: Updates A and B (steps 1 to 8) and phase 1 of the update after them are built. Current rules and numbers are in CLAUDE.md.
+Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built. Current rules and numbers are in CLAUDE.md.
 
 ## After B
 - **Phase 1, built:** Vigil and Maul with 2 weapons and 13 pairs, turn order preview, join and buy pop-ups, shop keyboard focus, third Spare Key, hard mode rules, Hungry Edge, Ode's shield, Tallow and Bastion buffs, shared names without bells.
-- **Phase 2, needs its own go-ahead:** the Glass Conservatory (all its art is locked), path choice after the first boss, Keepsakes (permanent upgrades with a limit, paid even by lost runs), weapons earned by deeds, more wagers and shop goods, parry-only attacks.
-  - Asked for by the user after phase 1, part of the same version:
-    - More things about skill points in the shop, relics and the rest (upgrades, wagers, events).
-    - Shopkeeper dialogue that means something. Today it is 8 lines, picked at random.
-    - Decided: each area has its own shopkeeper, a new person. The one in the Conservatory must not look weird or dystopian. Show pictures before building.
-  - Ideas for it, NOT approved yet:
-    - Skill points: reward spending and timing, not only free points, or basics stop mattering. The limit of 8 stays.
-      - Upgrade, Last Match: the skill that spends your last point deals 40% more damage.
-      - Upgrade, Loose Change: every fifth point spent comes back.
-      - One-fight item, Packed Lunch: start the next fight with 3 more points.
-      - Relic, Open Tab: skills can go 2 points into debt. While in debt, hits taken hurt 20% more.
-      - Relic, Pawned Ring: basics give 2 points, but deal half damage.
-      - Wagers: Big Spender (spend 12 points in one fight), Empty Pockets (win holding 0 points).
-      - Event: give up 1 of the point limit for the run, for a large sum of coins.
-    - Dialogue: at most two short sentences, chosen by what just happened (close call, clean win, someone fell, lost wager), who is on the team, what comes next (a real hint), and the last run. A small story of who they are, one piece per run.
-    - Conservatory shopkeeper, one of three in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat): the Potter, the Seedkeeper, the Steeper. Pictures in `docs/concepts/conservatory/shopkeepers.png`. Each shopkeeper has their own voice and small story, and they know each other, so the story carries on between areas.
-  - Ideas for when heroes appear, NOT approved yet (today Fathom, Vigil and Maul all open up after the first run):
+- **Phase 2, built:** the Glass Conservatory (levels 16 to 30, 5 enemies, the Perennial), two ways through it, the Potter, dialogue that reacts, Keepsakes, deeds for the existing second weapons, 7 goods, 3 relics, 3 wagers, 5 events. Rules are in CLAUDE.md.
+- **When heroes appear:** the first and third points are built, the rest are ideas for later areas:
     - One new hero at a time. After run 1: Fathom. Beat the level 10 elite, or finish 3 runs: Maul. Finish a run with Maul on the team, or 5 runs: Vigil. First boss win: Ode, as now. Slots that have already finished a run keep everyone they can meet today.
     - Each later area brings 2 heroes: one met inside the area, who fights beside you for one battle before you decide, and one earned by a deed there. Every deed has a run count that unlocks it anyway.
     - At most 4 heroes can turn up in one run (joining and shop), with ones you have never had first.
     - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
     - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
-- **Later:** 12 new weapons (2 per hero, pictures first), the Silent Theatre, one or two evening areas.
+- **Later:** 12 new weapons (2 per hero, pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context
 The user played the build with accounts and slots. Shop prices are cut off on their laptop (about 1357x554) and phones look worse. New players are not taught anything. Replays feel tight on budget, and most upgrades are flat bonuses. They want this fixed, plus new characters, a boss reward and elements, before a second area.

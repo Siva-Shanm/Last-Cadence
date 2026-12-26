@@ -96,13 +96,13 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- boss reward, gating, budget ---------- */
  META=freshMeta();newRun();ok('first run: no Fathom, no Ode',!missing().includes('fathom')&&!missing().includes('ode'));META.runs=1;ok('second run: Fathom',missing().includes('fathom')&&!missing().includes('ode'));META.wins=1;ok('after a win: Ode',missing().includes('ode'));
- META=freshMeta();newRun();RUN.lvl=15;endRun(true);ok('a win offers 3 relics and Ode',RUN.phase==='prize'&&RUN.prize.relics.length===3&&RUN.prize.who==='ode'&&META.wins===1&&mem.run.phase==='prize');const rk=RUN.prize.relics[1];takeRelic(rk);ok('both are kept',META.relics.join()===rk&&!!META.known.ode&&mem.meta.relics.join()===rk);endPrize();ok('and the run is over',mem.run===null);
- META.known=Object.fromEntries(ALL.map(i=>[i,[1,1]]));newRun();RUN.lvl=15;endRun(true);ok('no relic twice',!RUN.prize.relics.includes(rk)&&RUN.prize.who===null);META.relics=Object.keys(RELIC);newRun();RUN.lvl=15;endRun(true);ok('nothing left to win still ends well',RUN.prize.step===1);endPrize();
+ const beat=l=>{useRun();RUN.lvl=l;reset({foes:['clapper']});afterFight(true)};META=freshMeta();newRun();beat(15);ok('a win offers 3 relics and Ode',RUN.phase==='prize'&&RUN.prize.relics.length===3&&RUN.prize.who==='ode'&&META.wins===1&&mem.run.phase==='prize');const rk=RUN.prize.relics[1];takeRelic(rk);ok('both are kept',META.relics.join()===rk&&!!META.known.ode&&mem.meta.relics.join()===rk);endPrize();ok('and the run goes on, in the best shop',RUN.phase==='camp'&&RUN.lvl===15&&RUN.stock.filter(s=>s.k==='chest').length===2&&RUN.relic===rk&&!!RUN.own.ode);
+ META.known=Object.fromEntries(ALL.map(i=>[i,[1,1]]));newRun();beat(15);ok('no relic twice',!RUN.prize.relics.includes(rk)&&RUN.prize.who===null);META.relics=Object.keys(RELIC);newRun();beat(15);ok('nothing left to win still ends well',RUN.prize.step===1);endPrize();
  draft={sel:[['vesper',0],['bastion',0]],hard:false,relic:null};c=draftCost();draft.relic='crack';ok('a relic costs 2',draftCost()===c+2);
 
  /* ---------- events ---------- */
  Math.random=MR;const bad=[],count={};
- for(let n=0;n<400;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=3+n%11;if(RUN.lvl%5===0)RUN.lvl++;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
+ for(let n=0;n<400;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=n&1?17+n%12:3+n%11;if(RUN.lvl%5===0)RUN.lvl++;RUN.chosen=1;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
   const id=RUN.tale.id;count[id]=(count[id]||0)+1;const s=JSON.stringify(mem.run.tale);if(s!==JSON.stringify(RUN.tale))bad.push('not saved');const was=JSON.parse(JSON.stringify(RUN)),mh=Object.fromEntries(roster().map(i=>[i,maxHp(i)])),op=EVENT[id].o(RUN.tale.a);if(op.length<1||op.length>2||op.some(o=>!o.d))bad.push(id+' options');const res=op[n%op.length].go();if(!res.t)bad.push(id+' says nothing');
   for(const i of roster()){if(!(RUN.hp[i]>=1))bad.push(id+' killed '+i);if(RUN.hp[i]>maxHp(i)+.01)bad.push(id+' overheals')}
   const lv=o=>Object.entries(o.ups).reduce((q,[k,v])=>q+v,0);
@@ -112,6 +112,12 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
   if(id==='cracked'&&(RUN.enc.length!==was.enc.length+1||RUN.enc.length>3||lv(RUN)!==lv(was)+1))bad.push('cracked');
   if(id==='gambler'&&![0,was.coins*2].includes(RUN.coins))bad.push('gambler');
   if(id==='pool'&&roster().some(i=>RUN.hp[i]!==maxHp(i)||maxHp(i)>=mh[i]))bad.push('pool');
+  if(id==='till'&&(RUN.coins!==was.coins+120||spMax()!==4))bad.push('till '+spMax());
+  if(id==='bed'&&(RUN.coins!==was.coins-60||RUN.bed.n!==3))bad.push('bed');
+  if(id==='rose'&&(RUN.early!==2||!Object.entries(RUN.ups).some(([k,v])=>v===2&&!was.ups[k])))bad.push('rose');
+  if(id==='hammock'&&(RUN.coins!==was.coins-Math.ceil(was.coins/2)||roster().some(i=>RUN.hp[i]!==maxHp(i))))bad.push('hammock');
+  if(id==='vine'&&(RUN.lvl!==was.lvl+1||kindOf(RUN.lvl)!=='normal'||!RUN.enc))bad.push('vine');
+  if(EVENT[id].in!==undefined&&EVENT[id].in!==areaOf(was.lvl))bad.push(id+' in the wrong area');
   if(id==='wheel'&&roster().filter(i=>RUN.hp[i]===1).length!==1)bad.push('wheel')}
  ok('events do what they say and never kill',!bad.length&&Object.keys(count).length===Object.keys(EVENT).length,[...new Set(bad)].join('; ')+JSON.stringify(count));
  {let b=0;for(let i=0;i<200;i++){const t=planTales();if(t.length!==3||t.some(l=>kindOf(l)!=='normal'))b++}ok('3 a run, always before a normal fight',!b,b)}

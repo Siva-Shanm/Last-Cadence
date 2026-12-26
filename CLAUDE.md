@@ -5,11 +5,9 @@
 ## Status
 - Built: the first area, the Drowned Belfry. 15 levels, 3 normal enemies plus late variants, elites at 5 and 10, the Bellwarden at 15, shop, free picks, saves, Tallow the healer, cost budget, hard mode. The single Bellwarden fight is still there as practice.
 - Updates A and B of `docs/next-version.md` are both built. A: layout for every screen, shop resets, elements, lessons. B: Fathom and Ode, rule-changing upgrades, pairs, relics, events, wagers, unlocks. The user played B.
-- Phase 1 of the next update is built: Vigil, Maul and fixes from the user's notes (section "Phase 1 rules"). Phase 2, the Glass Conservatory, needs its own go-ahead.
+- Phase 1 (Vigil, Maul, fixes) and phase 2 (levels 16 to 30, the Glass Conservatory, section "Phase 2 rules") are built. The user has not played phase 2 yet.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
-- There is no shop after the boss yet, because the run ends there until a second area exists.
-
-- Path choice comes after the first boss, once a second area exists. Do not forget it. No daily run.
+- No daily run.
 
 ## Working with the user
 - Chill tone, short answers, no filler, no emojis. Push back when something is wrong. Never make things up.
@@ -21,22 +19,24 @@
 `build.sh` joins src/ into `index.html` in the order below. Edit src/, never index.html.
 - `head.html`: markup and CSS
 - `core.js`: clock, sound, pixel rasteriser. `scene.js`: fallback background
+- `glass.js`: the Conservatory's plants, glasshouse, foes and the Perennial (drawings and poses). `gardeners.js`: their stats, plans and attack effects. `keepers.js`: the Potter and the potting shed
 - `heroes.js`: hero drawing and weapon sprites. `heroes2.js`: Fathom, the crow and Ode. `heroes3.js`: Maul, Vigil and the crystal lion. `bellwarden.js`: boss drawing
 - `data.js`: heroes, weapons, costs, moves. `foes.js`: enemies (stats, plans, drawing)
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `pride.js`: Maul's and Vigil's moves, charging, and `sol`/`solB` (solid shapes drawn over or behind the fighters)
 - `boons.js`: free upgrades, pairs, relics, the song and the crow
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
+- `keep.js`: sparks, Keepsakes, when heroes turn up, deeds, and `ready()`, which brings old saves up to date. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
 - `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
-- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..}']` whole runs, `sim.py` practice boss only
+- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"from":16}']` whole runs, `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
 The page loads three.js and Google Fonts from the internet.
 Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to the user). Only update it when asked.
@@ -60,14 +60,23 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Tallow restores Ember (recently lost HP): basic 12%, skill 40%, ultimate 50%. Each parry adds 20% to the next heal and each dodge 10%, up to double. Each parry since the last heal also heals normal HP, 1.5 / 4 / 3% of Tallow's max HP (`MEND`, dodge half, up to 5). Without defending there is none, on purpose: even tiny flat heals doubled the wins of runs that never defend. 15/45/60 made not defending too viable.
 - Elements: one ring, each beats the next: Flame, Iron, Storm, Tide, Echo, Shade, back to Flame. Strong +25% damage and +50% Cadence drain, weak -20% damage, only on hits against enemies. Heroes: Vesper Shade, Bastion Iron, Hex Storm, Tallow Flame. Vigil Storm, Maul Flame, Ode Echo, Fathom Tide. Enemies have `el` in `foes.js`.
 - Shop reset: first one free in each shop, then 10, 20, 30. Pot and chest stay, sold items stay sold, the free pick never changes.
-- Simulated full runs, percent won by a bot that ignores elements, wagers and events (100 to 200 runs each, so give or take 5). First run / later runs / hard: no defence 0 / 18 / 0, 40% dodge 10 / 51 / 6, 30% parry + 40% dodge 72 / 84 / 46, 60% parry + 30% dodge 100 / 100 / 92. Before phase 1: 0 / 7 / 0, 9 / 45 / 0, 71 / 89 / 27, 98 / 99 / 88. Tallow with Bastion's second weapon and never defending wins about 38, was about 25: do not let that grow.
+- Simulated runs (100 each, give or take 5) by a bot that ignores elements, wagers and events. Percent past the Bellwarden / percent winning at level 30:
+
+| | first run | later runs | hard |
+|---|---|---|---|
+| no defence | 0 / 0 | 12 / 1 | 0 / 0 |
+| 40% dodge | 17 / 3 | 46 / 21 | 0 / 0 |
+| 30% parry + 40% dodge | 83 / 47 | 91 / 77 | 35 / 10 |
+| 60% parry + 30% dodge | 99 / 98 | 100 / 100 | 92 / 85 |
+
+  With every Keepsake, later runs: 40% dodge 67 / 42, 30% parry + 40% dodge 97 / 84. Tallow with Bastion's second weapon and never defending: 33 / 6, do not let that grow.
 - Practice Bellwarden wins out of 100, second weapons: no defence 37, 35% dodge 93, 30% parry + 40% dodge 100.
 
 ## Update B rules
 - Fathom (Tide): any skill point spent sends the crow after the skill lands: 50% ATK, Waterlogged 2 turns. Dead target: Waterlogged enemies first, then lowest HP, else it stays put. Ultimate, 2 turns: it also dives on every parry and Waterlogged enemies take 20% more. Can join from the second run.
 - Ode (Echo): starts with 3 notes, max 10, each +3% team damage. Parry +2, dodge +1, a hit costs notes. Unlocked by the first boss win.
 - Free picks change rules (`BOON`, levels I and II). Stat upgrades (`UPS` only) are in the shop. Pairs (`p:xx`) only show when both heroes are on the team. Each finished run unlocks 2 of 10 more (`META.unl`), given retroactively.
-- Boss reward: 1 of 3 relics, plus Ode, then Fathom, then a weapon you lack. Phase `prize`, saved, so a reload keeps it. Relics stay in `META.relics`, one per run for 2 budget.
+- Boss reward, after both bosses: 1 of 3 relics, plus Ode, then Fathom, Vigil, Maul, then a weapon you lack. Phase `prize`, saved, so a reload keeps it. Relics stay in `META.relics`, one per run for 2 budget.
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
@@ -81,6 +90,18 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Hard: enemies 20% more HP and 35% more ATK, budget 9, nobody joins free, someone always for sale from the second shop. First weapons cost nothing everywhere.
 - Hungry Edge heals 9% of crits, extra healing becomes a shield up to 12% HP. Ode: every third parry in a row gives the team a 5% shield, no stacking. Bastion's shield: 11% HP + 60% DEF. Old numbers stay in `RULE_OLD` for `golden.py`.
 - Shared things have no bells: coins, not chimes. Bells belong to the Belfry only. Ids kept their old names (`toll`, `mute`), because saves use them.
+
+## Phase 2 rules
+- `PER` 15 levels an area, `LEVELS` 30. `isBoss`, `isElite`, `kindOf`, `areaOf`. The Bellwarden counts as a win right away (`META.wins`), a finished level 30 is `META.full`, and `META.runs` goes up only when the run ends.
+- After level 15: relic (worn at once, or a swap), a hero who comes along (hard: only remembered), everyone healed, the best shop, then phase `path`. Long Gallery: small groups, 10% heal after fights. Overgrown Wing: more enemies, 50% more coins, one more free pick, free chest after elites. Bots win both about equally often.
+- The next fight (`RUN.next`) is rolled when the shop opens, so shopkeeper hints are always true.
+- `setPlace(n)` swaps light, background and embers. Every boss-specific thing hangs on its `FOE` entry (`ph, at, soak, drained, down, up, next, wake, words, big`), the Bellwarden is the default.
+- Perennial: five petals follow her Cadence, each soaks 10%. Gold is about 1 attack in 6 in the area (`rules_d.py` keeps it between 10 and 25%). `META.gold` marks the one-time gold card.
+- Sparks: `SPARK` for reaching a level the first time, 1 for each elite or boss passed again, 6 for winning. `KEEPS` is finite, HP and ATK end at 5% each, hard ignores those two.
+- Heroes: `MEET` (Fathom after a run, Maul level 10 or 3 runs, Vigil a run with Maul or 5 runs, Ode the Bellwarden). `META.old` marks slots from before, which keep everyone. `RUN.cast` is at most 4 new faces a run.
+- Deeds (`DEED`) earn the existing second weapons. Goals were set from simulated fights: rare in a normal fight, likely in a boss fight.
+- Dialogue: `KEEPER[area]`, two short sentences at most, one piece of story a run (`META.tell`). Potter and Verger know each other.
+- `spent(n)` is called for every skill point used, `canSpend()` says if a skill is possible (Open Tab goes to -2).
 
 ## Controls (chosen by the user)
 - WASD and arrows only ever move: menus, targets, choosing an ally. Never bind anything else to them.
@@ -107,10 +128,10 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - 3 save slots per account, each a separate playthrough with its own unlocks. Never silently overwrite a newer save from another device.
 - No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
 
-## Phase 2 and later, agreed so far (not built, wait for the go-ahead)
+## Later, agreed so far (not built, wait for the go-ahead)
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
-- Area 2, the Glass Conservatory: Shearbill, Douser, Glazier, elites The Topiary and The Head Gardener, boss The Perennial. All art is locked, in `docs/concepts/conservatory`.
-- The same version also needs: more skill point items, relics and the like; shopkeeper dialogue that means something; a new shopkeeper for each area, a different person (decided), in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), not a bright friendly villager, not weird or dystopian (pictures first). Ideas, not approved yet, are in `docs/next-version.md`.
+- 12 new weapons, 2 per hero: pictures first. They will be earned by deeds too.
+- Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 
 ## Decided by the user

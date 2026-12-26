@@ -117,7 +117,7 @@ const FP={
 const sing=(n,go)=>({act:async f=>{say(n);SFX.bell();pose(f,'cast',.25);look(280,130,1.15);await wait(.4);await go(f);await wait(.6);rest(f);home()}});
 const note=(f,o)=>{const s=spot(o),q={x:f.tip.x,y:f.tip.y};fxAdd('orb',{o:q,c:'#ffd98a',d:.42});return tween(q,{x:s.cx,y:s.cy},.4,'io')};
 const FOE={
- bell:{name:'The Bellwarden',boss:1,rig:'bell',el:'iron',col:'#ff5a4a',hp:10000,cad:90,atk:430,def:60,dr:.65,spd:96,tall:120,bits:['#ffe9a6'],
+ bell:{name:'The Bellwarden',boss:1,rig:'bell',el:'iron',col:'#ff5a4a',hp:10000,cad:90,atk:430,def:60,dr:.65,spd:96,tall:120,bits:['#fff6ea'],big:'Final Peal',words:['','',' · the crack widens',' · the bell splits'],crop:[218,40,174,147],
   plan(b){const L=MOVES[b.phase];
    if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,75);say('Final Peal is charging. Break its Cadence!',2.4);SFX.bell();look(280,110,1.3);B.glow=1;for(let i=0;i<8;i++){const a=i/8*6.28;parts.push({x:B.x+Math.cos(a)*70,y:100+Math.sin(a)*60,vx:-Math.cos(a)*90,vy:-Math.sin(a)*80,l:.7,c:'#ffe9a6',s:2})}await wait(1.3);home()}}}
    if(b.charge){b.charge=0;return{n:'Final Peal',team:1,h:[[1.4,2,1.9,2]]}}
@@ -149,6 +149,6 @@ const FOE={
    if(n%4===2&&l.length&&!short)return sing('Cue · '+(l.length>1?'both Clappers strike':'the Clapper strikes')+' next',async()=>{await Promise.all(l.map(o=>note(f,o)));for(const o of l){o.dist=0;const s=spot(o);pop(s.cx,s.ty,'Cued','#ffd98a',24,1.2)}});
    if(n%4===3)return{n:'Full Chorus',team:1,h:[[.75,0,.36],[.55,0,.36],[1,0,.55,1]]};
    return{n:'Downbeat',h:[[.6,0,.55],[.45,0,.55],[.9,0,.7]]}}}};
-function drawFoe(f,t){const s=f.spr,r=(s.clear(),FDRAW[f.id](s,f.po,t+f.seed*3,f));
+function drawFoe(f,t){const s=f.spr,r=(s.clear(),FDRAW[f.id](s,f.po,t+f.seed*3,f));if(f.v&&f.d.scorch)scorch(s);
  if(f.po.die>0){const n=f.po.die;for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const i=y*FW+x;if(s.d[i]&&((x*7919+y*104729+x*y*31)%97)/97<n)s.d[i]=0}}
  s.done(f.flash>now);const w=q=>({x:q[0]-OX+f.x,y:q[1]-OY+f.y});Object.assign(f.tip,w(r.tip));Object.assign(f.hand,w(r.hand))}

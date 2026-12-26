@@ -30,10 +30,13 @@ CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...
  if(document.documentElement.scrollWidth>vw+1)bad.push('the page is wider than the screen');return[...new Set(bad)]}"""
 
 BASE = """()=>{RUN=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
- store.set('run',null);META={runs:1,wins:0,best:5,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};document.body.className='';mode='battle';scrollTo(0,0)}"""
+ store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
 TALE = "newRun();RUN.teach=null;RUN.lvl=6;gain('hex');enlist('hex');gain('tallow');RUN.coins=130;RUN.ups={third:2,slip:1,'p:vb':1};for(const i in RUN.hp)RUN.hp[i]=maxHp(i)*.3;"
 CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
+TALE2 = TALE.replace('RUN.lvl=6','RUN.lvl=17;RUN.chosen=1;RUN.path=1')
+CAMP2 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=20;RUN.chosen=1;RUN.path=1;')
+LONG = '()=>{const l=[];for(const K of KEEPER)l.push(...K.story,...K.close,...K.clean,K.won,K.lost,K.rich,...Object.values(K.hero),...K.after,K.back(20),K.back(3));l.push(...Object.values(HINT));return l.sort((a,b)=>b.length-a.length)[0]}'
 LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
 # name: (setup, seconds of fight to play, what must be visible without scrolling on a laptop)
 SCREENS = {
@@ -57,6 +60,19 @@ SCREENS = {
     'Maul charging': (TALE + "gain('maul');gain('vigil');RUN.team=['maul','vigil','vesper'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.maul.dist=0;G.h.maul.ch=G.h.maul.paid=2;G.sp=8;G.perf=2;buff(G.h.maul,{n:'Burning Late',t:3,sk:1,scd:1});G.h.vesper.e=110;ultQ=[];", 1.6, '#btns'),
     'choosing an ally': (TALE + "gain('maul');gain('vigil');RUN.team=['maul','vigil','vesper'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.vigil.dist=0;G.sp=8;", 1.6, '#btns'),
     'new heroes, wager': (TALE + "gain('fathom');gain('ode');RUN.team=['vesper','fathom','ode'];RUN.bet='whole';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer','cantor'],intro:''});build0();G.bet={id:'whole',n:1};G.h.fathom.dist=0;for(const f of G.foes)f.wet=2;", 1.5, '#btns'),
+    **{f'event {k}': (TALE2 + f"RUN.tale=null;for(let i=0;i<400&&!(RUN.tale&&RUN.tale.id==='{k}');i++){{RUN.met=[];RUN.tale=null;startTale()}}if(RUN.tale.id!=='{k}')throw Error('no {k}');showTale()", 0, '#to') for k in ('till', 'bed', 'rose', 'hammock', 'vine')},
+    'two ways': (TALE2 + "RUN.lvl=15;RUN.phase='path';showTale()", 0, '#to'),
+    'reward, swap': (TALE + "RUN.phase='prize';RUN.relic='anchor';RUN.prize={relics:[],who:'ode',step:'swap',got:'pawn'};showTale()", 0, '#to'),
+    "Potter's shop": (CAMP2 + f"RUN.line=({LONG})();showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
+    "Potter's shop, five gifts": (CAMP2 + "RUN.picks=['p:vb','silence','riposte','dancer','lastm','loose'];showCamp()", 0, '#cgo'),
+    'best shop': (CAMP2 + "RUN.lvl=15;openCamp(0);showCamp()", 0, '.pr,#cgo'),
+    'Keepsakes': ("RUN=null;META.sparks=30;META.runs=2;META.keep={coat:1,pocket:2};toTitle();openKeep()", 0, ''),
+    'title, everything': ("RUN=null;META.sparks=30;META.mile=30;META.runs=9;newRun();saveRun();toTitle()", 0, '#opts'),
+    'Conservatory': (FIGHT.replace("intro:''", "intro:'',place:1") % "['shearbill*','douser*','glazier*']", 1.5, '#btns'),
+    'Head Gardener': (FIGHT.replace("intro:''", "intro:'',place:1") % "['douser','headgardener','shearbill']", 1.5, 'button'),
+    'Perennial': (FIGHT.replace("intro:''", "intro:'',place:1") % "['perennial']", 1.5, 'button'),
+    'owing points': (TALE + "RUN.relic='tab';RUN.bet='pockets';mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();G.bet={id:'pockets',n:0};G.h.vesper.dist=0;G.sp=-2;RUN.boosts=['lunch','pepper'];", 1.6, '#btns'),
+    'gold card': (FIGHT.replace("intro:''", "intro:'',place:1") % "['shearbill']" + "goldCard()", 0, ''),
     'your turn': (FIGHT % "['clapper','ringer','cantor']", 1.5, '#btns'),
     'boss': (FIGHT % "['bell']", 1.5, 'button'),
     'elite': (FIGHT % "['treble','tenor']", 1.5, 'button'),
@@ -65,6 +81,7 @@ SCREENS = {
     'lesson card': (LEARN + "RUN.teach.elements=RUN.teach.basic=1;", 0, ''),
     'lesson turn': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1};G.h.vesper.dist=0;taughtTurn=-1;", 1.8, '#btns'),
     'lesson, defending': (LEARN + "RUN.teach={cadence:1,elements:1,ult:1,falter:1,basic:1,skill:1,sig:1};for(const f of G.foes)f.dist=0;", 3.2, '#btns'),
+    'end, won': ("newRun();RUN.lvl=30;RUN.sparks=9;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(true)", 0, ''),
     'end': ("newRun();RUN.lvl=7;endScreen(false)", 0, ''),
     'end, unlocks': ("newRun();RUN.lvl=7;META.runs=3;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
     'help': ("RUN=null;toTitle();$('mh').onclick()", 0, ''),

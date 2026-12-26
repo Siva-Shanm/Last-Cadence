@@ -4,7 +4,7 @@ from harness import setup, HELP
 with sync_playwright() as p:
     b, pg = setup(p, 700, 420)
     ev = pg.evaluate
-    def fast(): ev("()=>{fast=true;mute=true}"); ev(HELP); ev('auto=true')
+    def fast(): ev("()=>{fast=true;mute=true}"); ev(HELP); ev('auto=true;META.gold=1')
     def fight(win=True):
         pg.wait_for_function("G.on&&mode==='battle'", timeout=20000); ev('auto=false')
         ev("w=>{if(w){for(const f of G.foes){f.hp=1;f.dist=1e6}}else for(const i of IDS){G.h[i].hp=1;G.h[i].dist=1e6;G.h[i].shield=0}}", win)
@@ -62,13 +62,24 @@ with sync_playwright() as p:
             else:
                 pg.click('[data-o="0"]'); assert ev('!!RUN.tale.out'); ev('RUN.away=null'); pg.click('[data-o=on]')
     assert tales == 3 and bets == 2, (tales, bets)
-    # the boss's reward: survives a reload, then a relic and Ode
-    pg.wait_for_selector('#tale:not([hidden])'); assert pg.locator('#to .up').count() == 3; assert ev('[META.runs,META.wins]') == [1, 1]
+    # the boss's reward: survives a reload, then a relic and Ode, then the best shop
+    pg.wait_for_selector('#tale:not([hidden])'); assert pg.locator('#to .up').count() == 3; assert ev('[META.runs,META.wins]') == [0, 1]
     pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast(); pg.keyboard.press('Enter'); assert pg.inner_text('#mr') == 'Collect your reward'; pg.click('#mr'); pg.wait_for_selector('#to .up')
     pg.click('#to .up >> nth=1'); assert 'Ode' in pg.inner_text('#tt'); pg.click('[data-o=end]')
-    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on'; assert pg.locator('#ou .st').count() == 2
-    assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell'}, seen; assert recruits == 1
-    assert ev('META.relics.length') == 1 and ev('!!META.known.ode') and ev('META.unl.length') == 2
-    assert ev("[META.runs,META.wins,localStorage.getItem('lastcadence.run')]") == [1, 1, None]
+    pg.wait_for_selector('#cgo'); assert ev('RUN.lvl===15&&!!RUN.own.ode&&!!RUN.relic'); pg.click('[data-pick="0"]'); assert 'top door' in pg.inner_text('#cgo'); pg.click('#cgo')
+    # the two ways: back out once, survive a reload, then the wild one
+    pg.wait_for_selector('[data-o=shop]'); pg.click('[data-o=shop]'); pg.wait_for_selector('#cgo:not([disabled])'); pg.click('#cgo'); pg.wait_for_selector('[data-o=shop]')
+    pg.reload(); pg.wait_for_function('!loading', timeout=60000); fast(); pg.keyboard.press('Enter'); pg.click('#mr'); pg.wait_for_selector('[data-o="1"]'); pg.click('[data-o="1"]')
+    lvl = 16
+    while True:
+        pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000); lvl = ev('RUN.lvl'); assert ev('place') == 1 and ev('RUN.path') == 1; seen.update(ev('G.foes.map(f=>f.id)')); fight()
+        if lvl == 30: break
+        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline'); assert pg.locator('#cpick [data-pick]').count() == 4; pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open"); pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        if ev("mode==='tale'"): pg.click('[data-o="0"]'); pg.click('[data-o=on]')
+    pg.wait_for_selector('#to .up'); pg.click('#to .up >> nth=0'); pg.click('[data-o=end]')
+    pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on' and 'sparks' in pg.inner_text('#oq'); assert pg.locator('#ou .st').count() == 2
+    assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell', 'shearbill', 'douser', 'glazier', 'topiary', 'headgardener', 'perennial'}, seen; assert recruits >= 1
+    assert ev('META.relics.length') == 2 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 20
+    assert ev("[META.runs,META.wins,META.full,localStorage.getItem('lastcadence.run')]") == [1, 1, 1, None]
     pg.click('#go'); pg.wait_for_selector('#start:not([hidden])')
     assert not pg.errs, pg.errs; print('run flow ok'); b.close()

@@ -1,7 +1,9 @@
 /* ---------- the boss: a hung bell with two chained fists ---------- */
 const B={x:305,sway:0,lean:0,flash:0,f:[{x:264,y:158},{x:346,y:158}],glow:.4,gl:[0,0]};
 const REST=[{x:264,y:158},{x:346,y:158}];
-function drawBoss(s,t){const top=58,h=92,hang=G.boss.falter?14:Math.sin(t*1.1)*2,cx=y=>B.x+B.sway+Math.sin(t*(G.boss.falter?5:1.3))*(G.boss.falter?.05:.018)*(y-top)+B.lean*(y-top)/h;
+/* whichever boss is up */
+const drawBoss=(s,t,id=G.boss.id)=>id==='perennial'?drawPerennial(s,t):drawBell(s,t);
+function drawBell(s,t){const top=58,h=92,hang=G.boss.falter?14:Math.sin(t*1.1)*2,cx=y=>B.x+B.sway+Math.sin(t*(G.boss.falter?5:1.3))*(G.boss.falter?.05:.018)*(y-top)+B.lean*(y-top)/h;
  const chain=(x0,y0,x1,y1,sag)=>{const n=Math.max(3,Math.hypot(x1-x0,y1-y0)/5|0);for(let i=0;i<=n;i++){const k=i/n,x=lerp(x0,x1,k),y=lerp(y0,y1,k)+Math.sin(k*Math.PI)*sag;i%2?s.ell(x,y,1.6,2.6,C.iron):s.ell(x,y,2.8,1.6,C.iron)}};
  const T=top+hang*.4,sh=[[cx(T+34)-27,T+36],[cx(T+34)+27,T+36]];
  chain(B.x+B.sway*.4,0,cx(T),T-6,0);chain(...sh[1],B.f[1].x,B.f[1].y,G.busy?0:10);

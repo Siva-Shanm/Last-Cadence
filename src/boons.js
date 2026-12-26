@@ -22,6 +22,8 @@ const BOON={
  dancer:['Light Feet',n=>`A dodge adds to your parry streak instead of only keeping it${n>1?', and gives 5 energy':''}.`,1],
  vane:['Weather Vane',n=>`Hitting an enemy you are strong against gives ${n>1?9:5} energy.`,1],
  first:['First Impression',n=>`Hits on an enemy at full HP deal ${n>1?100:60}% more damage.`,1],
+ lastm:['Last Match',n=>`While you have no skill points left, skills deal ${n>1?45:28}% more damage.`,1],
+ loose:['Loose Change',n=>`Each skill point you still hold after a battle pays ${n>1?5:3} coins.`,1],
  wall:['Thick Walls',n=>`Attacks that hit everyone deal ${n>1?35:20}% less.`,1]};
 /* only offered while both heroes are on the team. One level */
 const PAIR={
@@ -62,6 +64,9 @@ const RELIC={
  candle:['Black Candle','The team deals 20% more damage.','Nobody starts a battle above 75% HP.'],
  anchor:['Little Anchor','The first hit each hero takes in a battle does nothing.','Enemies start half a turn ahead.'],
  purse:['Drowned Purse','Start the run with 120 coins.','Shops cost 25% more.'],
+ tab:['Open Tab','Skills still work with no points left. You can owe up to 2.','While you owe points, hits you take hurt 30% more.'],
+ pawn:['Pawned Ring','Each skill point spent adds 4% damage for the rest of the battle, up to 40%.','Battles start with only 1 skill point.'],
+ shield:['Burnt Shield','A team without Bastion or Tallow deals 25% more damage.','Everyone has 10% less max HP.'],
  mirror:['Second Mirror','Free picks show 4 upgrades instead of 3.','The first shop reset is not free.']};
 const rel=id=>!!RUN&&!practice&&RUN.relic===id;
 const duo=k=>{const p=PAIR[k];return!!up('p:'+k)&&p.slice(2).every(i=>G.h[i]&&G.h[i].alive)};
@@ -80,9 +85,9 @@ const best=c=>Math.max(stat(c,'atk'),stat(c,'def'),c.id==='tallow'?S.snuff(c):0)
 const hunting=()=>!!G.h.fathom&&G.h.fathom.alive&&G.h.fathom.buffs.some(b=>b.n==='Hunt');
 const singing=()=>!!G.h.ode&&G.h.ode.alive;
 const songMult=()=>singing()?1+SONG.note/100*G.notes*(G.h.ode.buffs.some(b=>b.n==='Refrain')?2:1):1;
-function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,SONG.max);if(G.notes>was)pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8);else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
+function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,SONG.max);if(was===SONG.max&&v>0)deed('ode');if(G.notes>was)pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8);else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
 /* everything that scales a hit on an enemy, on top of crits, elements and defence */
-function bonus(c,f,o){let m=songMult();if(f.wet>0&&hunting())m*=CROW.wet;if(rel('candle'))m*=1.2;if(skilled(c,o)){for(const b of c.buffs)if(b.sk)m*=1+b.sk/100;if(has('vigil',1)&&G.sp>=4)m*=1.15;if(f.wet>0&&duo('fg'))m*=1.15}if(f.falter&&rel('mute'))m*=1.4;
+function bonus(c,f,o){let m=songMult()*(1+.04*(G.fury||0));if(rel('shield')&&!G.h.bastion&&!G.h.tallow)m*=1.25;if(G.ul===c)m*=1+.12*up('lens');if(up('lastm')&&G.sp<1&&skilled(c,o))m*=up('lastm')>1?1.45:1.28;if(up('fuse')&&skilled(c,o))m*=1+.1*up('fuse');if(f.wet>0&&hunting())m*=CROW.wet;if(rel('candle'))m*=1.2;if(skilled(c,o)){for(const b of c.buffs)if(b.sk)m*=1+b.sk/100;if(has('vigil',1)&&G.sp>=4)m*=1.15;if(f.wet>0&&duo('fg'))m*=1.15}if(f.falter&&rel('mute'))m*=1.4;
  if(c.spring)m*=1+.15*c.spring;if(up('first')&&f.hp===f.max)m*=up('first')>1?2:1.6;if(up('finish')&&f.hp<f.max*(up('finish')>1?.3:.2))m*=1.4;return m}
 function onParry(f,tg){const n=G.streak;for(const c of tg)if(up('spring'))c.spring=Math.min(up('spring')>1?5:3,(c.spring||0)+1);
  if(up('ribbon')&&n>=3)for(const c of tg)heal(c,stat(c,'hp')*(up('ribbon')>1?.035:.02));sing1(gear.ode===1?3:2);if(hunting())sendCrow(f);
@@ -103,7 +108,7 @@ function prey(f){if(f&&f.alive&&f.hp>0)return f;const l=foes().filter(o=>o.hp>0)
 async function sendCrow(want){const c=G.h.fathom,f=c&&c.alive?prey(want):null;if(!f)return false;const id=++BIRD.id,s=spot(f),x0=c.x-26,y0=c.y-66;
  if(!BIRD.on)Object.assign(BIRD,{x:x0,y:y0});Object.assign(BIRD,{on:true,al:1,mode:'hover',ang:-20});SFX.caw();tween(BIRD,{x:lerp(x0,s.sx,.35),y:Math.min(34,s.sy-60),ang:-34},.14,'out');await wait(.14);
  if(id===BIRD.id){BIRD.mode='dive';BIRD.ang=Math.atan2(s.sy-BIRD.y,s.sx-BIRD.x)*57.3;tween(BIRD,{x:s.sx+4,y:s.sy},.15,'in');SFX.whoosh()}await wait(.15);
- if(f.alive&&f.hp>0&&G.on){fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.5,r:30});const was=f.wet>0;f.wet=CROW.turns;
+ if(f.alive&&f.hp>0&&G.on){fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.5,r:30});const was=f.wet>0;if(was)deed('fathom');f.wet=CROW.turns;
   hit1(c,f,stat(c,'atk')*CROW.hit*(gear.fathom===1&&was?1.4:1),{cad:CROW.cad*(gear.fathom===0?2:1),crow:1});energy(c,4);if(duo('fo'))sing1(1);if(duo('tf')){const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1)rekindle(a,.1)}}
  /* it breaks into water behind the target, and is back on the arm a moment later */
  if(id===BIRD.id)tween(BIRD,{x:BIRD.x+46,y:BIRD.y-6,al:0,ang:BIRD.ang-50},.22,'out').then(()=>{if(id===BIRD.id)BIRD.on=false});return f}
