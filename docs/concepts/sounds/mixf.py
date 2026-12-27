@@ -17,7 +17,7 @@ def track(log,a,b,style):
         for e in log:
             if e['n'].startswith('old:'): put(wav('old-'+e['n'][4:]),e['t'])
         return y
-    J=[e['t'] for e in log if e['n']=='judge']; hits=J+[e['t'] for e in log if e['n']=='deal']; cnt={}; done=set(); perfect=False; seen=set()
+    two=style in('razor','deep'); J=[e['t'] for e in log if e['n']=='judge']; hits=J+[e['t'] for e in log if e['n']=='deal']; cnt={}; done=set(); perfect=False; seen=set()
     var=lambda n,k:(cnt.__setitem__(n,cnt.get(n,-1)+1),cnt[n]%k+1)[1]
     who=None; sink=lambda t:min([h for h in hits if h>t+.15],default=None)
     for i,e in enumerate(log):
@@ -29,10 +29,10 @@ def track(log,a,b,style):
             if j: put(wav('cue-'+c),j-.304,1.5)
         elif n=='judge':
             if e['r']=='parry':
-                put(wav(f'parry-{style}-{var("p",4)}'),t,-1 if e['type']!=2 else .5,sink(t))
+                put(wav(f'parry-{"s" if two else style}-{var("p",4)}'),t,-1 if e['type']!=2 else .5,sink(t))
                 if e['streak']>0: put(wav(f'streak-{min(5,e["streak"]+1)}'),t+.012,2)
             elif e['r']=='dodge': put(wav(f'dodge-{var("d",3)}'),t-.09,2)
-            else: put(wav(f'hurt-{var("h",3)}'),t,0)
+            else: put(wav(f'hurt{"low" if two else ""}-{var("h",3)}'),t,0)
         elif n=='old:parry':
             if not (near(t,'judge') and ('j',t) not in seen): put(wav(f'glass-{var("g",2)}'),t+.02,-1)
             seen.add(('j',t))
@@ -41,6 +41,8 @@ def track(log,a,b,style):
             if perfect: put(wav('counter'),t-.34,0,sink(t)); perfect=False
             elif again: put(wav(f'heavy-{var("b",3)}'),t-.06+.03,-9)
             elif e['c']=='bastion': put(wav(f'heavy-{var("b",3)}'),t-.06,-1,sink(t))
+            elif two and e['crit']: put(wav('crit-'+{'razor':'snap','deep':'exec'}[style]),t-.2,-.5,sink(t))
+            elif two: put(wav(f'blade-{style}-{var("s",3)}'),t-.1,-1)
             elif e['crit']: put(wav('crit'),t-.07,-1,sink(t))
             else: put(wav(f'slash-{var("s",3)}'),t-.07,-1)
             if e['broke']: put(wav('falter'),t+.05,-1.5)
@@ -54,8 +56,8 @@ def fin(y,L=-17):
 if __name__=='__main__':
     for f,a,b,l in(('f2',3.2,22,'log12'),):
         log=json.load(open(f'{f}/{l}.json'))
-        for st in('old','steel','heavy','crystal'):
+        for st in('steel','razor','deep'):
             y=fin(track(log,a,b,st))[:int((b-a)*SR)]; k=int(.4*SR); y[-k:]*=np.linspace(1,0,k)[:,None]; sf.write(f'{f}-{st}.wav',y,SR,subtype='PCM_24'); print(f,st,'LUFS',round(M.integrated_loudness(y),1),'peak',round(20*np.log10(abs(y).max()),1))
         s=96 if f else 0
-        subprocess.run(f'ffmpeg -v error -y -framerate 30 -start_number 96 -i {f}/%04d.jpg -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p {f}.mp4',shell=True,check=True)
-        for st in('old','steel','heavy','crystal'): subprocess.run(f'ffmpeg -v error -y -i {f}.mp4 -i {f}-{st}.wav -c:v copy -c:a aac -b:a 224k -movflags +faststart -shortest {f}-{st}.mp4',shell=True,check=True)
+        subprocess.run(f'ffmpeg -v error -y -framerate 30 -start_number 96 -i {f}/%04d.jpg -vf scale=854:-2 -c:v libx264 -crf 31 -preset veryfast -pix_fmt yuv420p {f}.mp4',shell=True,check=True)
+        for st in('steel','razor','deep'): subprocess.run(f'ffmpeg -v error -y -i {f}.mp4 -i {f}-{st}.wav -c:v copy -c:a aac -b:a 224k -movflags +faststart -shortest {f}-{st}.mp4',shell=True,check=True)

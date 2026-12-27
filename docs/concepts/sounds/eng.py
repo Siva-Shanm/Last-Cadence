@@ -67,6 +67,7 @@ HALL=room(1.5); PLATE=room(.7,9500,.6,.3,.004); BIG=room(1.9,6000,1.,.6,.014)
 def verb(x,ir): return np.stack([sg.fftconvolve(x[:,c],ir[:,c]) for c in(0,1)],1)
 def mix(*L):
     """L: (sound, dB, start seconds)"""
+    L=[(x[int(-t*SR):],g,0) if t<0 else (x,g,t) for x,g,t in L]
     n=max(int(l[2]*SR)+len(l[0]) for l in L); y=np.zeros((n,2))
     for x,g,t in L: i=int(t*SR); y[i:i+len(x)]+=x*db(g)
     return y
