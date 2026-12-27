@@ -149,7 +149,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 
 ## Later, agreed so far (not built, wait for the go-ahead)
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
-- Weapons get types that heroes share: Blades (Vesper, Fathom), Gauntlets (Bastion, Maul), Staves (Hex, Ode), Lanterns (Tallow, Vigil), and Polearms with scythes (picked by the user, arrives with 2 new heroes who use it). Every hero keeps one signature weapon, their other one becomes a general weapon of the type. New weapons are general, 2 per type. Details in `docs/next-version.md`. 11 drawings in `docs/concepts/weapons`, waiting for the user.
+- Weapons get types that heroes share: Blades (Vesper, Fathom), Gauntlets (Bastion, Maul), Staves (Hex, Ode), Lanterns (Tallow, Vigil), and Polearms with scythes (picked by the user, plain weapons, not work tools, on the back at rest, arrive with 2 new heroes who use them). Every hero keeps one signature weapon, their other one becomes a general weapon of the type. New weapons are general, 2 per type. Details in `docs/next-version.md`. 11 drawings in `docs/concepts/weapons`, waiting for the user.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 

@@ -2,17 +2,17 @@
 import sys, json
 from pathlib import Path
 O = Path(sys.argv[1]); D = json.loads((O / 'strips.json').read_text())
-T = [('Blades', 'Vesper, Fathom', [('loose', 'Loose Ends', 'A blade in pieces, held together by one burning thread.', '+16 ATK. Basic attacks also hit one other enemy for 30%.'),
-  ('broken', 'Clean Break', 'It snapped years ago. The front half never noticed.', '+20 CRIT DMG. +30% damage to enemies in Falter.')]),
- ('Gauntlets', 'Bastion, Maul', [('stove', 'Pilot Light', 'An iron stove you wear. The chimney still works.', '+150 HP. Each parry makes your next attack 12% stronger, up to 60%.'),
-  ('knock', 'Knock First', 'A battering ram with a door knocker in its teeth.', '+20 DEF. Your counters drain twice the Cadence.')]),
- ('Staves', 'Hex, Ode', [('parasol', 'Fair Weather', 'It only rains underneath.', '+100 HP. The team starts every fight with a shield of 8% of their max HP.'),
-  ('quill', 'Dear Nobody', 'A quill still writing a letter that has no address.', '+8 speed. After your skill, the next ally to act deals 15% more damage.')]),
- ('Lanterns', 'Tallow, Vigil', [('home', "Someone's Home", 'A house small enough to carry. Now and then somebody walks past the window.', '+150 HP. Allies below 40% HP take 15% less damage.'),
-  ('moon', 'Past Bedtime', 'The moon, taken down for the night. The star would not let go.', '+8 speed. The first three full parried combos each heal the team for 6%.')]),
- ('Polearms', 'Nobody yet, so a stand-in holds them', [('overdue', 'Overdue', 'A scythe with the late notice still tied on.', '+16 ATK. +30% damage to enemies below 40% HP.'),
-  ('rounds', 'Last Rounds', "A lamplighter's crook. Someone still has to do the street.", '+100 HP. Every third turn you take gives the team 1 skill point.'),
-  ('quarter', 'Quarter To', 'The hand of a very large clock, taken off so it would stop.', '+12 CRIT Rate. Every fourth attack always crits, with +40% CRIT DMG.')])]
+T = [('Blades', 'Vesper, Fathom', [('loose', 'Silverwyrm', 'Six silver scales on a burning thread. It strikes like a snake.', '+16 ATK. Basic attacks also hit one other enemy for 30%.'),
+  ('broken', 'Sundered Jade', 'A jade greatsword split in two. The halves never fell apart.', '+20 CRIT DMG. +30% damage to enemies in Falter.')]),
+ ('Gauntlets', 'Bastion, Maul', [('stove', 'Furnace Heart', 'A fist with a fire burning inside it.', '+150 HP. Each parry makes your next attack 12% stronger, up to 60%.'),
+  ('knock', 'Siegehorn', "A ram's head of steel and gold, made for breaking gates.", '+20 DEF. Your counters drain twice the Cadence.')]),
+ ('Staves', 'Hex, Ode', [('parasol', 'Monsoon Veil', 'A golden parasol that carries its own storm.', '+100 HP. The team starts every fight with a shield of 8% of their max HP.'),
+  ('quill', 'Scarlet Epistle', 'A crimson quill. What it writes tends to happen.', '+8 speed. After your skill, the next ally to act deals 15% more damage.')]),
+ ('Lanterns', 'Tallow, Vigil', [('home', 'Hearthlight', 'A small house with its lights on. Now and then a shadow crosses the window.', '+150 HP. Allies below 40% HP take 15% less damage.'),
+  ('moon', 'Moonfall', 'A crescent moon that fell, with one star still holding on.', '+8 speed. The first three full parried combos each heal the team for 6%.')]),
+ ('Polearms', 'Nobody yet, so a stand-in holds them', [('overdue', 'Gravewind', 'A pale scythe on a spine of black bone.', '+16 ATK. +30% damage to enemies below 40% HP.'),
+  ('rounds', 'Cinderhook', "A hooked spear with a flame that never goes out.", '+100 HP. Every third turn you take gives the team 1 skill point.'),
+  ('quarter', 'Meridian', 'A golden spear with the hour turning in its eye.', '+12 CRIT Rate. Every fourth attack always crits, with +40% CRIT DMG.')])]
 def img(s, z, l): u, w, h = s; return f'<i class="sp" role="img" aria-label="{l}" style="--w:{w};--h:{h};--z:{z};background-image:url({u})"></i>'
 b = ''
 for t, who, ws in T:
@@ -20,7 +20,7 @@ for t, who, ws in T:
     for k, n, line, eff in ws:
         d = D[k]; big = d['a'][1] > 60
         b += f'<article><div class="big">{img(d["a"], 3 if big else 4, n)}</div><div class="tx"><h3>{n}</h3><p>{line}</p><p class="eff">{eff}</p></div><div class="held">'
-        b += ''.join(f'<figure>{img(s, 2, (h or "Stand-in") + " with " + n)}<figcaption>{(h.title() if h else "Stand-in")}, {"at rest" if p == "idle" else {"cast": "casting", "side": "at their side", "back": "on their back"}.get(p, "swinging")}</figcaption></figure>' for h, p, s in d['h']) + '</div></article>'
+        b += ''.join(f'<figure>{img(s, 2, (h or "Stand-in") + " with " + n)}<figcaption>{(h.title() if h else "Stand-in")}, {"at rest" if p == "idle" else {"cast": "casting", "back": "on their back"}.get(p, "swinging")}</figcaption></figure>' for h, p, s in d['h']) + '</div></article>'
     b += '</section>'
 (O / 'new-weapons.html').write_text('''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Cadence: new weapons</title><style>
 *{box-sizing:border-box}body{margin:0;background:#241322;color:#f4e6dc;font:16px/1.5 system-ui,sans-serif}main{max-width:1270px;margin:auto;padding:28px 16px 60px}h1{margin:0 0 6px;font-size:28px}h2{margin:44px 0 0;color:#ffd98a;font-size:24px}h3{margin:0 0 4px;font-size:20px}p{margin:0 0 8px}.who{color:#cfb3bd}

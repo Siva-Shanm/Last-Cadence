@@ -58,11 +58,11 @@ const NEW={
  overdue(s,h,a,t){const q=NQ(h,a),b=l=>Math.sin((l+24)/62*6.28)*2.2;for(let l=-26;l<34;l++){s.line(...q(l,b(l)),...q(l+1,b(l+1)),W.bone[l%6?1:2],2)}for(let l=-24;l<30;l+=6)s.ell(...q(l,b(l)),1.8,1.8,W.bone);s.cap(...q(-6,b(-6)),...q(-6,b(-6)-4),1.1,1.1,W.bone);
   const c=[];for(let i=0;i<=12;i++){const k=i/12;c.push([35-k*k*17+Math.sin(k*3.14)*4,-1-k*31])}const inr=[];for(let i=11;i>=0;i--){const k=i/12;inr.push([35-k*k*17+Math.sin(k*3.14)*4-7.4*Math.sin((1-k)*2.2+.35),-1-k*31])}
   s.poly([...c,...inr].map(p=>q(...p)),W.moon);for(let i=0;i<11;i++)s.line(...q(...inr[i]),...q(...inr[i+1]),W.crack[1]);for(let i=1;i<10;i++)s.line(...q(c[i][0]-1.4,c[i][1]),...q(c[i+1][0]-1.4,c[i+1][1]),W.moon[0]);
-  s.cap(...q(31,-2.6),...q(35,2.6),2.2,2.2,W.gold);s.ell(...q(33,0),1.4,1.4,W.crack);const g=q(29,3);s.line(...g,g[0]-1,g[1]+4,W.crm[0]);s.poly([[g[0]-4,g[1]+4],[g[0]+2,g[1]+4],[g[0]+2+Math.sin(t*3),g[1]+12],[g[0]-4+Math.sin(t*3),g[1]+12]],W.crm);s.line(g[0]-2,g[1]+7,g[0]+1,g[1]+7,W.paper[1]);s.line(g[0]-2,g[1]+9,g[0]+1,g[1]+9,W.paper[1]);return q(26,-28)},
- rounds(s,h,a,t){const q=NQ(h,a);s.line(...q(-27),...q(26),W.wood[2],2);s.line(...q(-27,-1),...q(26,-1),W.wood[1]);s.cap(...q(-28),...q(-26),1.7,1.7,W.gold);for(const l of[-12,-2,12])s.cap(...q(l,-1.2),...q(l,1.2),1.2,1.2,W.gold);
-  /* a long crook, and the spur a lamplighter turns the gas with, sharpened */let e;for(let i=0;i<=40;i++){const g=i/40*3.5,r=11;e=q(27+Math.sin(g)*r,-r+Math.cos(g)*r);const w=2.1-i*.02;s.ell(...e,w,w,W.iron)}
-  s.poly([q(20,1),q(27,1),q(33,9),q(25,6)],W.ram);s.poly([q(33,-4),q(37,-8),q(46,-4),q(38,-3)],W.ram);s.cap(...q(25,-1.6),...q(25,1.8),2,2,W.gold);
-  const c=[e[0]+Math.sin(t*2)*1.4,e[1]+9];s.line(...e,c[0],c[1]-4,W.gold[1]);s.poly([[c[0]-4,c[1]-3],[c[0],c[1]-7],[c[0]+4,c[1]-3]],W.gold);s.ell(c[0],c[1]+1,3.6,4,[W.fire[0],W.fire[1],W.fire[2]]);s.ell(c[0],c[1]+1.6,1.7,2+Math.sin(t*10)*.4,[W.fire[2],WHITE,WHITE]);s.line(c[0]-4,c[1]-2,c[0]-4,c[1]+4,W.iron[1]);s.line(c[0]+4,c[1]-2,c[0]+4,c[1]+4,W.iron[2]);s.cap(c[0]-3,c[1]+5.4,c[0]+3,c[1]+5.4,1.1,1.1,W.gold);return q(27,-20)},
+  s.cap(...q(31,-2.6),...q(35,2.6),2.2,2.2,W.gold);s.ell(...q(33,0),1.4,1.4,W.crack);return q(26,-28)},
+ rounds(s,h,a,t){const q=NQ(h,a);s.line(...q(-27),...q(24),W.wood[1],2);s.cap(...q(-28),...q(-26),1.6,1.6,W.gold);for(const l of[-12,-2,10])s.cap(...q(l,-1.2),...q(l,1.2),1.2,1.2,W.gold);
+  s.cap(...q(22),...q(28),2.6,1.8,W.gold);s.poly([q(27,-2),q(27,2),q(43,0)],W.ram);
+  /* an iron ring hook on the cutting side */for(let i=0;i<=26;i++){const g=i/26*4.7,r=7.4-i*.17;s.ell(...q(27+Math.sin(g)*r,-r+Math.cos(g)*r-1),1.25,1.25,W.iron)}s.line(...q(21,2),...q(15,6),W.iron[2],2);s.line(...q(15,6),...q(12,2),W.iron[1]);
+  const c=q(29,8);s.line(...q(25,1),...q(27,7),W.iron[2],2);s.cap(...q(27,5.4),...q(27,10.6),1.5,1.5,W.gold);flame(s,c,t,1.15);for(let i=0;i<3;i++){const k=(t*.8+i/3)%1;s.px(c[0]+Math.sin(i*4+t)*4*k,c[1]-9-k*8,W.fire[k<.5?2:1])}return q(42)},
  quarter(s,h,a,t){const q=NQ(h,a);s.line(...q(-20),...q(16),W.blue[1],2);s.line(...q(-20,.9),...q(16,.9),W.blue[2]);
   /* counterweight: a crescent */for(let i=0;i<=24;i++){const g=-2.2+i/24*4.4;s.ell(...q(-24-Math.cos(g)*5,Math.sin(g)*5),.6+1.5*Math.cos(g/1.5),.6+1.5*Math.cos(g/1.5),W.gold)}
   for(const l of[-10,2,14])s.cap(...q(l,-1.4),...q(l,1.4),1.2,1.2,W.gold);
@@ -70,27 +70,27 @@ const NEW={
   s.poly([q(28,-1.6),q(31,-5.4),q(35,-4.2),q(50,0),q(35,4.2),q(31,5.4),q(28,1.6)],W.gold);s.poly([q(32,-1.6),q(45,0),q(32,1.6)],W.blue);for(let i=0;i<4;i++){const g=t*.7+i*1.57;s.px(...q(22+Math.cos(g)*10,Math.sin(g)*10),W.thread[2])}return q(49)}};
 /* a plain stand-in, because no hero uses polearms yet */
 const DM=R('#4a3f52','#6d6076','#978a9e'),DD=R('#352c3d','#51465a','#756a80');
-/* back: slung behind the body. side: upright by the hip in one hand, foot of the pole on the ground. slash: wide grip, hands at hip and front */
+/* back: slung behind the body, both arms free. slash: wide grip, hands at hip and front */
 function dummy(s,p,t,f){const o=[84,122],L=12,dr=Math.max(Math.cos(p.lF*.01745)+Math.cos(p.kF*.01745),Math.cos(p.lB*.01745)+Math.cos(p.kB*.01745))*L,hip=[o[0]-8,o[1]-dr],ch=pt(hip,180-p.lean,14+Math.sin(t*2)*.5),nk=pt(ch,180-p.lean,3),hd=pt(nk,180-p.lean-p.hd,6);
  const leg=(a,k,m)=>{const n=pt(hip,a,L),b=pt(n,k,L);s.cap(...hip,...n,3.4,2.7,m);s.cap(...n,...b,2.6,1.9,m);s.cap(b[0],b[1]+.4,b[0]+4,b[1]+1,1.7,1.2,m)},arm=(a,e,m)=>{const n=pt(ch,a,8),h=pt(n,e,8);s.cap(...ch,...n,2.9,2.4,m);s.cap(...n,...h,2.4,2.1,m);s.ell(...h,2.1,2.1,m);return h};
  const eF=pt(ch,p.aF,8),hF=pt(eF,p.eF,8);
  if(p.at==='back')f(s,pt(ch,p.w+180,3),p.w,t);
  if(p.at==='slash'){const hB=pt(hF,p.w,p.g),d=Math.hypot(hB[0]-ch[0],hB[1]-ch[1]),hk=pt([(hB[0]+ch[0])/2,(hB[1]+ch[1])/2],250,Math.sqrt(Math.max(0,81-d*d/4)));leg(p.lB,p.kB,DD);leg(p.lF,p.kF,DM);s.cap(...hip,...ch,3.8,5.2,DM);s.cap(...ch,...nk,2,2,DD);s.ell(...hd,4.8,5.4,DM);f(s,hF,p.w,t);s.cap(...ch,...hk,2.7,2.3,DM);s.cap(...hk,...hB,2.3,2,DM);s.ell(...hB,2.1,2.1,DM);arm(p.aF,p.eF,DD);return}
  arm(p.aB,p.eB,DD);leg(p.lB,p.kB,DD);leg(p.lF,p.kF,DM);s.cap(...hip,...ch,3.8,5.2,DM);s.cap(...ch,...nk,2,2,DD);s.ell(...hd,4.8,5.4,DM);
- if(p.at==='side')f(s,hF,p.w,t);else s.line(ch[0]-5,ch[1]+7,ch[0]+4,ch[1]-3,W.wood[1],2);arm(p.aF,p.eF,DM)}
-const DP={side:{at:'side',lean:1,aF:-58,eF:-22,aB:22,eB:34,lF:14,kF:0,lB:-12,kB:-18,w:186,hd:0},back:{at:'back',lean:3,aF:-14,eF:16,aB:24,eB:44,lF:16,kF:0,lB:-18,kB:-26,w:214,hd:0},slash:{at:'slash',lean:20,aF:72,eF:92,lF:46,kF:2,lB:-38,kB:-54,w:104,g:-19,hd:0}};
+ s.line(ch[0]-5,ch[1]+7,ch[0]+4,ch[1]-3,W.wood[1],2);arm(p.aF,p.eF,DM)}
+const DP={back:{at:'back',lean:3,aF:-14,eF:16,aB:24,eB:44,lF:16,kF:0,lB:-18,kB:-26,w:214,hd:0},slash:{at:'slash',lean:20,aF:72,eF:92,lF:46,kF:2,lB:-38,kB:-54,w:104,g:-19,hd:0}};
 const SET12=[
- ['Blades',['vesper','fathom'],[['loose','Loose Ends'],['broken','Clean Break']]],
- ['Gauntlets',['bastion','maul'],[['stove','Pilot Light'],['knock','Knock First']]],
- ['Staves',['hex','ode'],[['parasol','Fair Weather'],['quill','Dear Nobody']]],
- ['Lanterns',['tallow','vigil'],[['home',"Someone's Home"],['moon','Past Bedtime']]],
- ['Polearms',[null],[['overdue','Overdue'],['rounds','Last Rounds'],['quarter','Quarter To']]]];
+ ['Blades',['vesper','fathom'],[['loose','Silverwyrm'],['broken','Sundered Jade']]],
+ ['Gauntlets',['bastion','maul'],[['stove','Furnace Heart'],['knock','Siegehorn']]],
+ ['Staves',['hex','ode'],[['parasol','Monsoon Veil'],['quill','Scarlet Epistle']]],
+ ['Lanterns',['tallow','vigil'],[['home','Hearthlight'],['moon','Moonfall']]],
+ ['Polearms',[null],[['overdue','Gravewind'],['rounds','Cinderhook'],['quarter','Meridian']]]];
 /* a hero holding a new weapon: swaps the drawing in, draws, swaps it back */
 function holdNew(id,w,pose,t){const f=NEW[w],s=new Spr(id?140:170,id?110:140);if(!id){dummy(s,DP[pose],t,f);s.done();return s.c}
  const old=[WEAP[id],claw,lantern,gear[id]];gear[id]=1;
  if(id==='maul')claw=(S,e,h,a,T,fr)=>f(S,e,h,a,T,fr);else if(id==='vigil')lantern=(S,o,T)=>f(S,o,T);
  else if(id==='tallow'){const g=(S,h,a,T)=>{const n=pt(h,a,13);for(let i=0;i<2;i++)s.ell(...pt(h,a,i*1.4),1,1,i%2?C.iron:C.brass);f(S,n,T);return n};WEAP.tallow=[g,g]}else WEAP[id]=[f,f];
  HERO[id](s,POSE[id][pose],t);[WEAP[id],claw,lantern,gear[id]]=old;s.done();return s.c}
-function soloNew(kind,w,t){const f=NEW[w],P=kind==='Polearms',s=new Spr(P?84:54,P?84:54);if(kind==='Lanterns')f(s,[27,27],t);else if(kind==='Gauntlets')f(s,pt([24,30],310,12),[24,30],130,t,1);else if(P)f(s,w==='rounds'?[30,52]:[36,48],w==='quarter'?140:160,t);else f(s,kind==='Blades'?[13,40]:w==='quill'?[22,33]:[20,35],135,t);s.done();return s.c}
+function soloNew(kind,w,t){const f=NEW[w],P=kind==='Polearms',s=new Spr(P?84:54,P?84:54);if(kind==='Lanterns')f(s,[27,27],t);else if(kind==='Gauntlets')f(s,pt([24,30],310,12),[24,30],130,t,1);else if(P)f(s,[36,48],w==='quarter'||w==='rounds'?140:160,t);else f(s,kind==='Blades'?[13,40]:w==='quill'?[22,33]:[20,35],135,t);s.done();return s.c}
 Object.assign(window,{SET12,holdNew,soloNew});
 })();
