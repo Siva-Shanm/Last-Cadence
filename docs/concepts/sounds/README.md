@@ -3,7 +3,16 @@
 New sounds, made offline and mastered. Nothing here is in the game yet.
 
 - Round 1 (`make.py`): the user chose Steel for the parry. Attack cue, counter, dodge, heavy hit, Falter, petal, support move, lunge and turn are fine and stay.
-- Round 2 (`make2.py`): Steel closer to Sekiro, new blade (Razor or Deep cut), new crit (Snap or Execution), hurt two half steps lower, and new sounds for the rest of the game. The user has not answered yet.
+- Round 2 (`make2.py`): Steel closer to Sekiro, hurt two half steps lower, new sounds for the rest of the game. The user chose Razor for the blade and Snap for the crit. Rejected: skill point gained (`point`) and the element layers (`el-*`). Do not bring them back.
+- Round 3 (`make3.py`): one ultimate per hero, in pieces (`open`, each hit, `end`). They replace `ultstart`, `lastword` and `faultline`. The user has not answered yet. Every future hero needs one too.
+
+## Attack speed (agreed direction, not built)
+`step()` runs the game at 1.5x or 2x only while `G.busy` and not `react.on`, and hit stops (`freeze`) are never sped up.
+- Pitch never changes. A sound of your own move is placed so its impact lands on the game's moment. If there is too little time before it, its first part is cut, never the hit.
+- Its tail gets shorter from 80 ms after the impact: `exp(-t*(speed-1)/0.4)`. See `tail()` and `place()` in `mixu.py`.
+- Your own moves: blade, crit, heavy, counter, lunge, support, ultimates, heal, shield up, crow, Maul's charges, enemy defeated, boss phase, and Falter caused by a move.
+- Never changes: attack cue, parry, mistimed parry, dodge, hurt, shield hit, Falter caused by a parry, enemy turn, ultimate ready, menus, shop, chest, victory, defeat, achievements.
+- The pieces must be fired by the move itself, because the number of dives, blows and lamps depends on the fight. `LEAD` in `make3.py` holds where each impact sits.
 
 - `eng.py`: the engine (recordings, modelled metal, shaped air, sub, reverb, mastering). `make.py`: one recipe per sound, writes `out/*.wav`.
 - `rec.py` plays a real fight and writes frames and the time of every sound, `old.py` renders the current sounds, `mixf.py` mixes a fight, `page.py` builds the listening page.

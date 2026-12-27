@@ -162,6 +162,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - 12 to 13 levels an area, two elites and a boss each. Shop after every battle: better after elites, best after bosses.
 - Shops sell upgrades for currency: weapon chest, new character, party heal, stat boosts for the next battle.
 - Each area has its own background and theme, same art style.
+- Every hero, present and future, has their own ultimate sound (`docs/concepts/sounds/`).
 - No starter characters carried over as a free unlock. After the first run, a cost budget limits what characters and weapons you can bring, plus an optional hard mode.
 - Healer comes with this area. Later: another buffer, sub-DPS, character synergies.
 

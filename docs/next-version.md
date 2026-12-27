@@ -15,7 +15,7 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
 - **Next version, being discussed. Do not build before the user says so:**
   - Agreed: bonds are scrapped. Tickets give skins, not heroes. Heroes are bought with sparks: prices and conditions still open, except that Maul needs level 20 reached. Suggested: Fathom 20 sparks after any finished run, Vigil 30 after 20 perfect combos, Maul 45. Ode stays the Bellwarden's reward.
   - Agreed: damage numbers are always whole (a fractional shield leaves decimals in `hurt`). The Perennial and the level scaling stay as they are on normal.
-  - New sounds: samples in `docs/concepts/sounds/`. Parry is Steel, steered towards Sekiro. Round 2 is waiting for the user: blade Razor or Deep cut, crit Snap or Execution.
+  - New sounds: samples in `docs/concepts/sounds/`. Parry is Steel, steered towards Sekiro. Blade is Razor, crit is Snap, no skill point sound, no element sounds. Every hero, future ones too, has their own ultimate sound: samples made, waiting for the user. What attack speed does to each sound is in that README.
   - Suggested, no answer yet: in hard only, the Perennial's opening attack cannot kill from full HP, and softer Twin Ringers (Vesper with Hex loses 59% of hard runs at level 5).
   - Skins have to be drawn first, pictures before building.
 - **Later:** 12 new weapons (2 per hero, pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
