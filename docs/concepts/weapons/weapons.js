@@ -77,7 +77,7 @@ function dummy(s,p,t,f){const o=[84,122],L=12,dr=Math.max(Math.cos(p.lF*.01745)+
  if(p.at==='back')f(s,pt(ch,p.w+180,3),p.w,t);
  if(p.at==='slash'){const hB=pt(hF,p.w,p.g),d=Math.hypot(hB[0]-ch[0],hB[1]-ch[1]),hk=pt([(hB[0]+ch[0])/2,(hB[1]+ch[1])/2],250,Math.sqrt(Math.max(0,81-d*d/4)));leg(p.lB,p.kB,DD);leg(p.lF,p.kF,DM);s.cap(...hip,...ch,3.8,5.2,DM);s.cap(...ch,...nk,2,2,DD);s.ell(...hd,4.8,5.4,DM);f(s,hF,p.w,t);s.cap(...ch,...hk,2.7,2.3,DM);s.cap(...hk,...hB,2.3,2,DM);s.ell(...hB,2.1,2.1,DM);arm(p.aF,p.eF,DD);return}
  arm(p.aB,p.eB,DD);leg(p.lB,p.kB,DD);leg(p.lF,p.kF,DM);s.cap(...hip,...ch,3.8,5.2,DM);s.cap(...ch,...nk,2,2,DD);s.ell(...hd,4.8,5.4,DM);
- s.line(ch[0]-5,ch[1]+7,ch[0]+4,ch[1]-3,W.wood[1],2);arm(p.aF,p.eF,DM)}
+ arm(p.aF,p.eF,DM)}
 const DP={back:{at:'back',lean:3,aF:-14,eF:16,aB:24,eB:44,lF:16,kF:0,lB:-18,kB:-26,w:214,hd:0},slash:{at:'slash',lean:20,aF:72,eF:92,lF:46,kF:2,lB:-38,kB:-54,w:104,g:-19,hd:0}};
 const SET12=[
  ['Blades',['vesper','fathom'],[['loose','Silverwyrm'],['broken','Sundered Jade']]],
