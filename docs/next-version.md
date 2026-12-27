@@ -12,6 +12,12 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
     - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
     - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
 - **Version 0.7, built:** 25 levels instead of 30, two title pictures, settings and pause window, restarts, fights that go on where they were left, turn order that shows kills and delays, tickets and bonds, 22 Keepsakes, 23 achievements, tougher heroes, goods for teams that only attack, a full heal before bosses, Feedback and Maul's ultimate reworked, no loading screen, a login prompt. Rules are in CLAUDE.md, "Version 0.7 rules". How heroes appear, above, is replaced by tickets.
+- **Next version, being discussed. Do not build before the user says so:**
+  - Agreed: bonds are scrapped. Tickets give skins, not heroes. Heroes are bought with sparks: prices and conditions still open, except that Maul needs level 20 reached. Suggested: Fathom 20 sparks after any finished run, Vigil 30 after 20 perfect combos, Maul 45. Ode stays the Bellwarden's reward.
+  - Agreed: damage numbers are always whole (a fractional shield leaves decimals in `hurt`). The Perennial and the level scaling stay as they are on normal.
+  - New sounds: samples in `docs/concepts/sounds/`, the user picks.
+  - Suggested, no answer yet: in hard only, the Perennial's opening attack cannot kill from full HP, and softer Twin Ringers (Vesper with Hex loses 59% of hard runs at level 5).
+  - Skins have to be drawn first, pictures before building.
 - **Later:** 12 new weapons (2 per hero, pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context
