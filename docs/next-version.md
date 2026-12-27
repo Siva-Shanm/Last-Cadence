@@ -21,7 +21,8 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
   - Agreed: weapon types shared between heroes, one signature weapon per hero, the other one becomes general. General effects never name a hero's move and use the hero's main stat.
   - Suggested, no answer yet, signature / general: Vesper Hungry Edge / Second Opinion, Fathom Gullet / Sounding Line, Bastion Open Palm / Dead Weight, Maul Second Helping / First Claim, Hex Borrowed Time / Kind Static, Ode Feedback / Long Breath, Tallow Both Ends / Slow Burn, Vigil Small Hours / Lights Out. Heroes start with the general one, the deed earns the signature. Hex and Vigil have theirs in the other slot, so old saves need moving.
   - Fifth type, picked by the user: polearms, scythes included. It arrives together with at least 2 heroes who use it. Pistols may come later.
-  - 12 new general weapons drawn (`docs/concepts/weapons`, effects in `page.py`), waiting for the user: Loose Ends, Clean Break, Pilot Light, Knock First, Fair Weather, Dear Nobody, Safe Harbour, Three Wishes, and for polearms Overdue, Last Rounds, Quarter To, White Flag.
+  - 11 new general weapons drawn (`docs/concepts/weapons`, effects in `page.py`), waiting for the user: Loose Ends, Clean Break, Pilot Light, Knock First, Fair Weather, Dear Nobody, Someone's Home, Past Bedtime, and for polearms Overdue, Last Rounds, Quarter To. Rejected: White Flag, Safe Harbour, Three Wishes.
+  - Polearms are never held in front of the body with both hands at rest: at the side or on the back (the back is suggested). Pilot Light on Maul: move the chimney away from the face.
 - **Later:** a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context
