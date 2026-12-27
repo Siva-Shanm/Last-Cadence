@@ -4,7 +4,7 @@ New sounds, made offline and mastered. Nothing here is in the game yet.
 
 - Round 1 (`make.py`): the user chose Steel for the parry. Attack cue, counter, dodge, heavy hit, Falter, petal, support move, lunge and turn are fine and stay.
 - Round 2 (`make2.py`): Steel closer to Sekiro, hurt two half steps lower, new sounds for the rest of the game. The user chose Razor for the blade and Snap for the crit. Rejected: skill point gained (`point`) and the element layers (`el-*`). Do not bring them back.
-- Round 3 (`make3.py`): one ultimate per hero, in pieces (`open`, each hit, `end`). They replace `ultstart`, `lastword` and `faultline`. The user has not answered yet. Every future hero needs one too.
+- Round 3 (`make3.py`): one ultimate per hero, in pieces (`open`, each hit, `end`). They replace `ultstart`, `lastword` and `faultline`. All eight are locked by the user. Every future hero needs one too.
 
 ## Attack speed (agreed direction, not built)
 `step()` runs the game at 1.5x or 2x only while `G.busy` and not `react.on`, and hit stops (`freeze`) are never sped up.

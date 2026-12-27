@@ -15,13 +15,14 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
 - **Next version, being discussed. Do not build before the user says so:**
   - Agreed: bonds are scrapped. Tickets give skins, not heroes. Heroes are bought with sparks: prices and conditions still open, except that Maul needs level 20 reached. Suggested: Fathom 20 sparks after any finished run, Vigil 30 after 20 perfect combos, Maul 45. Ode stays the Bellwarden's reward.
   - Agreed: damage numbers are always whole (a fractional shield leaves decimals in `hurt`). The Perennial and the level scaling stay as they are on normal.
-  - New sounds: samples in `docs/concepts/sounds/`. Parry is Steel, steered towards Sekiro. Blade is Razor, crit is Snap, no skill point sound, no element sounds. Every hero, future ones too, has their own ultimate sound: samples made, waiting for the user. What attack speed does to each sound is in that README.
+  - New sounds: samples in `docs/concepts/sounds/`. Parry is Steel, steered towards Sekiro. Blade is Razor, crit is Snap, no skill point sound, no element sounds. Every hero, future ones too, has their own ultimate sound: all eight are locked. What attack speed does to each sound is in that README.
   - Suggested, no answer yet: in hard only, the Perennial's opening attack cannot kill from full HP, and softer Twin Ringers (Vesper with Hex loses 59% of hard runs at level 5).
   - Skins have to be drawn first, pictures before building.
   - Agreed: weapon types shared between heroes, one signature weapon per hero, the other one becomes general. General effects never name a hero's move and use the hero's main stat.
   - Suggested, no answer yet, signature / general: Vesper Hungry Edge / Second Opinion, Fathom Gullet / Sounding Line, Bastion Open Palm / Dead Weight, Maul Second Helping / First Claim, Hex Borrowed Time / Kind Static, Ode Feedback / Long Breath, Tallow Both Ends / Slow Burn, Vigil Small Hours / Lights Out. Heroes start with the general one, the deed earns the signature. Hex and Vigil have theirs in the other slot, so old saves need moving.
-  - Suggested fifth type: polearms with scythes, then pistols. It arrives together with at least 2 heroes who use it.
-- **Later:** 2 new general weapons per type (pictures first), a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
+  - Fifth type, picked by the user: polearms, scythes included. It arrives together with at least 2 heroes who use it. Pistols may come later.
+  - 12 new general weapons drawn (`docs/concepts/weapons`, effects in `page.py`), waiting for the user: Loose Ends, Clean Break, Pilot Light, Knock First, Fair Weather, Dear Nobody, Safe Harbour, Three Wishes, and for polearms Overdue, Last Rounds, Quarter To, White Flag.
+- **Later:** a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context
 The user played the build with accounts and slots. Shop prices are cut off on their laptop (about 1357x554) and phones look worse. New players are not taught anything. Replays feel tight on budget, and most upgrades are flat bonuses. They want this fixed, plus new characters, a boss reward and elements, before a second area.
