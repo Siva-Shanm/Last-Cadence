@@ -5,11 +5,11 @@ O = Path(sys.argv[1]); D = json.loads((O / 'skins.json').read_text())
 L = [('vesper', 'Winter Ronin', 'Straw hat, white coat, a long tail of hair and snow that follows them.', 'Sekiro'),
  ('bastion', 'Silver Oath', 'Full plate, gold horns, fur collar and a cape.', 'Expedition 33'),
  ('hex', 'Astral Court', 'The hat is gone. A starry gown, a crescent halo, and the crystals are now three small planets.', 'Honkai: Star Rail'),
- ('tallow', 'Frostbear Elder', 'A whole bearskin with the head as a hood. The candles burn blue.', 'Hades'),
+ ('tallow', 'Candle King', 'A gold crown with lit candles for points, a velvet mantle and a beard like melted wax.', 'Hades'),
  ('fathom', 'Blacktide Captain', 'Tricorne with a red plume, a heavy captain\'s coat and tall boots.', 'Wuthering Waves'),
  ('ode', 'Nocturne', 'Black swan wings that glow at the edges, a thorn crown and a feathered gown.', 'Expedition 33, Star Rail'),
  ('vigil', 'Grand Finale', 'Top hat, tailcoat and white gloves. The dial turns into a gear of stage lights.', 'Expedition 33'),
- ('maul', 'Ashen Oni', 'White mane, red horns, half a mask, and a rope belt with paper streamers.', 'Sekiro, Hades')]
+ ('maul', 'Lionheart', 'A bigger mane, a crown of gold leaves, a gold lion on the shoulder and a king\'s cape.', 'Hades, Honkai: Star Rail')]
 sp = lambda u, z, l: f'<i class="sp" role="img" aria-label="{l}" style="--z:{z};background-image:url({u})"></i>'
 b = ''.join(f'<article><div class="tx"><h2>{n}</h2><p class="who">{i.title()}</p><p>{d}</p><p class="insp">Inspired by {g}</p><figure class="old">{sp(D[i]["old"], 1.5, i.title() + " now")}<figcaption>Now</figcaption></figure></div><figure class="main">{sp(D[i]["idle"], 4, n)}</figure><div class="two">' + ''.join(f'<figure>{sp(D[i][k], 2, n + ", " + c)}<figcaption>{c}</figcaption></figure>' for k, c in (('slash', 'Attacking'), ('cast', 'Casting'))) + '</div></article>' for i, n, d, g in L)
 (O / 'skins.html').write_text('''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Cadence: skins</title><style>
