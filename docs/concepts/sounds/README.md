@@ -1,6 +1,6 @@
 # Sound samples
 
-New sounds, made offline and mastered. Nothing here is in the game yet.
+New sounds, made offline and mastered. Nothing here is in the game yet. The chosen ones are in `final/`, ready to use.
 
 - Round 1 (`make.py`): the user chose Steel for the parry. Attack cue, counter, dodge, heavy hit, Falter, petal, support move, lunge and turn are fine and stay.
 - Round 2 (`make2.py`): Steel closer to Sekiro, hurt two half steps lower, new sounds for the rest of the game. The user chose Razor for the blade and Snap for the crit. Rejected: skill point gained (`point`) and the element layers (`el-*`). Do not bring them back.
