@@ -8,7 +8,7 @@ const haste=()=>speed===1&&SET.speed>1&&G.busy&&!react.on?SET.speed:1;
 /* n: a name, without its number if it has versions. in: game seconds until the impact. g: dB. Returns false while there is no recording */
 function snd(n,o={}){if(!packed)return false;played++;if(!ac||mute)return true;const base=n.replace(/-(\d|white|red|gold)$/,'');if(VAR[n]){turnOf[n]=(turnOf[n]||0)%VAR[n]+1;n+='-'+turnOf[n]}const b=PACK[n];if(!b)return true;
  const T=ac.currentTime,s=haste(),l=LEAD[base]||0,hit=T+Math.max(0,o.in||0)/s;let at=hit-l,off=0;if(at<T){off=T-at;at=T}if(off>=b.duration)return true;
- const src=ac.createBufferSource(),g=ac.createGain(),v=10**((o.g||0)/20);src.buffer=b;if(off){g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.004)}else g.gain.setValueAtTime(v,at);
+ const src=ac.createBufferSource(),g=ac.createGain(),v=10**((o.g||0)/20);src.buffer=b;src.connect(g);if(off){g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.004)}else g.gain.setValueAtTime(v,at);
  /* faster attacks: the pitch stays, only what rings on after the impact gets shorter */if(s>1)g.gain.setTargetAtTime(0,Math.max(at+.005,hit+.08),.4/(s-1));
  let last=g;if(HITS.test(n)){const d=ac.createGain();g.connect(d);last=d;if(lastHit&&hit-lastHit.t>.15){const q=lastHit.d.gain;q.setValueAtTime(1,Math.max(T,hit-.03));q.linearRampToValueAtTime(.447,Math.max(T,hit-.03)+.03)}if(!lastHit||hit>lastHit.t)lastHit={d,t:hit}}
  last.connect(out());src.start(at,off);return true}
