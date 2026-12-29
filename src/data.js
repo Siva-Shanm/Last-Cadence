@@ -1,25 +1,25 @@
 /* ---------- game data ---------- */
 /* how many skill points a team can hold, and the most anything can raise it to. spMax() in combat.js has the live number */
 const SP_BASE=5,SP_TOP=8;
-/* Feedback: what a parry does once the song is full */
+/* Seraph's Echo: what a parry does once the song is full */
 const BLAST=.9;
 const DEF={
  vesper:{name:'Vesper',el:'shade',col:'#f0668c',weap:'Sword',maxE:110,st:{hp:1000,atk:130,def:60,spd:112,cr:35,cd:80,dis:0,er:100,ehr:0,res:10},
-  W:[{n:'Second Opinion',b:{atk:24},t:'Each non-crit gives your next hit 20% more CRIT Rate, stacking until you crit.'},{n:'Hungry Edge',b:{cd:24},t:"Crits heal Vesper for 9% of the damage dealt. Healing past full becomes a shield, up to 12% of her max HP."}]},
+  W:[{n:"Dusk's Reprise",b:{atk:24},t:'Each non-crit gives your next hit 20% more CRIT Rate, stacking until you crit.'},{n:'Bloodtithe',b:{cd:24},t:"Crits heal Vesper for 9% of the damage dealt. Healing past full becomes a shield, up to 12% of her max HP."}]},
  bastion:{name:'Bastion',el:'iron',col:'#f2ad4a',weap:'Gauntlet',maxE:110,st:{hp:1400,atk:80,def:130,spd:90,cr:5,cd:50,dis:40,er:100,ehr:0,res:20},
-  W:[{n:'Dead Weight',b:{def:30,spd:-6},t:'Shields drain twice as much Cadence when they are hit.'},{n:'Open Palm',b:{hp:200},t:'Hold the Line also heals the team for 2% of Bastion\'s max HP.'}]},
+  W:[{n:"Titan's Burden",b:{def:30,spd:-6},t:'Shields drain twice as much Cadence when they are hit.'},{n:'Gilded Mercy',b:{hp:200},t:'Hold the Line also heals the team for 2% of Bastion\'s max HP.'}]},
  hex:{name:'Hex',el:'storm',col:'#5fd0bb',weap:'Wand',maxE:120,st:{hp:1040,atk:95,def:65,spd:122,cr:5,cd:50,dis:0,er:110,ehr:40,res:40},
-  W:[{n:'Borrowed Time',b:{spd:8},t:"Quicken's bonuses are 50% stronger, but Hex's next turn comes 20% later."},{n:'Kind Static',b:{ehr:30},t:'Slowed enemies also deal 8% less damage.'}]},
+  W:[{n:'Stolen Hour',b:{spd:8},t:"Quicken's bonuses are 50% stronger, but Hex's next turn comes 20% later."},{n:'Thunderhush',b:{ehr:30},t:'Slowed enemies also deal 8% less damage.'}]},
  tallow:{name:'Tallow',el:'flame',col:'#a5d65a',weap:'Censer',maxE:110,st:{hp:1050,atk:70,def:70,spd:102,cr:5,cd:50,dis:0,er:100,ehr:0,res:30},
-  W:[{n:'Slow Burn',b:{hp:150},t:'Ember lasts 4 turns instead of 2.'},{n:'Both Ends',b:{spd:8},t:"Heals are 40% stronger, but each skill or ultimate that heals costs Tallow 5% of current HP."}]},
+  W:[{n:'Everember',b:{hp:150},t:'Ember lasts 4 turns instead of 2.'},{n:'Twinpyre',b:{spd:8},t:"Heals are 40% stronger, but each skill or ultimate that heals costs Tallow 5% of current HP."}]},
  fathom:{name:'Fathom',el:'tide',col:'#63b4f0',weap:'Hook',maxE:110,st:{hp:1040,atk:105,def:62,spd:106,cr:20,cd:60,dis:0,er:100,ehr:0,res:15},
-  W:[{n:'Sounding Line',b:{atk:16},t:'The crow drains twice as much Cadence.'},{n:'Gullet',b:{cr:12},t:'The crow hits Waterlogged enemies 40% harder.'}]},
+  W:[{n:'Undertow',b:{atk:16},t:'The crow drains twice as much Cadence.'},{n:"Leviathan's Grin",b:{cr:12},t:'The crow hits Waterlogged enemies 40% harder.'}]},
  ode:{name:'Ode',el:'echo',col:'#f4a8c0',weap:'Microphone',maxE:120,st:{hp:1050,atk:105,def:68,spd:110,cr:5,cd:50,dis:0,er:100,ehr:0,res:30},
-  W:[{n:'Long Breath',b:{spd:8},t:'A hero getting hit costs the song 1 note instead of 3.'},{n:'Feedback',b:{atk:18},t:`Parries add 3 notes instead of 2. A parry while the song is full also blasts the attacker for ${BLAST*100}% of Ode's ATK.`}]},
+  W:[{n:'Evensong',b:{spd:8},t:'A hero getting hit costs the song 1 note instead of 3.'},{n:"Seraph's Echo",b:{atk:18},t:`Parries add 3 notes instead of 2. A parry while the song is full also blasts the attacker for ${BLAST*100}% of Ode's ATK.`}]},
  vigil:{name:'Vigil',el:'storm',col:'#ffd45c',weap:'Lantern',maxE:90,st:{hp:1100,atk:105,def:70,spd:112,cr:5,cd:50,dis:0,er:100,ehr:0,res:25},
-  W:[{n:'Small Hours',b:{hp:100},t:'Burning Late lasts 3 turns instead of 2.'},{n:'Lights Out',b:{atk:18},t:'Skills deal 15% more damage while the team still holds 4 or more skill points.'}]},
+  W:[{n:'Midnight Orrery',b:{hp:100},t:'Burning Late lasts 3 turns instead of 2.'},{n:'Black Corona',b:{atk:18},t:'Skills deal 15% more damage while the team still holds 4 or more skill points.'}]},
  maul:{name:'Maul',el:'flame',col:'#ff4d42',weap:'Gauntlets',maxE:120,st:{hp:1100,atk:108,def:64,spd:100,cr:20,cd:60,dis:0,er:100,ehr:0,res:10},
-  W:[{n:'First Claim',b:{atk:16},t:'Charged attacks drain 50% more Cadence.'},{n:'Second Helping',b:{cr:12},t:'When a charged attack defeats an enemy, 1 skill point comes back.'}]}};
+  W:[{n:'Crimson Pride',b:{atk:16},t:'Charged attacks drain 50% more Cadence.'},{n:'Sunfang',b:{cr:12},t:'When a charged attack defeats an enemy, 1 skill point comes back.'}]}};
 /* elements: each one beats the next in RING, and the last beats the first. New characters fill places in the ring; the ring itself never changes */
 const RING=['flame','iron','storm','tide','echo','shade'],EL={flame:{n:'Flame',c:'#ff8a4a',v:'melts'},iron:{n:'Iron',c:'#b9c6da',v:'grounds'},storm:{n:'Storm',c:'#8fb8ff',v:'strikes'},tide:{n:'Tide',c:'#4fd3df',v:'muffles'},echo:{n:'Echo',c:'#dcc0ff',v:'pierces'},shade:{n:'Shade',c:'#b98ad8',v:'snuffs'}};
 const beats=(a,b)=>(RING.indexOf(a)+1)%RING.length===RING.indexOf(b);
@@ -40,6 +40,8 @@ const LATE={dmg:60,cd:40};
 /* one line each on what someone is for */
 const ROLE={vesper:['Attacker','Hits one enemy hard and crits a lot.'],bastion:['Defender','Shields the team and breaks Cadence fast.'],hex:['Support','Makes an ally act right away and hit harder.'],tallow:['Healer','The only one who can heal the team in a fight.'],fathom:['Attacker','A ghost crow joins in whenever anyone spends a skill point.'],ode:['Support','Defend well and the song makes the whole team hit harder.'],vigil:['Support','Lets the team hold 8 skill points, gives extra ones, and makes skills stronger.'],maul:['Attacker','Puts up to 3 skill points into one huge hit.']};
 const LAB={hp:'HP',atk:'ATK',def:'DEF',spd:'SPD',cr:'CRIT Rate',cd:'CRIT DMG',dis:'Disruption',er:'Energy Regen',ehr:'Effect Hit',res:'Effect RES'},PCT=['cr','cd','dis','er','ehr','res'];
+/* the weapon everyone starts with */
+const GEN={vesper:0,bastion:0,hex:0,tallow:0,fathom:0,ode:0,vigil:0,maul:0};
 const ALL=['vesper','bastion','hex','tallow','fathom','ode','vigil','maul'];
 /* the current team, front to back */
 let IDS=['vesper','bastion','hex'],RUN=null,practice=true;

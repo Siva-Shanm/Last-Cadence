@@ -85,7 +85,7 @@ const best=c=>Math.max(stat(c,'atk'),stat(c,'def'),c.id==='tallow'?S.snuff(c):0)
 const hunting=()=>!!G.h.fathom&&G.h.fathom.alive&&G.h.fathom.buffs.some(b=>b.n==='Hunt');
 const singing=()=>!!G.h.ode&&G.h.ode.alive;
 const songMult=()=>singing()?1+SONG.note/100*G.notes*(G.h.ode.buffs.some(b=>b.n==='Refrain')?2:1):1;
-function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,SONG.max);if(was===SONG.max&&v>0)deed('ode');if(G.notes>was)pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8);else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
+function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,SONG.max);if(was===SONG.max&&v>0)deed('ode');if(G.notes>was){SFX.note(G.notes);pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8)}else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
 /* everything that scales a hit on an enemy, on top of crits, elements and defence */
 function bonus(c,f,o){let m=songMult()*(1+.04*(G.fury||0));if(rel('shield')&&!G.h.bastion&&!G.h.tallow)m*=1.25;if(G.ul===c)m*=(1+.12*up('lens'))*(c.id==='maul'?1+prideUp()/100:1);if(up('bare')&&!alive().some(a=>a.shield>0))m*=1+.09*up('bare');if(up('lastm')&&G.sp<1&&skilled(c,o))m*=up('lastm')>1?1.45:1.28;if(up('fuse')&&skilled(c,o))m*=1+.1*up('fuse');if(f.wet>0&&hunting())m*=CROW.wet;if(rel('candle'))m*=1.2;if(skilled(c,o)){for(const b of c.buffs)if(b.sk)m*=1+b.sk/100;if(has('vigil',1)&&G.sp>=4)m*=1.15;if(f.wet>0&&duo('fg'))m*=1.15}if(f.falter&&rel('mute'))m*=1.4;
  if(c.spring)m*=1+.15*c.spring;if(up('first')&&f.hp===f.max)m*=up('first')>1?2:1.6;if(up('finish')&&f.hp<f.max*(up('finish')>1?.3:.2))m*=1.4;return m}
@@ -107,7 +107,7 @@ const BIRD={on:false,x:0,y:0,ang:0,mode:'dive',al:1,id:0},bird=new Spr(130,110);
 function prey(f){if(f&&f.alive&&f.hp>0)return f;const l=foes().filter(o=>o.hp>0);return l.filter(o=>o.wet>0).sort((a,b)=>a.hp-b.hp)[0]||l.sort((a,b)=>a.hp-b.hp)[0]||null}
 async function sendCrow(want){const c=G.h.fathom,f=c&&c.alive?prey(want):null;if(!f)return false;const id=++BIRD.id,s=spot(f),x0=c.x-26,y0=c.y-66;
  if(!BIRD.on)Object.assign(BIRD,{x:x0,y:y0});Object.assign(BIRD,{on:true,al:1,mode:'hover',ang:-20});SFX.caw();tween(BIRD,{x:lerp(x0,s.sx,.35),y:Math.min(34,s.sy-60),ang:-34},.14,'out');await wait(.14);
- if(id===BIRD.id){BIRD.mode='dive';BIRD.ang=Math.atan2(s.sy-BIRD.y,s.sx-BIRD.x)*57.3;tween(BIRD,{x:s.sx+4,y:s.sy},.15,'in');SFX.whoosh()}await wait(.15);
+ if(id===BIRD.id){BIRD.mode='dive';BIRD.ang=Math.atan2(s.sy-BIRD.y,s.sx-BIRD.x)*57.3;tween(BIRD,{x:s.sx+4,y:s.sy},.15,'in');packed||SFX.whoosh()}await wait(.15);
  if(f.alive&&f.hp>0&&G.on){fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.5,r:30});const was=f.wet>0;if(was)deed('fathom');f.wet=CROW.turns;
   hit1(c,f,stat(c,'atk')*CROW.hit*(gear.fathom===1&&was?1.4:1),{cad:CROW.cad*(gear.fathom===0?2:1),crow:1});energy(c,4);if(duo('fo'))sing1(1);if(duo('tf')){const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1)rekindle(a,.1)}}
  /* it breaks into water behind the target, and is back on the arm a moment later */

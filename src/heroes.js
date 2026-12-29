@@ -65,19 +65,19 @@ const HERO={
 /* ---------- weapons: two silhouettes each, shared by the characters and the item icons ---------- */
 let wkey=null;const wk=id=>wkey===null?gear[id]:wkey;
 const WEAP={
- vesper:[/* Second Opinion: a straight rose blade with a thin twin riding beside it */
+ vesper:[/* Dusk's Reprise: a straight rose blade with a thin twin riding beside it */
   (s,h,a,t)=>{const tip=pt(h,a,25),g1=pt(h,a+90,4),g2=pt(h,a-90,3),k=pt(h,a+90,4),tw=pt(k,a,17+Math.sin(t*3)*1.5);s.line(...pt(h,a+180,4),...h,C.iron[2]);s.line(...pt(k,a,6),...tw,BL[1]);s.line(...h,...tip,BL[0],2);s.line(...pt(h,a,4),...tip,BL[1]);s.line(...g1,...g2,C.brass[1],2);return tip},
-  /* Hungry Edge: a hooked black cleaver with a row of red teeth */
+  /* Bloodtithe: a hooked black cleaver with a row of red teeth */
   (s,h,a,t)=>{const at=(l,o)=>pt(pt(h,a,l),a-90,o),hk=pt(h,a,24);s.line(...pt(h,a+180,6),...h,C.brown[2],2);s.ell(...pt(h,a+180,6),1.6,1.6,C.hot);s.poly([at(3,-2),at(12,-3),at(20,-4),at(27,-1),at(24,3),at(15,5),at(4,3)],C.blade);for(let i=0;i<5;i++){const l=6+i*4,on=Math.sin(t*5+i)>-.4;s.line(...at(l,3+(i>1?1:0)),...at(l+1,6+(i>1?1:0)),on?RED[1]:RED[0],1)}s.line(...at(5,0),...at(23,-1),RED[1]);s.cap(...at(2,-4),...at(2,4),1.2,1.2,C.iron);return hk}],
- bastion:[/* Dead Weight: a cast-iron block with a brass band, all mass */
+ bastion:[/* Titan's Burden: a cast-iron block with a brass band, all mass */
   (s,e,h,a)=>{const k=pt(h,a,4),q=(l,o)=>pt(pt(h,a,l),a+90,o);s.cap(...e,...h,4.6,6,C.iron);s.poly([q(-7,-7),q(-7,7),q(8,9),q(8,-9)],C.iron);s.line(...q(-4,-7),...q(-4,7),C.brass[1],2);s.line(...q(5,-8),...q(5,8),C.brass[1],2);for(const o of[-5,0,5])s.ell(...q(9,o),1.8,1.8,C.brass);s.ell(...q(0,0),2.4,2.4,C.hot);return k},
-  /* Open Palm: a pale gilt hand with spread fingers and a light in the palm */
+  /* Gilded Mercy: a pale gilt hand with spread fingers and a light in the palm */
   (s,e,h,a,t)=>{const q=(l,o)=>pt(pt(h,a,l),a+90,o);s.cap(...e,...h,4,5,C.gilt);s.cap(...pt(e,a+90,4),...pt(e,a-90,4),1.3,1.3,C.rose);for(const[o,l]of[[-7,8],[-3,12],[1.5,12.5],[6,10]])s.cap(...q(2,o*.7),...q(l,o*1.25),2.2,1.5,C.gilt);s.cap(...q(-2,-5),...q(3,-10),2,1.4,C.gilt);s.ell(...h,6.4,6.4,C.gilt);s.ell(...q(1,0),2.8+Math.sin(t*3)*.5,2.8,WHT);return q(4,0)}],
- hex:[/* Borrowed Time: a wand topped with a small clock ring */
+ hex:[/* Stolen Hour: a wand topped with a small clock ring */
   (s,h,a,t)=>{const tip=pt(h,a,15);s.line(...pt(h,a+180,5),...pt(h,a,11),C.cream[0],2);s.ell(...tip,4.8,4.8,C.brass);s.ell(...tip,3.2,3.2,C.teal);const m=t*140;s.line(...tip,...pt(tip,-m,2.6),INK);s.px(...pt(tip,-m*.2,1.6),INK);s.ell(...pt(h,a,9),1.4,1.4,C.brass);return tip},
-  /* Kind Static: a two-pronged tuning fork with a spark jumping the gap */
+  /* Thunderhush: a two-pronged tuning fork with a spark jumping the gap */
   (s,h,a,t)=>{const f=pt(h,a,8),q=(l,o)=>pt(pt(h,a,l),a+90,o);s.line(...pt(h,a+180,5),...f,C.iron[2],2);s.line(...q(8,-4),...q(8,4),C.iron[2],2);s.line(...q(8,-4),...q(19,-4),C.steel[1],2);s.line(...q(8,4),...q(19,4),C.steel[1],2);const z=Math.sin(t*17)*2,l=15+Math.sin(t*7)*3;s.line(...q(l,-3),...q(l+z,0),C.volt[2]);s.line(...q(l+z,0),...q(l-1,3),C.volt[1]);s.ell(...q(20,-4),1.2,1.2,C.volt);s.ell(...q(20,4),1.2,1.2,C.volt);return q(16,0)}],
- tallow:[/* Slow Burn: one big lidded burner on a chain */
+ tallow:[/* Everember: one big lidded burner on a chain */
   (s,h,a,t)=>{const n=pt(h,a,13);for(let i=0;i<5;i++){const c=pt(h,a,i*2.8);i%2?s.ell(...c,1,1.5,C.iron):s.ell(...c,1.5,1,C.brass)}s.ell(n[0],n[1]+3,5.6,5,C.brass);s.cap(n[0]-4,n[1]+1,n[0]+4,n[1]+1,1.4,1.4,C.iron);s.cap(n[0],n[1]-1,n[0],n[1]-3,2.6,1,C.brass);for(const x of[-3,0,3])s.ell(n[0]+x,n[1]+4,1,1.6,C.smoke);for(let i=0;i<3;i++){const k=(t*.7+i/3)%1;s.px(n[0]+Math.sin(t*2+i*2)*3*k,n[1]-3-k*10,C.smoke[k<.5?2:1])}return[n[0],n[1]+3]},
-  /* Both Ends: a short bar lit at both ends */
+  /* Twinpyre: a short bar lit at both ends */
   (s,h,a,t)=>{const n=pt(h,a,10);for(let i=0;i<4;i++){const c=pt(h,a,i*2.6);s.ell(...c,1.2,1.2,C.iron)}const l=[n[0]-7,n[1]+3],r=[n[0]+7,n[1]+3];s.line(...l,...r,C.iron[2],2);for(const[i,e]of[l,r].entries()){s.ell(e[0],e[1]+1,3.4,3.2,C.iron);s.line(e[0]-2,e[1]-1,e[0]+2,e[1]-1,C.brass[1]);const f=Math.sin(t*11+i*3);s.cap(e[0],e[1]-3,e[0]+f*.8,e[1]-7-f,2,.7,C.hot);s.px(e[0],e[1]-3,C.hot[2])}return[n[0],n[1]+3]}]};

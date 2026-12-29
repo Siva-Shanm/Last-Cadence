@@ -83,7 +83,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('#to .up'); pg.click('#to .up >> nth=0'); pg.click('[data-o=end]')
     pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on' and 'sparks' in pg.inner_text('#oq'); assert pg.is_visible('#osv')
     assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell', 'shearbill', 'douser', 'glazier', 'topiary', 'headgardener', 'perennial'}, seen; assert recruits >= 1
-    assert ev('META.relics.length') == 2 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 35 and ev('tix(1)') == 2 and ev('META.ach.bell&&META.ach.noon&&META.ach.end')
+    assert ev('META.relics.length') == 2 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 35 and ev('shards()') == 2 and ev('META.ach.bell&&META.ach.noon&&META.ach.end')
     assert ev("[META.runs,META.wins,META.full,localStorage.getItem('lastcadence.run')]") == [1, 1, 1, None]
     pg.click('#go'); pg.wait_for_selector('#start:not([hidden])')
     assert not pg.errs, pg.errs; print('run flow ok'); b.close()

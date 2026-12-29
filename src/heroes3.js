@@ -34,7 +34,7 @@ HERO.maul=function(s,p,t,m={}){const L=11,drop=Math.max(Math.cos(p.lF*.01745)*L+
  const sh=[ch[0]+4,ch[1]],eF=pt(sh,p.aF,9),hF=pt(eF,p.eF,9);s.cap(...sh,...eF,3.7,3,MP.tan);s.line(...pt(sh,p.aF,2),...pt(sh,p.aF,8),MP.cry[1]);
  for(const[o,r]of[[4,3.4],[2,4],[0,4.4]])s.ell(ch[0]-7+o*.2,ch[1]-2+o,r+1,r*.8,MP.plate);shardAt(s,[ch[0]-8,ch[1]-4],200,9,1.8);shardAt(s,[ch[0]-10,ch[1]-2],232,7,1.5);
  claw(s,eF,hF,p.eF,t,1,m);return{hand:hF,tip:pt(hF,p.eF,9)}};
-/* First Claim: a pair of iron paws. The knuckles are the same red crystal that grows on Maul */
+/* Crimson Pride: a pair of iron paws. The knuckles are the same red crystal that grows on Maul */
 function claw(s,e,h,a,t,front,m){if(wk('maul')===1)return talons(s,e,h,a,t,front,m);const q=(l,o)=>pt(pt(h,a,l),a+90,o),z=front?1:.86,ch=m.charge||0;s.cap(...e,...h,3.1,4.4*z,front?MP.plate:MP.dark);for(const l of[-7,-4]){s.line(...q(l,-4*z),...q(l,4*z),MP.gold[1])}s.poly([q(-4,-5.4*z),q(-4,5.4*z),q(5,7*z),q(8,3),q(8,-3),q(5,-7*z)],front?MP.plate:MP.dark);s.line(...q(0,-5*z),...q(0,5*z),MP.dark[0]);
  s.ell(...q(1.5,0),2.2,2.2,MP.cry);for(const o of[-5,-1.7,1.7,5])shardAt(s,q(5,o*z),a+o*2.2,(7+ch*2.4+(Math.abs(o)<3?1.5:0))*z,1.5+ch*.25,ch>1?1:0,ch>0);shardAt(s,q(-7,-3*z),a+214,(7+ch*2)*z,1.7);if(front&&ch)for(let i=0;i<ch*2;i++){const k=(t*1.6+i*.37)%1,g=i*2.4+t*2;s.px(h[0]+Math.cos(g)*(12-k*6),h[1]+Math.sin(g)*(10-k*5)-k*8,MP.K[k<.5?6:4])}}
 const P2=(a,x)=>Object.assign(P(...a),{wind:0},x);
@@ -63,7 +63,7 @@ HERO.vigil=function(s,p,t,m={}){const fl=Math.sin(t*1.7)*.8,L=11.5,drop=Math.max
  const h=hd;s.cap(h[0]-3,h[1],h[0]-7+sw*.3,h[1]+8,3.4,1,VP.hair);s.cap(h[0]-4,h[1]-2,h[0]-9+sw*.3,h[1]+3,3,.8,VP.hair);s.ell(h[0]-1.4,h[1]-1.2,5.4,5.6,VP.hair);face1(s,h,VP.gold[1],VP.skin);
  if(p.shut||m.shut){s.px(h[0]+3,h[1],VP.skin[1]);s.px(h[0]+3,h[1]+1,VP.skin[0]);s.px(h[0]+4,h[1],VP.skin[1]);s.px(h[0]+4,h[1]+1,VP.skin[0]);s.px(h[0]+2,h[1]+1,VP.skin[0]);s.px(h[0]+3,h[1]+2,VP.skin[1])}s.px(h[0]+3,h[1]+4,VP.skin[0]);
  s.poly([[h[0]-5,h[1]-3],[h[0]-3,h[1]-7.4],[h[0]+2,h[1]-7.4],[h[0]+6,h[1]-4],[h[0]+6,h[1]+1],[h[0]+4.4,h[1]-2],[h[0]+2,h[1]-2],[h[0]+1,h[1]+2],[h[0]-1,h[1]-1],[h[0]-2,h[1]+5],[h[0]-5,h[1]+4]],VP.hair);s.line(h[0]-2,h[1]-6,h[0]+3,h[1]-5,VP.hair[2]);s.line(h[0]-1,h[1]-7,h[0]+1,h[1]-10,VP.hair[1]);s.px(h[0]-2,h[1]+6,VP.lamp[1]);s.px(h[0]-2,h[1]+7,VP.lamp[0]);
- /* front arm, and Small Hours: a ringed lantern that never touches the hand */
+ /* front arm, and Midnight Orrery: a ringed lantern that never touches the hand */
  const eF=pt([ch[0]+2,ch[1]],p.aF,8),hF=pt(eF,p.eF,8),o=pt(hF,p.w,12);
  for(let i=0;i<=10;i++){const k=i/10,q=[lerp(hF[0],hB[0],k),lerp(hF[1],hB[1],k)+Math.sin(k*3.14)*13+Math.sin(t*2+k*6)*1.2];if(i<10&&m.thread!==0)s.line(...q,lerp(hF[0],hB[0],k+.1),lerp(hF[1],hB[1],k+.1)+Math.sin((k+.1)*3.14)*13+Math.sin(t*2+(k+.1)*6)*1.2,VP.thr)}
  s.cap(ch[0]+2,ch[1],...eF,2.8,2.4,VP.coat);s.cap(...eF,...hF,2.5,2.1,VP.coat);s.line(...pt(pt(eF,p.eF,5),p.eF+90,2.4),...pt(pt(eF,p.eF,5),p.eF-90,2.4),VP.gold[1],2);s.ell(...hF,1.9,1.9,VP.pants);
@@ -72,12 +72,12 @@ function lantern(s,o,t,Z=1,gems=1){if(wk('vigil')===1)return eclipse(s,o,t,Z,gem
  s.ell(...o,3.2*Z,3.2*Z,VP.lamp);s.px(...o,WHITE);if(gems)for(let i=0;i<3;i++){const a=t*1.4+i*2.094;gem(s,o[0]+Math.cos(a)*12*Z,o[1]+Math.sin(a)*5*Z,2.3)}
  }
 POSE.vigil={slash:P2([18,84,92,-70,-110,40,2,-40,-66,92,-6]),idle:P2([-3,52,98,-40,-10,10,-2,-10,-44,140,-2],{dy:0}),wind:P2([-12,20,110,-50,-90,24,-6,-16,-46,190,-4]),strike:P2([18,84,92,-70,-110,40,2,-40,-66,92,-6]),guard:P2([-6,70,146,36,110,20,0,-20,-30,180]),hit:P2([-24,14,50,-50,-10,32,12,-6,-24,90,-14]),cast:P2([-6,150,176,-80,-100,6,2,-24,-96,180,-14],{dy:-7}),down:P2([40,20,8,0,20,74,-4,-10,-80,60,30])};
-/* Second Helping: gold knuckles and long ivory hooks. They glow at the root when charged */
+/* Sunfang: gold knuckles and long ivory hooks. They glow at the root when charged */
 const IV=R('#a98d5c','#ecdcb0','#fffaf0'),AU=R('#7a4a16','#d99a36','#ffe39a');MP.G=['#3a1e08','#7a4a16','#b87a24','#e8b04a','#ffd878','#fff0b8','#ffffff'].map(hex);EM.add(MP.G[4]);
 function talons(s,e,h,a,t,front,m){const q=(l,o)=>pt(pt(h,a,l),a+90,o),z=front?1:.86,ch=m.charge||0,au=front?AU:R('#4a2c10','#93652a','#c99a52');s.cap(...e,...h,3,4.6*z,au);for(const l of[-7,-3.6])s.line(...q(l,-4*z),...q(l,4*z),MP.dark[0]);s.ell(...q(1,0),6.4*z,6.4*z,au);s.ell(...q(1.5,0),3,3,MP.dark);s.ell(...q(1.5,0),1.7,1.7,ch?[MP.G[4],MP.G[5],WHITE]:AU);
  for(const o of[-5,-1.7,1.7,5]){const L=(11+ch*2.2)*z,b=q(5,o*z),c=q(5+L*.55,o*z*1.25+2.6),d=q(5+L,o*z*.8-2.4);s.cap(...b,...c,2,1.5,IV);s.cap(...c,...d,1.5,.4,IV);if(ch)s.px(...b,MP.G[4])}
  if(front&&ch)for(let i=0;i<ch*2;i++){const k=(t*1.6+i*.37)%1,g=i*2.4+t*2;s.px(h[0]+Math.cos(g)*(12-k*6),h[1]+Math.sin(g)*(10-k*5)-k*8,MP.G[k<.5?6:4])}}
-/* Lights Out: a small eclipse. The light is all round the edge and the middle eats it */
+/* Black Corona: a small eclipse. The light is all round the edge and the middle eats it */
 const EC=R('#6a4ad0','#a58cff','#efe6ff'),ECB=R('#0e0818','#1c1230','#33235a');for(const c of[EC[1],EC[2]])EM.add(c);
 function eclipse(s,o,t,Z=1,gems=1){for(let i=0;i<14;i++){const g=i*.4488+t*.35,l=(i%2?7.6:10.6+Math.sin(t*3+i))*Z,c=Math.cos(g),d=Math.sin(g);s.line(o[0]+c*5*Z,o[1]+d*5*Z,o[0]+c*l,o[1]+d*l,EC[i%2?0:1])}s.ell(...o,5.6*Z,5.6*Z,[EC[1],EC[2],EC[2]]);s.ell(o[0]-.6*Z,o[1]+.4*Z,4.5*Z,4.5*Z,ECB);
  for(let a=0;a<360;a+=9){const k=a*.01745;if(a%90<18)continue;s.px(o[0]+Math.cos(k+t*.5)*12*Z,o[1]+Math.sin(k+t*.5)*3.6*Z,EC[a%2?0:1])}if(gems)for(let i=0;i<3;i++){const a=t*1.1+i*2.094,x=o[0]+Math.cos(a)*12*Z,y=o[1]+Math.sin(a)*3.6*Z;s.poly([[x,y-2.4],[x+2,y],[x,y+2.4],[x-2,y]],EC)}}

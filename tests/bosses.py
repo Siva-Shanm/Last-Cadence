@@ -1,4 +1,4 @@
-"""Can any team beat both bosses? Ordinary builds: no Keepsakes, no bonds, first weapons, what a bot picks up on the way, full HP at the door (the pot before a boss heals to full).
+"""Can any team beat both bosses? Ordinary builds: no Keepsakes, first weapons, what a bot picks up on the way, full HP at the door (the pot before a boss heals to full).
 usage: bosses.py [RUNS] [PARRY] [DODGE] [hard] [JSON for TUNE]. Without arguments it is a test: a player who parries 30% and dodges 40% has to win with every starter team."""
 import sys, json
 from concurrent.futures import ProcessPoolExecutor

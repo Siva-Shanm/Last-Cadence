@@ -50,7 +50,7 @@ async function fetchSaves(){const who=auth&&auth.uid;if(!who)return false;let l;
  if(sitting())seat();await guestMove();push();paintAcct();return true}
 const takeSave=(n,r)=>{delete clash[n];if(!r)return wipeSlot(n);putSlot(n,r.data);setSync(n,{rev:r.rev,next:null,dirty:0,at:Date.parse(r.updated_at)||0})};
 /* point the game at whoever is playing: a slot, or the guest save */
-function seat(){META=store.get('meta');META=ready(okMeta(META)?META:freshMeta());if(mode==='title')titleMenu();paintAcct()}
+function seat(){META=store.get('meta');META=ready(okMeta(META)?META:freshMeta());if(ALL.some(hasSkin))faces();if(mode==='title')titleMenu();paintAcct()}
 function sitAt(n){SEAT={uid:auth?auth.uid:null,n};LS.set('seat',n);mySeat(SEAT.uid,n);seat()}
 
 /* ---------- moving a guest save into an account ---------- */

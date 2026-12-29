@@ -32,43 +32,41 @@ let toastT=0;const toastL=[];
 function toast(h){toastL.push(h);if(toastL.length===1)nextToast()}
 function nextToast(){const e=$('toast');clearTimeout(toastT);if(!toastL.length){e.hidden=true;return}e.innerHTML=toastL[0];e.hidden=false;if(ac)SFX.gold();toastT=setTimeout(()=>{toastL.shift();nextToast()},3400)}
 
-/* ---------- tickets: one for each boss beaten, or 10 sparks. A ticket shows a few heroes and you keep one ----------
-   A later area adds a line here with its own heroes. A higher tier means heroes from later places, never stronger ones */
-const TIER={1:{n:'Ticket',cost:10,who:['vesper','bastion','hex','tallow','fathom','vigil','maul','ode']}};
-/* Maul only after the first Bellwarden, and Ode is the Bellwarden's own reward: a ticket can only bring extra copies of her */
-const LOCK={maul:()=>META.wins>0,ode:()=>!!META.known.ode};
-/* extra copies: the same three steps for everybody */
-const BOND=['','Costs 1 less when you start a run with them','Their weapons start every run at +1','They start every battle with half their energy'];
-const bond=i=>META.bond&&META.bond[i]||0;
-const deckOf=t=>TIER[t].who.filter(i=>(!LOCK[i]||LOCK[i]())&&(!META.known[i]||bond(i)<3)),tix=t=>META.tix[t]||0;
-function bossTicket(){RUN.tixGot=0;if(RUN.skip)return;if(deckOf(1).length){RUN.tixGot=RUN.hard?2:1;META.tix[1]=tix(1)+RUN.tixGot}else earn(10);store.set('meta',META)}
-function buyTicket(t=1){if(META.sparks<TIER[t].cost||!deckOf(t).length)return false;META.sparks-=TIER[t].cost;META.tix[t]=tix(t)+1;store.set('meta',META);return true}
-/* the cards are saved, so closing the page never deals new ones. At least one is somebody new while there is anybody */
-function useTicket(t=1){if(META.hand||!tix(t))return false;const d=shuffle(deckOf(t)),fresh=d.filter(i=>!META.known[i]);META.tix[t]--;if(!d.length)META.sparks+=TIER[t].cost;else{const l=fresh.length?[fresh[0]]:[];for(const i of d)if(l.length<3+kept('stub')&&!l.includes(i))l.push(i);META.hand={t,l:shuffle(l)}}store.set('meta',META);return true}
-function keepCard(id){const h=META.hand;if(!h||!h.l.includes(id))return false;META.hand=null;if(META.known[id])META.bond[id]=Math.min(3,bond(id)+1);else META.known[id]=[1,0];store.set('meta',META);feat('known');return true}
+/* ---------- Mirrors: 4 shards make one, and one shows a random skin you do not have yet. A shard for each boss, two in hard mode ----------
+   A new hero brings a skin, so the pool grows with them */
+const SHARDS=4,skinless=()=>ALL.filter(i=>!hasSkin(i)),mirrors=()=>META.mir.n||0,shards=()=>META.mir.sh||0;
+/* 30 sparks, and 5 more for each one bought */
+const mirCost=()=>30+5*(META.mir.b||0),mirLeft=()=>skinless().length-mirrors();
+function bossShard(){RUN.tixGot=0;if(RUN.skip)return;if(mirLeft()>0){const n=RUN.tixGot=RUN.hard?2:1,m=META.mir;m.sh=shards()+n;if(m.sh>=SHARDS){m.sh-=SHARDS;m.n=mirrors()+1;RUN.tixGot=-n}}else earn(10);store.set('meta',META)}
+function buyMirror(){const c=mirCost();if(META.sparks<c||mirLeft()<1)return false;const m=META.mir;META.sparks-=c;m.b=(m.b||0)+1;m.n=mirrors()+1;store.set('meta',META);return true}
+/* returns whose skin it was. It is worn at once, and saved before anything is shown */
+function useMirror(){const l=skinless();if(!mirrors()||!l.length)return null;const i=any(l);META.mir.n--;META.skins[i]=1;wearSkin(i,1);return i}
 
 /* ---------- the window for all of it ---------- */
-let ktab='keep',knote='';
-const spark1=n=>`<span class="coins"><img class="ico" src="${icon('spark')}" alt="sparks">${n}</span>`,tick1=n=>`<span class="coins"><img class="ico" src="${icon('ticket')}" alt="tickets">${n}</span>`;
-const pips=n=>`<span class="pips" title="Bond ${n} of 3">${[1,2,3].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+let ktab='keep',knote='',seen1=null;
+const spark1=n=>`<span class="coins"><img class="ico" src="${icon('spark')}" alt="sparks">${n}</span>`,mir1=(n,k='looking')=>`<span class="coins"><img class="ico" src="${icon(k)}" alt="${k==='looking'?'Mirrors':'Mirror Shards'}">${n}</span>`;
 const feats=()=>Object.keys(META.ach).filter(k=>FEATS[k]).length;
-function drawKeep(){const T=[['keep','Keepsakes'],['tix','Tickets'],['ach','Achievements']];
- $('kb').innerHTML=`<div class="row ktabs">${T.map(([k,n])=>`<button data-ktab="${k}" aria-pressed="${ktab===k}">${n}${k==='tix'&&(tix(1)||META.hand)?' '+(tix(1)+(META.hand?1:0)):''}</button>`).join('')}<button id="kx">Close</button></div>`
- +(ktab==='keep'?keepTab():ktab==='tix'?tixTab():achTab())}
+const hires=()=>Object.keys(HIRE).filter(i=>canHire(i)&&META.sparks>=HIRE[i][0]).length;
+function drawKeep(){const T=[['keep','Keepsakes',0],['folk','Heroes',hires()],['mir','Mirrors',mirrors()],['ach','Achievements',0]];
+ $('kb').innerHTML=`<div class="row ktabs">${T.map(([k,n,c])=>`<button data-ktab="${k}" aria-pressed="${ktab===k}">${n}${c?' '+c:''}</button>`).join('')}<button id="kx">Close</button></div>`
+ +(META.back?`<p role="status" class="knote">Tickets and bonds are gone. You got ${META.back} sparks back for yours.</p>`:'')+{keep:keepTab,folk:folkTab,mir:mirTab,ach:achTab}[ktab]()}
 const keepTab=()=>`<div class="khead"><h2>Keepsakes</h2>${spark1(META.sparks)}</div><p>Things you carry out, whatever happens. Every run pays sparks, win or lose. New levels pay the most, and hard mode pays double.</p><div class="klist">${Object.keys(KEEPS).map(k=>{const[n,t,p,ic]=KEEPS[k],l=kept(k),c=keepCost(k);return`<button class="up${c?'':' full'}" data-keep="${k}" ${c&&META.sparks>=c?'':'disabled'}><img class="ico" src="${icon(ic)}" alt=""><span><b class="h3">${n}${p.length>1&&l?' '+WORDS[l]:''}</b>${t(c?l+1:l)}</span><em>${c?spark1(c):'Yours'}</em></button>`}).join('')}</div><p><small>Hard mode ignores ${SOFT.map(k=>KEEPS[k][0]).join(', ').replace(/, ([^,]*)$/,' and $1')}.</small></p>`;
-function tixTab(){const h=META.hand,d=deckOf(1),c=TIER[1].cost;
- return`<div class="khead"><h2>${h?'Keep one':'Tickets'}</h2>${tick1(tix(1))}${spark1(META.sparks)}</div>${knote?`<p role="status" class="knote">${knote}</p>`:''}`
- +(h?`<p>The others go back, and can turn up again.</p><div class="hand">${h.l.map(i=>{const n=bond(i)+1;return`<button data-card="${i}" style="--c:${DEF[i].col}"><img class="ico wide" src="${shot1(i,0)}" alt=""><b class="h3">${DEF[i].name}</b><i>${META.known[i]?`Bond ${n} of 3`:'New hero'}</i><span>${META.known[i]?BOND[n]+'.':ROLE[i][1]}</span></button>`}).join('')}</div>`
- :`<p>A ticket shows ${3+kept('stub')} heroes, and you keep one. You get one for every boss you beat, two in hard mode.${d.length?'':' You have everyone and everything for now, so bosses pay 10 sparks instead.'}</p><div class="row tbtn"><button class="go" data-use ${tix(1)?'':'disabled'}>Use a ticket</button><button data-tbuy ${META.sparks>=c&&d.length?'':'disabled'}>Buy one ${spark1(c)}</button></div>`)
- +`<h3>At the fire</h3><div class="folk">${ALL.map(i=>`<div class="${META.known[i]?'':'far'}" style="--c:${DEF[i].col}"><img class="ico" src="${shot1(i,0)}" alt=""><span><b class="h3">${META.known[i]?DEF[i].name:MEET[i]?'Not met yet':DEF[i].name}</b>${META.known[i]?pips(bond(i))+(bond(i)<3?`<small>Next: ${BOND[bond(i)+1].toLowerCase()}.</small>`:'<small>Nothing more to give.</small>'):`<small>${MEET[i]||'Turns up in a run, or from a ticket.'}</small>`}</span></div>`).join('')}</div><p><small>Every copy of a hero you already know is one step of their bond. Hard mode only counts the first step.</small></p>`}
+function folkTab(){return`<div class="khead"><h2>Heroes</h2>${spark1(META.sparks)}</div>${knote?`<p role="status" class="knote">${knote}</p>`:''}<p>Whoever is at the fire can start a run with you, and can turn up in one.</p><div class="folk">${ALL.map(i=>{const k=META.known[i],h=HIRE[i],can=canHire(i),far=!k&&MEET[i]&&!can;
+ return`<div class="${far?'far':''}" style="--c:${DEF[i].col}"><img class="ico" src="${shot1(i,GEN[i])}" alt=""><span><b class="h3">${far?'Not met yet':DEF[i].name}</b>${k||can||!MEET[i]?`<small>${ROLE[i][0]}. ${ROLE[i][1]}</small>`:`<small>${MEET[i]}${h&&h[2]&&h[2]()?` ${h[2]()}.`:''}${h?` Then ${h[0]} sparks.`:''}</small>`}${can?`<button data-hire="${i}" ${META.sparks>=h[0]?'':'disabled'}>Invite ${spark1(h[0])}</button>`:k?'<small class="ok">At the fire</small>':!MEET[i]?'<small>Turns up in a run.</small>':''}</span></div>`}).join('')}</div>`}
+function mirTab(){const l=skinless().length,n=mirrors(),c=mirCost(),i=seen1;
+ return`<div class="khead"><h2>Mirrors</h2>${mir1(n)}${mir1(shards()+' of '+SHARDS,'shard')}${spark1(META.sparks)}</div>`
+ +(i?`<div class="glass" style="--c:${DEF[i].col}" role="status"><img class="ico" src="${lookAs(true,()=>shot1(i))}" alt=""><span><b class="h3">${SKN[i]}</b>A new look for ${DEF[i].name}. ${META.known[i]?'They are wearing it now.':'It waits for them until you meet.'}</span></div>`:'')
+ +`<p>A Mirror shows one random skin, never one you have. Skins only change how a hero looks. Every boss leaves a shard, two in hard mode, and ${SHARDS} shards make a Mirror.${l?'':' You have every skin there is for now, so bosses pay 10 sparks instead.'}</p><div class="row tbtn"><button class="go" data-look ${n&&l?'':'disabled'}>Look into a Mirror</button><button data-mbuy ${META.sparks>=c&&mirLeft()>0?'':'disabled'}>Buy one ${spark1(c)}</button></div>`
+ +`<h3>Skins, ${ALL.length-l} of ${ALL.length}</h3><div class="folk">${ALL.map(i=>{const h=hasSkin(i),far=!META.known[i]&&MEET[i];return`<div class="${h?'':'far'}" style="--c:${DEF[i].col}"><img class="ico" src="${lookAs(true,()=>shot1(i,GEN[i]))}" alt=""><span><b class="h3">${h?SKN[i]:'Not found yet'}</b><small>${h||!far?DEF[i].name:'Someone you have not met'}</small>${h?`<button data-wear="${i}" aria-pressed="${worn(i)}">${worn(i)?'Wearing it':'Wear it'}</button>`:''}</span></div>`}).join('')}</div>`}
 function achTab(){const arms=ALL.filter(i=>META.known[i]&&!META.known[i][1]);
  return`<div class="khead"><h2>Achievements</h2><span class="coins">${feats()} of ${Object.keys(FEATS).length}</span></div><div class="alist">${Object.keys(FEATS).map(k=>{const f=FEATS[k],y=META.ach[k];return`<div class="${y?'got':''}"><img class="ico" src="${icon('medal')}" alt=""><span><b class="h3">${f[0]}</b>${f[1]}${f[5]&&!y?` <small>${Math.min(f[6],META.tot[f[5]]||0)} of ${f[6]}</small>`:''}</span>${y?'<em>Done</em>':spark1(f[2])}</div>`}).join('')}</div>`
  +(arms.length?`<h3>Weapons to earn</h3><ul>${arms.map(i=>`<li><b>${DEF[i].W[1].n}</b>, for ${DEF[i].name}. ${DEED[i][0]}</li>`).join('')}</ul>`:'')}
-function openKeep(t='keep'){if(needSlot())return;ktab=t;knote='';drawKeep();$('kdlg').showModal();$('kdlg').scrollTop=0}
+function openKeep(t='keep'){if(needSlot())return;ktab=t;knote='';seen1=null;drawKeep();$('kdlg').showModal();$('kdlg').scrollTop=0}
 $('kdlg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,redo=()=>keep($('kdlg'),drawKeep);if(b.id==='kx')return $('kdlg').close();
- if(d.ktab){ktab=d.ktab;knote='';redo();$('kdlg').scrollTop=0}
+ if(d.ktab){ktab=d.ktab;knote='';seen1=null;redo();$('kdlg').scrollTop=0}
  else if(d.keep){if(buyKeep(d.keep)){audio();SFX.gold();redo()}}
- else if('use'in d){if(useTicket()){audio();SFX.chest();knote=META.hand?'':'Nobody is left to meet, so the ticket became 10 sparks.';redo();const f=$('kdlg').querySelector('[data-card]');if(f&&byKey)focusOn(f)}}
- else if('tbuy'in d){if(buyTicket()){audio();SFX.coin();knote='';redo()}}
- else if(d.card){const n=!META.known[d.card],N=DEF[d.card].name;if(keepCard(d.card)){audio();SFX.gold();knote=n?`${N} is at the fire now. Start a run with them, or meet them on the way.`:`${N}: ${BOND[bond(d.card)].toLowerCase()}.`;redo()}}};
-$('kdlg').addEventListener('close',()=>{if(!$('start').hidden)paintStart();if(mode==='title')titleMenu()});
+ else if(d.hire){if(hire(d.hire)){audio();SFX.gold();knote=`${DEF[d.hire].name} is at the fire now. Start a run with them, or meet them on the way.`;redo()}}
+ else if('look'in d){const i=useMirror();if(i){audio();SFX.chest();seen1=i;redo();$('kdlg').scrollTop=0}}
+ else if('mbuy'in d){if(buyMirror()){audio();SFX.coin();redo()}}
+ else if(d.wear){wearSkin(d.wear,!worn(d.wear));redo()}};
+$('kdlg').addEventListener('close',()=>{if(META.back){delete META.back;store.set('meta',META)}if(!$('start').hidden)paintStart();if(mode==='title')titleMenu()});

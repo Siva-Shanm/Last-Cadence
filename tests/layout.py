@@ -30,7 +30,7 @@ CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...
  if(document.documentElement.scrollWidth>vw+1)bad.push('the page is wider than the screen');return[...new Set(bad)]}"""
 
 BASE = """()=>{RUN=null;auth=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
- store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,tix:{},gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
+ store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
 TALE = "newRun();RUN.teach=null;RUN.lvl=6;gain('hex');enlist('hex');gain('tallow');RUN.coins=130;RUN.ups={third:2,slip:1,'p:vb':1};for(const i in RUN.hp)RUN.hp[i]=maxHp(i)*.3;"
 CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
@@ -67,7 +67,7 @@ SCREENS = {
     "Potter's shop, five gifts": (CAMP2 + "RUN.picks=['p:vb','silence','riposte','dancer','lastm','loose'];showCamp()", 0, '#cgo'),
     'best shop': (CAMP2 + "RUN.lvl=13;openCamp(0);showCamp()", 0, '.pr,#cgo'),
     'Keepsakes': ("RUN=null;META.sparks=30;META.runs=2;META.keep={coat:1,pocket:2};toTitle();openKeep()", 0, ''),
-    'title, everything': ("RUN=null;META.sparks=30;META.mile=25;META.runs=9;META.tix={1:2};newRun();RUN.lvl=22;saveRun();toTitle()", 0, '#opts'),
+    'title, everything': ("RUN=null;META.sparks=30;META.mile=25;META.runs=9;META.mir={n:2,sh:3,b:1};newRun();RUN.lvl=22;saveRun();toTitle()", 0, '#opts'),
     'Conservatory': (FIGHT.replace("intro:''", "intro:'',place:1") % "['shearbill*','douser*','glazier*']", 1.5, '#btns'),
     'Head Gardener': (FIGHT.replace("intro:''", "intro:'',place:1") % "['douser','headgardener','shearbill']", 1.5, 'button'),
     'Perennial': (FIGHT.replace("intro:''", "intro:'',place:1") % "['perennial']", 1.5, 'button'),
@@ -89,16 +89,18 @@ SCREENS = {
     'where to save': ("RUN=null;toTitle();hello()", 0, ''),
     'practice, choose': ("RUN=null;META.mile=25;toTitle();openPractice()", 0, ''),
     'settings': ("RUN=null;toTitle();openSet()", 0, ''),
-    'tickets': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};RUN=null;toTitle();openKeep('tix')", 0, ''),
-    'tickets, few': ("RUN=null;toTitle();openKeep('tix')", 0, ''),
-    'ticket, choose': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};delete META.known.maul;META.keep={stub:1};META.hand={t:1,l:['maul','hex','vesper','ode']};RUN=null;toTitle();openKeep('tix')", 0, ''),
-    'achievements': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};META.known.hex=[1,0];RUN=null;toTitle();openKeep('ach')", 0, ''),
-    'budget, skipping': ("for(const i of ALL)META.known[i]=[1,1];META.bond={hex:3,vesper:1};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.tix={1:2};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};auth={uid:'x',skip:true};const s0=SEAT.n;SEAT.n=1;mode='title';document.body.classList.add('title');size();openStart();draft.skip=21;draft.relic='crack';paintStart();SEAT.n=s0", 0, '#sbar,#stext'),
+    'mirrors': ("for(const i of ALL)META.known[i]=[1,1];META.skins={hex:2,vesper:1,maul:2};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.mir={n:2,sh:3,b:1};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};RUN=null;toTitle();openKeep('mir')", 0, ''),
+    'mirrors, none': ("RUN=null;toTitle();openKeep('mir')", 0, ''),
+    'mirror, a new skin': ("for(const i of ALL)META.known[i]=[1,1];META.mir={n:1};RUN=null;toTitle();openKeep('mir');document.querySelector('[data-look]').click()", 0, ''),
+    'heroes, few': ("META.runs=2;META.sparks=25;META.tot={perfect:7};RUN=null;toTitle();openKeep('folk')", 0, ''),
+    'heroes, refund': ("for(const i of ALL)META.known[i]=[1,1];META.back=120;RUN=null;toTitle();openKeep('folk')", 0, ''),
+    'achievements': ("for(const i of ALL)META.known[i]=[1,1];META.skins={hex:2,vesper:1,maul:2};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.mir={n:2,sh:3,b:1};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};META.known.hex=[1,0];RUN=null;toTitle();openKeep('ach')", 0, ''),
+    'budget, skipping': ("for(const i of ALL)META.known[i]=[1,1];META.skins={hex:2,vesper:1,maul:2};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.mir={n:2,sh:3,b:1};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};auth={uid:'x',skip:true};const s0=SEAT.n;SEAT.n=1;mode='title';document.body.classList.add('title');size();openStart();draft.skip=21;draft.relic='crack';paintStart();SEAT.n=s0", 0, '#sbar,#stext'),
     'restart?': ("newRun();RUN.lvl=7;fallen()", 0, ''),
     'end, not logged in': ("LS.set('nagged',0);newRun();RUN.lvl=7;RUN.sparks=5;META.runs=1;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
     'settings in a fight': (LEARN, 1.5, ''),
     'shop, second look': (CAMP + "META.keep={lock:1,map:1};showCamp()", 0, '.pr,#cgo'),
-    'boss reward, ticket': (TALE + "RUN.phase='prize';RUN.lvl=13;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),
+    'boss reward, shard': (TALE + "RUN.phase='prize';RUN.lvl=13;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),
     'account': ("RUN=null;toTitle();openAcct()", 0, ''),
 }
 AFTER = {'enemy info': "openFoes()", 'characters': "openWin()", 'settings in a fight': "openSet()",

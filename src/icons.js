@@ -94,7 +94,8 @@ function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.co
 /* foes and heroes as small faces for the turn order */
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}
-function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36}[i]||38,32,24)}
+/* the top of the head, lower or higher in a skin */const SKY={vesper:34,bastion:33,hex:32,tallow:43,fathom:32,ode:34,vigil:33,maul:34};
+function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,(worn(i)?SKY:{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36})[i]||38,32,24)}
  for(const[id,...a]of[['bell',272,80,48,36],['perennial',276,72,44,33]]){bspr.clear();drawBoss(bspr,0,id);bspr.done();FACE[id]=crop(bspr,...a)}
  const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});if(v&&FOE[id].scorch)scorch(s);s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}

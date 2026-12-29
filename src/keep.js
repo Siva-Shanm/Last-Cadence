@@ -23,7 +23,6 @@ const KEEPS={
  warm:['Warm-up',()=>'The team starts elite and boss fights with 30 more energy.',[8],'jar'],
  dice:['Loaded Coin',()=>'Wagers pay 150 coins, not 100.',[5],'coin'],
  wander:['Wandering Feet',()=>'One more event in each area.',[6],'boots'],
- stub:['Ticket Stub',()=>'Tickets show 4 heroes, not 3.',[6],'ticket'],
  deep:['Deep Pocket',()=>'Bringing a relic costs 1 instead of 2.',[8],'r-purse'],
  echo:['Bigger Table',()=>'1 more budget to start a run with.',[12],'hoard']},SOFT=['coat','edge','echo'];
 const kept=k=>META.keep&&META.keep[k]||0,statKeep=k=>RUN&&!practice&&!RUN.hard?[0,3,5][kept(k)]:0;
@@ -39,12 +38,19 @@ function ready(m){
  if(m.lay!==LEVELS){/* it had 30 levels */if(m.best)m.best=to25(m.best);if(m.mile)m.mile=to25(m.mile);if(m.last)m.last=to25(m.last);m.lay=LEVELS;
   if(m.mile===undefined){/* it had no Keepsakes: paid once for how far it has been, and nobody it could already meet is taken away */m.mile=m.runs||m.best?m.wins?PER:Math.min(PER,(m.best||0)+1):0;m.sparks=pays(0,m.mile)+Math.min(3,Math.max(0,(m.wins||0)-1));m.keep={};if(m.runs>0)m.old=1;if(m.wins)m.gold=1}
   /* it had no tickets: whoever could turn up in a run by then is simply known */const k=m.known=m.known||{},had={fathom:m.runs>0,vigil:m.old||m.mauled||m.runs>4,maul:m.wins>0,ode:m.wins>0};for(const i in had)if(had[i]&&!k[i])k[i]=[1,0]}
- for(const k of['keep','tix','bond','ach','tot','known'])m[k]=m[k]||{};m.sparks=m.sparks||0;m.mile=m.mile||0;return m}
+ for(const k of['keep','mir','skins','ach','tot','known'])m[k]=m[k]||{};m.sparks=m.sparks||0;m.mile=m.mile||0;
+ if(!m.v8){/* it had tickets and bonds: every ticket and every bond step pays its 10 sparks back, and so does the Keepsake that only helped with tickets */
+  const back=10*(Object.values(m.tix||{}).reduce((a,b)=>a+(b||0),0)+(m.hand?1:0)+Object.values(m.bond||{}).reduce((a,b)=>a+(b||0),0))+(m.keep.stub?6:0);m.sparks+=back;if(back)m.back=back;delete m.tix;delete m.bond;delete m.hand;delete m.keep.stub;m.v8=1}
+ return m}
 
 META=ready(store.get('meta')||freshMeta());
 
 /* ---------- who can turn up in a run: the first four always, everyone else once they have been met ---------- */
-const MEET={fathom:'Comes from a ticket.',vigil:'Comes from a ticket.',maul:'Comes from a ticket, once you have beaten the Bellwarden.',ode:'Beat the Bellwarden.'};
+const MEET={fathom:'Finish a run.',vigil:'Land 20 perfect combos.',maul:'Reach level 20.',ode:'Beat the Bellwarden.'};
+/* what they ask for in sparks, once that is done. Ode is the Bellwarden's reward and never for sale */
+const HIRE={fathom:[20,()=>META.runs>0],vigil:[30,()=>(META.tot.perfect||0)>=20,()=>`${Math.min(20,META.tot.perfect||0)} of 20`],maul:[45,()=>META.mile>=20,()=>META.mile?`Best so far: ${META.mile}`:'']};
+const canHire=i=>!!HIRE[i]&&!META.known[i]&&HIRE[i][1]();
+function hire(i){if(!canHire(i)||META.sparks<HIRE[i][0])return false;META.sparks-=HIRE[i][0];learn(i,0);feat('known');return true}
 const around=i=>!!META.known[i]||!MEET[i];
 const missing=()=>ALL.filter(i=>!RUN.own[i]&&around(i));
 /* at most four new faces in one run, and the ones you have never had come first */

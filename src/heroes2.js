@@ -73,11 +73,11 @@ Object.assign(POSE,{
  ode:{idle:P(-2,40,104,-64,-104,14,-10,0,0,176,-4),wind:P(-12,20,120,-50,-80,24,-20,0,0,200,-6),strike:P(18,84,92,-90,-120,30,-14,0,0,100,-6),slash:P(14,110,130,-90,-130,26,-16,0,0,140,-6),guard:P(-8,60,130,40,110,18,-10,0,0,186),hit:P(-24,20,70,-50,-10,30,6,0,0,150,-14),cast:P(-8,60,140,-130,-160,16,-12,0,0,178,-12),down:P(46,20,10,0,20,70,30,0,0,60,30)}});
 {const o={idle:[0,0],wind:[1,0],strike:[-1,1],slash:[-1,1],guard:[0,0],hit:[2,0],cast:[-5,1],down:[14,0]};for(const k in o){POSE.ode[k].dy=o[k][0];POSE.ode[k].sing=o[k][1]}}
 Object.assign(WEAP,{
- fathom:[/* Sounding Line: a hooked knife on a chain */
+ fathom:[/* Undertow: a hooked knife on a chain */
   (s,h,a,t)=>{const q=(l,o)=>pt(pt(h,a,l),a+90,o);s.line(...q(-5,0),...q(4,0),KP.deep[2],2);s.cap(...q(4,-2),...q(4,2),1.2,1.2,KP.gold);s.poly([q(5,-1.6),q(14,-3),q(22,-1),q(27,5),q(20,2.6),q(13,1.6),q(5,1.6)],KP.metal);s.line(...q(6,1),...q(25,4),KP.rim[1]);s.poly([q(12,-2),q(11,-6),q(16,-3)],KP.metal);return q(25,3)},
-  /* Gullet: the lower jaw of something that lived very deep, still lit between the teeth */
+  /* Leviathan's Grin: the lower jaw of something that lived very deep, still lit between the teeth */
   (s,h,a,t)=>{const q=(l,o)=>pt(pt(h,a,l),a+90,o),b=C.china;s.line(...q(-6,0),...q(4,0),C.rope[0],2);s.ell(...q(-6,0),1.8,1.8,KP.rim);s.poly([q(3,-2),q(10,-6),q(20,-7),q(28,-2),q(20,-2.6),q(12,-1),q(4,3)],b);s.line(...q(8,-2),...q(24,-3),KP.lin[1]);for(let i=0;i<5;i++){const l=8+i*4;s.poly([q(l-1.6,-2),q(l+1.6,-2),q(l+1,4.5-i*.5)],b);if(Math.sin(t*4+i)>0)s.px(...q(l+2,-1),KP.rim[1])}return q(27,-2)}],
- ode:[/* Long Breath: a full stand with a bell-shaped head */
+ ode:[/* Evensong: a full stand with a bell-shaped head */
   (s,h,a,t)=>{const q=(l,o)=>pt(pt(h,a,l),a+90,o);s.line(...q(-24,0),...q(16,0),KP.gold[1]);s.line(...q(-24,.8),...q(16,.8),KP.gold[0]);s.cap(...q(-25,-4),...q(-25,4),1.1,1.1,KP.gold);s.poly([q(15,-2),q(21,-3),q(25,-5.6),q(25,5.6),q(21,3),q(15,2)],KP.gold);s.ell(...q(26,0),2.6,2.6,KP.white);s.px(...q(26,0),KP.note[0]);ribbon(s,q(14,0),a>90?-30:-60,-60,11,1.5,.5,KP.vio,t,30);return q(26,0)},
-  /* Feedback: a hand microphone in a winged ring, trailing its cable */
+  /* Seraph's Echo: a hand microphone in a winged ring, trailing its cable */
   (s,h,a,t)=>{const q=(l,o)=>pt(pt(h,a,l),a+90,o);let p=q(-4,0);for(let i=1;i<14;i++){const n=[p[0]-1.2+Math.sin(i*.8+t*2)*1.2,p[1]+1.6];s.line(...p,...n,KP.vio[2]);p=n}s.cap(...q(-3,0),...q(6,0),1.5,2,KP.night);s.cap(...q(6,-2),...q(6,2),1,1,KP.gold);for(let g=0;g<20;g++){const k=g/20*6.283,x=q(12+Math.cos(k)*7,Math.sin(k)*7);s.ell(...x,1.1,1.1,KP.gold)}s.ell(...q(12,0),4,4,KP.white);s.px(...q(12,0),KP.note[0]);s.px(...q(13,1),KP.note[0]);for(const g of[-1,1])for(let i=0;i<3;i++)s.cap(...q(12-i*2,g*7),...q(17-i*5,g*(14-i*2)),1.4,.4,KP.lil);return q(15,0)}]});
