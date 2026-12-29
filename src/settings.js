@@ -10,6 +10,7 @@ function drawSet(){const f=mode==='battle'&&G.on,n=triesLeft();
  +`<h3>Sound</h3><div class="opt"><label for="vol"><b>Volume</b></label><div class="seg"><input id="vol" type="range" min="0" max="1" step="0.05" value="${SET.vol}"><button data-mute aria-pressed="${mute}">${mute?'Muted':'Mute'}</button></div></div>
  <h3>Video</h3>${seg('quality')}${seg('shake')}${seg('soft')}${document.fullscreenEnabled?`<div class="opt"><span><b>Full screen</b></span><div class="seg"><button data-full aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement?'On':'Off'}</button></div></div>`:''}
  <h3>Game</h3>${seg('speed')}${seg('bg')}
+ ${drawTools()}
  <h3>Controls</h3><dl class="keys">${KEYS.map(([k,t])=>`<dt>${k.replace(/[^, ]+/g,w=>['or'].includes(w)?w:w==='arrows'?w:`<kbd>${w}</kbd>`)}</dt><dd>${t}</dd>`).join('')}</dl>`}
 const saveSet=()=>{LS.set('settings',SET);if(ac)out()};
 function openSet(){if(loading||$('set').open)return;if(react.on){say('Finish defending first',.8);return}sureR=false;drawSet();paused=true;$('set').showModal();$('set').scrollTop=0;if(byKey)focusOn($('setx'));else $('setx').focus({focusVisible:false})}
@@ -20,6 +21,7 @@ $('set').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return
  if(b.id==='quit'){$('set').close();return leave()}
  if(b.id==='again'){if(!RUN){const w=G.boss.id;$('set').close();G.on=false;return startPractice(0,w)}if(!sureR){sureR=true;return redo()}$('set').close();return restart()}
  if(d.set){const v=CHOICE[d.set][1].find(o=>String(o[0])===d.v)[0];SET[d.set]=v;saveSet();if(d.set==='quality'){qual=1;size()}return redo()}
+ if(toolClick(d))return redo();
  if('mute'in d){mute=!mute;redo()}
  if('full'in d){const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p.then(redo,()=>{})}};
-$('set').addEventListener('close',()=>{paused=false;sureR=false});
+$('set').addEventListener('close',()=>{paused=false;sureR=false;sureU=false;if(mode==='title'){titleMenu();if(!$('start').hidden)paintStart()}});

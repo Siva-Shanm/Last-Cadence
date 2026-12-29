@@ -99,6 +99,7 @@ SCREENS = {
     'budget, skipping': ("for(const i of ALL)META.known[i]=[1,1];META.skins={hex:2,vesper:1,maul:2};META.sparks=130;META.mile=25;META.runs=9;META.wins=2;META.mir={n:2,sh:3,b:1};META.ach={bell:1,blow1:1,parry1:1};META.tot={parry:140};auth={uid:'x',skip:true};const s0=SEAT.n;SEAT.n=1;mode='title';document.body.classList.add('title');size();openStart();draft.skip=21;draft.relic='crack';paintStart();SEAT.n=s0", 0, '#sbar,#stext'),
     'restart?': ("newRun();RUN.lvl=7;fallen()", 0, ''),
     'end, not logged in': ("LS.set('nagged',0);newRun();RUN.lvl=7;RUN.sparks=5;META.runs=1;META.unl=[];RUN.fresh=unlocks();endScreen(false)", 0, ''),
+    'settings, testing': ("for(const i of ALL)META.known[i]=[1,1];META.runs=3;META.mile=25;newRun();const s0=SEAT;auth={uid:'x',skip:true,exp:9e15};SEAT={uid:'x',n:1};saveRun();store.set('meta',META);toTitle();toolsOpen=true;useTool('sparks',10);openSet();$('set').scrollTop=9e3;auth=null;SEAT=s0;toolsOpen=false", 0, ''),
     'settings in a fight': (LEARN, 1.5, ''),
     'shop, second look': (CAMP + "META.keep={lock:1,map:1};showCamp()", 0, '.pr,#cgo'),
     'boss reward, shard': (TALE + "RUN.phase='prize';RUN.lvl=13;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),

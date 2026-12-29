@@ -1,14 +1,14 @@
 /* ---------- accounts, three save slots and run history, kept in Supabase ---------- */
 /* The key is the public one: the database rules in supabase/migrations decide who can touch what. */
 /* Every save lands on this device first, then goes online. The game never waits for the network. */
-const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.7',SLOTS=[1,2,3];
+const CLOUD={url:'https://pfkprpzdbxhzytgbpjle.supabase.co',key:'sb_publishable_VzRYiH20Tyu9peHuh2WPhQ_EauGqk_u'},GAME_V='0.8',SLOTS=[1,2,3];
 let auth=LS.get('auth'),lost=false,offline=false,clash={},moving=false;
 const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
 const at=(n,k)=>`u.${auth.uid}.${n}.${k}`,syncOf=n=>LS.get(at(n,'sync'))||{rev:null,next:null,dirty:0,at:0},setSync=(n,s)=>LS.set(at(n,'sync'),s);
 const slotNow=()=>auth?SEAT.n:null,sitting=()=>mode==='title'&&!loading&&$('start').hidden;
 const okMeta=m=>m&&typeof m==='object'&&m.known&&typeof m.known==='object';
 const slotData=n=>({meta:LS.get(at(n,'meta')),run:LS.get(at(n,'run'))}),putSlot=(n,d)=>{LS.set(at(n,'meta'),d&&okMeta(d.meta)?d.meta:null);LS.set(at(n,'run'),d&&d.run||null)};
-const wipeSlot=n=>{putSlot(n,null);LS.set(at(n,'sync'),null)};
+const wipeSlot=n=>{putSlot(n,null);LS.set(at(n,'sync'),null);LS.set(at(n,'before'),null)};
 
 async function http(path,{method='GET',body,token,prefer}={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);let r;
  try{r=await fetch(CLOUD.url+path,{method,signal:c.signal,headers:{apikey:CLOUD.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(prefer?{Prefer:prefer}:{})},body:body===undefined?undefined:JSON.stringify(body)});const s=await r.text();offline=false;let j=null;try{j=s?JSON.parse(s):null}catch(e){}
@@ -61,7 +61,7 @@ async function guestMove(){if(!moving||!sitting())return;if(!guestHas()){moving=
 
 /* ---------- history: one line for every finished run ---------- */
 const runKey=(id=auth&&auth.uid)=>id?`u.${id}.runs`:'runs';
-onRunEnd=(won,r)=>{const g=r.log,l=LS.get(runKey())||[];l.push({id:uuid(),slot:slotNow(),won:!!won,level:r.lvl,hard:!!r.hard,team:Object.fromEntries(r.team.map(i=>[i,r.gear[i]||0])),turns:n0(g.turns),parries:n0(g.parry),dodges:n0(g.dodge),perfect:n0(g.perfect),version:GAME_V,finished_at:new Date().toISOString()});LS.set(runKey(),l.slice(-100));if(auth)later(900)};
+onRunEnd=(won,r)=>{if(r.test)return;/* changed with the testing tools */const g=r.log,l=LS.get(runKey())||[];l.push({id:uuid(),slot:slotNow(),won:!!won,level:r.lvl,hard:!!r.hard,team:Object.fromEntries(r.team.map(i=>[i,r.gear[i]||0])),turns:n0(g.turns),parries:n0(g.parry),dodges:n0(g.dodge),perfect:n0(g.perfect),version:GAME_V,finished_at:new Date().toISOString()});LS.set(runKey(),l.slice(-100));if(auth)later(900)};
 
 /* ---------- the account window ---------- */
 let acctTab='in',acctNote='',busy=false,sure=null,err='',mustPick=false;

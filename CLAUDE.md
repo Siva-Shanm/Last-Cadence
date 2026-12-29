@@ -12,6 +12,7 @@
 - Chill tone, short answers, no filler, no emojis. Push back when something is wrong. Never make things up.
 - Give each option a confidence score out of 10.
 - Recheck code before calling it done.
+- Every update that adds a currency, an unlock or anything to own also gets a line in `TOOLS` (`tools.js`), so the user can give it to themselves. Asked for by the user, for every update.
 - Original characters only. No real Pokemon sprites.
 
 ## Files
@@ -28,11 +29,11 @@
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
 - `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, Mirrors, buying heroes and the window for all of it. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `title.js`: the two title pictures. `settings.js`: the settings and pause window. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
+- `title.js`: the two title pictures. `settings.js`: the settings and pause window. `tools.js`: the testing section in it. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
@@ -91,6 +92,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Mirrors: 4 shards make one (1 a boss, 2 in hard), or 30 sparks, 5 more for each one bought. One gives a random skin you do not own. Skins change looks only. `META.mir`, `META.skins`.
 - Damage is always a whole number. Hard only: Twin Ringers hit 15% softer, and the Perennial's first attack cannot defeat anyone from full HP.
 - Sounds: every hero, future ones too, has their own ultimate sound. No skill point sound, no element sounds. The impact has to land on the hit at every attack speed.
+- Testing section of the settings (`TOOLS`): adds sparks, Mirrors, heroes, weapons, coins and so on to the real save. Only with the `skip` flag and a slot. The first step keeps a copy (`before`, per slot, this device only) for the undo, which works from the title. A run changed this way (`RUN.test`) is not sent to `runs`.
 - The user dislikes joke names. Weapon names are locked, ids stay when a name changes.
 - 100 to 300 runs each, same bot as in the table above, percent past the Bellwarden / percent winning: later runs no defence 12 / 1, 40% dodge 57 / 27, 30% parry + 40% dodge 91 / 78. Hard 30% parry + 40% dodge 51 / 25. All about the same as before the weapons, hard slightly easier. Tallow and Bastion with signatures, never defending: 21 / 0.
 
