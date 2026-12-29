@@ -12,7 +12,7 @@ const trail=async(c,T,n=6)=>{for(let i=0;i<n;i++){ghostOf(c);await wait(T/n)}};
 /* where a hero's front hand is on the stage */
 const handOf=c=>{const p=c.po,L=11,drop=Math.max(Math.cos(p.lF*.01745)*L+Math.cos(p.kF*.01745)*L,Math.cos(p.lB*.01745)*L+Math.cos(p.kB*.01745)*L),hip=[60,88-drop],ch=pt(hip,180-p.lean,15),h=pt(pt([ch[0]+4,ch[1]],p.aF,9),p.eF,9);return[c.x-60+h[0],c.y-88+h[1]]};
 /* the seven colours of the weapon in use, dark to light */
-const ramp=()=>gear.maul===1?MP.G:MP.K,RC=['#ffeccb','#ff9a72','#ff4d42','#d42433','#9a1426'],RG=['#ffffff','#fff0b8','#ffd878','#e8b04a','#b87a24'],bits=()=>gear.maul===1?RG:RC;
+const ramp=()=>armed('maul','sunfang')?MP.G:MP.K,RC=['#ffeccb','#ff9a72','#ff4d42','#d42433','#9a1426'],RG=['#ffffff','#fff0b8','#ffd878','#e8b04a','#b87a24'],bits=()=>armed('maul','sunfang')?RG:RC;
 /* crystal chips that spin and fall */
 const chips=(x,y,n,v,up1=60)=>{const l=[];for(let i=0;i<n;i++){const a=i*2.399,s=v*(.4+(i*37%10)/10);l.push([Math.cos(a)*s,Math.sin(a)*s*.7-up1*(.5+(i*13%7)/9),i*50,3+i%4*1.8])}sol(.75,(s,k,t)=>{for(const[vx,vy,r,z]of l)shardAt(s,[x+vx*t,Math.min(194,y+vy*t+230*t*t)],r+t*500,z*(1-k*k)*1.9,z*(1-k*k)*.42,1)});burst(x,y,bits(),n*2,v*1.3,220)};
 /* claw marks, thick in the middle */
@@ -24,8 +24,8 @@ const shove=(f,to,d,then)=>{if(f.d.boss||!f.alive)return;tween(f,to,d,'out').the
 
 /* ---------- Rend: one row for each number of charges. m: ATK of each blow, c: Cadence, w: the last blow also hits everyone else for half ---------- */
 const REND=[{m:[1],c:[10]},{m:[.7,1.1],c:[6,12]},{m:[.65,.65,1.3],c:[6,6,14],w:1},{m:[3.8],c:[40],w:1}],PRIDE={n:14,blow:.08,last:1,per:4,top:80},prideUp=()=>Math.min(PRIDE.top,PRIDE.per*(G.used||0));
-const rendCad=ch=>ch&&gear.maul===0?1.5:1,rendAll=ch=>REND[ch].m.reduce((a,b)=>a+b,0);
-const rend=(c,f,ch,i,o={})=>{if(!f||f.hp<=0)return;const s=spot(f),r=REND[ch],k=o.splash?.5:1;deal(c,f,stat(c,'atk')*r.m[i]*k,{cad:r.c[i]*rendCad(ch)*k,...o});burst(s.bx,s.by,bits(),14,120,160);fxAdd('ring',{x:s.sx,y:s.sy,c:wc(c).c,d:.2,r:22})};
+/* Crimson Pride. armsCad() applies it in a fight, this is for the texts and the forecast */const rendCad=ch=>ch&&armed('maul','pride')?1.5:1,rendAll=ch=>REND[ch].m.reduce((a,b)=>a+b,0);
+const rend=(c,f,ch,i,o={})=>{if(!f||f.hp<=0)return;const s=spot(f),r=REND[ch],k=o.splash?.5:1;deal(c,f,stat(c,'atk')*r.m[i]*k,{cad:r.c[i]*k,...o});burst(s.bx,s.by,bits(),14,120,160);fxAdd('ring',{x:s.sx,y:s.sy,c:wc(c).c,d:.2,r:22})};
 const rendWide=(c,f,ch,i,o={})=>{const l=foes();rend(c,f,ch,i,o);for(const e of l)if(e!==f)rend(c,e,ch,i,{...o,splash:1})};
 /* a point goes into the fists. It can be taken back until the blow lands */
 async function chargeUp(u){if(u.ch>=3||!canSpend())return;G.sp--;if(G.free>0){G.free--;G.sp++;u.gave++}else u.paid++;u.ch++;ui();pose(u,u.ch%2?'cast':'roar',.1);SFX.charge(u.ch);quake(1+u.ch);fxAdd('ring',{x:u.x,y:u.y-26,c:wc(u).c,d:.35,r:20+u.ch*12});burst(...handOf(u),bits(),10+u.ch*8,50+u.ch*20,-80);pop(u.x,u.y-62,n0(rendAll(u.ch)*100)+'% ATK'+(u.ch===2?', reaches everyone':''),wc(u).c2,22,1);await wait(.2);pose(u,'idle',.25)}
@@ -80,7 +80,7 @@ DO.maul={
 
 /* ---------- Vigil ---------- */
 /* gold for Midnight Orrery, violet for Black Corona */
-const lamps=()=>gear.vigil===1?['#a58cff','#efe6ff','#6a4ad0']:['#ffd45c','#fffbe6','#f0b84a'],hoop=()=>gear.vigil===1?EC:VP.gold;
+const lamps=()=>{const x=WFX.vigil[gear.vigil];return armed('vigil','corona')?['#a58cff','#efe6ff','#6a4ad0']:armed('vigil','orrery')?['#ffd45c','#fffbe6','#f0b84a']:[x.c,x.c2,x.c]},hoop=()=>armed('vigil','corona')?EC:VP.gold;
 const bigDial=(x,y,R0,st)=>solB(9,(s,k,t)=>{const g0=VP.gold,r=R0*EZ.out(Math.min(1,st.k));if(r<3)return;for(const[f,c,wd]of[[1,1,2],[.93,0,1],[.62,1,1],[.58,0,1],[.2,2,1]])for(let a=0;a<360;a+=1.2){const g=a*.01745;s.px(x+Math.cos(g)*r*f,y+Math.sin(g)*r*f,g0[c]);if(wd>1)s.px(x+Math.cos(g)*(r*f-1),y+Math.sin(g)*(r*f-1),g0[2])}
  for(let i=0;i<48;i++){const g=(i*7.5+t*8)*.01745,l=i%6?.06:.13;s.line(x+Math.cos(g)*r*.92,y+Math.sin(g)*r*.92,x+Math.cos(g)*r*(.92-l),y+Math.sin(g)*r*(.92-l),g0[i%6?0:2])}for(let i=0;i<8;i++){const g=(i*45+22.5-t*14)*.01745;s.line(x+Math.cos(g)*r*.22,y+Math.sin(g)*r*.22,x+Math.cos(g+.3)*r*.57,y+Math.sin(g+.3)*r*.57,g0[1])}
  for(const[sp,l,wd]of[[st.h1,.52,3],[st.h2,.82,2]]){const e=pt([x,y],180-sp,r*l);s.poly([pt([x,y],270-sp,wd),e,pt([x,y],90-sp,wd)],g0);s.line(x,y,...e,g0[2])}s.ell(x,y,4,4,VP.lamp);
@@ -99,7 +99,7 @@ DO.vigil={
  async skill(c,a){const L=lamps(),X=()=>a.x-4,Y=()=>a.y-32;look((c.x+a.x)/2,146,1.55,.3);pose(c,'cast',.18);SFX.cast();await wait(.25);const o={k:0},from=[c.x-7,c.y-66],g1=sol(.6,s=>gem(s,lerp(from[0],X(),o.k),lerp(from[1],Y()-20,o.k)-Math.sin(o.k*3.14)*22,5));for(let i=0;i<4;i++)thread(()=>[c.x+10-i*5,c.y-60],()=>[X()+(i%2?9:-9),Y()+10-i*8],1.1,-14+i*7);await tween(o,{k:1},.36,'io');g1.off=1;
   fxAdd('ring',{x:X(),y:Y()+4,c:L[0],d:.5,r:46});fxAdd('ring',{x:a.x,y:a.y+2,c:L[0],d:.6,r:60,flat:1});burst(a.x,a.y-14,L,30,70,-130);
   solB(1,(s,k,t)=>{const r=24*EZ.out(Math.min(1,k*5))*(k>.85?(1-k)/.15:1),x0=X(),y0=Y()-4;for(let i=0;i<120;i++){const g=i*.05236;s.px(x0+Math.cos(g)*r,y0+Math.sin(g)*r,VP.gold[i%15<7?2:1])}for(let i=0;i<8;i++){const g=i*.785+t*1.2;gem(s,x0+Math.cos(g)*r,y0+Math.sin(g)*r,3.4,1)}});
-  buff(a,{n:'Burning Late',t:gear.vigil===0?3:2,sk:LATE.dmg,scd:LATE.cd});pop(a.x,a.y-60,'Stronger skills',L[0],24,1.1);if(duo('bg')){a.shield=Math.max(a.shield,S.shield(G.h.bastion)/2);a.shT=2}if(duo('hg')&&pull(a,.25))pop(a.x,a.y-74,'Moved up','#5fd0bb',20,1);energy(c,30);await wait(.55);pose(c,'idle',.25);await home()},
+  buff(a,{n:'Burning Late',t:armed('vigil','orrery')?3:2,sk:LATE.dmg,scd:LATE.cd});pop(a.x,a.y-60,'Stronger skills',L[0],24,1.1);if(duo('bg')){a.shield=Math.max(a.shield,S.shield(G.h.bastion)/2);a.shT=2}if(duo('hg')&&pull(a,.25))pop(a.x,a.y-74,'Moved up','#5fd0bb',20,1);energy(c,30);await wait(.55);pose(c,'idle',.25);await home()},
  /* the hour itself comes down, and the points with it */
  async ult(c){const n=3+Math.min(2,G.perf),st={k:0,h1:0,h2:0},T=alive(),L=lamps();fxAdd('dark',{d:3.6});look(c.x,c.y-34,1.9,.3);pose(c,'cast',.25);uls(c,'open')||SFX.cast();burst(c.x,c.y-30,L,50,80,-60);tween(c,{y:c.y-26},.9,'io');await wait(.5);look(112,108,1.08,.4);const D=bigDial(104,92,74,st);tween(st,{k:1},.4,'out');tween(st,{h1:300,h2:1500},1.1,'io');quake(4);uls(c,'dial',{g:-3.5})||SFX.heavy();fxAdd('ring',{x:104,y:92,c:'#ffd45c',d:.7,r:110});await wait(.7);c.vis.big=1.5;
   for(let i=0;i<n;i++){const g=(Math.min(7,G.sp)*45-90)*.01745,X=104+Math.cos(g)*74,Y=92+Math.sin(g)*74;point1();ui();freeze=.04;quake(5+i*2);uls(c,'lamp-'+(i+6-n),{g:-1})||SFX.pick();fxAdd('star',{o:{x:X,y:Y},c:'#fffbe6',d:.4});for(let j=0;j<2;j++)fxAdd('ring',{x:X,y:Y,c:j?'#fffbe6':'#ffd45c',d:.4+j*.12,r:34+j*20});burst(X,Y,['#ffe07a','#fffbe6'],26,140,0);await wait(.18)}

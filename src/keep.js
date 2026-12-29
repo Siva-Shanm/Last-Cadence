@@ -41,6 +41,7 @@ function ready(m){
  for(const k of['keep','mir','skins','ach','tot','known'])m[k]=m[k]||{};m.sparks=m.sparks||0;m.mile=m.mile||0;
  if(!m.v8){/* it had tickets and bonds: every ticket and every bond step pays its 10 sparks back, and so does the Keepsake that only helped with tickets */
   const back=10*(Object.values(m.tix||{}).reduce((a,b)=>a+(b||0),0)+(m.hand?1:0)+Object.values(m.bond||{}).reduce((a,b)=>a+(b||0),0))+(m.keep.stub?6:0);m.sparks+=back;if(back)m.back=back;delete m.tix;delete m.bond;delete m.hand;delete m.keep.stub;m.v8=1}
+ /* everyone has the general weapon they start with now, and keeps what they had */for(const i in m.known)if(DEF[i]&&m.known[i])m.known[i][GEN[i]]=1;
  return m}
 
 META=ready(store.get('meta')||freshMeta());
@@ -50,13 +51,13 @@ const MEET={fathom:'Finish a run.',vigil:'Land 20 perfect combos.',maul:'Reach l
 /* what they ask for in sparks, once that is done. Ode is the Bellwarden's reward and never for sale */
 const HIRE={fathom:[20,()=>META.runs>0],vigil:[30,()=>(META.tot.perfect||0)>=20,()=>`${Math.min(20,META.tot.perfect||0)} of 20`],maul:[45,()=>META.mile>=20,()=>META.mile?`Best so far: ${META.mile}`:'']};
 const canHire=i=>!!HIRE[i]&&!META.known[i]&&HIRE[i][1]();
-function hire(i){if(!canHire(i)||META.sparks<HIRE[i][0])return false;META.sparks-=HIRE[i][0];learn(i,0);feat('known');return true}
+function hire(i){if(!canHire(i)||META.sparks<HIRE[i][0])return false;META.sparks-=HIRE[i][0];learn(i);feat('known');return true}
 const around=i=>!!META.known[i]||!MEET[i];
 const missing=()=>ALL.filter(i=>!RUN.own[i]&&around(i));
 /* at most four new faces in one run, and the ones you have never had come first */
 const castOf=()=>shuffle(missing()).sort((a,b)=>!!META.known[a]-!!META.known[b]).slice(0,4);
 
-/* ---------- deeds: a hero's second weapon, earned for good by showing you can use it. Chests still have them too ---------- */
+/* ---------- deeds: a hero's signature weapon, earned for good by showing you can use it. Chests still have them too ---------- */
 const DEED={vesper:['Land 6 crits in one fight.',6],bastion:['Block 700 damage with shields in one fight.',700],hex:['Slow enemies 3 times in one fight.',3],tallow:['Heal 1200 HP in one fight.',1200],fathom:['Have the crow hit Waterlogged enemies 8 times in one fight.',8],ode:['Add to a song that is already full, 15 times in one fight.',15],vigil:['Have the team spend 15 skill points in one fight.',15],maul:['Defeat 2 enemies with one Rend.',1]};
-function deed(id,n=1){if(practice||!RUN||!G.on||!RUN.own[id]||META.known[id]&&META.known[id][1])return;const d=G.deeds;d[id]=(d[id]||0)+n;if(d[id]<DEED[id][1])return;gain(id,1);if(RUN.skip)return;const w=DEF[id].W[1].n;RUN.earned=(RUN.earned||[]).concat(id);say(`Earned: ${w}`,2.2);pop(G.h[id]?G.h[id].x:120,96,w,'#ffd98a',26,1.8);SFX.gold()}
+function deed(id,n=1){if(practice||!RUN||!G.on||!RUN.own[id]||META.known[id]&&META.known[id][SIG[id]])return;const d=G.deeds;d[id]=(d[id]||0)+n;if(d[id]<DEED[id][1])return;gain(id,SIG[id]);if(RUN.skip)return;const w=DEF[id].W[SIG[id]].n;RUN.earned=(RUN.earned||[]).concat(id);say(`Earned: ${w}`,2.2);pop(G.h[id]?G.h[id].x:120,96,w,'#ffd98a',26,1.8);SFX.gold()}
 

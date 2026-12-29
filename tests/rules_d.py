@@ -50,7 +50,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- deeds ---------- */
  start(['ringer']);for(let i=0;i<6;i++)deed('vesper');ok('a deed earns the second weapon, for good',!!RUN.own.vesper[1]&&!!META.known.vesper[1]&&RUN.earned.join()==='vesper');start(['ringer']);practice=true;for(let i=0;i<9;i++)deed('vesper');practice=false;ok('not in practice',!RUN.own.vesper[1]);
- ok('one for everybody',ALL.every(i=>DEED[i]&&DEED[i][0].length>10));start(['ringer'],['ode','bastion']);G.notes=9;for(let i=0;i<15;i++)sing1(1);const o0=!!RUN.own.ode[1];sing1(1);ok('Ode: adding to a full song',!o0&&!!RUN.own.ode[1]);start(['ringer'],['vigil','bastion']);spent(14);const v0=!!RUN.own.vigil[1];spent(1);ok('Vigil: points spent',!v0&&!!RUN.own.vigil[1]);
+ ok('one for everybody',ALL.every(i=>DEED[i]&&DEED[i][0].length>10));start(['ringer'],['ode','bastion']);G.notes=9;for(let i=0;i<15;i++)sing1(1);const o0=!!RUN.own.ode[1];sing1(1);ok('Ode: adding to a full song',!o0&&!!RUN.own.ode[1]);start(['ringer'],['vigil','bastion']);RUN.own.vigil=[0,1];META.known.vigil=[0,1];spent(14);const v0=!!RUN.own.vigil[SIG.vigil];spent(1);ok("Vigil: points spent",!v0&&!!RUN.own.vigil[SIG.vigil]);
  start(['ringer'],['vesper','bastion']);H('vesper').shield=5e3;for(let i=0;i<25&&!RUN.own.bastion[1];i++){H('vesper').shield=5e3;await turn(F(0),'hit')}ok('Bastion: blocked damage',!!RUN.own.bastion[1]);
 
  /* ---------- goods, relics, wagers ---------- */

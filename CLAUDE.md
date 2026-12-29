@@ -4,7 +4,7 @@
 
 ## Status
 - Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 (section "Version 0.7 rules", on top of all older sections) is built, the user has not played it yet.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 is built and played. Version 0.8 (section "Version 0.8 rules", on top of all older sections) is built, the user has not played it yet.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -15,27 +15,28 @@
 - Original characters only. No real Pokemon sprites.
 
 ## Files
-`build.sh` joins src/ into `index.html` in the order below. Edit src/, never index.html.
+`build.sh` joins src/ into `index.html`, and `src/sounds/*.mp3` into `sounds.js` (not in git, Vercel builds it). Edit src/, never index.html.
 - `head.html`: markup and CSS
 - `core.js`: clock, sound, pixel rasteriser. `scene.js`: fallback background
 - `glass.js`: the Conservatory's plants, glasshouse, foes and the Perennial (drawings and poses). `gardeners.js`: their stats, plans and attack effects. `keepers.js`: the Potter and the potting shed
+- `sound.js`: plays the recordings, which piece of a sound belongs to which moment. `skins.js`: the 8 skins. `arms.js`: the 8 newer general weapons and every hero's version of a shared weapon
 - `heroes.js`: hero drawing and weapon sprites. `heroes2.js`: Fathom, the crow and Ode. `heroes3.js`: Maul, Vigil and the crystal lion. `bellwarden.js`: boss drawing
 - `data.js`: heroes, weapons, costs, moves. `foes.js`: enemies (stats, plans, drawing)
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `pride.js`: Maul's and Vigil's moves, charging, and `sol`/`solB` (solid shapes drawn over or behind the fighters)
 - `boons.js`: free upgrades, pairs, relics, the song and the crow
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
-- `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, tickets, bonds and the window for all of it. `talk.js`: everything the shopkeepers say
+- `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, Mirrors, buying heroes and the window for all of it. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
 - `title.js`: the two title pictures. `settings.js`: the settings and pause window. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` all of version 0.7, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
-- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"bond":3,"from":1}']` whole runs, `sim.py` practice boss only
+- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"from":1,"w":{"vesper":3}}']` whole runs, `arms_sim.py` every weapon on every hero against both bosses (about 1 minute), `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
 The page loads three.js and Google Fonts from the internet.
 Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to the user). Only update it when asked.
@@ -80,11 +81,22 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
-## Version 0.7 rules (newest, they win over anything older here)
+## Version 0.8 rules (newest, they win over anything older here)
+- Weapons have types, two heroes share each (`TYPE`): Blades Vesper and Fathom, Gauntlets Bastion and Maul, Staves Hex and Ode, Lanterns Tallow and Vigil. A hero has five: 1 signature (`SIG`), the general one they start with (`GEN`), their partner's, and 2 newer ones. Places 0 and 1 are what old saves mean, 2 is the partner's, 3 and 4 the newer ones. Hex and Vigil have the signature at 0, everyone else at 1.
+- Never ask for a slot number. `wears(c,'jade')` for a fighter, `arm('veil')` for anyone standing, `armed(id,w)` by hero id. `RULE.arms` is off in `RULE_OLD`, for `golden.py`.
+- General effects (`GENERAL`) never name a hero's move and use the hero's main stat (Bastion DEF, Tallow HP). A new one that deals damage, drains Cadence or moves turns goes into `foretell`, `drains` or `forecast`.
+- `owns(map,i,k)`: a general weapon found by one belongs to both, once both are known. Deeds earn the signature. Signatures should not be weaker than the starting weapon: `arms_sim.py` shows it.
+- Chests: two different things, take one (`RUN.loot`, saved, the climb waits for it). Events still give one thing.
+- Heroes for sparks (`HIRE`): Fathom 20 after any run, Vigil 30 after 20 perfect combos, Maul 45 after reaching level 20. Ode is the Bellwarden's reward. Tickets and bonds are gone, old ones were paid back.
+- Mirrors: 4 shards make one (1 a boss, 2 in hard), or 30 sparks, 5 more for each one bought. One gives a random skin you do not own. Skins change looks only. `META.mir`, `META.skins`.
+- Damage is always a whole number. Hard only: Twin Ringers hit 15% softer, and the Perennial's first attack cannot defeat anyone from full HP.
+- Sounds: every hero, future ones too, has their own ultimate sound. No skill point sound, no element sounds. The impact has to land on the hit at every attack speed.
+- The user dislikes joke names. Weapon names are locked, ids stay when a name changes.
+- 100 to 300 runs each, same bot as in the table above, percent past the Bellwarden / percent winning: later runs no defence 12 / 1, 40% dodge 57 / 27, 30% parry + 40% dodge 91 / 78. Hard 30% parry + 40% dodge 51 / 25. All about the same as before the weapons, hard slightly easier. Tallow and Bastion with signatures, never defending: 21 / 0.
+
+## Version 0.7 rules
 - 25 levels: `PER` 13, `LEVELS` 25, `ELITES`. Runs are `v:2`; `relay()` moves a 30-level run over (`OLD30`) and `META.lay` marks a slot that was moved. Never change the numbers without a new map.
-- Vesper, Bastion, Hex and Tallow turn up in runs. Fathom, Vigil and Maul come from tickets, Maul only after the first Bellwarden win. Ode is still the Bellwarden's reward. Once met, everyone turns up in runs.
-- Tickets (`TIER`, `useTicket`): one for each boss beaten, two in hard, or 10 sparks. 3 heroes, keep one, at least one new while there is any. The cards are saved in `META.hand`. No weapons in it. With nothing left, bosses pay 10 sparks. A second tier is one more line in `TIER`: heroes from later places, never stronger ones.
-- Extra copies are bond steps (`META.bond`, at most 3): 1 less budget, weapons start at +1, half energy at the start of a fight. Hard counts only the first. The user rejected different moves for copies.
+- Vesper, Bastion, Hex and Tallow turn up in runs. Fathom, Vigil and Maul are bought with sparks. Ode is still the Bellwarden's reward. Once met, everyone turns up in runs.
 - 22 Keepsakes for about 170 sparks, mostly new options. Hard ignores those in `SOFT` and pays double sparks. A finished run pays 1 for every 4 levels, 6 more for winning.
 - Achievements: `FEATS`, checked by `feat(kind, value)`. Not in practice or skipped runs.
 - Restarts: 2 a run, 1 in hard, +1 with Second Wind. Also offered after a defeat. A fight left halfway goes on from the same turn (`RUN.mid`, saved by `midSave` at the start of every turn), so leaving is no free restart. A new number or flag on a fighter is saved by itself; anything else has to be added to `midSave` and `resume`.
@@ -92,7 +104,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Maul's ultimate: +4% damage for each skill point the team used this fight (`G.used`), at most 80%. Feedback: a hit costs 3 notes, a parry on a full song hits the attacker for 90% ATK (`BLAST`).
 - The thin heroes got more HP and DEF, and `TUNE.hardy` (20% max HP) past the Bellwarden for everyone but Bastion and Tallow. Old numbers are in `RULE_OLD.st`.
 - The pot before a boss heals to full at the normal price. For teams without a defender or healer (`bold()`): Second Breath, Light Armour, Victory Lap, and Field Dressing.
-- Bosses are tuned for ordinary builds, not scaled to the player: Vesper, Bastion, Hex and Tallow must always be able to win without Keepsakes or bonds.
+- Bosses are tuned for ordinary builds, not scaled to the player: Vesper, Bastion, Hex and Tallow must always be able to win without Keepsakes.
 - `SET` holds the settings of this device (`lastcadence.settings`), not of the save. Attack speed never changes a defence. Title: The Road Out until a run is finished, then The Last Fire. Heroes not met yet are shadows.
 - No loading screen: a short fade. What it said is the Story tab of the character window.
 - First start asks: account (recommended) or guest, and says a guest save can be lost. One reminder after the first run.
@@ -103,7 +115,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Point cap: 5, +3 while Vigil stands, +1 with three Spare Keys, never above 8. Points already held are kept if Vigil falls.
 - Vigil (Storm, lantern, they/them): never moves turns or raises plain ATK, that is Hex. Skill: +60% skill damage and +40% CRIT DMG on skills for 2 turns (3 with Small Hours). Ultimate: 3 points, +1 per perfect combo since the last one, up to 5. A perfect combo gives the next skill 30% CRIT DMG.
 - Maul (Flame, gauntlets): the skill charges the basic and keeps the turn. `ch` charges, `paid` points spent, `gave` free skills used. Escape or Undo returns them. `REND` holds each stage. A charged Rend is skill damage (`skilled()`) and sends the crow once.
-- Second weapons: Lights Out, Second Helping. Every two heroes have one pair, 28 in all.
+- Every two heroes have one pair, 28 in all.
 - `forecast(n, act)` is the turn order, `act` the move being pointed at. A new move that drains Cadence or moves turns must be added to `drains` or `forecast`; `rules_c.py` catches it if not.
 - Joining and buying a hero are pop-ups (`meet`, `forSale`). `ROLE` has the one-line description.
 - Hard: enemies 20% more HP and 35% more ATK, budget 9, nobody joins free, someone always for sale from the second shop. First weapons cost nothing everywhere.
@@ -149,8 +161,8 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 
 ## Later, agreed so far (not built, wait for the go-ahead)
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
-- Weapons get types that heroes share: Blades (Vesper, Fathom), Gauntlets (Bastion, Maul), Staves (Hex, Ode), Lanterns (Tallow, Vigil), and Polearms with scythes (picked by the user, plain weapons, not work tools, on the back at rest, arrive with 2 new heroes who use them). Every hero keeps one signature weapon, their other one becomes a general weapon of the type. New weapons are general, 2 per type. Details in `docs/next-version.md`. 11 drawings in `docs/concepts/weapons`, and all 27 names are chosen. Not built.
-- Skins: looks only, one per hero. A ticket gives 1 random skin, never one you own (decided by the user). Drawings in `docs/concepts/skins`.
+- Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian. Drawings in `docs/concepts/weapons`.
+- Music.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 

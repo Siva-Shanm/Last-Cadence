@@ -37,17 +37,17 @@ const store={get:k=>LS.get(slotKey(k)),set(k,v,ms){LS.set(slotKey(k),v);if(k==='
 /* meta remembers what you have met, which is what the budget lets you start with */
 const freshMeta=()=>({lay:LEVELS,runs:0,wins:0,best:0,known:{},mile:0,sparks:0,keep:{},mir:{},skins:{},v8:1,ach:{},tot:{}});let META;
 const kindOf=l=>isBoss(l)?'boss':isElite(l)?'elite':'normal';
-const learn=(id,k)=>{const o=META.known[id]=META.known[id]||[0,0];o[k]=1;store.set('meta',META)};
+const learn=(id,k=GEN[id])=>{const o=META.known[id]=META.known[id]||[0,0];o[k]=1;store.set('meta',META)};
 const saveRun=()=>store.set('run',RUN);
 const roster=()=>[...RUN.team,...RUN.bench];
 const maxHp=id=>{const k=IDS;const v=stat({id,buffs:[]},'hp');return v};
 const any=a=>a[Math.random()*a.length|0],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-function useRun(){practice=false;IDS=RUN.team.filter(i=>!(RUN.away&&RUN.away.id===i));for(const i of ALL)gear[i]=RUN.gear[i]||0}
+function useRun(){practice=false;IDS=RUN.team.filter(i=>!(RUN.away&&RUN.away.id===i));for(const i of ALL)gear[i]=RUN.gear[i]??GEN[i]}
 /* skip: only for the account that may start anywhere. Such a run changes nothing outside itself */
-function newRun(start=[['vesper',0],['bastion',0]],hard=false,relic=null,skip=0){RUN={v:2,relic,skip,tries:(hard?1:2)+kept('wind'),tales:planTales(),met:[],tale:null,bet:null,bets:null,away:null,scar:0,lvl:1,path:0,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,teach:!skip&&(META.runs===0&&!META.noTeach||META.teach)?{}:null,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
+function newRun(start=[['vesper',GEN.vesper],['bastion',GEN.bastion]],hard=false,relic=null,skip=0){RUN={v:2,relic,skip,tries:(hard?1:2)+kept('wind'),tales:planTales(),met:[],tale:null,bet:null,bets:null,away:null,scar:0,lvl:1,path:0,phase:'fight',team:[],bench:[],own:{},gear:{},rank:{},hp:{},coins:0,ups:{},boosts:[],hard,first:META.runs===0,teach:!skip&&(META.runs===0&&!META.noTeach||META.teach)?{}:null,picks:null,stock:null,join:null,enc:null,log:{parry:0,dodge:0,hurt:0,turns:0,perfect:0}};
  if(META.teach){delete META.teach;store.set('meta',META)}unlocks();useRun();for(const[id,k]of start)gain(id,k);RUN.team=start.map(a=>a[0]);RUN.bench=[];useRun();for(const i of RUN.team)RUN.hp[i]=maxHp(i);RUN.cast=null;RUN.cast=castOf();if(rel('purse'))RUN.coins=120;RUN.coins+=20*kept('pocket');if(kept('pack'))addUp(any(Object.keys(UPS)));if(skip>1)leap(skip);route();saveRun()}
-function gain(id,k=0){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;if(!RUN.skip)learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
+function gain(id,k=GEN[id]){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;if(!RUN.skip)learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
 /* the next fight is decided while you shop, so the shopkeeper can warn you about it */
 const encFor=l=>RUN.teach&&l===3?waysTo(l)[0]:any(waysTo(l));
 function route(){RUN.enc=RUN.next||encFor(RUN.lvl);RUN.next=null;RUN.mid=RUN.lost=null}
@@ -61,7 +61,7 @@ const TUNE={hp:.07,atk:.31,elite:1.4,bossHp:1.2,bossAtk:1.9,hardHp:1.25,hardAtk:
  hardTwin:.85};
 function levelScale(l){const h=RUN.hard,H0=h?TUNE.hardHp:1,A0=h?TUNE.hardAtk:1;if(l>PER){const k=l-PER-1,w1=RUN.path&&!isBoss(l)?TUNE.wing:1;return isBoss(l)?{hp:TUNE.boss2Hp*H0,atk:TUNE.boss2Atk*A0}:{hp:(TUNE.hp2[0]+TUNE.hp2[1]*k)*w1*H0,atk:(TUNE.atk2[0]+TUNE.atk2[1]*k)*(isElite(l)?TUNE.elite2:1)*w1*A0}}return isBoss(l)?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk*(l===5?TUNE.hardTwin:1):1)}}
 /* ---------- a fight left halfway goes on from the same turn, so leaving is never a free restart ---------- */
-const NOKEEP=['x','y','hx','hy','gy','flash','first','foe','slot','seed','glint'],GKEEP=['sp','streak','flame','notes','basics','used','fury','perf','keen','free','saved'],LKEEP=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>!NOKEEP.includes(k)&&(typeof v==='number'&&isFinite(v)||typeof v==='boolean')));
+const NOKEEP=['x','y','hx','hy','gy','flash','first','foe','slot','seed','glint'],GKEEP=['sp','streak','flame','notes','basics','used','fury','perf','keen','free','saved','hush','letter','moon'],LKEEP=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>!NOKEEP.includes(k)&&(typeof v==='number'&&isFinite(v)||typeof v==='boolean')));
 midSave=u=>{if(!RUN||practice||!onEnd||RUN.teach&&RUN.lvl<4)return;RUN.mid={g:Object.fromEntries(GKEEP.map(k=>[k,G[k]])),log:{...G.log},deeds:{...G.deeds},bet:G.bet&&{...G.bet},h:Object.fromEntries(IDS.map(i=>[i,{...LKEEP(G.h[i]),buffs:G.h[i].buffs}])),f:G.foes.map(LKEEP),who:u.foe?G.foes.indexOf(u):u.id};store.set('run',RUN,6000)};
 function resume(){const m=RUN.mid;if(!m||m.f.length!==G.foes.length||!IDS.every(i=>m.h[i]))return false;Object.assign(G,m.g);Object.assign(G.log,m.log);G.deeds={...m.deeds};G.bet=m.bet&&{...m.bet};
  for(const i of IDS){const c=G.h[i];Object.assign(c,m.h[i]);if(!c.alive)Object.assign(c.po,POSE[i].down)}
@@ -96,8 +96,8 @@ function bossDown(){RUN.phase='prize';RUN.prize=prizes();if(RUN.prize.step)meetP
 /* ---------- what the camp offers ---------- */
 function openCamp(pay=0){const l=RUN.lvl,big=isBoss(l),el=isElite(l)||big;RUN.phase='camp';RUN.pay=pay;RUN.next=big?null:encFor(l+1);if(big){for(const i of roster())RUN.hp[i]=maxHp(i);RUN.boosts=[];RUN.worn=[];RUN.bet=RUN.away=null}const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=offer(3+(rel('mirror')?1:0)+kept('open')+(big||RUN.path?1:0));RUN.bet=null;RUN.bets=canBet()?shuffle(Object.keys(BETS)).slice(0,2):null;
  if(l===2&&!RUN.hard){const m=shuffle(missing().filter(inCast));/* someone you have never met goes first */RUN.join=RUN.first&&m.includes('hex')?['hex']:m.sort((a,b)=>!!META.known[a]-!!META.known[b]).slice(0,2)}
- RUN.line=null;RUN.rolls=0;/* after a boss everyone is rested already, so the pot becomes a second chest */const door=isBoss(l+1),pot=door?1:(el?.5:.3)+.15*kept('ladle'),half=RUN.vouch||!kept('voucher')?1:.5;const S0=big?[{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:dear(45*half)}]:[{k:'heal',n:door?'Last pot':el?'Feast pot':'Warm pot',d:door?'Heals everyone to full, before the big door.':`Heals everyone for ${n0(pot*100)}% max HP.`,p:dear((el?30:40)+l*2),a:pot}];
- S0.push({k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:RUN.path&&isElite(l)?0:dear((big?45:el?55:80)*(big?1:half))});
+ RUN.line=null;RUN.rolls=0;/* after a boss everyone is rested already, so the pot becomes a second chest */const door=isBoss(l+1),pot=door?1:(el?.5:.3)+.15*kept('ladle'),half=RUN.vouch||!kept('voucher')?1:.5;const S0=big?[{k:'chest',n:'Weapon chest',d:'Two things inside, a weapon or a rank for one. You keep one.',p:dear(45*half)}]:[{k:'heal',n:door?'Last pot':el?'Feast pot':'Warm pot',d:door?'Heals everyone to full, before the big door.':`Heals everyone for ${n0(pot*100)}% max HP.`,p:dear((el?30:40)+l*2),a:pot}];
+ S0.push({k:'chest',n:'Weapon chest',d:'Two things inside, a weapon or a rank for one. You keep one.',p:RUN.path&&isElite(l)?0:dear((big?45:el?55:80)*(big?1:half))});
  if(bold()&&Math.random()<.6){const b=deck.findIndex(u=>BOLD[u]);if(b>0)[deck[0],deck[b]]=[deck[b],deck[0]]}
  RUN.stock=[...S0,...shelf(deck[0])];if(big){RUN.stock.splice(RUN.stock.findIndex(s=>s.k==='boost'),1);if(deck[1])RUN.stock.push(ware.up(deck[1],el))}saveRun()}
 /* the part of the stock that changes: a recruit sometimes, two boosts and an upgrade */
@@ -122,23 +122,28 @@ function takePick(i){if(!RUN.picks||!RUN.picks[i])return false;const u=RUN.picks
 /* Second Look: other upgrades to choose from, once a run */
 const canLook=()=>!!(kept('lock')&&RUN.picks&&!RUN.looked);
 function look2(){if(!canLook())return false;const n=RUN.picks.length,was=RUN.picks;let l=was;for(let k=0;k<8&&l.some(u=>was.includes(u));k++)l=offer(n);RUN.picks=l;RUN.looked=1;saveRun();return true}
-function chestLoot(){const l=[];for(const i of roster())for(const k of[0,1]){if(!RUN.own[i][k])l.push([i,k,0],[i,k,0],[i,k,0]);else if((RUN.rank[i+k]||0)<3)l.push(...Array(RUN.gear[i]===k?2:1).fill([i,k,1]))}return l.length?any(l):null}
+/* what can be in a chest: a rank for what is in use most of all, a signature that is still missing, or another general weapon */
+function chestPool(){const l=[],put=(n,x)=>{for(let i=0;i<n;i++)l.push(x)};for(const i of roster())DEF[i].W.forEach((w,k)=>{const r=RUN.rank[i+k]||0;if(!owns(RUN.own,i,k))put(w.general?2:4,[i,k,0]);else if(r<3)put(RUN.gear[i]===k?6:r?2:0,[i,k,1])});return l}
+function chestLoot(){const l=chestPool();return l.length?any(l):null}
+/* two different things to choose from. RUN.loot is saved, so closing the page changes nothing */
+function chestPair(){const l=chestPool();if(!l.length)return null;const a=any(l),same=x=>DEF[x[0]].W[x[1]].id===DEF[a[0]].W[a[1]].id,r=l.filter(x=>!same(x)&&(x[2]!==a[2]||x[0]!==a[0])),q=r.length?r:l.filter(x=>!same(x));return q.length?[a,any(q)]:[a]}
+function takeLoot(j){const c=RUN.loot&&RUN.loot[j];if(!c)return null;const[id,k,dup]=c;RUN.loot=null;if(dup)RUN.rank[id+k]=(RUN.rank[id+k]||0)+1;else gain(id,k);saveRun();return{k:'chest',id,w:k,dup}}
 /* returns what was bought, or null; the screen decides how to show it */
 function buy(i){const s=RUN.stock&&RUN.stock[i];if(!s||s.sold||RUN.coins<s.p)return null;let got={k:s.k,id:s.id};
- if(s.k==='chest'){const c=chestLoot();if(!c)return null;const[id,k,dup]=c;if(dup)RUN.rank[id+k]=(RUN.rank[id+k]||0)+1;else gain(id,k);got={k:'chest',id,w:k,dup};if(s.p){RUN.vouch=1;if(kept('voucher'))for(const o of RUN.stock)if(o.k==='chest'&&o!==s&&!o.sold)o.p=dear(45)}}
+ if(s.k==='chest'){const c=chestPair();if(!c)return null;RUN.loot=c;got={k:'chest'};if(s.p){RUN.vouch=1;if(kept('voucher'))for(const o of RUN.stock)if(o.k==='chest'&&o!==s&&!o.sold)o.p=dear(45)}}
  if(s.k==='heal')for(const i of roster())RUN.hp[i]=Math.min(maxHp(i),RUN.hp[i]+maxHp(i)*s.a);
- if(s.k==='boost')RUN.boosts.push(s.id);if(s.k==='up')addUp(s.id);if(s.k==='recruit'){RUN.guest=1;gain(s.id,0);if(RUN.team.length<3)enlist(s.id)}
+ if(s.k==='boost')RUN.boosts.push(s.id);if(s.k==='up')addUp(s.id);if(s.k==='recruit'){RUN.guest=1;gain(s.id);if(RUN.team.length<3)enlist(s.id)}
  RUN.coins-=s.p;s.sold=1;saveRun();return got}
 /* put someone from the bench into the team, in a free place or in someone's */
 function enlist(id,out){RUN.bench=RUN.bench.filter(i=>i!==id);if(out){RUN.team[RUN.team.indexOf(out)]=id;RUN.bench.push(out)}else RUN.team.push(id);useRun();saveRun()}
-function joinUp(id){if(!RUN.join||!RUN.join.includes(id))return;gain(id,0);RUN.join=null;enlist(id)}
-function equip(id,k){if(!RUN.own[id]||!RUN.own[id][k])return;const f=RUN.hp[id]/maxHp(id);RUN.gear[id]=gear[id]=k;RUN.hp[id]=f*maxHp(id);saveRun()}
+function joinUp(id){if(!RUN.join||!RUN.join.includes(id))return;gain(id);RUN.join=null;enlist(id)}
+function equip(id,k){if(!owns(RUN.own,id,k))return;const f=RUN.hp[id]/maxHp(id);RUN.gear[id]=gear[id]=k;RUN.hp[id]=f*maxHp(id);saveRun()}
 /* past the Belfry the road splits, and nothing is spent until a way is chosen */
 function takeWay(k){RUN.path=k;RUN.chosen=1;RUN.tales=(RUN.tales||[]).concat(planTales(1));RUN.phase='camp';climb()}
-function climb(){if(RUN.join||RUN.picks)return false;if(RUN.lvl===PER&&!RUN.chosen){RUN.phase='path';saveRun();return true}RUN.lvl++;RUN.picks=RUN.stock=RUN.bets=RUN.news=null;RUN.paid=reach(RUN.lvl);if(RUN.bet){if(RUN.coins<STAKE)RUN.bet=null;else RUN.coins-=STAKE}route();RUN.phase='fight';if(!RUN.tales)RUN.tales=planTales();if(!(RUN.tales.includes(RUN.lvl)&&!(RUN.teach&&RUN.lvl<4)&&startTale()))saveRun();return true}
+function climb(){if(RUN.join||RUN.picks||RUN.loot)return false;if(RUN.lvl===PER&&!RUN.chosen){RUN.phase='path';saveRun();return true}RUN.lvl++;RUN.picks=RUN.stock=RUN.bets=RUN.news=null;RUN.paid=reach(RUN.lvl);if(RUN.bet){if(RUN.coins<STAKE)RUN.bet=null;else RUN.coins-=STAKE}route();RUN.phase='fight';if(!RUN.tales)RUN.tales=planTales();if(!(RUN.tales.includes(RUN.lvl)&&!(RUN.teach&&RUN.lvl<4)&&startTale()))saveRun();return true}
 
 /* start at any level with what a run would have by then: one upgrade a fight, three shop upgrades, a third hero and ranked weapons */
-function leap(l){RUN.lvl=clamp(l,1,LEVELS);RUN.coins+=120;const n=RUN.lvl-1;if(n>1&&RUN.team.length<3){const id=any(ALL.filter(i=>!RUN.own[i]&&META.known[i]))||any(ALL.filter(i=>!RUN.own[i]));if(id){gain(id,0);RUN.bench=RUN.bench.filter(i=>i!==id);RUN.team.push(id);useRun()}}
+function leap(l){RUN.lvl=clamp(l,1,LEVELS);RUN.coins+=120;const n=RUN.lvl-1;if(n>1&&RUN.team.length<3){const id=any(ALL.filter(i=>!RUN.own[i]&&META.known[i]))||any(ALL.filter(i=>!RUN.own[i]));if(id){gain(id);RUN.bench=RUN.bench.filter(i=>i!==id);RUN.team.push(id);useRun()}}
  for(let i=0;i<n;i++){const o=offer(3);addUp(any(o));if(i%2)addUp(any(Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3)))}
  for(let i=0;i<Math.floor(n/4);i++){const t=RUN.team[i%RUN.team.length],k=RUN.gear[t];RUN.rank[t+k]=Math.min(3,(RUN.rank[t+k]||0)+1)}
  if(RUN.lvl>PER){RUN.past=RUN.chosen=1;RUN.path=Math.random()*2|0;RUN.tales=planTales(1).filter(x=>x>RUN.lvl)}else RUN.tales=planTales().filter(x=>x>RUN.lvl);RUN.first=false;for(const i of roster())RUN.hp[i]=maxHp(i)}

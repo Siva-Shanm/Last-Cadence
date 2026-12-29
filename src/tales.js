@@ -47,10 +47,10 @@ function betLine(){const b=G.on&&G.bet;$('bet').hidden=!b;if(b)setHTML('bet',`<b
 const canBet=()=>kindOf(RUN.lvl+1)==='normal'&&!(RUN.teach&&RUN.lvl<3);
 
 /* ---------- after a boss: a relic, then a new face ---------- */
-function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode'].filter(i=>!META.known[i]),w=[];if(ALL.every(i=>META.known[i]))for(const i of ALL)for(const k of[0,1])if(!META.known[i][k])w.push([i,k]);return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,tix:RUN.tixGot||0,step:r.length?0:1}}
+function prizes(){const have=META.relics||[],r=shuffle(Object.keys(RELIC).filter(k=>!have.includes(k))).slice(0,3),un=['ode'].filter(i=>!META.known[i]),w=[];if(ALL.every(i=>META.known[i]))for(const i of ALL)DEF[i].W.forEach((x,k)=>{if(!owns(META.known,i,k))w.push([i,k],...(x.general?[]:[[i,k],[i,k]]))});return{relics:r,who:un[0]||null,gun:!un.length&&w.length?any(w):null,tix:RUN.tixGot||0,step:r.length?0:1}}
 /* halfway through a run, whoever turns up comes along at once. In hard mode nobody joins for free, so they are only remembered */
 const comesNow=()=>RUN.lvl<LEVELS&&!RUN.hard;
-function meetPrize(){const{who,gun}=RUN.prize;if(who){if(comesNow()&&!RUN.own[who]){gain(who,0);if(RUN.team.length<3)enlist(who)}else if(!RUN.skip)learn(who,0)}else if(gun){if(RUN.own[gun[0]])gain(...gun);else if(!RUN.skip)learn(...gun)}}
+function meetPrize(){const{who,gun}=RUN.prize;if(who){if(comesNow()&&!RUN.own[who]){gain(who);if(RUN.team.length<3)enlist(who)}else if(!RUN.skip)learn(who)}else if(gun){if(RUN.own[gun[0]])gain(...gun);else if(!RUN.skip)learn(...gun)}}
 function wear(k){RUN.relic=k;if(k==='purse')RUN.coins+=120}
 function takeRelic(k){if(!RUN.skip)(META.relics=META.relics||[]).push(k);const p=RUN.prize;p.got=k;p.step=1;store.set('meta',META);if(RUN.lvl<LEVELS){if(RUN.relic)p.step='swap';else wear(k)}meetPrize();saveRun()}
 function swapRelic(yes){if(yes)wear(RUN.prize.got);RUN.prize.step=1;saveRun()}

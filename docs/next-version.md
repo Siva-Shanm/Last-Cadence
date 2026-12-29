@@ -1,6 +1,6 @@
 # Last Cadence: next version
 
-Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built, and so is version 0.7. Current rules and numbers are in CLAUDE.md.
+Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built, and so are versions 0.7 and 0.8. Current rules and numbers are in CLAUDE.md.
 
 ## After B
 - **Phase 1, built:** Vigil and Maul with 2 weapons and 13 pairs, turn order preview, join and buy pop-ups, shop keyboard focus, third Spare Key, hard mode rules, Hungry Edge, Ode's shield, Tallow and Bastion buffs, shared names without bells.
@@ -12,24 +12,9 @@ Status: Updates A and B (steps 1 to 8) and both phases of the update after them 
     - No more pair for every two heroes: 12 heroes would need 66. New heroes get 3 or 4 pairs each, with the partners that fit.
     - A new hero must do something nobody else does. Aim for about 12 in total over 4 areas.
 - **Version 0.7, built:** 25 levels instead of 30, two title pictures, settings and pause window, restarts, fights that go on where they were left, turn order that shows kills and delays, tickets and bonds, 22 Keepsakes, 23 achievements, tougher heroes, goods for teams that only attack, a full heal before bosses, Feedback and Maul's ultimate reworked, no loading screen, a login prompt. Rules are in CLAUDE.md, "Version 0.7 rules". How heroes appear, above, is replaced by tickets.
-- **Next version, being discussed. Do not build before the user says so:**
-  - Agreed: bonds are scrapped. Tickets give skins, not heroes. Heroes are bought with sparks: prices and conditions still open, except that Maul needs level 20 reached. Suggested: Fathom 20 sparks after any finished run, Vigil 30 after 20 perfect combos, Maul 45. Ode stays the Bellwarden's reward.
-  - Agreed: damage numbers are always whole (a fractional shield leaves decimals in `hurt`). The Perennial and the level scaling stay as they are on normal.
-  - New sounds: samples in `docs/concepts/sounds/`. Parry is Steel, steered towards Sekiro. Blade is Razor, crit is Snap, no skill point sound, no element sounds. Every hero, future ones too, has their own ultimate sound: all eight are locked. What attack speed does to each sound is in that README.
-  - Suggested, no answer yet: in hard only, the Perennial's opening attack cannot kill from full HP, and softer Twin Ringers (Vesper with Hex loses 59% of hard runs at level 5).
-  - Skins have to be drawn first, pictures before building.
-  - Agreed: weapon types shared between heroes, one signature weapon per hero, the other one becomes general. General effects never name a hero's move and use the hero's main stat.
-  - Suggested, no answer yet, signature / general: Vesper Hungry Edge / Second Opinion, Fathom Gullet / Sounding Line, Bastion Open Palm / Dead Weight, Maul Second Helping / First Claim, Hex Borrowed Time / Kind Static, Ode Feedback / Long Breath, Tallow Both Ends / Slow Burn, Vigil Small Hours / Lights Out. Heroes start with the general one, the deed earns the signature. Hex and Vigil have theirs in the other slot, so old saves need moving.
-  - Fifth type, picked by the user: polearms, scythes included. It arrives together with at least 2 heroes who use it. Pistols may come later.
-  - 11 new general weapons drawn (`docs/concepts/weapons`, effects and lines in `page.py`): Silverwyrm, Sundered Jade, Furnace Heart, Siegehorn, Monsoon Veil, Scarlet Epistle, Hearthlight, Moonfall, and for polearms Gravewind, Cinderhook, Meridian. Names locked by the user. Rejected: White Flag, the lighthouse lens, the paper lanterns, the jar, and the crook with a hanging lamp.
-  - The user dislikes joke names ("Past Bedtime"). Weapon names should sound like weapons from big games. Locked for the current 16: Vesper Dusk's Reprise (Second Opinion), Bloodtithe (Hungry Edge). Bastion Titan's Burden (Dead Weight), Gilded Mercy (Open Palm). Hex Stolen Hour (Borrowed Time), Thunderhush (Kind Static). Tallow Everember (Slow Burn), Twinpyre (Both Ends). Fathom Undertow (Sounding Line), Leviathan's Grin (Gullet). Ode Evensong (Long Breath), Seraph's Echo (Feedback). Vigil Midnight Orrery (Small Hours), Black Corona (Lights Out). Maul Crimson Pride (First Claim), Sunfang (Second Helping). Only the shown names change, ids stay.
-  - Polearms are plain weapons, not work tools, and hang on the back at rest (decided by the user). Pilot Light, now Furnace Heart, on Maul: move the chimney away from the face.
-  - Skins, decided by the user: looks only, one per hero, a ticket gives 1 random skin you do not own.
-  - 8 skins drawn (`docs/concepts/skins`, `skins.js` takes the same bones and poses as the heroes), the user only asked to replace two, so the other six stand: Winter Ronin (Vesper), Silver Oath (Bastion), Astral Court (Hex), Candle King (Tallow, new, not approved yet), Blacktide Captain (Fathom), Nocturne (Ode), Grand Finale (Vigil), Lionheart (Maul, new, not approved yet). Rejected: Frostbear Elder, and Ashen Oni because Maul was hard to recognise. A skin must keep what makes the hero recognisable. Checked: all of them fit the present 130x100 hero sprite in every pose, only the feet and claws of a few poses are cut at the edge, as they are today.
-  - Skin pacing, agreed: bosses give pieces, 4 make one ticket (1 piece per boss, 2 in hard). Buying one costs 30 sparks, and 5 more for each one bought. All 8 take about 8 full wins with every spark spent on them, 12 with half, 16 with none, 4 in hard. Name, chosen by the user: Mirror, from 4 Mirror Shards.
-  - Build order, suggested: part 1 is whole damage, sounds, weapon names, heroes for sparks, Mirrors and skins, bonds removed, hard fixes. Part 2 is weapon types and the 8 new weapons, simulated one by one. Polearms wait for their heroes.
-  - Technical: the 106 chosen sounds are in `docs/concepts/sounds/final` (mp3, 3 MB, no added delay in Chromium). Load them from a separate file after the title, with the present sounds as fallback, so `index.html` stays small: `vercel.json` and `cloud.py` need that file too. Weapon effects are tied to hero and slot (`gear.x===1`) all over combat, so types need effects by weapon id and saves that map the old slots.
-  - Suggested, no answer yet: old bond steps and unused tickets pay back 10 sparks each, and the Keepsake `stub` (a fourth ticket card) pays back its price. Chests offer 1 of 2 weapons once there are 5 per hero. Skins for heroes you do not have can come up.
+- **Version 0.8, built:** whole damage numbers, recorded sounds, new weapon names, heroes for sparks, Mirrors and 8 skins, no tickets or bonds, two fixes for hard, weapon types with 8 new general weapons, a choice of two in every chest. Rules are in CLAUDE.md, "Version 0.8 rules".
+- **Agreed for later:** polearms (Gravewind, Cinderhook, Meridian) with 2 heroes who use them. Pistols maybe after that. Music.
+- **Rejected, do not bring back:** White Flag, the lighthouse lens, the paper lanterns, the jar, the crook with a hanging lamp, the skins Frostbear Elder and Ashen Oni.
 - **Later:** a shopkeeper like the Steeper, the Silent Theatre, one or two evening areas.
 
 ## Context

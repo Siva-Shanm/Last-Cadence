@@ -30,7 +30,9 @@ const ITEM={
 const mkIcon=(fn,sz=IS)=>{const s=new Spr(sz,sz);fn(s);s.done();return s.c.toDataURL()};
 const ICO={},icon=id=>ICO[id]||(ICO[id]=makeIcon(id));
 function makeIcon(id){if(id.startsWith('p:'))return pairIcon(id.slice(2));if(ITEM[id])return mkIcon(s=>ITEM[id](s,0));
- if(id.startsWith('w:')){const[,h,k]=id.split(':'),a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128],maul:[38,[7,29],130],vigil:[36,[18,18],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
+ if(id.startsWith('w:')){let[,h,k]=id.split(':');const w=DEF[h].WI[k];if(k==='2'){h=DEF[h].mate;k=''+slotFor(h,w)}
+  if(ARM2[w]){const f=ARM2[w],t=DEF[h].weap,z=[46,44][+(t==='Lantern')];return t==='Lantern'?mkIcon(s=>f(s,[21,23],1.1),z-2):t==='Gauntlet'?mkIcon(s=>f(s,pt([24,27],310,12),[24,27],130,1.1,1),z):mkIcon(s=>f(s,w==='epistle'?[20,30]:t==='Blade'?[9,36]:[17,33],135,1.1),z)}
+  const a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128],maul:[38,[7,29],130],vigil:[36,[18,18],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
  if(id.startsWith('m:'))return mkIcon(s=>MARK[id.slice(2)](s));
  if(id.startsWith('s:'))return statusIcon(id.slice(2));return''}
 /* ---------- level markers ---------- */
@@ -72,6 +74,10 @@ const SDEF={
  Overture:['Overture: more CRIT Rate and CRIT DMG','.....w.....','.....t.....','..w.twt.w..','...ttwtt...','.wttwwwttw.','...ttwtt...','..w.twt.w..','.....t.....','.....w.....','...........','...........'],
  Muffled:['Muffled: 25% less ATK','.d.......d.','..d.ssss.d.','...dswws...','...sdwws...','..swwdwws..','..swwwdws..','.sssssSds..','..d.sS..d..','.d.......d.','...........','...........'],
  shield:['Shield: absorbs damage','.ggggggggg.','.gwwwgoooo.','.gwwwgoooo.','.gwwwgoooo.','.gggggoooo.','.goooogooo.','..gooogoo..','...googo...','....ggo....','.....g.....','...........'],
+ dull:['Dulled: deals 10% less damage','...........','.ww........','.wpw.......','..wpw......','...wpw..w..','....wpwww..','.....wpw...','....wwpw...','.......wpw.','........ww.','...........'],
+ heat:['Furnace Heart: a stronger next attack','.....p.....','....pw.....','....pwp....','...pwwp....','..pwwwpp...','..pwwwwp...','.ppw.wwpp..','.pww..wwp..','.pww..wwp..','..pw..wp...','...pppp....'],
+ letter:['Scarlet Epistle: 15% more damage this turn','...........','wwwwwwwwwww','ww.......ww','w.ww...ww.w','w...w.w...w','w....p....w','w...ppp...w','w....p....w','w.........w','wwwwwwwwwww','...........'],
+ hush:['Evensong: the next hit is softer and breaks no streak','...........','....www....','..wwpp.....','.wwp.......','.wp........','.wp........','.wp......w.','.wwp....ww.','..wwppwww..','....www....','...........'],
  flow:['Flourish: more CRIT Rate on the next attack','.........w.','........wp.','.......wp..','......wp...','..p..wp....','..pp.p.....','...ppp.....','....pp.....','..pp.ppp...','.pp........','...........'],
  ember:['Ember: HP that Tallow can still restore','.....e.....','....ee.....','....eer....','...eeer....','..eegeerr..','..egggeer..','..eggwger..','..eegwger..','...eeger...','....rrr....','...........'],
  flame:['Keep the Flame: a stronger next heal','.....l.....','....ll.....','....lwl....','...lwwl....','...lwwwl...','....www....','....wsw....','....wsw....','....www....','...ooooo...','...........'],

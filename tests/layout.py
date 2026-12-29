@@ -47,6 +47,7 @@ SCREENS = {
     'shop, someone new': (CAMP + "RUN.join=['tallow','bastion'];showCamp()", 0, '.pr,.h3'),
     'someone joins': (CAMP + "RUN.lvl=2;RUN.join=['hex'];delete RUN.own.hex;RUN.team=['vesper','bastion'];showCamp()", 0, '.row,h2'),
     'pick who joins': (CAMP + "RUN.join=['vigil','maul'];showCamp()", 0, '.row,h2'),
+    'a chest with two things': (CAMP + "RUN.picks=null;RUN.loot=[['vesper',3,0],['bastion',1,0]];showCamp()", 0, '[data-loot]'),
     'someone for sale': (CAMP + "RUN.picks=null;RUN.stock[2]=ware.recruit('ode',1);showCamp();forSale(2)", 0, '.row'),
     'who sits out': (CAMP + "RUN.picks=null;showCamp();newcomer('tallow')", 0, '.row'),
     'shop with a wager': (CAMP + "RUN.lvl=6;RUN.picks=null;RUN.ups={third:2,slip:1,after:1,oak:1};RUN.relic='anchor';RUN.bets=['clean','whole'];RUN.bet='whole';showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),

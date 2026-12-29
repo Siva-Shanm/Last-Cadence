@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 from harness import setup
 JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice(ALL.indexOf(i),1);if(tune.EMBER)Object.assign(EMBER,tune.EMBER);if(tune.st)for(const i in tune.st)Object.assign(DEF[i].st,tune.st[i]);if(tune.edge)RULE.edge=tune.edge;if(tune.MEND)Object.assign(MEND,tune.MEND);if(tune.shield)RULE.shield=tune.shield;Object.assign(TUNE,tune);auto=false;render=()=>{};ui=()=>{};buildFoes=()=>{};build=()=>{};showCamp=()=>{};showTale=()=>{};endScreen=()=>{};
+ const grab=()=>{if(RUN.loot)takeLoot(Math.max(0,RUN.loot.findIndex(x=>x[2]&&RUN.gear[x[0]]===x[1])))},arm1=()=>{if(tune.w)for(const i of roster())if(tune.w[i]!==undefined&&RUN.gear[i]!==tune.w[i]){RUN.own[i][tune.w[i]]=1;equip(i,tune.w[i])}};
  const res=[],ways=[],hpAt={},turnsAt={},T0=[];let stuck=0,secs=0;
  askFn=async u=>{const L=foes(),b=G.target;
   const kill=L.slice().sort((x,y)=>(y.id==='cantor')-(x.id==='cantor')||(y.id==='headgardener')-(x.id==='headgardener')||(y.id==='douser')-(x.id==='douser')||(y.id==='precentor')-(x.id==='precentor')||(x.hp-y.hp));G.target=kill[0];const t=G.target;
@@ -17,12 +18,12 @@ JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice
  judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
  const out=[];for(const[boss,team]of tune.jobs){let w=0,down=0,tot=0;for(let n=0;n<N;n++){
   META={...freshMeta(),runs:3,wins:1,gold:1,mile:LEVELS+1,known:Object.fromEntries(ALL.map(i=>[i,[1,0]]))};store.set=()=>{};toast=()=>{};let end=null;endRun=x=>{end=x};
-  newRun(team.slice(0,2).map(i=>[i,0]),opt==='hard');RUN.teach=null;RUN.tries=0;gain(team[2]);enlist(team[2]);const LAST=boss==='bell'?PER:LEVELS;
+  newRun(team.slice(0,2).map(i=>[i,GEN[i]]),opt==='hard');RUN.teach=null;RUN.tries=0;gain(team[2]);enlist(team[2]);const LAST=boss==='bell'?PER:LEVELS;
   const frac=()=>RUN.team.reduce((a,i)=>a+RUN.hp[i]/maxHp(i),0)/3,idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);
   for(let l=1;l<LAST;l++){useRun();RUN.lvl=l;reset({foes:['clapper']});for(const c of alive())c.hp=stat(c,'hp')*(.45+Math.random()*.4);afterFight(true);
    if(RUN.phase==='prize'){if(!RUN.prize.step)takeRelic(any(RUN.prize.relics));if(RUN.prize.step==='swap')swapRelic(false);endPrize()}
-   RUN.join=null;if(RUN.picks)takePick(Math.random()*RUN.picks.length|0);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));if(kindOf(l+1)!=='normal'||frac()>.6)for(const x of[idx('up'),idx('boost')])buy(x);buy(idx('chest'));if(l<LAST-1)RUN.boosts=[];if(l===PER){RUN.chosen=1;RUN.path=n%2}RUN.tale=null}
-  RUN.lvl=LAST;RUN.next=null;RUN.enc=[boss];RUN.phase='fight';for(const i of RUN.team)RUN.hp[i]=maxHp(i);now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}tot+=G.log.turns;
+   RUN.join=null;if(RUN.picks)takePick(Math.random()*RUN.picks.length|0);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));grab();if(kindOf(l+1)!=='normal'||frac()>.6)for(const x of[idx('up'),idx('boost')])buy(x);buy(idx('chest'));grab();if(l<LAST-1)RUN.boosts=[];if(l===PER){RUN.chosen=1;RUN.path=n%2}RUN.tale=null}
+  RUN.lvl=LAST;RUN.next=null;RUN.enc=[boss];RUN.phase='fight';arm1();for(const i of RUN.team)RUN.hp[i]=maxHp(i);now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}tot+=G.log.turns;
   if(end!==false)w++;else down+=G.foes[0].hp/G.foes[0].max}
   out.push([boss,team.join('+'),w/N,w<N?Math.round(down/(N-w)*100):0,Math.round(tot/N)])}
  return out}"""

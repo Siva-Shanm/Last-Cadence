@@ -47,7 +47,7 @@ with sync_playwright() as p:
             if kind == 'recruit' and ev(f'RUN.coins<RUN.stock[{k}].p'): continue
             pg.click(f'[data-buy="{k}"]')
             if kind == 'chest':
-                pg.wait_for_selector('#chok'); pg.click('#cheq' if pg.query_selector('#cheq') else '#chok')
+                pg.click('[data-loot="0"]'); pg.wait_for_selector('#chok'); pg.click('#cheq' if pg.query_selector('#cheq') else '#chok')
             if kind == 'recruit':
                 was = ev('RUN.coins'); assert 'New character' in pg.inner_text('#chest'); pg.click('#chok'); assert ev('RUN.coins') == was and not ev(f'RUN.stock[{k}].sold'), 'Not now costs nothing'
                 recruits += 1; pg.click(f'[data-buy="{k}"]'); pg.click('#chbuy'); pg.click('[data-out="hex"]' if pg.query_selector('[data-out="hex"]') else '#chok')

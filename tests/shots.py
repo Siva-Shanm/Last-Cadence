@@ -13,7 +13,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>{" + prep + "RUN.lvl=5;openCamp(110);RUN.join=null;showCamp()}"); pg.wait_for_timeout(400); pic(what + '_pick')
         pg.click('[data-pick="1"]'); pg.wait_for_timeout(900); pic(what + '_shop')
         if what == 'camp':
-            pg.click('.it.k-chest'); pg.wait_for_selector('#chok'); pg.wait_for_timeout(700); pic('camp_chest'); pg.click('#chok')
+            pg.click('.it.k-chest'); pg.wait_for_selector('[data-loot]'); pg.wait_for_timeout(700); pic('camp_chest'); pg.click('[data-loot]'); pg.click('#chok')
             pg.click('.it.k-recruit'); pg.wait_for_timeout(300); pic('camp_recruit'); pg.click('#chok'); pg.click('.mate'); pg.wait_for_timeout(100); pg.click('[data-t=Weapon]'); pg.wait_for_timeout(200); pic('camp_window')
     elif what == 'start':
         pg.evaluate("()=>{META={runs:1,wins:0,best:7,known:{vesper:[1,1],bastion:[1,0],hex:[1,1],tallow:[1,0]}};toTitle()}"); pg.wait_for_timeout(300); pic('title2'); pg.click('#mb'); pg.wait_for_timeout(300); pic('start')

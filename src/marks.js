@@ -23,7 +23,7 @@ const FEATS={
  hard1:['The Hard Way','Beat the Bellwarden in hard mode.',5,'boss',()=>RUN.hard&&RUN.lvl===PER],
  hard2:['Harder Still','Beat the Perennial in hard mode.',8,'boss',()=>RUN.hard&&RUN.lvl===LEVELS],
  fire:['Full Campfire','Meet every hero.',4,'known',()=>ALL.every(i=>META.known[i])],
- arms:['Everyone Is Armed','Own both weapons of every hero.',6,'known',()=>ALL.every(i=>META.known[i]&&META.known[i][1])]};
+ arms:['Everyone Is Armed','Earn the signature weapon of every hero.',6,'known',()=>ALL.every(i=>META.known[i]&&META.known[i][SIG[i]])]};
 const COUNTED=['parry','perfect','dodge','bet'];
 feat=(k,v)=>{if(k!=='known'&&(!RUN||practice||RUN.skip))return;if(COUNTED.includes(k))META.tot[k]=(META.tot[k]||0)+1;let got=false;
  for(const id in FEATS){const f=FEATS[id];if(f[3]!==k||META.ach[id]||!f[4](v))continue;META.ach[id]=1;META.sparks+=f[2];got=true;if(RUN)(RUN.feats=RUN.feats||[]).push(id);toast(`<img class="ico" src="${icon('medal')}" alt=""><span><b>${f[0]}</b>${f[1]}</span>${spark1('+'+f[2])}`)}
@@ -58,9 +58,9 @@ function mirTab(){const l=skinless().length,n=mirrors(),c=mirCost(),i=seen1;
  +(i?`<div class="glass" style="--c:${DEF[i].col}" role="status"><img class="ico" src="${lookAs(true,()=>shot1(i))}" alt=""><span><b class="h3">${SKN[i]}</b>A new look for ${DEF[i].name}. ${META.known[i]?'They are wearing it now.':'It waits for them until you meet.'}</span></div>`:'')
  +`<p>A Mirror shows one random skin, never one you have. Skins only change how a hero looks. Every boss leaves a shard, two in hard mode, and ${SHARDS} shards make a Mirror.${l?'':' You have every skin there is for now, so bosses pay 10 sparks instead.'}</p><div class="row tbtn"><button class="go" data-look ${n&&l?'':'disabled'}>Look into a Mirror</button><button data-mbuy ${META.sparks>=c&&mirLeft()>0?'':'disabled'}>Buy one ${spark1(c)}</button></div>`
  +`<h3>Skins, ${ALL.length-l} of ${ALL.length}</h3><div class="folk">${ALL.map(i=>{const h=hasSkin(i),far=!META.known[i]&&MEET[i];return`<div class="${h?'':'far'}" style="--c:${DEF[i].col}"><img class="ico" src="${lookAs(true,()=>shot1(i,GEN[i]))}" alt=""><span><b class="h3">${h?SKN[i]:'Not found yet'}</b><small>${h||!far?DEF[i].name:'Someone you have not met'}</small>${h?`<button data-wear="${i}" aria-pressed="${worn(i)}">${worn(i)?'Wearing it':'Wear it'}</button>`:''}</span></div>`}).join('')}</div>`}
-function achTab(){const arms=ALL.filter(i=>META.known[i]&&!META.known[i][1]);
+function achTab(){const arms=ALL.filter(i=>META.known[i]&&!META.known[i][SIG[i]]);
  return`<div class="khead"><h2>Achievements</h2><span class="coins">${feats()} of ${Object.keys(FEATS).length}</span></div><div class="alist">${Object.keys(FEATS).map(k=>{const f=FEATS[k],y=META.ach[k];return`<div class="${y?'got':''}"><img class="ico" src="${icon('medal')}" alt=""><span><b class="h3">${f[0]}</b>${f[1]}${f[5]&&!y?` <small>${Math.min(f[6],META.tot[f[5]]||0)} of ${f[6]}</small>`:''}</span>${y?'<em>Done</em>':spark1(f[2])}</div>`}).join('')}</div>`
- +(arms.length?`<h3>Weapons to earn</h3><ul>${arms.map(i=>`<li><b>${DEF[i].W[1].n}</b>, for ${DEF[i].name}. ${DEED[i][0]}</li>`).join('')}</ul>`:'')}
+ +(arms.length?`<h3>Signature weapons to earn</h3><ul>${arms.map(i=>`<li><b>${DEF[i].W[SIG[i]].n}</b>, for ${DEF[i].name}. ${DEED[i][0]}</li>`).join('')}</ul>`:'')}
 function openKeep(t='keep'){if(needSlot())return;ktab=t;knote='';seen1=null;drawKeep();$('kdlg').showModal();$('kdlg').scrollTop=0}
 $('kdlg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,redo=()=>keep($('kdlg'),drawKeep);if(b.id==='kx')return $('kdlg').close();
  if(d.ktab){ktab=d.ktab;knote='';seen1=null;redo();$('kdlg').scrollTop=0}
