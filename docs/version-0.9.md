@@ -5,8 +5,8 @@ Not built yet, waiting for the user's word on this list and the drawings. All nu
 ## Crossroads
 Before a normal fight, choose 1 of 2 roads. Each shows its enemies and what it pays: which Refrain the free pick comes from, and on the harder road something extra (coins, a heal, or a third upgrade to pick from). Elites, bosses and the first two levels have no choice.
 
-## Move upgrades
-After each elite, choose 1 of 2, for this run only. Three for each hero.
+## Duskmarks (move upgrades)
+After each elite: 2 at random, only for heroes who were in the team that beat it. Keep one, for this run only. Three for each hero. A benched hero keeps theirs. (Variations and Cadenzas were turned down as names.)
 
 | Hero | Changes | What it does |
 |---|---|---|

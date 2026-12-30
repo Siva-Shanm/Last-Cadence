@@ -15,6 +15,7 @@
 - Every update that adds a currency, an unlock or anything to own also gets a line in `TOOLS` (`tools.js`), so the user can give it to themselves. Asked for by the user, for every update.
 - `docs/ideas.md` is the list of everything for later. Whatever the user says for the future, or "down the line", goes in there in the same turn. Read it when they ask what to build next or whether they forgot something, and remind them. Asked for by the user.
 - Original characters only. No real Pokemon sprites.
+- New names stay away from music: the user finds the game too music themed already. Refrains was agreed before that and stays. No plain everyday words as names either.
 - Enemies keep the worker-and-tool idea, but how good the design looks comes first most of the time. Asked for by the user.
 
 ## Files
