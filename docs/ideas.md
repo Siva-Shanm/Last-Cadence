@@ -11,11 +11,11 @@ Agreed by the user on 30 Dec 2026:
 - **End of run recap, with visuals**: what beat you, where the HP went, what each hero did, the build.
 - **Rebalancing** is part of this version. The user expects it, and that some things may not work out and get changed or removed after they are in.
 
-Suggested, the user picks 1 or 2:
-- Crossroads: before a normal fight, choose between two fights, each showing its enemies and what it pays.
-- Trials: short handmade fights with a fixed team, a ready build and one odd rule.
+- **Crossroads**: before a normal fight, choose between two fights, each showing its enemies and what it pays. Neither side may always be better: check with simulations.
 
-Order: the user picks, then drawings of the 4 elites, then the version itself.
+The full list with numbers is `version-0.9.md`, the four elites are in `concepts/elites`. Waiting for the user's word on both.
+
+Order: drawings of the 4 elites, then the version itself.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
@@ -37,6 +37,7 @@ Order: the user picks, then drawings of the 4 elites, then the version itself.
 - The title "Last Cadence" is still a working title.
 
 ## Ideas nobody has decided on
+- Trials: short handmade fights from the title, with a fixed team, a ready build and one odd rule. Left out of 0.9 by the user, suggested again once the numbers have settled.
 - Traits on normal enemies that change how you fight them, not only their HP. Good for hard mode.
 - Endless mode. Weak while there are few enemies.
 - From an older round, parked: weapon forks, cursed bargains, ghost team, a collection book.
