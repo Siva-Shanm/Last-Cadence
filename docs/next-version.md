@@ -1,4 +1,6 @@
-# Last Cadence: next version
+# Last Cadence: how the versions were planned
+
+What comes next is in `ideas.md`.
 
 Status: Updates A and B (steps 1 to 8) and both phases of the update after them are built, and so are versions 0.7 and 0.8. Current rules and numbers are in CLAUDE.md.
 

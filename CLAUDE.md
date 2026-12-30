@@ -4,7 +4,7 @@
 
 ## Status
 - Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 is built and played. Version 0.8 (section "Version 0.8 rules", on top of all older sections) is built, the user has not played it yet.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 is built and played. Version 0.8 (section "Version 0.8 rules", on top of all older sections) is built and being played: sounds and weapons are fine so far.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -13,6 +13,7 @@
 - Give each option a confidence score out of 10.
 - Recheck code before calling it done.
 - Every update that adds a currency, an unlock or anything to own also gets a line in `TOOLS` (`tools.js`), so the user can give it to themselves. Asked for by the user, for every update.
+- `docs/ideas.md` is the list of everything for later. Whatever the user says for the future, or "down the line", goes in there in the same turn. Read it when they ask what to build next or whether they forgot something, and remind them. Asked for by the user.
 - Original characters only. No real Pokemon sprites.
 
 ## Files
@@ -162,9 +163,10 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
 
 ## Later, agreed so far (not built, wait for the go-ahead)
+The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level (from 0.9 on).
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
 - Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian. Drawings in `docs/concepts/weapons`.
-- Music.
+- Music, with the next area.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 
