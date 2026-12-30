@@ -4,13 +4,18 @@ The one list of everything the user said for "later" or "down the line", and of 
 
 ## Next version (0.9), being discussed. Do not build before the user says so
 Agreed by the user on 30 Dec 2026:
-- **Move upgrades.** After an elite, choose 1 of 2 changes to a move of one hero, for this run only. Start with 3 per hero, 24.
-- **Upgrade sets.** The free picks are sorted into groups (parry, dodge, ultimate, Falter, skill points). The bonus starts small and grows in steps as you own more. Do not call them "families". Name open: Refrains suggested.
+- **Move upgrades.** After an elite, choose 1 of 2 changes for one hero, for this run only. It can change the passive, the basic, the skill or the ultimate, whichever is most fun and best for balance. Start with 3 per hero, 24.
+- **Upgrade sets.** The free picks are sorted into groups (parry, dodge, ultimate, Falter, skill points). The bonus starts small and grows in steps as you own more. Called **Refrains**, never "families".
 - **Random elites.** A second possible elite for each of the 4 elite levels. Drawings first. **Every later area has to have this too.**
 
-Suggested, no answer yet:
-- Team attack: Falter every enemy still standing and the three heroes strike together.
-- End of run recap: what beat you, where the HP went, what each hero did, the build.
+- **End of run recap, with visuals**: what beat you, where the HP went, what each hero did, the build.
+- **Rebalancing** is part of this version. The user expects it, and that some things may not work out and get changed or removed after they are in.
+
+Suggested, the user picks 1 or 2:
+- Crossroads: before a normal fight, choose between two fights, each showing its enemies and what it pays.
+- Trials: short handmade fights with a fixed team, a ready build and one odd rule.
+
+Order: the user picks, then drawings of the 4 elites, then the version itself.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
@@ -32,13 +37,12 @@ Suggested, no answer yet:
 - The title "Last Cadence" is still a working title.
 
 ## Ideas nobody has decided on
-- Handmade challenge runs with a fixed team and odd rules, as in Monster Train 2 and Hades 2.
 - Traits on normal enemies that change how you fight them, not only their HP. Good for hard mode.
 - Endless mode. Weak while there are few enemies.
 - From an older round, parked: weapon forks, cursed bargains, ghost team, a collection book.
 
 ## Said no to
-- Daily run, more skill point sounds, element sounds, bonds, tickets for heroes, scaling bosses to the player, joke names, different moves for extra copies of a hero.
+- Team attack when every enemy is in Falter (does not fit this game). Daily run, more skill point sounds, element sounds, bonds, tickets for heroes, scaling bosses to the player, joke names, different moves for extra copies of a hero.
 - Rejected drawings are listed in `docs/next-version.md`.
 
 ## Built
