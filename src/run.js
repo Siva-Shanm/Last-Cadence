@@ -4,18 +4,19 @@ const PER=13,LEVELS=25,ELITES=[5,9,17,21],isBoss=l=>l===PER||l===LEVELS,isElite=
 const OLD30=[0,1,2,3,4,5,6,7,7,8,9,10,11,11,12,13,14,15,15,16,17,18,18,19,20,21,22,23,23,24,25],to25=l=>OLD30[clamp(l|0,0,30)];
 function relay(r){if(!r||r.v!==1)return r;const n={...r,v:2,lvl:to25(r.lvl)};if(Array.isArray(r.tales))n.tales=[...new Set(r.tales.map(to25))];return n}
 const AREAS=['The Drowned Belfry','The Glass Conservatory'];
-const ROUTE=[null,[['clapper','clapper']],[['clapper','ringer']],[['clapper','cantor'],['clapper','clapper','cantor']],[['ringer','cantor'],['clapper','ringer','clapper']],[['tenor','treble']],
- [['clapper','clapper','cantor'],['ringer','clapper']],[['ringer','clapper','cantor'],['clapper*','clapper'],['clapper*','cantor']],[['ringer*','cantor'],['clapper','ringer*']],[['clapper','precentor','clapper']],
+const ROUTE=[null,[['clapper','clapper']],[['clapper','ringer']],[['clapper','cantor'],['clapper','clapper','cantor']],[['ringer','cantor'],['clapper','ringer','clapper']],[['tenor','treble'],['founder']],
+ [['clapper','clapper','cantor'],['ringer','clapper']],[['ringer','clapper','cantor'],['clapper*','clapper'],['clapper*','cantor']],[['ringer*','cantor'],['clapper','ringer*']],[['clapper','precentor','clapper'],['winder']],
  [['clapper*','clapper*','cantor'],['ringer','clapper*','cantor']],[['ringer*','clapper*'],['clapper*','ringer','clapper*'],['ringer','clapper','cantor*']],[['clapper*','ringer*','cantor'],['clapper*','ringer*','cantor*']],[['bell']]];
 /* the two ways through the Conservatory. Same length, same boss. Each says what it holds before you choose */
 const WAYS=[{n:'The Long Gallery',t:'Smaller groups, and benches to rest on: everyone heals 10% after each fight.'},{n:'The Overgrown Wing',t:'Three enemies in nearly every fight, and the scorched ones sooner. 50% more coins, one more upgrade to pick from, and a free weapon chest after each elite.'}];
-const ROUTE2=[[[['shearbill','douser'],['shearbill','shearbill']],[['shearbill','glazier'],['glazier','douser']],[['douser','shearbill','douser'],['glazier','shearbill']],[['topiary']],
-  [['shearbill','douser','shearbill'],['glazier','glazier']],[['shearbill*','douser'],['shearbill','glazier','douser'],['glazier*','shearbill']],[['shearbill*','douser*'],['glazier*','douser']],[['douser','headgardener','shearbill']],
+const ROUTE2=[[[['shearbill','douser'],['shearbill','shearbill']],[['shearbill','glazier'],['glazier','douser']],[['douser','shearbill','douser'],['glazier','shearbill']],[['topiary'],['vivarium']],
+  [['shearbill','douser','shearbill'],['glazier','glazier']],[['shearbill*','douser'],['shearbill','glazier','douser'],['glazier*','shearbill']],[['shearbill*','douser*'],['glazier*','douser']],[['douser','headgardener','shearbill'],['orchid']],
   [['shearbill*','douser','glazier'],['glazier*','shearbill*'],['shearbill*','douser*','shearbill']],[['shearbill','glazier*','douser*'],['shearbill*','shearbill*']],[['shearbill*','glazier*','douser*']],[['perennial']]],
- [[['shearbill','douser','shearbill']],[['shearbill*','glazier','shearbill'],['shearbill','glazier','douser']],[['shearbill*','douser','shearbill'],['glazier','douser*','glazier']],[['topiary','douser']],
-  [['shearbill*','douser*','shearbill'],['glazier*','douser','shearbill']],[['shearbill*','glazier*','douser'],['glazier*','shearbill*','shearbill']],[['shearbill*','douser*','shearbill*'],['glazier*','douser*','glazier']],[['douser*','headgardener','shearbill*']],
+ [[['shearbill','douser','shearbill']],[['shearbill*','glazier','shearbill'],['shearbill','glazier','douser']],[['shearbill*','douser','shearbill'],['glazier','douser*','glazier']],[['topiary','douser'],['vivarium','douser']],
+  [['shearbill*','douser*','shearbill'],['glazier*','douser','shearbill']],[['shearbill*','glazier*','douser'],['glazier*','shearbill*','shearbill']],[['shearbill*','douser*','shearbill*'],['glazier*','douser*','glazier']],[['douser*','headgardener','shearbill*'],['orchid','douser*']],
   [['shearbill*','douser*','glazier*'],['shearbill*','glazier*','shearbill*']],[['glazier*','douser*','glazier*']],[['shearbill*','glazier*','douser*']],[['perennial']]]];
-const LNAME={5:'The Twin Ringers',9:'The Precentor',13:'The Bellwarden',17:'The Topiary',21:'The Head Gardener',25:'The Perennial'};
+/* every elite level has two possible elites, so its name comes from who is waiting there */
+const LNAME={13:'The Bellwarden',25:'The Perennial'},leader=enc=>{const e=(enc||[]).map(x=>x.replace('*','')).find(x=>FOE[x].elite);return e?['treble','tenor'].includes(e)?'The Twin Ringers':FOE[e].name:''},lname=(l,enc)=>LNAME[l]||isElite(l)&&leader(enc)||'';
 const waysTo=l=>l>PER?ROUTE2[RUN.path||0][l-PER-1]:ROUTE[l];
 /* what the shop sells; each stacks up to three times. The free picks are in boons.js */
 const UPS={
@@ -50,20 +51,20 @@ function newRun(start=[['vesper',GEN.vesper],['bastion',GEN.bastion]],hard=false
 function gain(id,k=GEN[id]){const isNew=!RUN.own[id];const o=RUN.own[id]=RUN.own[id]||[0,0];o[k]=1;if(!RUN.skip)learn(id,k);if(isNew){RUN.gear[id]=gear[id]=k;RUN.hp[id]=maxHp(id);RUN.bench.push(id)}}
 /* the next fight is decided while you shop, so the shopkeeper can warn you about it */
 const encFor=l=>RUN.teach&&l===3?waysTo(l)[0]:any(waysTo(l));
-function route(){RUN.enc=RUN.next||encFor(RUN.lvl);RUN.next=null;RUN.mid=RUN.lost=null}
+function route(){RUN.roads=null;RUN.enc=RUN.next||encFor(RUN.lvl);RUN.next=null;RUN.mid=RUN.lost=null}
 /* how much tougher a level is than the table in foes.js */
-const TUNE={hp:.07,atk:.31,elite:1.4,bossHp:1.2,bossAtk:1.9,hardHp:1.25,hardAtk:1.5,
+const TUNE={hp:.085,atk:.34,elite:1.4,bossHp:1.37,bossAtk:2.05,hardHp:1.25,hardAtk:1.5,
  /* the Conservatory: [first level, more for each level after] */
- hp2:[2.1,.14],atk2:[5.2,.3],elite2:1,boss2Hp:2,boss2Atk:2.9,wing:1.1,
+ hp2:[2.4,.17],atk2:[5.9,.34],elite2:1,boss2Hp:2.35,boss2Atk:3.1,wing:1.1,
  /* more max HP past the Bellwarden, for everyone but Bastion and Tallow */
  hardy:20,
  /* the Twin Ringers in hard mode: a little softer than the rest of it */
  hardTwin:.85};
 function levelScale(l){const h=RUN.hard,H0=h?TUNE.hardHp:1,A0=h?TUNE.hardAtk:1;if(l>PER){const k=l-PER-1,w1=RUN.path&&!isBoss(l)?TUNE.wing:1;return isBoss(l)?{hp:TUNE.boss2Hp*H0,atk:TUNE.boss2Atk*A0}:{hp:(TUNE.hp2[0]+TUNE.hp2[1]*k)*w1*H0,atk:(TUNE.atk2[0]+TUNE.atk2[1]*k)*(isElite(l)?TUNE.elite2:1)*w1*A0}}return isBoss(l)?{hp:TUNE.bossHp*(h?TUNE.hardHp:1),atk:TUNE.bossAtk*(h?TUNE.hardAtk:1)}:{hp:(1+TUNE.hp*(l-1))*(h?TUNE.hardHp:1),atk:(1+TUNE.atk*(l-1))*(isElite(l)?TUNE.elite:1)*(h?TUNE.hardAtk*(l===5?TUNE.hardTwin:1):1)}}
 /* ---------- a fight left halfway goes on from the same turn, so leaving is never a free restart ---------- */
-const NOKEEP=['x','y','hx','hy','gy','flash','first','foe','slot','seed','glint'],GKEEP=['sp','streak','flame','notes','basics','used','fury','perf','keen','free','saved','hush','letter','moon'],LKEEP=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>!NOKEEP.includes(k)&&(typeof v==='number'&&isFinite(v)||typeof v==='boolean')));
-midSave=u=>{if(!RUN||practice||!onEnd||RUN.teach&&RUN.lvl<4)return;RUN.mid={g:Object.fromEntries(GKEEP.map(k=>[k,G[k]])),log:{...G.log},deeds:{...G.deeds},bet:G.bet&&{...G.bet},h:Object.fromEntries(IDS.map(i=>[i,{...LKEEP(G.h[i]),buffs:G.h[i].buffs}])),f:G.foes.map(LKEEP),who:u.foe?G.foes.indexOf(u):u.id};store.set('run',RUN,6000)};
-function resume(){const m=RUN.mid;if(!m||m.f.length!==G.foes.length||!IDS.every(i=>m.h[i]))return false;Object.assign(G,m.g);Object.assign(G.log,m.log);G.deeds={...m.deeds};G.bet=m.bet&&{...m.bet};
+const NOKEEP=['x','y','hx','hy','gy','flash','first','foe','slot','seed','glint'],GKEEP=['sp','streak','flame','notes','basics','used','fury','perf','keen','free','saved','hush','letter','moon','echoed','held','slab','heavy'],LKEEP=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>!NOKEEP.includes(k)&&(typeof v==='number'&&isFinite(v)||typeof v==='boolean')));
+midSave=u=>{if(!RUN||practice||!onEnd||RUN.teach&&RUN.lvl<4)return;RUN.mid={g:Object.fromEntries(GKEEP.map(k=>[k,G[k]])),log:{...G.log},rec:G.rec,deeds:{...G.deeds},bet:G.bet&&{...G.bet},h:Object.fromEntries(IDS.map(i=>[i,{...LKEEP(G.h[i]),buffs:G.h[i].buffs}])),f:G.foes.map(LKEEP),who:u.foe?G.foes.indexOf(u):u.id};store.set('run',RUN,6000)};
+function resume(){const m=RUN.mid;if(!m||m.f.length!==G.foes.length||!IDS.every(i=>m.h[i]))return false;Object.assign(G,m.g);Object.assign(G.log,m.log);if(m.rec)G.rec=JSON.parse(JSON.stringify(m.rec));G.deeds={...m.deeds};G.bet=m.bet&&{...m.bet};
  for(const i of IDS){const c=G.h[i];Object.assign(c,m.h[i]);if(!c.alive)Object.assign(c.po,POSE[i].down)}
  G.foes.forEach((f,k)=>{Object.assign(f,m.f[k]);if(f.d.boss){if(f.d.drained)f.d.drained(f);if(f.falter&&f.d.down)f.d.down(f);else if(f.falter)for(const p of B.f)p.y=182;if(f.charge)B.glow=1}else if(!f.alive)Object.assign(f.po,fpose(f,'dead'),{die:1});else Object.assign(f.po,fpose(f,f.falter?'falter':'idle'))});
  const u=typeof m.who==='number'?G.foes[m.who]:G.h[m.who];if(u){u.dist=0;u.first=now+9}G.log.turns=Math.max(0,G.log.turns);G.target=foes()[0]||G.foes[0];return true}
@@ -71,17 +72,17 @@ function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();
  /* fell, and closed the page on the question what now: that uses one up too */
  if(RUN.lost){RUN.lost=RUN.mid=null;RUN.tries=Math.max(0,triesLeft()-1);RUN.again=1}
  saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);const mid=RUN.mid;
- return fight({foes:RUN.enc,place:areaOf(l),intro:mid?'Where were we?':RUN.again?'Once more':(isBoss(l)?LNAME[l]+' wakes':LNAME[l]||'Level '+l)+(RUN.paid?` · +${RUN.paid} spark${RUN.paid>1?'s':''}`:''),mood:Math.min(1,(areaOf(l)?l-PER-1:l-1)/12)},()=>{RUN.paid=RUN.again=0;G.sp=rel('pawn')?1:rel('glass')?spMax():clamp(3+up('key'),0,spMax());if(boost('lunch'))G.sp=Math.min(SP_TOP,G.sp+3);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor')||RUN.early>0)for(const f of G.foes)f.dist=5000;if(boost('sand'))for(const f of G.foes)f.dist+=5000;
-  for(const c of alive()){const mx=stat(c,'hp'),E=DEF[c.id].maxE;c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(E,40+25*up('jar')+(kindOf(l)!=='normal'?30*kept('warm'):0));if(boost('ink'))c.e=E;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(mid)resume();if(RUN.teach)coach.start();build0()})}
+ return fight({foes:RUN.enc,place:areaOf(l),intro:mid?'Where were we?':RUN.again?'Once more':(isBoss(l)?LNAME[l]+' wakes':lname(l,RUN.enc)||'Level '+l)+(RUN.paid?` · +${RUN.paid} spark${RUN.paid>1?'s':''}`:''),mood:Math.min(1,(areaOf(l)?l-PER-1:l-1)/12)},()=>{RUN.paid=RUN.again=0;G.sp=rel('pawn')?1:rel('glass')?spMax():clamp(3+up('key')+(ref('skill',4)?1:0),0,spMax());if(boost('lunch'))G.sp=Math.min(SP_TOP,G.sp+3);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor')||RUN.early>0)for(const f of G.foes)f.dist=5000;if(boost('sand'))for(const f of G.foes)f.dist+=5000;
+  for(const c of alive()){const mx=stat(c,'hp'),E=DEF[c.id].maxE;c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(E,40+25*up('jar')+(ref('ult',4)?10:0)+(kindOf(l)!=='normal'?30*kept('warm'):0));if(boost('ink'))c.e=E;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(mid)resume();if(RUN.teach)coach.start();build0()})}
 /* starting a fight again: 2 a run, 1 in hard mode, one more with the Second Wind Keepsake */
 const triesLeft=()=>RUN?RUN.tries===undefined?(RUN.hard?1:2)+kept('wind'):RUN.tries:0;
 function restart(){if(!RUN||triesLeft()<1)return false;fightId++;G.on=false;onEnd=null;react.on=false;RUN.tries=triesLeft()-1;RUN.mid=RUN.lost=null;RUN.again=1;saveRun();snd('restart');curtain(toLevel);return true}
 let build0=()=>{};
-function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.log[k]||0;
+function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.log[k]||0;recFight(win);
  RUN.mid=null;if(!win){if(triesLeft()<1)return endRun(false);RUN.lost=1;saveRun();return fallen()}feat('won');if(l===LEVELS)return endRun(true);
- const fell=IDS.filter(i=>!G.h[i].alive),rest1=.06*up('rest')+(areaOf(l)&&!RUN.path?.1:0);RUN.last={fell,low:Math.min(1,...alive().map(c=>c.hp/stat(c,'hp'))),clean:G.log.hurt<1};RUN.news=[];if(RUN.early>0)RUN.early--;
+ const fell=IDS.filter(i=>!G.h[i].alive),rest1=.06*up('rest')+(RUN.road&&RUN.road.x==='heal'?.2:0)+(areaOf(l)&&!RUN.path?.1:0);RUN.last={fell,low:Math.min(1,...alive().map(c=>c.hp/stat(c,'hp'))),clean:G.log.hurt<1};RUN.news=[];if(RUN.early>0)RUN.early--;
  for(const i of IDS){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*(kept('wick')?.4:.2))+mx*rest1)}
- const pay=n0((isBoss(l)?170:isElite(l)?110+areaOf(l)*30:40+(l>PER?48+(l-PER)*1.2:l*3.6))*(1+.25*up('purse')+(RUN.path?.5:0)))+Math.min(15,G.log.perfect*3)+5*up('tip')*G.log.perfect;RUN.coins+=pay;if(up('loose')&&G.sp>0)RUN.coins+=G.sp*(up('loose')>1?5:3);{/* Doggy Bag: what was bought in the last shop lasts one fight more */const w=RUN.worn||[];RUN.boosts=kept('tongs')?RUN.boosts.filter(b=>!w.includes(b)):[];RUN.worn=[...RUN.boosts]}if(G.bet){const w=betWon(G.bet);RUN.last.bet=w?'won':'lost';if(w){RUN.coins+=prize();feat('bet')}RUN.bet=null}
+ const pay=n0((isBoss(l)?170:isElite(l)?110+areaOf(l)*30:40+(l>PER?48+(l-PER)*1.2:l*3.6))*(1+.25*up('purse')+(RUN.path?.5:0)+(RUN.road&&RUN.road.x==='coins'?.7:0)))+Math.min(15,G.log.perfect*3)+5*up('tip')*G.log.perfect;RUN.coins+=pay;if(up('loose')&&G.sp>0)RUN.coins+=G.sp*(up('loose')>1?5:3);{/* Doggy Bag: what was bought in the last shop lasts one fight more */const w=RUN.worn||[];RUN.boosts=kept('tongs')?RUN.boosts.filter(b=>!w.includes(b)):[];RUN.worn=[...RUN.boosts]}if(G.bet){const w=betWon(G.bet);RUN.last.bet=w?'won':'lost';if(w){RUN.coins+=prize();feat('bet')}RUN.bet=null}
  if(RUN.earned){RUN.news.push(`${RUN.earned.map(i=>DEF[i].name).join(' and ')} earned a new weapon.`);RUN.earned=null}
  if(RUN.bed){if(fell.length){RUN.bed=null;RUN.news.push('Somebody fell, and what you planted dried out.')}else if(!--RUN.bed.n){RUN.bed=null;RUN.coins+=BEDPAY;RUN.news.push(`What you planted came up: ${BEDPAY} coins.`)}}
  if(RUN.away&&!--RUN.away.n){RUN.news.push(DEF[RUN.away.id].name+' is back.');RUN.away=null}if(!RUN.skip)META.best=Math.max(META.best,l);if(isBoss(l)){if(!RUN.skip)META.wins++;RUN.past=1;store.set('meta',META);bossShard();feat('boss');return bossDown()}store.set('meta',META);
@@ -94,7 +95,7 @@ function endRun(win){const counted=RUN.lvl>PER&&!RUN.past;RUN.fresh=[];
 function bossDown(){RUN.phase='prize';RUN.prize=prizes();if(RUN.prize.step)meetPrize();saveRun();showTale()}
 
 /* ---------- what the camp offers ---------- */
-function openCamp(pay=0){const l=RUN.lvl,big=isBoss(l),el=isElite(l)||big;RUN.phase='camp';RUN.pay=pay;RUN.next=big?null:encFor(l+1);if(big){for(const i of roster())RUN.hp[i]=maxHp(i);RUN.boosts=[];RUN.worn=[];RUN.bet=RUN.away=null}const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=offer(3+(rel('mirror')?1:0)+kept('open')+(big||RUN.path?1:0));RUN.bet=null;RUN.bets=canBet()?shuffle(Object.keys(BETS)).slice(0,2):null;
+function openCamp(pay=0){const l=RUN.lvl,big=isBoss(l),el=isElite(l)||big;RUN.phase='camp';RUN.pay=pay;RUN.roads=!big&&crossAt(l+1)?rollRoads(l+1):null;RUN.next=big||RUN.roads?null:encFor(l+1);const road=RUN.road||{};RUN.road=null;RUN.from=road.r||null;if(isElite(l))RUN.omen=duskOffer(RUN.team);if(big){for(const i of roster())RUN.hp[i]=maxHp(i);RUN.boosts=[];RUN.worn=[];RUN.bet=RUN.away=null}const open=Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3);const deck=shuffle(open);RUN.picks=offer(3+(rel('mirror')?1:0)+kept('open')+(big||RUN.path?1:0)+(road.x==='pick'?1:0),RUN.from);RUN.bet=null;RUN.bets=canBet()?shuffle(Object.keys(BETS)).slice(0,2):null;
  if(l===2&&!RUN.hard){const m=shuffle(missing().filter(inCast));/* someone you have never met goes first */RUN.join=RUN.first&&m.includes('hex')?['hex']:m.sort((a,b)=>!!META.known[a]-!!META.known[b]).slice(0,2)}
  RUN.line=null;RUN.rolls=0;/* after a boss everyone is rested already, so the pot becomes a second chest */const door=isBoss(l+1),pot=door?1:(el?.5:.3)+.15*kept('ladle'),half=RUN.vouch||!kept('voucher')?1:.5;const S0=big?[{k:'chest',n:'Weapon chest',d:'Two things inside, a weapon or a rank for one. You keep one.',p:dear(45*half)}]:[{k:'heal',n:door?'Last pot':el?'Feast pot':'Warm pot',d:door?'Heals everyone to full, before the big door.':`Heals everyone for ${n0(pot*100)}% max HP.`,p:dear((el?30:40)+l*2),a:pot}];
  S0.push({k:'chest',n:'Weapon chest',d:'Two things inside, a weapon or a rank for one. You keep one.',p:RUN.path&&isElite(l)?0:dear((big?45:el?55:80)*(big?1:half))});
@@ -121,7 +122,7 @@ const pickN=u=>kept('candle')&&!RUN.led&&cap(u)>1&&!(RUN.ups[u]>0)?2:1;
 function takePick(i){if(!RUN.picks||!RUN.picks[i])return false;const u=RUN.picks[i];for(let n=pickN(u);n--;)addUp(u);RUN.led=1;RUN.picks=null;saveRun();return true}
 /* Second Look: other upgrades to choose from, once a run */
 const canLook=()=>!!(kept('lock')&&RUN.picks&&!RUN.looked);
-function look2(){if(!canLook())return false;const n=RUN.picks.length,was=RUN.picks;let l=was;for(let k=0;k<8&&l.some(u=>was.includes(u));k++)l=offer(n);RUN.picks=l;RUN.looked=1;saveRun();return true}
+function look2(){if(!canLook())return false;const n=RUN.picks.length,was=RUN.picks;let l=was;for(let k=0;k<8&&l.some(u=>was.includes(u));k++)l=offer(n,RUN.from);RUN.picks=l;RUN.looked=1;saveRun();return true}
 /* what can be in a chest: a rank for what is in use most of all, a signature that is still missing, or another general weapon */
 function chestPool(){const l=[],put=(n,x)=>{for(let i=0;i<n;i++)l.push(x)};for(const i of roster())DEF[i].W.forEach((w,k)=>{const r=RUN.rank[i+k]||0;if(!owns(RUN.own,i,k))put(w.general?2:4,[i,k,0]);else if(r<3)put(RUN.gear[i]===k?6:r?2:0,[i,k,1])});return l}
 function chestLoot(){const l=chestPool();return l.length?any(l):null}
@@ -140,11 +141,12 @@ function joinUp(id){if(!RUN.join||!RUN.join.includes(id))return;gain(id);RUN.joi
 function equip(id,k){if(!owns(RUN.own,id,k))return;const f=RUN.hp[id]/maxHp(id);RUN.gear[id]=gear[id]=k;RUN.hp[id]=f*maxHp(id);saveRun()}
 /* past the Belfry the road splits, and nothing is spent until a way is chosen */
 function takeWay(k){RUN.path=k;RUN.chosen=1;RUN.tales=(RUN.tales||[]).concat(planTales(1));RUN.phase='camp';climb()}
-function climb(){if(RUN.join||RUN.picks||RUN.loot)return false;if(RUN.lvl===PER&&!RUN.chosen){RUN.phase='path';saveRun();return true}RUN.lvl++;RUN.picks=RUN.stock=RUN.bets=RUN.news=null;RUN.paid=reach(RUN.lvl);if(RUN.bet){if(RUN.coins<STAKE)RUN.bet=null;else RUN.coins-=STAKE}route();RUN.phase='fight';if(!RUN.tales)RUN.tales=planTales();if(!(RUN.tales.includes(RUN.lvl)&&!(RUN.teach&&RUN.lvl<4)&&startTale()))saveRun();return true}
+function climb(){if(RUN.join||RUN.picks||RUN.loot||RUN.omen)return false;if(RUN.lvl===PER&&!RUN.chosen){RUN.phase='path';saveRun();return true}if(RUN.roads){RUN.phase='cross';saveRun();return true}RUN.lvl++;RUN.picks=RUN.stock=RUN.bets=RUN.news=null;RUN.paid=reach(RUN.lvl);if(RUN.bet){if(RUN.coins<STAKE)RUN.bet=null;else RUN.coins-=STAKE}route();RUN.phase='fight';if(!RUN.tales)RUN.tales=planTales();if(!(RUN.tales.includes(RUN.lvl)&&!(RUN.teach&&RUN.lvl<4)&&startTale()))saveRun();return true}
 
 /* start at any level with what a run would have by then: one upgrade a fight, three shop upgrades, a third hero and ranked weapons */
 function leap(l){RUN.lvl=clamp(l,1,LEVELS);RUN.coins+=120;const n=RUN.lvl-1;if(n>1&&RUN.team.length<3){const id=any(ALL.filter(i=>!RUN.own[i]&&META.known[i]))||any(ALL.filter(i=>!RUN.own[i]));if(id){gain(id);RUN.bench=RUN.bench.filter(i=>i!==id);RUN.team.push(id);useRun()}}
  for(let i=0;i<n;i++){const o=offer(3);addUp(any(o));if(i%2)addUp(any(Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3)))}
+ for(const e of ELITES)if(e<RUN.lvl){const l=duskOffer(RUN.team);if(l)(RUN.dusk=RUN.dusk||{})[any(l)]=1}
  for(let i=0;i<Math.floor(n/4);i++){const t=RUN.team[i%RUN.team.length],k=RUN.gear[t];RUN.rank[t+k]=Math.min(3,(RUN.rank[t+k]||0)+1)}
  if(RUN.lvl>PER){RUN.past=RUN.chosen=1;RUN.path=Math.random()*2|0;RUN.tales=planTales(1).filter(x=>x>RUN.lvl)}else RUN.tales=planTales().filter(x=>x>RUN.lvl);RUN.first=false;for(const i of roster())RUN.hp[i]=maxHp(i)}
 

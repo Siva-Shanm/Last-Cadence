@@ -78,22 +78,23 @@ function unlocks(){const l=META.unl=META.unl||[],late=Object.keys(BOON).filter(u
 const pool=()=>Object.keys(BOON).filter(u=>(!BOON[u][2]||(META.unl||[]).includes(u))&&(RUN.ups[u]||0)<2);
 const pairs=()=>Object.keys(PAIR).filter(k=>PAIR[k].slice(2).every(i=>RUN.team.includes(i))&&!RUN.ups['p:'+k]).map(k=>'p:'+k);
 /* the free pick: rule changers, sometimes with a pair upgrade among them */
-function offer(n){const l=shuffle(pool()).slice(0,n),p=pairs();if(p.length&&Math.random()<.4)l.splice(n-1,1,any(p));if(l.length<n)l.push(...shuffle(Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3)).slice(0,n-l.length));return shuffle(l)}
+/* from: the Refrain the road paid with. All but one of the picks come out of it, as far as there are any left */
+function offer(n,from){const all=shuffle(pool()),mine=from?all.filter(u=>refOf(u)===from).slice(0,n-1):[],l=[...mine,...all.filter(u=>!mine.includes(u))].slice(0,n),p=pairs();if(p.length&&Math.random()<.4)l.splice(n-1,1,any(p));if(l.length<n)l.push(...shuffle(Object.keys(UPS).filter(u=>(RUN.ups[u]||0)<3)).slice(0,n-l.length));return shuffle(l)}
 
 /* ---------- what they do in a fight. combat.js calls these ---------- */
 const best=c=>Math.max(stat(c,'atk'),stat(c,'def'),c.id==='tallow'?S.snuff(c):0);
 const hunting=()=>!!G.h.fathom&&G.h.fathom.alive&&G.h.fathom.buffs.some(b=>b.n==='Hunt');
 const singing=()=>!!G.h.ode&&G.h.ode.alive;
-const songMult=()=>singing()?1+SONG.note/100*G.notes*(G.h.ode.buffs.some(b=>b.n==='Refrain')?2:1):1;
-function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,SONG.max);if(was===SONG.max&&v>0)deed('ode');if(G.notes>was){SFX.note(G.notes);pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8)}else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
+const songMult=()=>singing()?1+SONG.note/100*G.notes*(G.h.ode.buffs.some(b=>b.n==='Twicetold')?2:1):1;
+function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'||b.n==='Twicetold'&&dusk('o2')))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,songMax());if(was===songMax()&&v>0)deed('ode');if(G.notes>was){SFX.note(G.notes);pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8)}else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
 /* everything that scales a hit on an enemy, on top of crits, elements and defence */
 function bonus(c,f,o){let m=songMult()*(1+.04*(G.fury||0));if(rel('shield')&&!G.h.bastion&&!G.h.tallow)m*=1.25;if(G.ul===c)m*=(1+.12*up('lens'))*(c.id==='maul'?1+prideUp()/100:1);if(up('bare')&&!alive().some(a=>a.shield>0))m*=1+.09*up('bare');if(up('lastm')&&G.sp<1&&skilled(c,o))m*=up('lastm')>1?1.45:1.28;if(up('fuse')&&skilled(c,o))m*=1+.1*up('fuse');if(f.wet>0&&hunting())m*=CROW.wet;if(rel('candle'))m*=1.2;if(skilled(c,o)){for(const b of c.buffs)if(b.sk)m*=1+b.sk/100;if(arm('corona')&&G.sp>=4)m*=1.15;if(f.wet>0&&duo('fg'))m*=1.15}if(f.falter&&rel('mute'))m*=1.4;
  if(c.spring)m*=1+.15*c.spring;if(up('first')&&f.hp===f.max)m*=up('first')>1?2:1.6;if(up('finish')&&f.hp<f.max*(up('finish')>1?.3:.2))m*=1.4;return m}
 function onParry(f,tg){const n=G.streak;for(const c of tg)if(up('spring'))c.spring=Math.min(up('spring')>1?5:3,(c.spring||0)+1);
- if(up('ribbon')&&n>=3)for(const c of tg)heal(c,stat(c,'hp')*(up('ribbon')>1?.035:.02));{const full=G.notes>=SONG.max;sing1(armed('ode','echo')?3:2);if(full&&singing()&&armed('ode','echo')&&f.alive&&f.hp>0){const o=G.h.ode,s=spot(f);SFX.sing();for(let k=0;k<2;k++)fxAdd('wave',{x:o.x+16,y:o.y-40,x1:s.sx,c:k?'#fff8ff':'#a78cff',d:.35+k*.08,r:22+k*10});hit1(o,f,stat(o,'atk')*BLAST,{cad:4})}}if(hunting())sendCrow(f);
+ if(up('ribbon')&&n>=3)for(const c of tg)heal(c,stat(c,'hp')*(up('ribbon')>1?.035:.02));{const full=G.notes>=songMax();sing1(armed('ode','echo')?3:2);if(full&&singing()&&armed('ode','echo')&&f.alive&&f.hp>0){const o=G.h.ode,s=spot(f);SFX.sing();for(let k=0;k<2;k++)fxAdd('wave',{x:o.x+16,y:o.y-40,x1:s.sx,c:k?'#fff8ff':'#a78cff',d:.35+k*.08,r:22+k*10});hit1(o,f,stat(o,'atk')*BLAST,{cad:4})}}if(hunting())sendCrow(f);
  if(singing()&&n%3===0)for(const a of alive()){const v=stat(a,'hp')*CHORD;if(a.shield<v){a.shield=v;a.shT=2}fxAdd('ring',{x:a.x,y:a.y-24,c:'#f4a8c0',d:.45,r:30})}
  if(up('third')&&n%3===0){const c=tg[0];SFX.bell();fxAdd('ring',{x:300,y:180,c:'#ffd98a',d:.6,r:120,flat:1});for(const o of foes())hit1(c,o,best(c)*(up('third')>1?1:.6),{splash:1})}}
-function onDodge(f,tg,type){sing1(1);if(up('slip'))drain(f,up('slip')>1?8:5);
+function onDodge(f,tg,type){sing1(1);if(ref('dodge',2))for(const c of tg)energy(c,2);if(ref('dodge',4))for(const c of tg)c.sly=1;if(up('slip'))drain(f,up('slip')>1?8:5);
  if(type===1&&up('sidestep')&&!G.stepped){G.stepped=true;point1();if(up('sidestep')>1)for(const c of alive())energy(c,12);pop(tg[0].x,tg[0].y-68,'+1 skill point','#ffd98a',20,1.1)}
  if(up('dancer')){G.streak++;if(up('dancer')>1)for(const c of tg)energy(c,5)}if(rel('crack'))G.streak=0}
 /* a hit outside anyone's own move must not spend a stored bonus */
@@ -105,11 +106,11 @@ function point1(n=1){for(;n-->0;)if(G.sp<spMax())G.sp++;else if(up('hoard'))for(
 const BIRD={on:false,x:0,y:0,ang:0,mode:'dive',al:1,id:0},bird=new Spr(130,110);
 /* who it goes for: the target if it still stands, then a Waterlogged one, then the weakest. Nobody left: it stays put */
 function prey(f){if(f&&f.alive&&f.hp>0)return f;const l=foes().filter(o=>o.hp>0);return l.filter(o=>o.wet>0).sort((a,b)=>a.hp-b.hp)[0]||l.sort((a,b)=>a.hp-b.hp)[0]||null}
-async function sendCrow(want){const c=G.h.fathom,f=c&&c.alive?prey(want):null;if(!f)return false;const id=++BIRD.id,s=spot(f),x0=c.x-26,y0=c.y-66;
+async function sendCrow(want,k=1){const c=G.h.fathom,f=c&&c.alive?prey(want):null;if(!f)return false;const id=++BIRD.id,s=spot(f),x0=c.x-26,y0=c.y-66;
  if(!BIRD.on)Object.assign(BIRD,{x:x0,y:y0});Object.assign(BIRD,{on:true,al:1,mode:'hover',ang:-20});SFX.caw();tween(BIRD,{x:lerp(x0,s.sx,.35),y:Math.min(34,s.sy-60),ang:-34},.14,'out');await wait(.14);
  if(id===BIRD.id){BIRD.mode='dive';BIRD.ang=Math.atan2(s.sy-BIRD.y,s.sx-BIRD.x)*57.3;tween(BIRD,{x:s.sx+4,y:s.sy},.15,'in');packed||SFX.whoosh()}await wait(.15);
- if(f.alive&&f.hp>0&&G.on){fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.5,r:30});const was=f.wet>0;if(was)deed('fathom');f.wet=CROW.turns;
-  hit1(c,f,stat(c,'atk')*CROW.hit*(armed('fathom','grin')&&was?2:1),{cad:CROW.cad,crow:1});energy(c,4);if(duo('fo'))sing1(1);if(duo('tf')){const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1)rekindle(a,.1)}}
+ if(f.alive&&f.hp>0&&G.on){fxAdd('spray',{x:s.sx,y:s.sy,c:'#63e4ff',c2:'#e8feff',d:.5,r:30});const was=f.wet>0,o2=dusk('f3')&&other(f);if(was)deed('fathom');f.wet=CROW.turns;
+  hit1(c,f,stat(c,'atk')*CROW.hit*k*(armed('fathom','grin')&&was?2:1),{cad:CROW.cad*k,crow:1});if(o2&&o2.hp>0){const p=spot(o2);fxAdd('spray',{x:p.sx,y:p.sy,c:'#63e4ff',c2:'#e8feff',d:.45,r:24});hit1(c,o2,stat(c,'atk')*CROW.hit*k*.5,{cad:CROW.cad*k*.5,crow:1,splash:1})}energy(c,4);if(duo('fo'))sing1(1);if(duo('tf')){const a=alive().sort((p,q)=>q.ember-p.ember)[0];if(a&&a.ember>=1)rekindle(a,.1)}}
  /* it breaks into water behind the target, and is back on the arm a moment later */
  if(id===BIRD.id)tween(BIRD,{x:BIRD.x+46,y:BIRD.y-6,al:0,ang:BIRD.ang-50},.22,'out').then(()=>{if(id===BIRD.id)BIRD.on=false});return f}
 function drawBird(t){if(!BIRD.on||!G.h.fathom)return;const s=bird,a=BIRD.al;s.clear();drawCrow(ghost(s),[66,55],BIRD.ang,1.15,BIRD.mode,t);s.done();const X=Math.round(BIRD.x-66),Y=Math.round(BIRD.y-55);w.globalAlpha=q.globalAlpha=a;w.drawImage(s.c,X,Y);q.drawImage(s.e,X,Y);w.globalAlpha=q.globalAlpha=1;light(BIRD.x,BIRD.y,70,'#3aa7d8',.9*a)}

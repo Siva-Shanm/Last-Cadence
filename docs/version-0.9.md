@@ -1,6 +1,6 @@
 # Version 0.9: what goes in
 
-Not built yet, waiting for the user's word on this list and the drawings. All numbers are starting points for the simulations. Expect some to change or go.
+Built. Numbers that changed while balancing are noted at the end.
 
 ## Crossroads
 Before a normal fight, choose 1 of 2 roads. Each shows its enemies and what it pays: which Refrain the free pick comes from, and on the harder road something extra (coins, a heal, or a third upgrade to pick from). Elites, bosses and the first two levels have no choice.
@@ -47,7 +47,7 @@ Every free pick belongs to one Refrain. A level II upgrade counts as two. Pairs 
 | Skill | On the House, Double Step, Full House, Last Match, Loose Change | Skills deal 5% more | Start each fight with 1 more point | Every fifth point spent comes back | Every eighth point spent makes the next skill 50% stronger |
 
 - Nobody needs step 8. A run with several Refrains at 2 and 4 has to do about as well as one that goes all in.
-- Ode's skill is called Refrain today. It gets a new name, Second Verse, so the word means one thing.
+- Ode's skill is called Refrain today. It is Twicetold now, so the word means one thing.
 
 ## Elites
 Each elite level rolls one of two. Drawings: `docs/concepts/elites`.
@@ -67,4 +67,8 @@ Each elite level rolls one of two. Drawings: `docs/concepts/elites`.
 - The build: weapons, relic, move upgrades and Refrains as icons.
 
 ## Rebalancing
-Everything above makes the player stronger, so enemies will need more. Simulate before and after, for first runs, later runs and hard. Bosses stay winnable for ordinary builds, and Tallow with a team that never defends must not grow.
+Everything above made the player stronger: without changes a team that never defends got past the Bellwarden 23 to 29 times out of 100, up from 12. So enemies, elites and bosses got more HP and damage (`TUNE` in `run.js`), until the results were close to 0.8 again. The numbers are in `CLAUDE.md`.
+
+- The harder road: 70% more coins, 20% healed after the fight, or one more upgrade to pick from.
+- The new elites were too easy at first. The Bellfounder, the Clockwinder and the Vivarium hit much harder now.
+- Always the easy road or always the harder one: about the same number of wins.

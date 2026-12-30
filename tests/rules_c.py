@@ -73,7 +73,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- the turn order preview: play whole fights and compare it with what happens next ---------- */
  const teams=[['hex','vesper','fathom'],['maul','hex','bastion'],['vigil','maul','vesper'],['tallow','ode','hex'],['bastion','fathom','vigil']],tot={n:0,bad:0,u:0,ub:0,ex:[]};judge=(a,t)=>MR()<.5?'dodge':'hit';
- for(let g=0;g<20;g++){const team=teams[g%5];start([['clapper','ringer','cantor'],['ringer','clapper'],['bell'],['treble','tenor']][g%4],team,{ups:g%2?{after:1+g%3%2,step:1,silence:1,'p:hg':1,'p:hf':1}:{},gear:Object.fromEntries(ALL.map(i=>[i,MR()*5|0])),hp:6000});let want=null,turns=0;
+ for(let g=0;g<30;g++){const team=teams[g%5];start([['clapper','ringer','cantor'],['ringer','clapper'],['bell'],['treble','tenor']][g%4],team,{ups:g%2?{after:1+g%3%2,step:1,silence:1,'p:hg':1,'p:hf':1}:{},gear:Object.fromEntries(ALL.map(i=>[i,MR()*5|0])),hp:6000});if(g%2){RUN.dusk=Object.fromEntries(Object.keys(DUSK).filter(()=>MR()<.7).map(k=>[k,1]));if(g%3)Object.assign(RUN.ups,{opening:2,toll:2,finish:2,first:2,gift:0,hoard:2,lastm:2,loose:2})}let want=null,turns=0;
   askFn=async u=>{await 0;if(++turns>40){fightId++;G.on=false;return new Promise(()=>{})}for(const c of alive())if(MR()<.25)c.e=DEF[c.id].maxE;
    const ready=alive().find(c=>c.e>=DEF[c.id].maxE);if(ready&&!ultQ.includes(ready)&&MR()<.5)return{k:'ult',c:ready.id};if(ready&&MR()<.7&&!ultQ.includes(ready))ultQ.push(ready);
    const al=allies(u);let k=G.sp>0&&MR()<.55?'skill':'basic',t=NEEDS(u)?al[MR()*al.length|0]:undefined;if(k==='skill'&&NEEDS(u)&&!t)k='basic';if(u.id==='maul'&&k==='skill'){if(u.ch<3)return{k};k='basic'}

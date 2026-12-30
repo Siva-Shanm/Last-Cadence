@@ -33,6 +33,7 @@ function makeIcon(id){if(id.startsWith('p:'))return pairIcon(id.slice(2));if(ITE
  if(id.startsWith('w:')){let[,h,k]=id.split(':');const w=DEF[h].WI[k];if(k==='2'){h=DEF[h].mate;k=''+slotFor(h,w)}
   if(ARM2[w]){const f=ARM2[w],t=DEF[h].weap,z=[46,44][+(t==='Lantern')];return t==='Lantern'?mkIcon(s=>f(s,[21,23],1.1),z-2):t==='Gauntlet'?mkIcon(s=>f(s,pt([24,27],310,12),[24,27],130,1.1,1),z):mkIcon(s=>f(s,w==='epistle'?[20,30]:t==='Blade'?[9,36]:[17,33],135,1.1),z)}
   const a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128],maul:[38,[7,29],130],vigil:[36,[18,18],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
+ if(id.startsWith('f:')){const k=id.slice(2);return mkIcon(s=>REFSIGN[k](s,tints(REFRAIN[k].c)))}if(id.startsWith('d:'))return mkIcon(s=>duskIcon(s,id.slice(2)));
  if(id.startsWith('m:'))return mkIcon(s=>MARK[id.slice(2)](s));
  if(id.startsWith('s:'))return statusIcon(id.slice(2));return''}
 /* ---------- level markers ---------- */
@@ -65,7 +66,7 @@ const SDEF={
  wet:['Waterlogged: the crow has marked it','.....t.....','....ttt....','....ttt....','...twttt...','...twttt...','..twttttt..','..twttttT..','..tttttTT..','...ttTTT...','....TTT....','...........'],
  Hunt:['Full Fathom Five: the crow also dives on every parry, and Waterlogged enemies take 20% more damage','........bb.','......bbbb.','.b...bbbb..','.bb.bbbb...','.bbbbbbb...','..bbwbbbbb.','...bbbbb...','..bbbb.....','.bb.b......','.b.........','...........'],
  notes:['Song: each note gives the team 3% more damage','.....uuuuu.','.....uwwwu.','.....u...u.','.....u...u.','.....u...u.','..uuuu.uuu.','.uwuu.uwuu.','.uuuu.uuuu.','..uu...uu..','...........','...........'],
- Refrain:['Refrain: every note counts double','.....p.....','.p...p...p.','..p..p..p..','.....w.....','....www....','.ppwwwwwpp.','....www....','.....w.....','..p..p..p..','.p...p...p.','.....p.....'],
+ Twicetold:['Twicetold: every note counts double','.....p.....','.p...p...p.','..p..p..p..','.....w.....','....www....','.ppwwwwwpp.','....www....','.....w.....','..p..p..p..','.p...p...p.','.....p.....'],
  Encore:['Showstopper: the song cannot lose notes','...........','.g...g...g.','.gg.ggg.gg.','.ggggwgggg.','.gwggwggwg.','.gggwwwggg.','.goooooooo.','..ggggggg..','...........','...........','...........'],
  spring:['Wound Spring: a stronger next attack','...........','..sssssss..','..s.....s..','...ggggg...','.ggwwwwwgg.','...ggggg...','.ggwwwwwgg.','...ggggg...','..s.....s..','..sssssss..','...........'],
  falter:['Faltered: takes 20% more damage','..gg...gg..','.gwwg.gwwo.','.gwwwggwwo.','.gwww#gwwo.','..gw#wwwo..','..gww#wwo..','...g#wwo...','....g#o....','.....o.....','...........','...........'],
@@ -81,6 +82,17 @@ const SDEF={
  flow:['Flourish: more CRIT Rate on the next attack','.........w.','........wp.','.......wp..','......wp...','..p..wp....','..pp.p.....','...ppp.....','....pp.....','..pp.ppp...','.pp........','...........'],
  ember:['Ember: HP that Tallow can still restore','.....e.....','....ee.....','....eer....','...eeer....','..eegeerr..','..egggeer..','..eggwger..','..eegwger..','...eeger...','....rrr....','...........'],
  flame:['Keep the Flame: a stronger next heal','.....l.....','....ll.....','....lwl....','...lwwl....','...lwwwl...','....www....','....wsw....','....wsw....','....www....','...ooooo...','...........'],
+ torn:['Torn open: takes 15% more damage','.........r.','r...r...rr.','rr..rr..rr.','.rr..rr..rr','.rrr.rr..rr','..rr.rrr.rr','..rr..rr.rr','..rr..rr.r.','.rrr..r..r.','.rr..rr....','.r...r.....'],
+ glow:['Next attack deals 25% more damage','.....o.....','....oo.....','....ogo....','...oggo....','..ogggoo...','..oggwgo...','.oggwwggo..','.oggwwggo..','..oggggo...','...oooo....','...........'],
+ plus:['Next basic attack gives 1 more skill point','.....g.....','....ggg....','...ggwgg...','..ggwwwgg..','.ggwwwwwgg.','..ggwwwgg..','...ggwgg...','....ggg....','.....g.....','...........','...........'],
+ dug:['Dug in: takes less damage until his next turn','...........','.rrrrrrrrr.','.rwwwrrrrr.','.rwrrrrrrr.','.rwrrrrrrr.','.rrrrrrrrr.','..rrrrrrr..','..rrrrrrr..','...rrrrr...','....rrr....','.....r.....'],
+ sly:['After a dodge, the next hit deals 15% less','...........','..ttt......','.....ttt...','.tttt...tt.','......tt.t.','.ttttt..tt.','.......tt..','..tttttt...','...........','....tttt...','...........'],
+ slab:['The next Knuckle Down hits every enemy in full','...........','..g.....g..','...g...g...','....ggg....','.ggggggggg.','.gwwwwwwwg.','.ggggggggg.','....ggg....','...g...g...','..g.....g..','...........'],
+ heavy:['The next skill drains double Cadence','.....g.....','.....g.....','..ggggggg..','...ggggg...','....ggg....','.....g.....','..ggggggg..','...ggggg...','....ggg....','.....g.....','...........'],
+ fire:['Furnace: hits harder every turn until it Falters','.....g.....','....ggo....','...gwggo...','...gwwgo...','..ogwwgoo..','.oogwwwgoo.','.ogwwwwwgo.','.ogwwwwwgo.','.oogwwwgoo.','..ooooooo..','...ooooo...'],
+ hour:['The hour it struck last. Its next attack has one more hit','...sssss...','..swwwwws..','.sww#wwwws.','.sww#wwwws.','.sww#wwwws.','.sww####ws.','.swwwwwwws.','.swwwwwwws.','..swwwwws..','...sssss...','...........'],
+ posed:['Posing: strikes next turn. Every move that hits it makes that sooner','....ppp....','.pp.pwp.pp.','.pwpprppwp.','.ppprrrppp.','...prrrp...','.ppprrrppp.','.pwpprppwp.','.pp.pwp.pp.','....ppp....','.....l.....','.....l.....'],
+ shell:['In its shell: takes half damage until it Falters','...........','...ttttt...','..twwtwwt..','.twwwtwwwt.','.twwwtwwwt.','.ttttttttt.','.twwwtwwwt.','.twwwtwwwt.','.ttttttttt.','.sssssssss.','...........'],
  solo:['Took up the rope: faster and stronger','..ooooooo..','.oggggggoo.','.ogwwwwgoo.','.oo....ooo.','..oooooooo.','.oggggggoo.','.ogwwwwgoo.','.oo....ooo.','..ooooooo..','...........','...........'],
  charged:['Charges in Maul\'s next Rend','..w..w..w..','..r..r..r..','.wr.wr.wr..','.rr.rr.rr..','.rd.rd.rd..','.rr.rr.rrr.','.drrrrrrrd.','.ddrrrrrdd.','..dddddddd.','..ggggggg..','...........'],
  lamp:['Extra points in Vigil\'s next ultimate, from perfect combos','.....g.....','....ggg....','...g...g...','..ggggggg..','..g.www.g..','..gwwgww...','..gwggwwg..','..g.www.g..','..ggggggg..','...ooooo...','...........'],
@@ -103,7 +115,7 @@ function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.he
 /* the top of the head, lower or higher in a skin */const SKY={vesper:34,bastion:33,hex:32,tallow:43,fathom:32,ode:34,vigil:33,maul:34};
 function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,(worn(i)?SKY:{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36})[i]||38,32,24)}
  for(const[id,...a]of[['bell',272,80,48,36],['perennial',276,72,44,33]]){bspr.clear();drawBoss(bspr,0,id);bspr.done();FACE[id]=crop(bspr,...a)}
- const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20]};
+ const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20],founder:[70,34],winder:[72,10],vivarium:[32,56],orchid:[70,24]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});if(v&&FOE[id].scorch)scorch(s);s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}
 const faceOf=u=>FACE[u.foe?u.id+(u.v?'*':''):u.id];
 /* ---------- the shop: a dry room halfway up the belfry, painted once, then lit candles and the keeper move ---------- */

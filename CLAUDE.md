@@ -4,7 +4,7 @@
 
 ## Status
 - Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Version 0.7 is built and played. Version 0.8 (section "Version 0.8 rules", on top of all older sections) is built and being played: sounds and weapons are fine so far.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 (section "Version 0.9 rules", on top of all older sections) is built, waiting to be played.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -29,6 +29,7 @@
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `pride.js`: Maul's and Vigil's moves, charging, and `sol`/`solB` (solid shapes drawn over or behind the fighters)
 - `boons.js`: free upgrades, pairs, relics, the song and the crow
+- `elites.js`: the four newer elites, drawings, plans and attack effects. `refrain.js`: Refrains, Duskmarks and Crossroads, with their pictures. `recap.js`: what a run looked like, written down and shown
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
 - `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, Mirrors, buying heroes and the window for all of it. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
@@ -36,7 +37,7 @@
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
@@ -85,7 +86,17 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
-## Version 0.8 rules (newest, they win over anything older here)
+## Version 0.9 rules (newest, they win over anything older here)
+- Refrains (`REFRAIN`): every free upgrade belongs to one of five. `refHas(k)` counts, level II as two, pairs not at all. `ref(k, n)` asks for a step (2, 4, 6, 8). A new upgrade in `BOON` has to go into one.
+- Duskmarks (`DUSK`): after an elite, 2 at random for heroes who were in the team that beat it, keep 1 for this run. `RUN.omen` is the offer (blocks the climb, saved), `RUN.dusk` what you have. `dusk(id)` has it, `dm(id)` has it and the hero stands. Every new hero needs three.
+- Both are off in practice and for `golden.py`. Whatever deals damage, drains Cadence or moves turns is in `foretell`, `drains` and `forecast`; `rules_c.py` and `rules_e.py` roll them at random. Ultimates that hit take their numbers from `ULTS`.
+- Crossroads: `RUN.roads` is rolled when the shop opens, phase `cross`, then `RUN.next` and `RUN.road` (what it pays). Not for elites, bosses, levels 1 and 2, the first after the Bellwarden, or lesson fights. Always easy against going the harder way wins about equally often: check with `"road":0` and `"road":1` in `run_sim.py`. The Folded Map shows a third road. Shopkeepers only warn about enemies on every road (`onAll`).
+- Two elites for each elite level: Twin Ringers or Bellfounder, Precentor or Clockwinder, Topiary or Vivarium, Head Gardener or Orchid. `leader(enc)` names them, never the level. Hooks: `tip(f)` on Falter, `look1` picks a pose, `soak`, `might`, `sting`.
+- Recap: `RUN.rec` (see the top of `recap.js`), under 6 KB. `G.rec` is the current fight, `G.move` the name of the attack that is running.
+- Ode's skill is called Twicetold, so Refrain means one thing.
+- 100 runs each, same bot, percent past the Bellwarden / percent winning. First run: no defence 1 / 0, 40% dodge 30 / 6, 30% parry + 40% dodge 90 / 73. Later runs: 20 / 2, 60 / 42, 89 / 80. Hard 30% parry + 40% dodge 49 / 22. Tallow and Bastion with signatures, never defending: 15 / 1. The older tables here are from before the enemies got stronger to match.
+
+## Version 0.8 rules
 - Weapons have types, two heroes share each (`TYPE`): Blades Vesper and Fathom, Gauntlets Bastion and Maul, Staves Hex and Ode, Lanterns Tallow and Vigil. A hero has five: 1 signature (`SIG`), the general one they start with (`GEN`), their partner's, and 2 newer ones. Places 0 and 1 are what old saves mean, 2 is the partner's, 3 and 4 the newer ones. Hex and Vigil have the signature at 0, everyone else at 1.
 - Never ask for a slot number. `wears(c,'jade')` for a fighter, `arm('veil')` for anyone standing, `armed(id,w)` by hero id. `RULE.arms` is off in `RULE_OLD`, for `golden.py`.
 - General effects (`GENERAL`) never name a hero's move and use the hero's main stat (Bastion DEF, Tallow HP). A new one that deals damage, drains Cadence or moves turns goes into `foretell`, `drains` or `forecast`.
@@ -165,7 +176,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
 
 ## Later, agreed so far (not built, wait for the go-ahead)
-The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level (from 0.9 on).
+The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level.
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
 - Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian. Drawings in `docs/concepts/weapons`.
 - Music, with the next area.

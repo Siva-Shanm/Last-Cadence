@@ -1,7 +1,7 @@
 """The crow, the song, every upgrade, pair, relic, event and wager, checked one by one with real moves."""
 from playwright.sync_api import sync_playwright
 from harness import setup
-JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='string'?x:JSON.stringify(x)]);const MR=Math.random;let roll=.99;Math.random=()=>roll;render=()=>{};showCamp=()=>{};showTale=()=>{};endScreen=()=>{RUN=null};const mem={};store.get=k=>mem[k]??null;store.set=(k,v)=>{mem[k]=v===null?null:JSON.parse(JSON.stringify(v))};
+JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='string'?x:JSON.stringify(x)]);const MR=Math.random;let roll=.99;Math.random=()=>roll;{/* these tests are not about Crossroads or Duskmarks: rules_g.py is */const c0=climb;climb=()=>{RUN.omen=null;const r=c0();return RUN&&RUN.phase==='cross'?takeRoad(0):r}}render=()=>{};showCamp=()=>{};showTale=()=>{};endScreen=()=>{RUN=null};const mem={};store.get=k=>mem[k]??null;store.set=(k,v)=>{mem[k]=v===null?null:JSON.parse(JSON.stringify(v))};
  const tick1=async()=>{step(1/60);for(let i=0;i<12;i++)await 0};
  const pump=async p=>{let d=false,v;p.then(x=>{d=true;v=x});let n=0;while(!d&&n++<4000)await tick1();if(!d)throw Error('stuck');return v};
  const run=async s=>{for(let i=0;i<s*60;i++)await tick1()};
@@ -33,8 +33,8 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  /* ---------- the song ---------- */
  start(['ringer'],['ode','vesper']);ok('starts with 3 notes',G.notes===3);await parry();ok('a parry adds 2',G.notes===5,G.notes);await dodge();ok('a dodge adds 1',G.notes===6);await hit(0,null,0);ok('a hit costs 3',G.notes===3);
  start(['ringer'],['ode','vesper'],{gear:{ode:1}});G.notes=6;let fb=lost(0);await parry();ok('Seraph:  a parry adds 3',G.notes===9&&lost(0)===fb);await parry();ok('and the one that fills the song does not blast yet',G.notes===10&&lost(0)===fb);await parry();ok('a parry on a full song blasts the attacker',lost(0)-fb===n0(stat(H('ode'),'atk')*BLAST*100/130*1.3*(versus('echo','tide')<0?.8:1)*(100+30)/(100+F(0).def)),[lost(0)-fb,F(0).def]);await hit(0,null,0);ok('a hit costs 3',G.notes===7,G.notes);start(['ringer'],['ode','vesper']);G.notes=10;fb=lost(0);await parry();ok('not with Evensong',lost(0)===fb);
- {const v=()=>{const h=F(0).hp;deal(H('vesper'),F(0),500);return h-F(0).hp};start(['ringer'],['ode','vesper']);G.notes=0;const x=v();G.notes=10;const y=v();ok('10 notes are 30% more damage',Math.abs(y/x-1.3)<.01,y/x);buff(H('ode'),{n:'Refrain',t:2});ok('double during Refrain',Math.abs(v()/x-1.6)<.01);H('ode').alive=false;ok('silent when Ode is down',v()===x)}
- start(['ringer'],['ode','vesper']);G.notes=4;await turn('ode','basic');ok('Grace Note adds one',G.notes===5);await turn('ode','skill');ok('Refrain adds three',G.notes===8&&H('ode').buffs.some(b=>b.n==='Refrain'));await pump(DO.ode.ult(H('ode')));ok('Showstopper fills the song',G.notes===10);await hit(0,null,0);ok('which then cannot drop',G.notes===10);
+ {const v=()=>{const h=F(0).hp;deal(H('vesper'),F(0),500);return h-F(0).hp};start(['ringer'],['ode','vesper']);G.notes=0;const x=v();G.notes=10;const y=v();ok('10 notes are 30% more damage',Math.abs(y/x-1.3)<.01,y/x);buff(H('ode'),{n:'Twicetold',t:2});ok('double during Twicetold',Math.abs(v()/x-1.6)<.01);H('ode').alive=false;ok('silent when Ode is down',v()===x)}
+ start(['ringer'],['ode','vesper']);G.notes=4;await turn('ode','basic');ok('Grace Note adds one',G.notes===5);await turn('ode','skill');ok('Twicetold adds three',G.notes===8&&H('ode').buffs.some(b=>b.n==='Twicetold'));await pump(DO.ode.ult(H('ode')));ok('Showstopper fills the song',G.notes===10);await hit(0,null,0);ok('which then cannot drop',G.notes===10);
 
  /* ---------- upgrades ---------- */
  const T=['vesper','bastion','hex'],one=u=>({ups:{[u]:1}}),two=u=>({ups:{[u]:2}});

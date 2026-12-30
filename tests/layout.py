@@ -32,12 +32,14 @@ CHECK = r"""(must)=>{const bad=[],vw=innerWidth,vh=innerHeight,items=[],top=[...
 BASE = """()=>{RUN=null;auth=null;for(const d of document.querySelectorAll('dialog[open]'))d.close();paused=false;hold=false;G.on=false;react.on=false;goFn=null;$('over').hidden=true;$('start').hidden=true;$('camp').hidden=true;$('tale').hidden=true;$('menu').hidden=true;coach.clear();
  store.set('run',null);META={...freshMeta(),runs:1,best:5,mile:6,sparks:3,gold:1,known:{vesper:[1,1],bastion:[1,1],hex:[1,1],tallow:[1,1]}};setPlace(0);document.body.className='';mode='battle';scrollTo(0,0)}"""
 TALE = "newRun();RUN.teach=null;RUN.lvl=6;gain('hex');enlist('hex');gain('tallow');RUN.coins=130;RUN.ups={third:2,slip:1,'p:vb':1};for(const i in RUN.hp)RUN.hp[i]=maxHp(i)*.3;"
-CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
+CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=230;RUN.ups={oak:1,peg:2,eye:1};openCamp(9);RUN.omen=null;RUN.picks=['shell','metro','thread'];RUN.stock=[{k:'heal',n:'Feast pot',d:'Heals everyone for 50% max HP.',p:40},{k:'chest',n:'Weapon chest',d:'A new weapon, or a rank for one you own.',p:55},ware.recruit('hex',1),ware.boost('draught'),ware.boost('broth'),ware.up('shell',1)];"
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
 TALE2 = TALE.replace('RUN.lvl=6','RUN.lvl=15;RUN.chosen=1;RUN.path=1')
 CAMP2 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=17;RUN.chosen=1;RUN.path=1;')
-LONG = '()=>{const l=[];for(const K of KEEPER)l.push(...K.story,...K.close,...K.clean,K.won,K.lost,K.rich,...Object.values(K.hero),...K.after,K.back(20),K.back(3));l.push(...Object.values(HINT));return l.sort((a,b)=>b.length-a.length)[0]}'
+LONG = '()=>{const l=[];for(const K of KEEPER)l.push(...K.story,...K.close,...K.clean,K.won,K.lost,K.rich,...Object.values(K.hero),...Object.values(K.after),K.back(20),K.back(3));l.push(...Object.values(HINT));return l.sort((a,b)=>b.length-a.length)[0]}'
 LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
+BAG = "RUN.ups={third:2,spring:2,slip:1,after:2,finish:1,opening:2,gift:1,hoard:1,'p:vb':1};RUN.dusk={v1:1,v2:1,b2:1,h3:1};"
+RECAP = TALE + BAG + "RUN.lvl=14;RUN.relic='crack';RUN.enc=['shearbill','glazier*'];META.runs=4;RUN.rec={a:{'treble|Change Ringing':812,'bell|Final Peal':1430,'glazier*|Focus':655,'clapper|Double Toll':300},h:{vesper:{d:23110,p:41,g:22},bastion:{d:9120,p:30,g:11,s:2410},hex:{d:4010,p:8,g:9},tallow:{d:2230,p:12,g:4,e:3920}},t:[98,95,91,80,44,70,66,81,31,64,72,60,55,0].map((p,i)=>[i+1,p,'clapper ringer']),end:['glazier*','Focus','vesper']};"
 # name: (setup, seconds of fight to play, what must be visible without scrolling on a laptop)
 SCREENS = {
     'title': ("RUN=null;toTitle()", 0, ''),
@@ -104,6 +106,14 @@ SCREENS = {
     'shop, second look': (CAMP + "META.keep={lock:1,map:1};showCamp()", 0, '.pr,#cgo'),
     'boss reward, shard': (TALE + "RUN.phase='prize';RUN.lvl=13;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),
     'account': ("RUN=null;toTitle();openAcct()", 0, ''),
+    'crossroads': (TALE + "RUN.lvl=7;RUN.ups={third:2,slip:1};RUN.phase='cross';RUN.roads=[{e:['clapper','ringer','cantor'],r:'dodge',x:null},{e:['clapper*','ringer*','cantor*'],r:'falter',x:'coins'}];showTale()", 0, '#to'),
+    'crossroads, map': (TALE + "META.keep={map:1,open:1};RUN.lvl=17;RUN.phase='cross';RUN.roads=[{e:['shearbill','douser','glazier'],r:'skill',x:null},{e:['shearbill*','douser*','glazier*'],r:'ult',x:'heal'},{e:['shearbill','glazier*'],r:'parry',x:null}];showTale()", 0, ''),
+    'duskmark': (CAMP + "RUN.omen=['v2','b1'];showCamp();omen()", 0, ''),
+    'shop, a full bag': (CAMP + BAG + "RUN.picks=['spring','slip','p:vb'];showCamp()", 0, '.pr,#cgo,.h3'),
+    'refrains': (CAMP + BAG + "showCamp();who='vesper';tab='Refrains';win();$('dlg').showModal()", 0, ''),
+    'abilities, duskmark': (CAMP + BAG + "showCamp();who='vesper';tab='Abilities';win();$('dlg').showModal()", 0, ''),
+    'recap': (RECAP + "endScreen(false)", 0, ''),
+    'recap, won': (RECAP + "RUN.lvl=25;RUN.rec.t=RUN.rec.t.slice(0,12).concat([13,14,15,16,17,18,19,20,21,22,23,24,25].map(l=>[l,40+l*7%55,'glazier']));META.unl=[];RUN.sparks=9;RUN.fresh=unlocks();endScreen(true)", 0, ''),
 }
 AFTER = {'enemy info': "openFoes()", 'characters': "openWin()", 'settings in a fight': "openSet()",
          'choosing an ally': "act('skill')", 'Maul charging': "()=>0;ultQ.push(G.h.vesper)",

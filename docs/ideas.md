@@ -2,21 +2,6 @@
 
 The one list of everything the user said for "later" or "down the line", and of ideas worth keeping. Add to it in the same turn something is said. When the user asks what to build next, or whether they forgot something, start here. When something is built, move it to the bottom. Rules of what exists are in `CLAUDE.md`.
 
-## Next version (0.9), being discussed. Do not build before the user says so
-Agreed by the user on 30 Dec 2026:
-- **Move upgrades.** After an elite, choose 1 of 2 changes for one hero, for this run only. It can change the passive, the basic, the skill or the ultimate, whichever is most fun and best for balance. Start with 3 per hero, 24.
-- **Upgrade sets.** The free picks are sorted into groups (parry, dodge, ultimate, Falter, skill points). The bonus starts small and grows in steps as you own more. Called **Refrains**, never "families".
-- **Random elites.** A second possible elite for each of the 4 elite levels. Drawings first. **Every later area has to have this too.**
-
-- **End of run recap, with visuals**: what beat you, where the HP went, what each hero did, the build.
-- **Rebalancing** is part of this version. The user expects it, and that some things may not work out and get changed or removed after they are in.
-
-- **Crossroads**: before a normal fight, choose between two fights, each showing its enemies and what it pays. Neither side may always be better: check with simulations.
-
-The full list with numbers is `version-0.9.md`, the four elites are in `concepts/elites`. Waiting for the user's word on both.
-
-Order: drawings of the 4 elites, then the version itself.
-
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
 - **Music, together with that area** (decided 30 Dec 2026). Samples first, as with the sounds.
@@ -48,3 +33,4 @@ Order: drawings of the 4 elites, then the version itself.
 
 ## Built
 - Everything up to version 0.8, the testing section of the settings.
+- 0.9: Duskmarks (move upgrades), Refrains (upgrade sets), a second elite for each elite level, Crossroads, the recap after a run, rebalancing. Details in `version-0.9.md`. The user expects that some of it may still be changed or removed after playing.

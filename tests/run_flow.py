@@ -15,7 +15,15 @@ with sync_playwright() as p:
             ev('run(1.5)')
         ev('run(2.5)'); assert not ev('G.on'), 'fight never ended'; ev('auto=true')
     fast(); pg.keyboard.press('Enter'); assert not pg.is_visible('#mr'); pg.click('#mb'); pg.wait_for_selector('#hello[open]'); assert 'Recommended' in pg.inner_text('#hello') and 'everything is gone' in pg.inner_text('#hello'); pg.click('[data-go=guest]')
-    seen = set(); recruits = tales = bets = 0
+    def duskmark():  # after an elite: a pop-up that cannot be waved away
+        pg.wait_for_selector('[data-omen]'); pg.keyboard.press('Escape'); pg.wait_for_timeout(60); assert pg.locator('[data-omen]').count() == 2; n = ev('duskHave().length'); pg.click('[data-omen="1"]'); pg.wait_for_function("!$('chest').open"); assert ev('duskHave().length') == n + 1
+    def cross():  # two roads: the first time back to the shop, and a reload
+        roads[0] += 1; k = roads[0]
+        if k == 1:
+            was = pg.inner_text('#to'); assert pg.locator('#to .road').count() == 2 and 'Harder' in was; pg.click('[data-o=shop]'); pg.wait_for_selector('#cgo:not([disabled])'); pg.click('#cgo'); pg.wait_for_selector('.road')
+            pg.reload(); pg.wait_for_function('!loading', timeout=20000); fast(); pg.keyboard.press('Enter'); pg.click('#mr'); pg.wait_for_selector('.road'); assert pg.inner_text('#to') == was
+        want = ev('k=>RUN.roads[k].e', k % 2); pg.click(f'[data-o="{k % 2}"]'); pg.wait_for_function("RUN.phase!=='cross'&&!loading"); assert ev('RUN.enc') == want or ev("RUN.phase==='tale'"), (want, ev('RUN.enc'))
+    roads = [0]; seen = set(); recruits = tales = bets = 0
     for lvl in range(1, 14):
         pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000)
         assert ev('RUN.lvl') == lvl, (ev('RUN.lvl'), lvl)
@@ -37,6 +45,7 @@ with sync_playwright() as p:
             pg.wait_for_selector('#chjoin'); assert 'New character' in pg.inner_text('#chest') and 'Hex' in pg.inner_text('#chest h2') and 'act right away' in pg.inner_text('#chest'); pg.click('#chok'); assert ev('RUN.join.length') == 1
             assert pg.is_disabled('#cgo'); pg.click('[data-join]'); pg.click('#chjoin'); assert ev('RUN.join===null&&RUN.team.length===3')
         else: assert not ev('RUN.join')
+        if lvl in (5, 9): duskmark()
         assert pg.is_disabled('#cgo')
         pg.click('[data-pick="0"]')
         if lvl in (5, 9): ev('RUN.coins=999;paintCamp()')
@@ -57,6 +66,7 @@ with sync_playwright() as p:
             bets += 1; pg.click('[data-bet]'); assert ev('RUN.bet'); was = ev('RUN.coins')
         else: was = None
         pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        if ev("RUN.phase==='cross'"): cross()
         if was: assert ev('RUN.coins') == was - 25
         if ev("mode==='tale'"):
             tales += 1
@@ -78,11 +88,16 @@ with sync_playwright() as p:
     while True:
         pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000); lvl = ev('RUN.lvl'); assert ev('place') == 1 and ev('RUN.path') == 1; seen.update(ev('G.foes.map(f=>f.id)')); fight()
         if lvl == 25: break
-        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline'); assert pg.locator('#cpick [data-pick]').count() == 4; pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open"); pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline'); assert pg.locator('#cpick [data-pick]').count() in (4, 5)
+        if lvl in (17, 21): duskmark()
+        pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open"); pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        if ev("RUN.phase==='cross'"): cross()
         if ev("mode==='tale'"): pg.click('[data-o="0"]'); pg.click('[data-o=on]')
     pg.wait_for_selector('#to .up'); pg.click('#to .up >> nth=0'); pg.click('[data-o=end]')
     pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on' and 'sparks' in pg.inner_text('#oq'); assert pg.is_visible('#osv')
-    assert seen == {'clapper', 'ringer', 'cantor', 'treble', 'tenor', 'precentor', 'bell', 'shearbill', 'douser', 'glazier', 'topiary', 'headgardener', 'perennial'}, seen; assert recruits >= 1
+    for a, z in (('treble', 'founder'), ('precentor', 'winder'), ('topiary', 'vivarium'), ('headgardener', 'orchid')): assert (a in seen) != (z in seen), seen
+    assert seen >= {'clapper', 'ringer', 'cantor', 'bell', 'shearbill', 'douser', 'glazier', 'perennial'}, seen; assert recruits >= 1 and roads[0] > 12
+    assert pg.is_visible('#rec') and pg.locator('#rec .rh').count() >= 3 and pg.locator('#rec svg').count() == 1
     assert ev('META.relics.length') == 2 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 35 and ev('shards()') == 2 and ev('META.ach.bell&&META.ach.noon&&META.ach.end')
     assert ev("[META.runs,META.wins,META.full,localStorage.getItem('lastcadence.run')]") == [1, 1, 1, None]
     pg.click('#go'); pg.wait_for_selector('#start:not([hidden])')

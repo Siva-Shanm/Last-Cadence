@@ -71,6 +71,7 @@ Object.assign(ITEM,{
  'r-chair'(s){s.poly([[11,4],[15,4],[16,26],[11,26]],WOOD);s.poly([[27,3],[31,3],[31,25],[27,25]],WOOD);for(const y of[8,14])s.cap(13,y,29,y-1,1.8,1.8,WOOD);s.poly([[10,24],[31,22],[37,29],[14,31]],CLOTH);for(const[x,y]of[[12,30],[34,28],[17,31],[30,24]])s.cap(x,y,x+(x<20?-1:1),41,1.8,1.4,WOOD)}});
 /* the ways through the Conservatory */
 Object.assign(MARK,{path(s){s.cap(22,42,22,26,3,3,V.vine);for(const g of[-1,1]){s.cap(22,27,22+g*13,10,3,2.2,V.vine);leafAt(s,[22+g*13,10],g*40,12,4);bloom(s,[22+g*14,8],5,g>0?V.petal:V.straw,6)}leafAt(s,[22,34],90,11,3.6);leafAt(s,[22,37],-90,11,3.6)},
+ cross(s){s.cap(22,42,22,6,2.6,2.2,WOOD);s.poly([[22,9],[37,7],[42,12],[37,17],[22,16]],PARCH);s.poly([[22,20],[8,19],[3,24],[8,29],[22,28]],PARCH);s.line(26,12,36,11,PARCH[0],2);s.line(18,24,9,24,PARCH[0],2);s.ell(22,5,3,3,C.hot);s.ell(22,42,9,2,WOOD)},
  way0(s){s.poly([[4,38],[40,38],[36,30],[8,30]],C.ash);for(const x of[8,20,32]){s.poly([[x,8],[x+4,8],[x+4,30],[x,30]],V.iron||C.iron)}s.poly([[3,9],[22,1],[41,9],[41,12],[3,12]],V.glass);s.cap(12,24,31,24,2,2,WOOD);for(const x of[13,30])s.cap(x,25,x,30,1.2,1.2,WOOD);leafAt(s,[6,30],-20,10,3);leafAt(s,[38,30],20,10,3)},
  way1(s){for(const[x,a,l]of[[6,-10,34],[14,12,40],[22,-6,42],[30,10,40],[38,-12,34]])leafAt(s,[x,43],180+a,l,6,x%4?V.leaf:V.vine);for(const[x,y]of[[12,20],[31,24],[22,33]])bloom(s,[x,y],4.6,V.petal,6);for(const g of[-1,1])s.ell(22+g*4,14,1.8,1.6,C.hot)}});
 /* a pair upgrade is the two faces side by side */

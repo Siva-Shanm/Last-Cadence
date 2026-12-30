@@ -41,6 +41,8 @@ with sync_playwright() as p:
     ev("()=>{G.h.vigil.e=999;ultQ.push(G.h.vigil);ui()}"); assert pg.locator('#order .ul').count() == 1, 'queued ultimate shown'; ev("()=>{ultQ=[];ui()}"); ev('auto=true'); (pg.click('#opt'), pg.click('#quit'))
     # the shop, keyboard only
     ev("()=>{newRun();RUN.lvl=5;RUN.team.push('hex');RUN.own.hex=[1,0];RUN.hp.hex=900;RUN.coins=300;$('menu').hidden=true;openCamp(9);RUN.join=null;showCamp()}"); pg.wait_for_timeout(200)
+    # a Duskmark first: arrows and Enter, and Escape does not skip it
+    assert foc() == '{"omen":"0"}', foc(); K('Escape'); K('d'); assert foc() == '{"omen":"1"}', foc(); K('Enter'); pg.wait_for_timeout(200); assert ev('duskHave().length') == 1 and not ev("$('chest').open")
     assert foc() == '{"pick":"0"}', 'the first gift is picked out already: ' + foc(); K('s'); assert 'pick' in foc(), foc(); K('s'); K('Enter'); assert ev('RUN.picks===null'); assert foc() != '{}', 'focus kept after a pick'
     seen = set()
     for k in 'dddddddwwwwaaaaaaaaasssssddddddssss': K(k); seen.add(foc())

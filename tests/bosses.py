@@ -12,7 +12,7 @@ JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice
   for(const i of IDS){const c=G.h[i];if(c.alive&&c.e>=DEF[i].maxE&&(i==='tallow'?alive().reduce((a,h)=>a+stat(h,'hp')-h.hp,0)>500||L.length>1:i==='ode'||i==='fathom'?true:i==='vigil'?G.sp<=spMax()-3:i==='maul'?c.ch<2:!t.d.boss||t.falter||i!=='vesper'||t.charge))return{k:'ult',c:i}}
   if(u.id==='vesper')return{k:G.sp>0?'skill':'basic'};if(u.id==='bastion')return{k:G.sp>1&&u.shield<60?'skill':'basic'};
   if(u.id==='tallow'){const v=x=>healing(x,EMBER.skill,mend(u,'skill')),a=alive().sort((x,y)=>v(y)-v(x))[0];return v(a)>150&&G.sp>0?{k:'skill',t:a}:{k:'basic'}}
-  if(u.id==='fathom')return{k:G.sp>2?'skill':'basic'};if(u.id==='ode')return{k:G.sp>1&&!u.buffs.some(b=>b.n==='Refrain')?'skill':'basic'};
+  if(u.id==='fathom')return{k:G.sp>2?'skill':'basic'};if(u.id==='ode')return{k:G.sp>1&&!u.buffs.some(b=>b.n==='Twicetold')?'skill':'basic'};
   if(u.id==='maul')return{k:G.sp>0&&u.ch<3?'skill':'basic'};if(u.id==='vigil'){const v=['maul','vesper','fathom'].map(i=>G.h[i]).find(a=>a&&a.alive&&!a.buffs.some(b=>b.n==='Burning Late'));return v&&G.sp>1?{k:'skill',t:v}:{k:'basic'}}
   const o=alive().filter(a=>a!==u);const v=o.find(a=>a.id==='vesper')||o[0];return{k:G.sp>2&&v?'skill':'basic',t:v}};
  judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
