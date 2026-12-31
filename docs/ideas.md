@@ -48,6 +48,8 @@ After the Falter DPS's ultimate, while her bow burns: slightly different animati
 
 **Drawn, the user still has to pick:** (31 Dec 2026: parry DPS is version B, redrawn with ankle-long hair and a clearer blindfold; the support was made leaner and more human, he looked like a beast) two versions of each in `docs/concepts/falter` (`new-heroes.png`, the drawings are `heroes.js`, the moving versions `loops.js`). Working names suggested: Talion (parry DPS), Sagitta (Falter DPS), Harrow (support), Velella (half healer). Signature weapon for the parry DPS, two ideas in `signature.js`: the eye (two blades as lids, opens when he parries, ten barbs light up for stored parries) and the echo blade (half steel, half light, the echo swings round on the release). After the pick: the ultimates as clips.
 
+Picked: the eye as the parry DPS's signature weapon (user: peak). Moves of the parry DPS and the Falter DPS are drawn as clips in `docs/concepts/falter/kits.js` (record with `kits.py`, page with `kitpage.py`): basic, skill, counter or free shot, ultimate, and her two turns after the ultimate, where she floats, the mask stays shut and one shot is three. Waiting for the user's word on them, on her mask (A drawn), and on names. Suggested: Quietus, Requite or Revenant for him, Gloam, Harrier or Sagitta for her. Talion is out, it is the hero of Shadow of Mordor. Weapons: Second Sight or Sleepless for his, Duskthorn or Hindmoon for hers.
+
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)

@@ -59,4 +59,4 @@ function frame(id,T,v,Z){const F=loops[id](T,v,LP.sig),w=SW*Z,h=SH*Z,mk=(a,b)=>{
  if(F.cut){const c=F.cut,y=x=>(c.y+(x-SW/2)*c.m)*Z,src=mk(w,h);src.getContext('2d').drawImage(o,0,0);g.fillStyle='#0a0614';g.fillRect(0,0,w,h);for(const u of[-1,1]){g.save();const ox=u*Math.round(c.k*13)*Z,oy=u*Math.round(c.k*3)*Z;g.beginPath();g.moveTo(ox-20*Z,y(-20)+oy);g.lineTo(ox+w+20*Z,y(SW+20)+oy);g.lineTo(w+30*Z,u<0?-30*Z:h+30*Z);g.lineTo(-30*Z,u<0?-30*Z:h+30*Z);g.clip();g.drawImage(src,ox,oy);g.restore()}
   g.globalCompositeOperation='lighter';for(const[lw,a,col]of[[14,.25,'#8d6be0'],[5,.6,'#c9a8ff'],[1.6,1,'#ffffff']]){g.globalAlpha=a*c.a;g.strokeStyle=col;g.lineWidth=lw*Z*(.3+c.a*.7);g.beginPath();g.moveTo(-10,y(-2));g.lineTo(w+10,y(SW+2));g.stroke()}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
  if(F.flash){g.globalCompositeOperation='lighter';g.fillStyle=`rgba(205,185,235,${F.flash*.8})`;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}return o}
-Object.assign(window,{LP:{frame,LEN}})})();
+Object.assign(window,{LP:{frame,LEN,at,bit,on,E:EL_}})})();

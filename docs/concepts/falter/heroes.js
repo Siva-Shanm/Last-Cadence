@@ -182,7 +182,7 @@ function warden(s,p,t,o={}){const v=o.v||0,L=17.4,b=body(p,{leg:L,torso:18.4,t,n
  s.cap(...ch,...nk,2.4,2.1,K.tan);
  if(!v){strand(s,[[h[0]-3,h[1]-3],T(h[0]-8,h[1]+1,.2),T(h[0]-9+sw*.2,h[1]+8,.6)],3.6,.8,K.grey)}else{strand(s,[[h[0]-3,h[1]-4],T(h[0]-9,h[1]-4,.2),T(h[0]-13+sw*.3,h[1]+3,.7),T(h[0]-13+sw*.6,h[1]+12,1)],2.6,.5,K.grey)}
  s.ell(h[0]-1.4,h[1]-1.4,6,6.2,K.grey);const f=[K.tan[1],K.tan[1],K.tan[2]];s.ell(h[0]+1,h[1]+.2,4.7,5.3,f);s.poly([[h[0]+.6,h[1]+2],[h[0]+5.8,h[1]+1],[h[0]+5,h[1]+6],[h[0]+1,h[1]+6.6]],f);s.px(h[0]+6,h[1]+2,K.tan[2]);
- s.line(h[0]+3,h[1]-1.4,h[0]+5,h[1]-1.4,K.grey[0]);s.px(h[0]+3,h[1],INK);s.px(h[0]+4,h[1],INK);
+ {const x=Math.floor(h[0]+.5),y=Math.floor(h[1]+.5);for(let i=1;i<6;i++)for(let j=-2;j<2;j++)s.px(x+i,y+j,K.tan[i>4?2:1]);for(let i=2;i<6;i++)s.px(x+i,y-3,K.grey[1]);for(let i=2;i<5;i++)s.px(x+i,y-1,INK);s.px(x+2,y,K.tan[0]);s.px(x+3,y,hex('#efe3da'));s.px(x+4,y,hex('#8a4a1c'))}
  /* an old scar along the cheekbone, dark and flat: anything bright or upright here reads as a tear */s.line(h[0],h[1]+3,h[0]+2,h[1]+2,K.tan[0]);
  s.line(h[0]-1,h[1]+3,h[0]+1,h[1]+6,K.grey[2]);s.line(h[0]+1,h[1]+6,h[0]+4,h[1]+6,K.grey[2]);s.px(h[0]+4,h[1]+5,K.grey[2]);s.px(h[0]+3,h[1]+4,K.tan[0]);s.px(h[0]+4,h[1]+4,K.tan[0]);
  s.poly([[h[0]-6.4,h[1]+1],[h[0]-6,h[1]-5],[h[0]-2,h[1]-8.6],[h[0]+3.6,h[1]-8.4],[h[0]+6.4,h[1]-5],[h[0]+5,h[1]-3.4],[h[0]+2,h[1]-4],[h[0]-.6,h[1]-2],[h[0]-1.6,h[1]+3],[h[0]-4,h[1]+4]],K.grey);
