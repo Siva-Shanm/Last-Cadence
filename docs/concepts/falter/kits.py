@@ -5,7 +5,7 @@ from harness import setup
 out, name = sys.argv[1:3]; F = 30
 with sync_playwright() as p:
     b, pg = setup(p); pg.evaluate('auto=false')
-    for n in ('heroes', 'signature', 'loops', 'kits'): pg.add_script_tag(path=f'docs/concepts/falter/{n}.js')
+    for n in ('heroes', 'signature', 'loops', 'kits', 'kits2'): pg.add_script_tag(path=f'docs/concepts/falter/{n}.js')
     if out.endswith('.png'):
         ts = [float(t) for t in sys.argv[3].split(',')]
         d = pg.evaluate("""([n,ts])=>{const C=4,c=document.createElement('canvas');c.width=C*600;c.height=Math.ceil(ts.length/C)*338;const g=c.getContext('2d');ts.forEach((t,i)=>g.drawImage(KIT.frame(n,t,3),i%C*600,(i/C|0)*338,598,336));return c.toDataURL('image/png')}""", [name, ts])

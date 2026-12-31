@@ -191,7 +191,7 @@ function warden(s,p,t,o={}){const v=o.v||0,L=17.4,b=body(p,{leg:L,torso:18.4,t,n
  if(!v){s.cap(nk[0]-3,nk[1]+2.4,nk[0]+3,nk[1]+3,2.3,2,K.org);s.line(nk[0]-3,nk[1]+2,nk[0]+3,nk[1]+4,K.org[0])}
  else {s.poly([[nk[0]-6,nk[1]+5],[nk[0]-5,nk[1]-2],[nk[0]-1,nk[1]+2],[nk[0]+4,nk[1]+1.6],[nk[0]+5,nk[1]+5]],K.org);s.line(nk[0]-5,nk[1]-2,nk[0]-1,nk[1]+2,K.sil[2]);s.line(nk[0]-1,nk[1]+2,nk[0]+4,nk[1]+2,K.sil[2])}
  /* bow arm and the big shoulder */
- s.cap(...sB,...eB.e,2.9,2.6,K.sild);const n=greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,2.9,2.2,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.2,2.2,K.sild);s.poly([add(eB.e,-2,-1),add(eB.e,-1,-4.4),add(eB.e,2,-2),add(eB.e,1,2)],K.sil);
+ s.cap(...sB,...eB.e,2.9,2.6,K.sild);const n=o.bare?eB.h:greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,2.9,2.2,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.2,2.2,K.sild);s.poly([add(eB.e,-2,-1),add(eB.e,-1,-4.4),add(eB.e,2,-2),add(eB.e,1,2)],K.sil);
  const P=add(sB,1.4,.6);for(const[d,r,m]of[[7,3.7,K.sild],[3.8,4.7,K.plate],[0,5.4,K.plate]]){s.ell(P[0]+d*.42,P[1]+d*.95,r,r*.72,m);s.line(P[0]+d*.42-r*.8,P[1]+d*.95+r*.42,P[0]+d*.42+r*.8,P[1]+d*.95+r*.42,K.org[1])}
  s.poly([[P[0]+1,P[1]-3],[P[0]+3,P[1]-7.4],[P[0]+7,P[1]-9],[P[0]+6,P[1]-4],[P[0]+5,P[1]-1]],K.sil);s.line(P[0]+1,P[1]-3,P[0]+3,P[1]-7,K.org[1]);s.ell(P[0]+1,P[1]-1,1.6,1.6,K.org);
  /* bare arm that draws: it has done this for years */

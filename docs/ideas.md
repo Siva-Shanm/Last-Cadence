@@ -54,7 +54,11 @@ Second round of the clips, after the user's notes (everything not named there is
 
 The user approved the second round of clips ("everything is fine"). Open, only being discussed, do not draw yet: the parry DPS's ultimate should be less like Acheron's without changing all of it. Suggested: (1) the shards do not fall, each one holds an echo in the middle of a parry, they hang in the air during the cold stance and fly into the enemies when he flicks the blade; (2) no black shapes on one colour, but the world as a blind man knows it: dark, with only the outlines a ripple of sound has just passed over; (3) the cut to the shatter is a blink, lids closing over the whole screen.
 
-Drawn at the user's request: ideas 1 and 2 together, as `parry-ultimate-echo` in `kits.js`. The version before it stays untouched as `parry-ultimate`, in case the user wants it back, so do not delete it. Page with both: `ultpage.py`. Waiting for the user to choose.
+Drawn at the user's request: ideas 1 and 2 together, as `parry-ultimate-echo` in `kits.js`. The version before it stays untouched as `parry-ultimate`, in case the user wants it back, so do not delete it. Page with both: `ultpage.py`. **Picked: the new one, `parry-ultimate-echo`** (user, 31 Dec 2026). In the game it has to be shorter than the clip, about 6 to 7 seconds, and it shows as many echo shards as parries are stored.
+
+Moves of the Falter support and the half healer are drawn too, in `kits2.js` (page: `kitpage2.py`). Both use version A, the user never picked between A and B. Waiting for the user's word on the moves, the looks and the names (Harrow and Velella suggested).
+- Support: one heavy shot. Skill: the arrow stays in the enemy, every hit drives it deeper, the extra drain shows in orange on the bar. Ultimate: he plants the bow, it grows, and one arrow drags the whole row along.
+- Healer: she stabs and drinks, the glass fills. Skill: a small jellyfish swims to an ally, heals, and melts into their weapon. Passive: whoever hits an enemy in Falter is healed. Ultimate: the sea comes in, a great jellyfish drinks from all of them, and small ones heal the team.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
