@@ -8,7 +8,21 @@ Said by the user on 31 Dec 2026, after playing 0.9 (Refrains and Crossroads chec
 - **A parry DPS** with parries of their own.
 - **Total damage**: one number in the top right corner for everything a single attack did to all enemies together. A small thing, could come before the version.
 
-Open: whether these four take the place of the "2 new heroes with polearms" below, and whether they come before the next area. Suggested: yes to both, two of them carry the polearms, and one each for Shade, Iron, Echo and Tide, so every element has two heroes. That makes 12, the number planned. Each needs three Duskmarks, 3 or 4 pairs, an ultimate sound and a skin. Drawings first.
+Decided by the user since (31 Dec 2026):
+- Duskmarks are fine for now, the recap is good.
+- The damage counter comes with the next version, which is built in several phases. Kits are discussed first.
+- Falter DPS: expect a lot of trial and error on the kit.
+- Falter support: makes Falter easier to reach, and maybe makes the team hit harder. Lots of tests.
+- Half healer: heals when the team hits Faltered enemies. The ultimate is an attack. Also gives a small Falter buff, without being a full support.
+- Parry DPS: a polearm user for sure. New animations for the parries and the counters, done really well. The ultimate works off the number of parries stored, or something like it. The parry timing stays as it is.
+
+Proposed kits, NOT agreed. All numbers are starting points:
+- Falter DPS (Shade, polearm). Every team hit on a Faltered enemy leaves a crack, up to 8. Skill: outside Falter 140% ATK and 25 Cadence; in Falter it breaks the cracks, 120% ATK plus 45% each, and ends the Falter. After that the enemy has to act once before it can Falter again, or it never gets up. Ultimate: 300% ATK, uses the cracks without ending the Falter.
+- Falter support (Iron). Skill: all Cadence drain on one enemy is 40% stronger for 2 turns. Passive: the team deals 15% more to Faltered enemies. Ultimate: hits everyone and drains a lot. Never makes Falter longer: with the DPS and Long Silence a boss would not get up.
+- Half healer (Tide). Hits on Faltered enemies heal whoever landed them, a limited number of times per Falter. Skill: small heal, and that ally's hits drain a little more for 2 turns. Ultimate: hits everyone, heals the team for part of the damage, more on Faltered enemies. Never defending must not get stronger: Falter can be reached without defending.
+- Parry DPS (Echo, polearm). Every team parry stores 1, their own 2, up to 10. Skill: enemies aim at them until their next turn. Their own counters hit harder. Ultimate: one strike for each stored parry.
+
+Open: which weapon type the support and the half healer use (a new type, or a third hero in an existing one). Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
