@@ -46,7 +46,7 @@ Looks, answered by the user on 31 Dec 2026. Drawings still wait for their word. 
 
 After the Falter DPS's ultimate, while her bow burns: slightly different animations and a small damage boost (user, 31 Dec 2026). The parry DPS is approved.
 
-**Drawn, the user still has to pick:** (31 Dec 2026: parry DPS is version B, redrawn with ankle-long hair and a clearer blindfold; the support was made leaner and more human, he looked like a beast) two versions of each in `docs/concepts/falter` (`new-heroes.png`, the drawings are `heroes.js`, the moving versions `loops.js`). Working names suggested: Talion (parry DPS), Sagitta (Falter DPS), Harrow (support), Velella (half healer). After the pick: the ultimates as clips.
+**Drawn, the user still has to pick:** (31 Dec 2026: parry DPS is version B, redrawn with ankle-long hair and a clearer blindfold; the support was made leaner and more human, he looked like a beast) two versions of each in `docs/concepts/falter` (`new-heroes.png`, the drawings are `heroes.js`, the moving versions `loops.js`). Working names suggested: Talion (parry DPS), Sagitta (Falter DPS), Harrow (support), Velella (half healer). Signature weapon for the parry DPS, two ideas in `signature.js`: the eye (two blades as lids, opens when he parries, ten barbs light up for stored parries) and the echo blade (half steel, half light, the echo swings round on the release). After the pick: the ultimates as clips.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 

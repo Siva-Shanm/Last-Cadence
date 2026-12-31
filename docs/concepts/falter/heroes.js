@@ -27,7 +27,7 @@ const Q=(h,a)=>(l,o=0)=>pt(pt(h,a,l),a+90,o);
 
 /* ================= the parry DPS: Echo, polearm ================= */
 /* the glaive. n marks lit of ten, hot: the release, the whole thing lights up */
-function glaive(s,h,a,t,n=5,hot=0,v=0){const q=Q(h,a),sh=hot?K.lildeep:K.ink,I=K.ivory;
+function glaive(s,h,a,t,n=5,hot=0,v=0,o={}){if(o.sig)return NH.sig[o.sig](s,h,a,t,n,hot,o.open??(hot?1:0));const q=Q(h,a),sh=hot?K.lildeep:K.ink,I=K.ivory;
  s.cap(...q(-34),...q(25),1.15,1.15,sh);
  s.cap(...q(-37),...q(-33),.6,1.8,K.steel);s.cap(...q(-33,-1.6),...q(-33,1.6),.9,.9,I);
  for(let i=0;i<10;i++){const l=-29+i*5.1;if(i<n||hot){s.line(...q(l,-1.3),...q(l,1.3),K.lil[2]);s.line(...q(l+1,-1.3),...q(l+1,1.3),K.lil[1])}else s.line(...q(l,-1.2),...q(l,1.2),K.lildeep[2])}
@@ -41,7 +41,7 @@ function glaive(s,h,a,t,n=5,hot=0,v=0){const q=Q(h,a),sh=hot?K.lildeep:K.ink,I=K
 function parry(s,p,t,o={}){const v=o.v||0,L=13,b=body(p,{leg:L,torso:16.5,t,neck:3.6}),{hip,ch,nk,hd:h,X,Y}=b,sw=Math.sin(t*1.8)*2,w=p.wind||0,N=o.n??5;
  const T=(x,y,k=1)=>[x-w*k,y-w*k*.5];
  const sB=add(ch,-3,0),sF=add(ch,3,.4),hF=add(ch,...p.hF),hB=add(ch,...p.hB);
- if(p.back)glaive(s,add(ch,-2,8),p.w,t,N,o.hot,v);
+ if(p.back)glaive(s,add(ch,-2,8),p.w,t,N,o.hot,v,o);
  /* hair: a high tail that falls to the hip */
  const hc=v?K.hw:K.inkhair,r0=[h[0]-4,h[1]-6.5];
  if(!v){strand(s,[r0,T(h[0]-12,h[1]-9,.3),T(h[0]-19+sw*.4,h[1]+3,.7),T(h[0]-18+sw,h[1]+19),T(h[0]-25+sw*1.5,h[1]+33,1.2)],3.2,.5,hc,2);strand(s,[r0,T(h[0]-10,h[1]-7,.3),T(h[0]-15+sw*.4,h[1]+5,.7),T(h[0]-13+sw,h[1]+17),T(h[0]-16+sw*1.4,h[1]+27,1.2)],2.4,.4,hc,2)}
@@ -85,7 +85,7 @@ function parry(s,p,t,o={}){const v=o.v||0,L=13,b=body(p,{leg:L,torso:16.5,t,neck
   strand(s,[[h[0]-3,h[1]-3],[h[0]-4-w*.2,h[1]+4],[h[0]-3-w*.4,h[1]+11],[h[0]-4.4-w*.6,h[1]+18]],1.5,.4,K.hw)}
  /* near arm and the glaive in hand */
  let tip=[0,0];const eF=ik(sF,hF,9,9,p.bF||1);
- if(!p.back)tip=glaive(s,p.grip?add(ch,...p.grip):eF.h,p.w,t,N,o.hot,v);
+ if(!p.back)tip=glaive(s,p.grip?add(ch,...p.grip):eF.h,p.w,t,N,o.hot,v,o);
  if(p.two)armB();
  s.cap(...sF,...eF.e,3,2.4,v?K.skin:K.ink);s.cap(...eF.e,...eF.h,2.4,1.9,K.wrap);for(const k of[.2,.45,.7]){const c=L3(eF.e,eF.h,k);s.px(...c,K.wrap[0]);s.px(c[0]+1,c[1],K.wrap[0])}s.ell(...eF.h,2,2,K.skin);
  if(!v)s.poly([[sF[0]-6,sF[1]+3],[sF[0]-2,sF[1]+4],L3(sF,eF.e,.8),add(L3(sF,eF.e,1),-1,3),[sF[0]-8,sF[1]+11]],K.ivory);else s.line(...pt(L3(sF,eF.e,.5),0,-2),...pt(L3(sF,eF.e,.5),0,2),K.lil[1]);
@@ -182,8 +182,8 @@ function warden(s,p,t,o={}){const v=o.v||0,L=17.4,b=body(p,{leg:L,torso:18.4,t,n
  s.cap(...ch,...nk,2.4,2.1,K.tan);
  if(!v){strand(s,[[h[0]-3,h[1]-3],T(h[0]-8,h[1]+1,.2),T(h[0]-9+sw*.2,h[1]+8,.6)],3.6,.8,K.grey)}else{strand(s,[[h[0]-3,h[1]-4],T(h[0]-9,h[1]-4,.2),T(h[0]-13+sw*.3,h[1]+3,.7),T(h[0]-13+sw*.6,h[1]+12,1)],2.6,.5,K.grey)}
  s.ell(h[0]-1.4,h[1]-1.4,6,6.2,K.grey);const f=[K.tan[1],K.tan[1],K.tan[2]];s.ell(h[0]+1,h[1]+.2,4.7,5.3,f);s.poly([[h[0]+.6,h[1]+2],[h[0]+5.8,h[1]+1],[h[0]+5,h[1]+6],[h[0]+1,h[1]+6.6]],f);s.px(h[0]+6,h[1]+2,K.tan[2]);
- s.line(h[0]+3,h[1]-1.4,h[0]+5,h[1]-1.4,K.grey[0]);s.px(h[0]+3,h[1]+1,WHITE);s.px(h[0]+4,h[1]+1,K.org[0]);s.px(h[0]+3,h[1],INK);s.px(h[0]+4,h[1],INK);
- /* scar over the cheek, short beard */s.line(h[0]+1,h[1]-3,h[0]+2,h[1]+3,K.tan[0]);s.px(h[0]+2,h[1]+1,hex('#ffe9d8'));s.px(h[0]+2,h[1]+2,hex('#ffe9d8'));
+ s.line(h[0]+3,h[1]-1.4,h[0]+5,h[1]-1.4,K.grey[0]);s.px(h[0]+3,h[1],INK);s.px(h[0]+4,h[1],INK);
+ /* an old scar along the cheekbone, dark and flat: anything bright or upright here reads as a tear */s.line(h[0],h[1]+3,h[0]+2,h[1]+2,K.tan[0]);
  s.line(h[0]-1,h[1]+3,h[0]+1,h[1]+6,K.grey[2]);s.line(h[0]+1,h[1]+6,h[0]+4,h[1]+6,K.grey[2]);s.px(h[0]+4,h[1]+5,K.grey[2]);s.px(h[0]+3,h[1]+4,K.tan[0]);s.px(h[0]+4,h[1]+4,K.tan[0]);
  s.poly([[h[0]-6.4,h[1]+1],[h[0]-6,h[1]-5],[h[0]-2,h[1]-8.6],[h[0]+3.6,h[1]-8.4],[h[0]+6.4,h[1]-5],[h[0]+5,h[1]-3.4],[h[0]+2,h[1]-4],[h[0]-.6,h[1]-2],[h[0]-1.6,h[1]+3],[h[0]-4,h[1]+4]],K.grey);
  for(const[a,c,d,e]of[[3,-7.4,-3,-4],[1,-8,-5,-3],[-2,-3,-3,3],[4.4,-6,1,-4.4]])s.line(h[0]+a,h[1]+c,h[0]+d,h[1]+e,K.greyl);if(v)s.cap(h[0]-7,h[1]-4.6,h[0]-8,h[1]-3,1.4,1.4,K.org);

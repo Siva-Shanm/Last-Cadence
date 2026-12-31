@@ -8,16 +8,16 @@ const spark=(s,x,y,T,t0,n,cols,sp=60,life=.4)=>{const u=T-t0;if(u<0||u>life)retu
 const ring=(s,x,y,r,c,sq=1)=>{const n=Math.ceil(r*7);for(let i=0;i<n;i++){const a=i/n*6.283;s.px(x+Math.cos(a)*r,y+Math.sin(a)*r*sq,c)}};
 const fx=()=>new Spr(SW,SH),fxDone=x=>{x.ed.set(x.d);x.g.putImageData(x.im,0,0);x.eg.putImageData(x.ei,0,0);return x};
 const loops={
- parry(T,v){const[draw,P]=N.heroes.parry,I=P.idle,G=P.guard,Gx={...G,lean:-9,x:-3,wind:7},R0=P.release,C=P.cut;
+ parry(T,v,sig){const[draw,P]=N.heroes.parry,I=P.idle,G=P.guard,Gx={...G,lean:-9,x:-3,wind:7},R0=P.release,C=P.cut;
   const keys=[[0,I],[.95,I],[.951,{...G,wind:-3}],[1.05,G,'out'],[1.12,Gx,'out'],[1.5,G],[1.501,G],[1.8,{...R0,wind:2},'out'],[2.6,{...R0,wind:6,lean:-3},'lin'],[2.72,{...C,x:9,wind:14},'out'],[3.35,{...C,x:9,wind:9},'lin'],[3.6,{...I,wind:4}],[4.4,I]];
   const p=at(keys,T),back=T<.95||T>=3.42;if(!back)delete p.back;else{p.back=1;p.w=I.w}if(!on(T,.95,1.5)&&!on(T,2.62,3.4))delete p.two;
-  const n=T<1.05?4:T<2.7?6:T<3.5?0:Math.min(4,Math.floor((T-3.4)*5)),hot=on(T,1.85,3.3)?1:0,s=new Spr(SW,SH),x=fx(),o={v,n,hot};const J=draw(s,p,T,o);
+  const n=T<1.05?4:T<2.7?6:T<3.5?0:Math.min(4,Math.floor((T-3.4)*5)),hot=on(T,1.85,3.3)?1:0,s=new Spr(SW,SH),x=fx(),open=Math.max(EL_.out(bit(T,1.02,1.1))*(1-EL_.io(bit(T,1.35,1.55))),EL_.out(bit(T,1.85,2.05))*(1-EL_.io(bit(T,3.2,3.45)))),o={v,n,hot,sig,open};const J=draw(s,p,T,o);
   spark(x,132,GY-46,T,1.05,30,[WHITE,K.lil[2],K.lil[1],K.lil[0]],95,.42);if(on(T,1.05,1.2))ring(x,132,GY-46,4+(T-1.05)*150,K.lil[2]);
   if(on(T,1.8,2.62))for(let i=0;i<14;i++){const k=((T*1.5+i*.37)%1),l=lerp(-34,60,(i*.618)%1),q=pt(pt(J.hand,90,l),(i%2?0:180),lerp(15,2,k));x.px(...q,K.lil[k>.6?2:1])}
   if(on(T,2.8,3.4))for(let i=0;i<26;i++){const k=bit(T,2.8,3.4),u=(i*.618%1),px=u*SW,py=GY-44+(px-SW/2)*-.12+(i%2?1:-1)*(2+EL_.out(k)*(8+i*7%26))+k*k*14,z=(1.5+i%4)*(1-k*.7),a=i*2+k*5;x.poly([[px+Math.cos(a)*z*1.6,py+Math.sin(a)*z*1.6],[px+Math.cos(a+2.2)*z,py+Math.sin(a+2.2)*z],[px+Math.cos(a+4)*z,py+Math.sin(a+4)*z]],K.lil)}
   s.done();
   /* the second self: one beat behind, or already ahead of him */
-  const e=new Spr(SW,SH),ep=back?{...P.guard,x:0}:on(T,1.5,2.62)?{...C,x:4,two:1,wind:8}:at(keys,Math.max(.951,T-.16));if(on(T,.95,1.5)){ep.two=1;delete ep.back}if(on(T,2.62,3.4)){ep.two=1;delete ep.back}draw(e,ep,T*.8+1,{v,n:0});e.done();
+  const e=new Spr(SW,SH),ep=back?{...P.guard,x:0}:on(T,1.5,2.62)?{...C,x:4,two:1,wind:8}:at(keys,Math.max(.951,T-.16));if(on(T,.95,1.5)){ep.two=1;delete ep.back}if(on(T,2.62,3.4)){ep.two=1;delete ep.back}draw(e,ep,T*.8+1,{v,n:0,sig});e.done();
   const echo={c:e.c,dx:back?-11:on(T,1.5,2.62)?-17:-15,dy:0,a:back?.34+.06*Math.sin(T*3):.5};
   /* the cut: a line through everything, and the picture slides apart along it */
   const cut=on(T,2.68,3.5)?{k:T<2.8?0:T<2.9?EL_.out(bit(T,2.8,2.9)):T<3.2?1:1-EL_.io(bit(T,3.2,3.4)),a:1-bit(T,3.25,3.5),y:GY-44,m:-.12}:0;
@@ -52,7 +52,7 @@ function backdrop(g,id,W,H){const c=TINT[id],l=g.createLinearGradient(0,0,0,GY);
  g.fillStyle='rgba(255,240,210,.5)';g.beginPath();g.arc(W*.76,GY-44,17,0,7);g.fill();g.fillStyle=c[0]+'99';for(const[x,w,h]of[[4,12,58],[20,7,34],[36,16,72],[60,9,40],[150,10,48],[170,8,30],[196,18,66],[222,9,42]]){g.fillRect(x,GY-h,w,h);g.beginPath();g.moveTo(x-1,GY-h);g.lineTo(x+w/2,GY-h-w*.9);g.lineTo(x+w+1,GY-h);g.fill()}
  g.fillStyle='#150d1c';g.fillRect(0,GY,W,H-GY);g.fillStyle=c[1];g.fillRect(0,GY,W,1);g.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<9;i++)g.fillRect((i*53)%W,GY+3+i*2%14,26,1)}
 const BG={};
-function frame(id,T,v,Z){const F=loops[id](T,v),w=SW*Z,h=SH*Z,mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};if(!BG[id]){BG[id]=mk(SW,SH);backdrop(BG[id].getContext('2d',{willReadFrequently:true}),id,SW,SH)}
+function frame(id,T,v,Z){const F=loops[id](T,v,LP.sig),w=SW*Z,h=SH*Z,mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};if(!BG[id]){BG[id]=mk(SW,SH);backdrop(BG[id].getContext('2d',{willReadFrequently:true}),id,SW,SH)}
  const o=mk(w,h),g=o.getContext('2d');g.imageSmoothingEnabled=false;const dx=(F.shake||0)*Math.sin(T*90)*Z;g.drawImage(BG[id],dx,0,w,h);if(F.dark){g.fillStyle=`rgba(10,5,20,${F.dark})`;g.fillRect(0,0,w,h)}
  if(F.echo)g.drawImage(echoCv(F.echo.c,F.echo.a),Math.round(F.echo.dx)*Z,0,w,h);g.drawImage(F.s.c,Math.round(dx/Z)*Z,0,w,h);if(F.x)g.drawImage(F.x.c,0,0,w,h);
  g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;for(const[b,a]of[[2.2,.55],[6,.6]]){g.filter=`blur(${b*Z}px)`;g.globalAlpha=a;g.drawImage(F.s.e,0,0,w,h);if(F.x)g.drawImage(F.x.e,0,0,w,h)}g.filter='none';g.globalAlpha=1;g.globalCompositeOperation='source-over';
