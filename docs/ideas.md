@@ -25,7 +25,9 @@ Decided on 31 Dec 2026, second round:
 
 Polearms are now full (parry DPS, half healer). The Falter DPS and the support need a new type between them.
 
-Proposed kits, NOT agreed unless listed above. All numbers are starting points:
+Third round: the user loves the kits of the parry DPS and the Falter DPS below (the second has to be balanced well). No great hammers and no pistols.
+
+Kits. Agreed in idea, all numbers are starting points. The 15% rule at the end is still only a suggestion:
 - Parry DPS (Echo). Every team parry stores 1, his own 2, up to 10. Skill: a stance, enemies aim at him until his next turn. That turn his basic is replaced by the release: 150% ATK to every enemy, +25% for each parry since the stance began, works with none. It does not use up the stored parries, the ultimate does. Ultimate: echoes of himself, one strike for each stored parry. Counters hit harder.
   Pictures: a parry freezes for a moment in dark shapes with only blade and sparks lit; on the last hit of a combo he slides the enemy's weapon down the shaft and throws it off; the counter is a line of light across the screen, he is already behind them, the damage lands late. Only the last parry of a combo gets the long version, gaps between hits can be 0.36 s. Must not move the parry timing.
 - Falter DPS (Shade), from Super Break and Boothill in Star Rail and the stagger of Final Fantasy XIII. Cadence she would drain from an enemy already in Falter becomes damage instead (today `drain()` throws it away). When an enemy Falters, whoever caused it, she fires one free shot, once per Falter. Skill: several quick hits that drain; if the enemy Falters halfway, the rest already count. Ultimate: 2 turns in which she drains and converts more and her skill reaches every enemy.
@@ -33,7 +35,7 @@ Proposed kits, NOT agreed unless listed above. All numbers are starting points:
 - Half healer (Tide). Hits on Faltered enemies heal whoever landed them, a limited number of times per Falter. Skill: small heal, and that ally's hits drain a little more for 2 turns. Ultimate: hits everyone, heals the team for part of the damage, more on Faltered enemies. The hollow weapon fills with light as she siphons. Never defending must not get stronger: Falter can be reached without defending.
 - Against constant Falter: each time an enemy recovers in the same fight, its Cadence comes back 15% bigger. Today it always comes back the same. Would touch every team, so simulate first.
 
-Open: the shared weapon type (great hammers or pistols). Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
+Open: the weapon type the Falter DPS and the support share. Suggested: bows (a short fast one for her, a greatbow for him), chain blades, or ring blades. Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
@@ -47,7 +49,6 @@ Open: the shared weapon type (great hammers or pistols). Suggested order: damage
 - **Choose your own difficulty**, like Hades' Pact: stack penalties you pick for better rewards. "Really cool, but definitely down the line."
 - **Hard mode with more character**: new boss attacks, maybe a few new enemies, more of everything. Fits together with the one above.
 - The Silent Theatre: cold blue and gold, fake-out attacks.
-- Pistols as another weapon type, maybe, after polearms.
 - Something like a leaderboard, maybe. Finished runs are already recorded for it.
 - More skins as heroes are added, so the pool does not run dry.
 - When there are more heroes: better ones from later places cost more or need more, but are never simply stronger. About 12 heroes in all, each doing something nobody else does. No more pair for every two heroes, 3 or 4 each.
@@ -61,6 +62,7 @@ Open: the shared weapon type (great hammers or pistols). Suggested order: damage
 - From an older round, parked: weapon forks, cursed bargains, ghost team, a collection book.
 
 ## Said no to
+- Great hammers and pistols as weapon types.
 - Team attack when every enemy is in Falter (does not fit this game). Daily run, more skill point sounds, element sounds, bonds, tickets for heroes, scaling bosses to the player, joke names, different moves for extra copies of a hero.
 - Rejected drawings are listed in `docs/next-version.md`.
 
