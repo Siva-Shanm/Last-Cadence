@@ -16,13 +16,24 @@ Decided by the user since (31 Dec 2026):
 - Half healer: heals when the team hits Faltered enemies. The ultimate is an attack. Also gives a small Falter buff, without being a full support.
 - Parry DPS: a polearm user for sure. New animations for the parries and the counters, done really well. The ultimate works off the number of parries stored, or something like it. The parry timing stays as it is.
 
-Proposed kits, NOT agreed. All numbers are starting points:
-- Falter DPS (Shade, polearm). Every team hit on a Faltered enemy leaves a crack, up to 8. Skill: outside Falter 140% ATK and 25 Cadence; in Falter it breaks the cracks, 120% ATK plus 45% each, and ends the Falter. After that the enemy has to act once before it can Falter again, or it never gets up. Ultimate: 300% ATK, uses the cracks without ending the Falter.
-- Falter support (Iron). Skill: all Cadence drain on one enemy is 40% stronger for 2 turns. Passive: the team deals 15% more to Faltered enemies. Ultimate: hits everyone and drains a lot. Never makes Falter longer: with the DPS and Long Silence a boss would not get up.
-- Half healer (Tide). Hits on Faltered enemies heal whoever landed them, a limited number of times per Falter. Skill: small heal, and that ally's hits drain a little more for 2 turns. Ultimate: hits everyone, heals the team for part of the damage, more on Faltered enemies. Never defending must not get stronger: Falter can be reached without defending.
-- Parry DPS (Echo, polearm). Every team parry stores 1, their own 2, up to 10. Skill: enemies aim at them until their next turn. Their own counters hit harder. Ultimate: one strike for each stored parry.
+Decided on 31 Dec 2026, second round:
+- Parry DPS: a man, polearm. Needs damage besides the ultimate. He releases his parry stance with an attack of its own: a pose holding the polearm out, all of it visible, glowing or enhanced, then an attack that shatters or splits the screen. The parry and counter animations have to be far more cinematic than the first ideas.
+- Falter DPS: a woman. No cracks (the user does not like them).
+- Falter support: a man. Kit is fine, balance it once it is in the game.
+- Half healer: a woman, with a siphoning weapon that is a polearm. Kit works.
+- Enemies must not Falter too often. Balancing is a must.
 
-Open: which weapon type the support and the half healer use (a new type, or a third hero in an existing one). Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
+Polearms are now full (parry DPS, half healer). The Falter DPS and the support need a new type between them.
+
+Proposed kits, NOT agreed unless listed above. All numbers are starting points:
+- Parry DPS (Echo). Every team parry stores 1, his own 2, up to 10. Skill: a stance, enemies aim at him until his next turn. That turn his basic is replaced by the release: 150% ATK to every enemy, +25% for each parry since the stance began, works with none. It does not use up the stored parries, the ultimate does. Ultimate: echoes of himself, one strike for each stored parry. Counters hit harder.
+  Pictures: a parry freezes for a moment in dark shapes with only blade and sparks lit; on the last hit of a combo he slides the enemy's weapon down the shaft and throws it off; the counter is a line of light across the screen, he is already behind them, the damage lands late. Only the last parry of a combo gets the long version, gaps between hits can be 0.36 s. Must not move the parry timing.
+- Falter DPS (Shade), from Super Break and Boothill in Star Rail and the stagger of Final Fantasy XIII. Cadence she would drain from an enemy already in Falter becomes damage instead (today `drain()` throws it away). When an enemy Falters, whoever caused it, she fires one free shot, once per Falter. Skill: several quick hits that drain; if the enemy Falters halfway, the rest already count. Ultimate: 2 turns in which she drains and converts more and her skill reaches every enemy.
+- Falter support (Iron). Skill: all Cadence drain on one enemy is 40% stronger for 2 turns. Passive: the team deals 15% more to Faltered enemies. Ultimate: hits everyone and drains a lot. Never makes Falter longer.
+- Half healer (Tide). Hits on Faltered enemies heal whoever landed them, a limited number of times per Falter. Skill: small heal, and that ally's hits drain a little more for 2 turns. Ultimate: hits everyone, heals the team for part of the damage, more on Faltered enemies. The hollow weapon fills with light as she siphons. Never defending must not get stronger: Falter can be reached without defending.
+- Against constant Falter: each time an enemy recovers in the same fight, its Cadence comes back 15% bigger. Today it always comes back the same. Would touch every team, so simulate first.
+
+Open: the shared weapon type (great hammers or pistols). Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
