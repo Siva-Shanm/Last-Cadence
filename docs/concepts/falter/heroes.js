@@ -1,7 +1,7 @@
 /* Drawings for the four heroes of the next version. Not used by the game. Loaded after the game's own page, see draw.py */
 (()=>{
 const SW=240,SH=176,X0=112,GY=156,rad=.01745,M=c=>[c,c,c];
-const K={ivory:R('#bfae9b','#ece1cd','#fffaf0'),ink:R('#12101a','#262231','#494259'),inkhair:R('#0e0c18','#211d33','#544c80'),lil:R('#8d6be0','#c9a8ff','#f7ecff'),lildeep:R('#2f2152','#4d3a86','#7d63c4'),skin:R('#b8796a','#eebb9f','#ffe3cd'),wrap:R('#8d8398','#cdc4d2','#f6f0f4'),steel:R('#565e7c','#a3aecb','#eef3ff'),
+const K={ivory:R('#bfae9b','#ece1cd','#fffaf0'),ink:R('#12101a','#262231','#494259'),inkhair:R('#0e0c18','#211d33','#544c80'),lil:R('#8d6be0','#c9a8ff','#f7ecff'),lildeep:R('#2f2152','#4d3a86','#7d63c4'),hw:R('#8f8abf','#d5d2ee','#f7f5fe'),hwt:R('#6f58ac','#a78fdc','#ddcfff'),band:R('#160f26','#241a3e','#3d2f63'),skin:R('#b8796a','#eebb9f','#ffe3cd'),wrap:R('#8d8398','#cdc4d2','#f6f0f4'),steel:R('#565e7c','#a3aecb','#eef3ff'),
  vio:R('#1c1030','#35205a','#5f3e94'),viod:R('#120a20','#21143a','#3d2866'),plum:R('#3a1c5c','#6a3aa0','#a06be0'),cop:R('#8a5230','#dba26c','#ffe6bf'),hair:R('#6e2320','#b84a2c','#f08a4e'),fire:R('#8a3cff','#c07bff','#f6e2ff'),mask:R('#160d22','#2b1b40','#5a3f7e'),horn:R('#4a2a20','#a8683c','#ffd2a0'),
  sil:R('#59627a','#a9b4c9','#f2f6ff'),plate:R('#4b546e','#8e9ab4','#e2e9fa'),sild:R('#363c50','#69738c','#a5b0c6'),org:R('#8a3212','#d9642a','#ffa562'),cloth:R('#1d1a24','#35303d','#575062'),grey:R('#15131b','#2c2933','#5b5665'),greyl:hex('#a5a1b0'),tan:R('#95553f','#d3936f','#f8c69c'),wood:R('#2a1c1c','#523530','#8a5f4c'),leather:R('#3a211a','#6b3f2c','#a36a48'),fur:R('#6d6470','#b0a6ae','#eee6ea'),
  pearl:R('#a79fc0','#e6e0f0','#ffffff'),sea:R('#0f4a50','#1f8a88','#6fdcc8'),seal:R('#3aa89e','#8ceadb','#e6fff8'),cor:R('#b23a4c','#ff7f78','#ffd0bd'),glass:R('#5fb8c4','#b6f2ef','#ffffff'),blood:R('#c02a4c','#ff5f74','#ffd3cf'),hairs:R('#5fa8a6','#b9ece0','#f8fffb'),
@@ -43,16 +43,21 @@ function parry(s,p,t,o={}){const v=o.v||0,L=13,b=body(p,{leg:L,torso:16.5,t,neck
  const sB=add(ch,-3,0),sF=add(ch,3,.4),hF=add(ch,...p.hF),hB=add(ch,...p.hB);
  if(p.back)glaive(s,add(ch,-2,8),p.w,t,N,o.hot,v);
  /* hair: a high tail that falls to the hip */
- const hc=v?K.wrap:K.inkhair,r0=[h[0]-4,h[1]-6.5];
+ const hc=v?K.hw:K.inkhair,r0=[h[0]-4,h[1]-6.5];
  if(!v){strand(s,[r0,T(h[0]-12,h[1]-9,.3),T(h[0]-19+sw*.4,h[1]+3,.7),T(h[0]-18+sw,h[1]+19),T(h[0]-25+sw*1.5,h[1]+33,1.2)],3.2,.5,hc,2);strand(s,[r0,T(h[0]-10,h[1]-7,.3),T(h[0]-15+sw*.4,h[1]+5,.7),T(h[0]-13+sw,h[1]+17),T(h[0]-16+sw*1.4,h[1]+27,1.2)],2.4,.4,hc,2)}
- else{for(const[a,c,l,r]of[[-9,0,34,3.2],[-6,2,30,3],[-12,-3,26,2.4]])strand(s,[[h[0]-3,h[1]-3],T(h[0]+a*.9,h[1]+4+c,.4),T(h[0]+a*1.1+sw*.6,h[1]+l*.55,.8),T(h[0]+a*1.6+sw*1.3,h[1]+l,1.2)],r,.4,hc,2)}
+ /* B: hair to the ankles. A full fall from the crown that swings out behind and splits into long pointed locks */
+ const fall=()=>{const G=[/* start x,y; bow out; end x,y; width; tone */[-4,-4,-14,-35,42,2.3,0],[-3,-3,-11,-17,51,2.5,0],[-4.6,-5,-16,-34,46,2.9,1],[-2.6,-1,-7,-8,45,2.1,1],[-3.6,-3,-12,-25,51,3.1,1]];
+  G.forEach(([x,y,o,ex,ey,r,m],i)=>{const q=sw*(.8+i%3*.3),P=[[h[0]+x,h[1]+y],T(h[0]+o*.62,h[1]+7,.25),T(h[0]+o-1+q*.4,h[1]+ey*.4,.6),T(h[0]+o*.62+ex*.3+q*.9,h[1]+ey*.7,1),T(h[0]+ex+q*1.5,h[1]+ey,1.4)],c=curve(P,14),n=c.length,W=k=>k<.5?lerp(r*.75,r,k*2):r*(1-((k-.5)/.5)**1.7)+.25;
+   if(m)for(let j=4;j+1<n*.97;j++)s.cap(c[j][0]-.9,c[j][1]+.5,c[j+1][0]-.9,c[j+1][1]+.5,W(j/n)+.5,W(j/n)+.5,M(j/n>.8?K.hwt[0]:K.hw[0]));
+   for(let j=0;j+1<n;j++){const k=j/n,a=k>.84?K.hwt:K.hw,t=m?a[1]:a[0];s.cap(...c[j],...c[j+1],W(k),W(k),[t,t,t])}
+   if(m)for(let j=2;j<n*.9;j++){const k=j/n;s.px(c[j][0]+W(k)*.35,c[j][1],k>.82?K.hwt[2]:K.hw[2])}})};
  /* blindfold tails */
- for(const[k,l]of[[0,25],[1,19]])cloth(s,[[h[0]-5,h[1]],T(h[0]-12,h[1]+1+k*3+sw*.3,.5),T(h[0]-l+3,h[1]-1+k*6-sw*.6,.9),T(h[0]-l-3,h[1]+4+k*7+sw,1.2)],1.1,1.7,v?K.lil:K.ivory,3);
+ for(const[k,l]of[[0,25],[1,19]])cloth(s,[[h[0]-5,h[1]],T(h[0]-12,h[1]+1+k*3+sw*.3,.5),T(h[0]-l+3,h[1]-1+k*6-sw*.6,.9),T(h[0]-l-(v?8:3),h[1]+4+k*7+sw,1.2)],1.1,v?2:1.7,v?[K.band[1],K.band[1],K.lil[0]]:K.ivory,3);
  /* the coat, off the near shoulder: long tails, dark lining */
  if(!v){s.poly([[ch[0]-4,ch[1]-3],T(ch[0]-10,ch[1]+6,.3),T(X-13+sw*.4,Y-4,.6),T(X-19+sw*.8,Y+9),T(X-29+sw*1.4,Y+23,1.2),T(X-21+sw,Y+20),T(X-19+sw,Y+27),T(X-11+sw*.6,Y+18),T(X-7+sw*.4,Y+22,.8),[X-1,Y+4]],K.ivory);
   s.poly([[ch[0]-3,ch[1]+6],T(X-10+sw*.4,Y+1,.5),T(X-15+sw*.8,Y+13),T(X-19+sw,Y+27),T(X-11+sw*.6,Y+18),T(X-7+sw*.4,Y+22,.8),[X,Y+4]],K.lildeep);
   s.line(...T(X-9,Y-4,.4),...T(X-19+sw,Y+15),K.ivory[0]);s.line(...T(X-13,Y-2,.5),...T(X-24+sw*1.2,Y+19,1.1),K.ivory[0])}
- else{for(const[a,l,m]of[[-15,27,K.ivory],[-8,23,K.ivory],[-20,19,K.wrap]])s.poly([[X-3,Y-3],T(X+a*.7-3+sw*.5,Y+l*.5,.7),T(X+a-4+sw,Y+l,1.2),T(X+a+1+sw,Y+l-3,1.1),T(X+a*.6+4+sw*.4,Y+l*.6,.6),[X+1,Y]],m)}
+ else{for(const[a,l,m]of[[-21,20,K.band],[-15,27,K.band],[-8,24,K.lildeep]])s.poly([[X-3,Y-3],T(X+a*.7-3+sw*.5,Y+l*.5,.7),T(X+a-4+sw,Y+l,1.2),T(X+a+1+sw,Y+l-3,1.1),T(X+a*.6+4+sw*.4,Y+l*.6,.6),[X+1,Y]],m);fall()}
  /* far arm */
  const eB=ik(sB,hB,9,9,p.bB||1);const armB=()=>{s.cap(...sB,...eB.e,2.8,2.4,v?K.skin:K.ivory);if(!v)s.cap(...L3(sB,eB.e,.6),...L3(eB.e,eB.h,.7),3.4,4.2,K.ivory);s.cap(...L3(eB.e,eB.h,v?0:.6),...eB.h,2.2,1.8,K.wrap);s.ell(...eB.h,1.9,1.9,K.skin)};
  if(!p.two)armB();
@@ -67,10 +72,17 @@ function parry(s,p,t,o={}){const v=o.v||0,L=13,b=body(p,{leg:L,torso:16.5,t,neck
  /* neck, head, blindfold */
  s.cap(...ch,...nk,2,1.9,K.skin);s.poly([[nk[0]-4,nk[1]+4],[nk[0]-4,nk[1]-1.6],[nk[0]+1,nk[1]+1],[nk[0]+4,nk[1]+.4],[nk[0]+4,nk[1]+4]],K.ink);s.line(nk[0]-4,nk[1]-1,nk[0]+4,nk[1]+1,K.ivory[1]);
  s.ell(h[0]-1.4,h[1]-1.2,5.3,5.7,hc);face(s,h,K.skin,0,{blind:1});s.px(h[0]+3,h[1]+4,K.skin[0]);s.px(h[0]+4,h[1]+4,K.skin[0]);
- s.poly([[h[0]-6,h[1]-1.4],[h[0]+5.6,h[1]-2],[h[0]+5.8,h[1]+1.6],[h[0]-6,h[1]+2]],v?[K.lil[0],K.lil[1],K.lil[1]]:K.ivory);if(!v){s.line(h[0]-4,h[1]+2,h[0]+5,h[1]+1,K.ivory[0]);s.px(h[0]+3,h[1],K.lil[1]);s.px(h[0]+4,h[1],K.lil[1])}else s.px(h[0]+3,h[1],WHITE);
- const f0=w*.15;s.poly([[h[0]-6,h[1]-1],[h[0]-4,h[1]-6.6],[h[0]+1,h[1]-8],[h[0]+5,h[1]-6],[h[0]+6-f0,h[1]-2.6],[h[0]+4.6-f0,h[1]-3.6],[h[0]+3,h[1]-2.6],[h[0]+1.6,h[1]-3.6],[h[0]-.6,h[1]-2.4],[h[0]-1.8,h[1]-2],[h[0]-2.4,h[1]+5],[h[0]-4.4,h[1]+3]],hc);
+ if(!v){s.poly([[h[0]-6,h[1]-1.4],[h[0]+5.6,h[1]-2],[h[0]+5.8,h[1]+1.6],[h[0]-6,h[1]+2]],K.ivory);s.line(h[0]-4,h[1]+2,h[0]+5,h[1]+1,K.ivory[0]);s.px(h[0]+3,h[1],K.lil[1]);s.px(h[0]+4,h[1],K.lil[1])}
+ if(!v){const f0=w*.15;s.poly([[h[0]-6,h[1]-1],[h[0]-4,h[1]-6.6],[h[0]+1,h[1]-8],[h[0]+5,h[1]-6],[h[0]+6-f0,h[1]-2.6],[h[0]+4.6-f0,h[1]-3.6],[h[0]+3,h[1]-2.6],[h[0]+1.6,h[1]-3.6],[h[0]-.6,h[1]-2.4],[h[0]-1.8,h[1]-2],[h[0]-2.4,h[1]+5],[h[0]-4.4,h[1]+3]],hc);
  s.line(h[0]-2,h[1]-6,h[0]+3,h[1]-5.6,hc[2]);s.line(h[0]-3,h[1]-4,h[0]-1,h[1]-6,hc[2]);if(!v){s.cap(r0[0]+.6,r0[1]-.6,r0[0]-1.6,r0[1]+1,1.7,1.7,K.ivory);s.px(...r0,K.lil[1])}
- strand(s,[[h[0]-2,h[1]-1],[h[0]-2.4-w*.2,h[1]+4],[h[0]-1.4-w*.4,h[1]+11]],1.2,.4,hc);
+}
+ if(!v)strand(s,[[h[0]-2,h[1]-1],[h[0]-2.6-w*.2,h[1]+5],[h[0]-1.6-w*.4,h[1]+(v?14:11)]],v?1.4:1.2,.4,hc);
+ /* B: the band goes on last, over the hair, so nothing breaks its line */
+ if(v){const y0=Math.round(h[1]-1.6),x0=Math.round(h[0]-6),x1=Math.round(h[0]+5);for(let y=0;y<5;y++)for(let x=x0;x<=x1+(y&&y<4?1:0);x++)s.px(x,y0+y,y===0?K.lil[0]:y===4?K.band[0]:K.band[1]);for(let x=x1-4;x<=x1+1;x++)s.px(x,y0+2,K.lil[x>x1-2?2:1]);s.cap(x0-.6,y0+1.6,x0+.6,y0+1.6,2,2,K.band);s.px(x0,y0+1,K.lil[1]);
+  const f0=w*.12;s.poly([[h[0]-6.4,h[1]],[h[0]-6,h[1]-4],[h[0]-3,h[1]-6.8],[h[0]+1,h[1]-7.2],[h[0]+4,h[1]-5.6],[h[0]+5.6,h[1]-2.6],[h[0]+5-f0,h[1]-1.6],[h[0]+3.4-f0,h[1]-2.6],[h[0]+2-f0,h[1]-1.8],[h[0]+.4,h[1]-2.8],[h[0]-2,h[1]-1.4]],K.hw);
+  s.line(h[0]+1,h[1]-7,h[0]-3,h[1]-3,K.hw[0]);s.line(h[0]+1,h[1]-6,h[0]+4,h[1]-3,K.hw[2]);s.line(h[0]-1,h[1]-6,h[0]-5,h[1]-3,K.hw[2]);
+  /* the lock in front of the ear crosses the band and hangs to the chest */
+  strand(s,[[h[0]-3,h[1]-3],[h[0]-4-w*.2,h[1]+4],[h[0]-3-w*.4,h[1]+11],[h[0]-4.4-w*.6,h[1]+18]],1.5,.4,K.hw)}
  /* near arm and the glaive in hand */
  let tip=[0,0];const eF=ik(sF,hF,9,9,p.bF||1);
  if(!p.back)tip=glaive(s,p.grip?add(ch,...p.grip):eF.h,p.w,t,N,o.hot,v);
@@ -146,11 +158,11 @@ function greatbow(s,h,a,t,pull=0,v=0,arrow=0){const q=Q(h,a),b=pull*5;/* grip at
  for(const[c,g]of[[c1,1],[c2,-1]]){const e=c[c.length-1];s.poly([add(e,-1,-1),pt(e,a+70*g,7),pt(e,a+130*g,2.4)],K.sil);s.ell(...e,1.6,1.6,K.sil)}
  if(v)for(const[l,o]of[[6,18],[5,27],[4,-14]])s.poly([q(l,o-2),q(l+7,o+(o>0?4:-4)),q(l,o+2)],K.sil);
  s.cap(...q(0,-4),...q(0,4),2.3,2.3,K.leather);s.line(...q(1,-3),...q(1,3),K.org[1]);
- const n=q(lerp(-6.4,-23,pull)),u=q(-5-b*1.3,56),l=q(-2.4-b*.9,-28);s.line(...u,...n,K.sil[2]);s.line(...n,...l,K.sil[2]);
+ const n=q(lerp(-6.4,-19.6,pull)),u=q(-5-b*1.3,56),l=q(-2.4-b*.9,-28);s.line(...u,...n,K.sil[2]);s.line(...n,...l,K.sil[2]);
  if(arrow)bolt(s,n,a,40);return n}
 function bolt(s,n,a,len){const q=Q(n,a);s.line(...q(0),...q(len),K.sild[2]);s.line(...q(0,.9),...q(len,.9),K.sild[1]);s.poly([q(len-2,-1),q(len+1,-4.6),q(len+14,0),q(len+1,4.6),q(len-2,1)],K.sil);s.line(...q(len+1),...q(len+12),K.org[2]);s.cap(...q(len-3,-1.6),...q(len-3,1.6),1.1,1.1,K.org);for(const g of[-1,1])s.poly([q(1,g),q(0,g*4),q(8,g*3.4),q(11,g)],K.org)}
-function warden(s,p,t,o={}){const v=o.v||0,L=16.6,b=body(p,{leg:L,torso:19,t,neck:4.6,head:6.4}),{hip,ch,nk,hd:h,X,Y}=b,sw=Math.sin(t*1.6)*2.2,w=p.wind||0;
- const T=(x,y,k=1)=>[x-w*k,y-w*k*.45],sB=add(ch,5.4,.4),sF=add(ch,-3.6,.6),hB=add(ch,...p.hB),hF=add(ch,...p.hF);
+function warden(s,p,t,o={}){const v=o.v||0,L=17.4,b=body(p,{leg:L,torso:18.4,t,neck:5,head:6.4}),{hip,ch,nk,hd:h,X,Y}=b,sw=Math.sin(t*1.6)*2.2,w=p.wind||0;
+ const T=(x,y,k=1)=>[x-w*k,y-w*k*.45],sB=add(ch,4.2,.4),sF=add(ch,-2.8,.8),hB=add(ch,...p.hB),hF=add(ch,...p.hF);
  /* three great arrows across the back */
  if(!p.arrow)for(const[d,l]of[[0,1],[4,0],[8,2]]){const e=add(ch,-7-d,-15-l+d*.9);s.line(...e,ch[0]-1-d*.4,ch[1]+17,K.sild[1]);for(const g of[-1,1])s.poly([add(e,g,8),add(e,g*3.4-1,4),add(e,g*3-2,-3),add(e,-1,0)],K.org)}
  /* scarf, or half cape */
@@ -160,33 +172,34 @@ function warden(s,p,t,o={}){const v=o.v||0,L=16.6,b=body(p,{leg:L,torso:19,t,nec
  const eB=ik(sB,hB,10.5,10.5,p.bB||1);
  /* long waistcloth behind */
  s.poly([[X-6,Y-2],T(X-12+sw*.4,Y+10,.5),T(X-17+sw*.8,Y+25,1),T(X-10+sw*.6,Y+23,.9),T(X-6+sw*.4,Y+27,.8),[X+1,Y+4]],K.cloth);s.line(...T(X-17+sw*.8,Y+25,1),...T(X-10+sw*.6,Y+23,.9),K.org[1]);s.line(...T(X-10+sw*.6,Y+23,.9),...T(X-6+sw*.4,Y+27,.8),K.org[1]);
- const g=legs(s,b,p,L,(H,n,e,k,f)=>{s.cap(...H,...n,4.9,3.9,K.cloth);s.cap(...n,...e,3.6,2.6,K.sild);s.cap(...pt(n,k,3),...L3(n,e,.86),3.7,2.8,f?K.sil:K.sild);s.poly([add(n,-3,-3),add(n,4,-4),add(n,5,2),add(n,1,5),add(n,-3,2)],K.sil);s.line(...pt(pt(n,k,8),k+90,3),...pt(pt(n,k,8),k-90,3),K.org[1]);s.cap(e[0]-1,e[1]+.2,e[0]+6,e[1]+.9,2.4,1.6,K.sild);s.line(e[0]-2,e[1]+2,e[0]+7,e[1]+2,K.sil[1])});g.B();g.F();
+ const g=legs(s,b,p,L,(H,n,e,k,f)=>{s.cap(...H,...n,4,3.1,K.cloth);s.cap(...n,...e,2.9,2,K.sild);s.cap(...pt(n,k,3),...L3(n,e,.86),3,2.2,f?K.sil:K.sild);s.poly([add(n,-2,-3),add(n,3,-3.4),add(n,4,1),add(n,1,4),add(n,-2,1)],K.sil);s.line(...pt(pt(n,k,8),k+90,3),...pt(pt(n,k,8),k-90,3),K.org[1]);s.cap(e[0]-.6,e[1]+.2,e[0]+5,e[1]+1,2,1.3,K.sild);s.line(e[0]-2,e[1]+2,e[0]+6,e[1]+2,K.sil[1])});g.B();g.F();
  /* chest */
- s.cap(X,Y-1,...ch,5.4,8,K.cloth);s.poly([[ch[0]-3,ch[1]-5],[ch[0]+8,ch[1]-4],[ch[0]+9.4,ch[1]+3],[ch[0]+6.6,ch[1]+10],[ch[0]-1,ch[1]+10],[ch[0]-6,ch[1]+3]],K.sil);s.line(ch[0]-5,ch[1]+4,ch[0]+1,ch[1]+10,K.sild[0]);s.line(ch[0]+2,ch[1]-3,ch[0]+3,ch[1]+9,K.sild[1]);s.line(ch[0]+4,ch[1]+1,ch[0]+8,ch[1]+2,K.sil[2]);s.line(ch[0]-1,ch[1]+10,ch[0]+6,ch[1]+10,K.org[1]);
- s.line(ch[0]-7,ch[1]-2,X+4,Y-5,K.leather[1],2);s.line(ch[0]-7,ch[1]-2,X+4,Y-6,K.leather[2]);
- s.cap(X-6,Y-1.6,X+6,Y-1.8,2.1,2.1,K.leather);s.ell(X+3,Y-1.6,2.6,2.6,K.sil);s.px(X+3,Y-2,K.org[2]);
- s.poly([[X,Y+1],[X+7,Y],[X+9+sw*.3-w*.4,Y+12],[X+6,Y+20],[X+2+sw*.2-w*.4,Y+16],[X-1,Y+9]],K.org);s.line(X+4,Y+2,X+6+sw*.3-w*.4,Y+18,K.org[0]);s.poly([[X-7,Y],[X,Y],[X,Y+9],[X-5,Y+12],[X-8,Y+6]],K.sil);s.line(X-7,Y+4,X,Y+5,K.sild[0]);s.line(X-7,Y+8,X,Y+9,K.sild[0]);
+ s.cap(X,Y-1,...L3(b.hip,ch,.4),4.2,4.1,K.cloth);s.cap(...L3(b.hip,ch,.4),...ch,4.1,6,K.cloth);s.poly([[ch[0]-2,ch[1]-4],[ch[0]+5.6,ch[1]-3.6],[ch[0]+7,ch[1]+2],[ch[0]+5,ch[1]+8],[ch[0]-1,ch[1]+8.4],[ch[0]-4,ch[1]+3]],K.sil);s.line(ch[0]-4,ch[1]+4,ch[0]-1,ch[1]+8,K.sild[0]);s.line(ch[0]+2,ch[1]-3,ch[0]+2,ch[1]+7,K.sild[1]);s.line(ch[0]-1,ch[1]+8,ch[0]+5,ch[1]+8,K.org[1]);
+ s.line(ch[0]-5,ch[1]-1,X+3,Y-5,K.leather[1],2);
+ s.cap(X-4,Y-1.6,X+4,Y-1.8,1.7,1.7,K.leather);s.ell(X+3,Y-1.6,2,2,K.sil);s.px(X+3,Y-2,K.org[2]);
+ s.poly([[X,Y+1],[X+5,Y],[X+7+sw*.3-w*.4,Y+13],[X+5,Y+22],[X+2+sw*.2-w*.4,Y+17],[X,Y+9]],K.org);s.line(X+4,Y+2,X+6+sw*.3-w*.4,Y+18,K.org[0]);s.poly([[X-5,Y],[X,Y],[X,Y+8],[X-4,Y+11],[X-6,Y+5]],K.sil);s.line(X-5,Y+4,X,Y+5,K.sild[0]);
  /* head */
- s.cap(...ch,...nk,3.2,2.8,K.tan);
+ s.cap(...ch,...nk,2.4,2.1,K.tan);
  if(!v){strand(s,[[h[0]-3,h[1]-3],T(h[0]-8,h[1]+1,.2),T(h[0]-9+sw*.2,h[1]+8,.6)],3.6,.8,K.grey)}else{strand(s,[[h[0]-3,h[1]-4],T(h[0]-9,h[1]-4,.2),T(h[0]-13+sw*.3,h[1]+3,.7),T(h[0]-13+sw*.6,h[1]+12,1)],2.6,.5,K.grey)}
  s.ell(h[0]-1.4,h[1]-1.4,6,6.2,K.grey);const f=[K.tan[1],K.tan[1],K.tan[2]];s.ell(h[0]+1,h[1]+.2,4.7,5.3,f);s.poly([[h[0]+.6,h[1]+2],[h[0]+5.8,h[1]+1],[h[0]+5,h[1]+6],[h[0]+1,h[1]+6.6]],f);s.px(h[0]+6,h[1]+2,K.tan[2]);
- s.line(h[0]+2,h[1]-2,h[0]+5,h[1]-1.6,K.grey[0]);s.px(h[0]+3,h[1],INK);s.px(h[0]+4,h[1],INK);s.px(h[0]+4,h[1]+1,K.org[1]);
+ s.line(h[0]+3,h[1]-1.4,h[0]+5,h[1]-1.4,K.grey[0]);s.px(h[0]+3,h[1]+1,WHITE);s.px(h[0]+4,h[1]+1,K.org[0]);s.px(h[0]+3,h[1],INK);s.px(h[0]+4,h[1],INK);
  /* scar over the cheek, short beard */s.line(h[0]+1,h[1]-3,h[0]+2,h[1]+3,K.tan[0]);s.px(h[0]+2,h[1]+1,hex('#ffe9d8'));s.px(h[0]+2,h[1]+2,hex('#ffe9d8'));
- s.poly([[h[0]-1.6,h[1]+2],[h[0]+.4,h[1]+3.4],[h[0]+5,h[1]+4.6],[h[0]+4.6,h[1]+(v?8:7)],[h[0]+1,h[1]+(v?8:7)],[h[0]-1.6,h[1]+5]],K.grey);s.line(h[0]+3,h[1]+4,h[0]+5,h[1]+4,K.tan[0]);s.px(h[0]+3,h[1]+6,K.greyl);s.px(h[0]+1,h[1]+5,K.greyl);s.px(h[0]+2,h[1]+6,K.greyl);
+ s.line(h[0]-1,h[1]+3,h[0]+1,h[1]+6,K.grey[2]);s.line(h[0]+1,h[1]+6,h[0]+4,h[1]+6,K.grey[2]);s.px(h[0]+4,h[1]+5,K.grey[2]);s.px(h[0]+3,h[1]+4,K.tan[0]);s.px(h[0]+4,h[1]+4,K.tan[0]);
  s.poly([[h[0]-6.4,h[1]+1],[h[0]-6,h[1]-5],[h[0]-2,h[1]-8.6],[h[0]+3.6,h[1]-8.4],[h[0]+6.4,h[1]-5],[h[0]+5,h[1]-3.4],[h[0]+2,h[1]-4],[h[0]-.6,h[1]-2],[h[0]-1.6,h[1]+3],[h[0]-4,h[1]+4]],K.grey);
  for(const[a,c,d,e]of[[3,-7.4,-3,-4],[1,-8,-5,-3],[-2,-3,-3,3],[4.4,-6,1,-4.4]])s.line(h[0]+a,h[1]+c,h[0]+d,h[1]+e,K.greyl);if(v)s.cap(h[0]-7,h[1]-4.6,h[0]-8,h[1]-3,1.4,1.4,K.org);
  /* scarf collar or fur */
- if(!v){s.cap(nk[0]-5,nk[1]+1.6,nk[0]+5,nk[1]+2.6,3,2.7,K.org);s.line(nk[0]-5,nk[1]+1,nk[0]+4,nk[1]+3.6,K.org[0]);s.line(nk[0]-4,nk[1]-1,nk[0]+4,nk[1],K.org[2])}
- else for(let i=0;i<13;i++){const x=-9+i*1.5,a=-60+i*10;s.cap(nk[0]+x,nk[1]+2.5+Math.abs(x)*.16,...pt([nk[0]+x,nk[1]+3],a,5.4),2.4,.5,K.fur)}
+ if(!v){s.cap(nk[0]-3,nk[1]+2.4,nk[0]+3,nk[1]+3,2.3,2,K.org);s.line(nk[0]-3,nk[1]+2,nk[0]+3,nk[1]+4,K.org[0])}
+ else {s.poly([[nk[0]-6,nk[1]+5],[nk[0]-5,nk[1]-2],[nk[0]-1,nk[1]+2],[nk[0]+4,nk[1]+1.6],[nk[0]+5,nk[1]+5]],K.org);s.line(nk[0]-5,nk[1]-2,nk[0]-1,nk[1]+2,K.sil[2]);s.line(nk[0]-1,nk[1]+2,nk[0]+4,nk[1]+2,K.sil[2])}
  /* bow arm and the big shoulder */
- s.cap(...sB,...eB.e,3.9,3.4,K.sild);const n=greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,3.8,3,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.7,2.7,K.sild);s.poly([add(eB.e,-3,-2),add(eB.e,-1,-6),add(eB.e,3,-2),add(eB.e,1,3)],K.sil);
- const P=add(sB,2.6,2.4);for(const[d,r,m]of[[8,5,K.sild],[4.4,6,K.plate],[0,6.8,K.plate]]){s.ell(P[0]+d*.42,P[1]+d*.95,r,r*.72,m);s.line(P[0]+d*.42-r*.8,P[1]+d*.95+r*.42,P[0]+d*.42+r*.8,P[1]+d*.95+r*.42,K.org[1])}
- s.poly([[P[0]+1,P[1]-4],[P[0]+4,P[1]-10],[P[0]+9,P[1]-12],[P[0]+7.4,P[1]-6],[P[0]+6.6,P[1]-1]],K.sil);s.line(P[0]+1,P[1]-4,P[0]+4,P[1]-10,K.org[1]);s.ell(P[0]+1,P[1]-1,2,2,K.org);
+ s.cap(...sB,...eB.e,2.9,2.6,K.sild);const n=greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,2.9,2.2,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.2,2.2,K.sild);s.poly([add(eB.e,-2,-1),add(eB.e,-1,-4.4),add(eB.e,2,-2),add(eB.e,1,2)],K.sil);
+ const P=add(sB,1.4,.6);for(const[d,r,m]of[[7,3.7,K.sild],[3.8,4.7,K.plate],[0,5.4,K.plate]]){s.ell(P[0]+d*.42,P[1]+d*.95,r,r*.72,m);s.line(P[0]+d*.42-r*.8,P[1]+d*.95+r*.42,P[0]+d*.42+r*.8,P[1]+d*.95+r*.42,K.org[1])}
+ s.poly([[P[0]+1,P[1]-3],[P[0]+3,P[1]-7.4],[P[0]+7,P[1]-9],[P[0]+6,P[1]-4],[P[0]+5,P[1]-1]],K.sil);s.line(P[0]+1,P[1]-3,P[0]+3,P[1]-7,K.org[1]);s.ell(P[0]+1,P[1]-1,1.6,1.6,K.org);
  /* bare arm that draws: it has done this for years */
- const eF=ik(sF,p.pull?n:hF,10.5,10.5,p.bF||1);s.ell(sF[0]-.6,sF[1]+.4,4.7,4.5,K.tan);s.cap(...sF,...eF.e,4.3,3.3,K.tan);const m1=L3(sF,eF.e,.55);s.line(m1[0]-1,m1[1]+2,m1[0]+2,m1[1]+2,K.tan[0]);s.line(sF[0]+2,sF[1]+4,sF[0]+3,sF[1],K.tan[0]);s.cap(...eF.e,...eF.h,3.3,2.5,K.tan);s.cap(...L3(eF.e,eF.h,.42),...L3(eF.e,eF.h,.86),3,2.6,K.leather);const c=L3(eF.e,eF.h,.62);s.line(c[0]-2,c[1]-2,c[0]+2,c[1]+2,K.org[1]);s.ell(...eF.h,2.5,2.5,K.tan);s.line(...add(m1,-3,-1),...add(m1,1,-3),K.org[1]);
+ const eF={e:add(sF,...p.el),h:L3(hF,n,p.pull||0)};s.ell(sF[0]-.2,sF[1]+.2,3.5,3.4,K.tan);s.cap(...sF,...eF.e,3,2.3,K.tan);const m1=L3(sF,eF.e,.5);s.line(...pt(m1,0,-1),...pt(m1,20,1.4),K.tan[0]);
+ s.cap(...eF.e,...eF.h,2.4,1.7,K.tan);s.cap(...L3(eF.e,eF.h,.36),...L3(eF.e,eF.h,.84),2.4,2.1,K.leather);for(const k of[.4,.8]){const c=L3(eF.e,eF.h,k),a=Math.atan2(eF.h[0]-eF.e[0],eF.h[1]-eF.e[1])/rad;s.line(...pt(c,a+90,2.2),...pt(c,a-90,2.2),K.org[1])}s.ell(...eF.h,1.9,1.9,K.tan);s.px(eF.h[0]+1,eF.h[1]+1,K.tan[0]);
  return{tip:Q(n,p.w)(54),h,ch,hip,hand:eB.h}}
-const WP={idle:{lean:1,hd:0,lF:13,kF:0,lB:-14,kB:-18,w:90,hB:[17,14],hF:[-7,19],bB:1,bF:1,pull:0,wind:0},
- draw:{lean:-6,hd:6,lF:38,kF:4,lB:-28,kB:-42,w:90,hB:[21,-1],hF:[0,0],bB:1,bF:-1,pull:1,arrow:1,wind:8}};
+const WP={idle:{lean:-1,hd:1,lF:12,kF:0,lB:-13,kB:-16,w:90,hB:[17,12],hF:[-3.6,20.6],el:[-2.4,9.6],bB:1,pull:0,wind:0},
+ draw:{lean:-3,hd:3,lF:34,kF:2,lB:-26,kB:-38,w:90,hB:[20.6,-3.6],hF:[-1,-4],el:[-9.4,-2.4],bB:1,pull:1,arrow:1,wind:8}};
 
 /* ================= the half healer: Tide, a polearm that drinks ================= */
 /* fill 0..1: how much it holds. v1: the dark noble's, a thorned lancet */
