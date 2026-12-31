@@ -40,7 +40,19 @@ const DUSK={
  g3:['vigil','ult','The next skill anyone uses drains double Cadence.'],
  m1:['maul','basic','Fully charged, it leaves the target taking 15% more damage from everyone for 2 turns.'],
  m2:['maul','skill','Each charge used means 8% less damage taken until his next turn.'],
- m3:['maul','ult','If it makes an enemy Falter, Maul acts again right away.']};
+ m3:['maul','ult','If it makes an enemy Falter, Maul acts again right away.'],
+ e1:['ocellus','basic','Stores a parry too, and Eyes Open stores 2.'],
+ e2:['ocellus','skill','He takes 35% less damage until his next turn.'],
+ e3:['ocellus','ult','Leaves 3 parries stored.'],
+ s1:['sagitta','pas','The free shot also hits the enemies next to it for half.'],
+ s2:['sagitta','skill','Two more arrows.'],
+ s3:['sagitta','ult','Lasts one turn longer.'],
+ r1:['harrow','basic','Drains 8 more Cadence from an enemy with his arrow in it.'],
+ r2:['harrow','skill','The enemies next to the target get an arrow too.'],
+ r3:['harrow','pas','When an enemy with his arrow in it Falters, the team gets 1 skill point.'],
+ j1:['velella','pas','Two more heals for each Falter.'],
+ j2:['velella','skill','The rest of the team gets half the healing and the same extra Cadence drain.'],
+ j3:['velella','ult','Drains 15 more Cadence.']};
 /* has this run got it. dm: and is that hero in the fight */
 const dusk=k=>!!RUN&&!practice&&!!RUN.dusk&&!!RUN.dusk[k],dm=k=>dusk(k)&&!!G.h[DUSK[k][0]]&&G.h[DUSK[k][0]].alive;
 const duskName=k=>AB[DUSK[k][0]][DUSK[k][1]].n,DKIND={basic:'Basic',skill:'Skill',ult:'Ultimate',pas:'Passive'};

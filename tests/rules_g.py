@@ -35,7 +35,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  {await one('vesper','skill',{ups:upsOf('skill',4),pre:()=>{G.used=4;RUN.ups={step:2,hoard:2}}});const a=G.sp;await one('vesper','skill',{ups:upsOf('skill',6),pre:()=>{G.used=4;G.free=0}});const b=G.sp;ok('Skill 6: the fifth point comes back',b-a===1,[a,b]);let seen=[];const d0=deal;deal=(c,f,v,o)=>{if(!seen.length)seen.push(G.brim);return d0(c,f,v,o)};await one('vesper','skill',{ups:upsOf('skill',8),pre:()=>{G.used=7}});deal=d0;ok('Skill 8: the eighth point, and only for that skill',seen[0]&&!G.brim,seen)}
 
  /* ---------- Duskmarks ---------- */
- ok('three for every hero, 24 in all',Object.keys(DUSK).length===24&&ALL.every(i=>Object.values(DUSK).filter(d=>d[0]===i).length===3)&&Object.values(DUSK).every(d=>AB[d[0]][d[1]]));
+ ok('three for every hero, 36 in all',Object.keys(DUSK).length===36&&ALL.every(i=>Object.values(DUSK).filter(d=>d[0]===i).length===3)&&Object.values(DUSK).every(d=>AB[d[0]][d[1]]));
  ok('a picture for each',Object.keys(DUSK).every(k=>icon('d:'+k).length>300)&&Object.keys(REFRAIN).every(k=>icon('f:'+k).length>300));
  {let bad=0;for(let i=0;i<300;i++){start(['clapper'],['vesper','bastion','hex']);gain('tallow');const o=duskOffer(RUN.team);if(!o||o.length!==2||o[0]===o[1]||o.some(k=>!RUN.team.includes(DUSK[k][0])))bad++}ok('two at random, only for who was there',!bad,bad)}
  for(const l of ELITES){start(['clapper'],['vesper','bastion','hex']);RUN.lvl=l;RUN.join=null;openCamp(9);RUN.picks=RUN.join=null;const o=RUN.omen;ok('after the elite on '+l+' one has to be taken',o&&o.length===2&&!climb()&&RUN.lvl===l&&mem.run.omen);const k=takeDusk(1);ok('and stays for the run',k===o[1]&&dusk(k)&&!dusk(o[0])&&!RUN.omen&&mem.run.dusk[k])}

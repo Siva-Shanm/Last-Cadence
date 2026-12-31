@@ -57,7 +57,7 @@ return NEW})();
 {const own={};for(const i in DEF)own[i]=WEAP[i];
  const chain=(s,h,a)=>{const n=pt(h,a,13);for(let i=0;i<4;i++)s.ell(...pt(h,a,i*1.8),1,1,i%2?C.iron:C.brass);return n},
  /* a lantern has no hand: Tallow hangs it on a chain, for Vigil it floats */
- by=(i,w)=>{const k=slotFor(i,w),m=DEF[i].mate,mk1=slotFor(m,w),t=DEF[i].weap;if(k<2)return own[i][k];
+ by=(i,w)=>{if(isFour(i))return FAR[w];const k=slotFor(i,w),m=DEF[i].mate,mk1=slotFor(m,w),t=DEF[i].weap;if(k<2)return own[i][k];
   if(t==='Lantern')return i==='tallow'?(s,h,a,T)=>{const n=chain(s,h,a);w==='corona'?eclipse(s,n,T,.8):ARM2[w](s,n,T);return n}:(s,p)=>heldAs('vigil',k,()=>lantern(s,p,.35,1.25,1));
   if(i==='maul')return(s,p,a)=>heldAs('maul',k,()=>claw(s,p,pt(p,a,12),a,0,1,{charge:0}));
   if(w==='pride')return(s,e,h,a,T)=>{heldAs('maul',0,()=>claw(s,e,h,a,T,1,{charge:0}));return pt(h,a,9)};

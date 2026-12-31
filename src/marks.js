@@ -24,7 +24,7 @@ const FEATS={
  hard2:['Harder Still','Beat the Perennial in hard mode.',8,'boss',()=>RUN.hard&&RUN.lvl===LEVELS],
  fire:['Full Campfire','Meet every hero.',4,'known',()=>ALL.every(i=>META.known[i])],
  arms:['Everyone Is Armed','Earn the signature weapon of every hero.',6,'known',()=>ALL.every(i=>META.known[i]&&META.known[i][SIG[i]])]};
-const COUNTED=['parry','perfect','dodge','bet'];
+const COUNTED=['parry','perfect','dodge','bet','fell','elite'];
 feat=(k,v)=>{if(k!=='known'&&(!RUN||practice||RUN.skip))return;if(COUNTED.includes(k))META.tot[k]=(META.tot[k]||0)+1;let got=false;
  for(const id in FEATS){const f=FEATS[id];if(f[3]!==k||META.ach[id]||!f[4](v))continue;META.ach[id]=1;META.sparks+=f[2];got=true;if(RUN)(RUN.feats=RUN.feats||[]).push(id);toast(`<img class="ico" src="${icon('medal')}" alt=""><span><b>${f[0]}</b>${f[1]}</span>${spark1('+'+f[2])}`)}
  if(got||k==='won')store.set('meta',META)};

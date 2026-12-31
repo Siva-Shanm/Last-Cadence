@@ -82,6 +82,7 @@ function afterFight(win){const l=RUN.lvl;for(const k in RUN.log)RUN.log[k]+=G.lo
  RUN.mid=null;if(!win){if(triesLeft()<1)return endRun(false);RUN.lost=1;saveRun();return fallen()}feat('won');if(l===LEVELS)return endRun(true);
  const fell=IDS.filter(i=>!G.h[i].alive),rest1=.06*up('rest')+(RUN.road&&RUN.road.x==='heal'?.2:0)+(areaOf(l)&&!RUN.path?.1:0);RUN.last={fell,low:Math.min(1,...alive().map(c=>c.hp/stat(c,'hp'))),clean:G.log.hurt<1};RUN.news=[];if(RUN.early>0)RUN.early--;
  for(const i of IDS){const c=G.h[i],mx=stat(c,'hp');RUN.hp[i]=Math.min(mx,(c.alive?c.hp:mx*(kept('wick')?.4:.2))+mx*rest1)}
+ if(isElite(l))feat('elite');
  const pay=n0((isBoss(l)?170:isElite(l)?110+areaOf(l)*30:40+(l>PER?48+(l-PER)*1.2:l*3.6))*(1+.25*up('purse')+(RUN.path?.5:0)+(RUN.road&&RUN.road.x==='coins'?.7:0)))+Math.min(15,G.log.perfect*3)+5*up('tip')*G.log.perfect;RUN.coins+=pay;if(up('loose')&&G.sp>0)RUN.coins+=G.sp*(up('loose')>1?5:3);{/* Doggy Bag: what was bought in the last shop lasts one fight more */const w=RUN.worn||[];RUN.boosts=kept('tongs')?RUN.boosts.filter(b=>!w.includes(b)):[];RUN.worn=[...RUN.boosts]}if(G.bet){const w=betWon(G.bet);RUN.last.bet=w?'won':'lost';if(w){RUN.coins+=prize();feat('bet')}RUN.bet=null}
  if(RUN.earned){RUN.news.push(`${RUN.earned.map(i=>DEF[i].name).join(' and ')} earned a new weapon.`);RUN.earned=null}
  if(RUN.bed){if(fell.length){RUN.bed=null;RUN.news.push('Somebody fell, and what you planted dried out.')}else if(!--RUN.bed.n){RUN.bed=null;RUN.coins+=BEDPAY;RUN.news.push(`What you planted came up: ${BEDPAY} coins.`)}}

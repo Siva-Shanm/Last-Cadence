@@ -27,7 +27,7 @@ const TURNS=[
  {k:'ally',lvl:3,on:u=>NEEDS(u)&&G.sp>0&&allies(u).length>0,want:'skill',run:u=>box('Helping an ally',`${AB[u.id].skill.n} works on a teammate. Press ${KEYCAP('E')}, choose with the arrows or WASD, then ${KEYCAP('E')} again. Or just tap.<br>${DEF[u.id].name} makes everyone else better.`)}];
 /* gold turns up on normal enemies in the Conservatory, long after the lessons are over */
 async function goldCard(){META.gold=1;store.set('meta',META);await readCard('Gold means parry',`<img class="sg" src="${sigIcon(2)}" alt="Gold diamond"> A gold diamond wants a parry, and then nobody is hurt. A dodge still costs about a third.`)}
-const NEEDS=u=>u.id==='hex'||u.id==='tallow'||u.id==='vigil';
+const NEEDS=u=>u.id==='hex'||u.id==='tallow'||u.id==='vigil'||u.id==='velella';
 
 coach={drill:null,
  /* levels 1 and 2: you move first, so attacking comes before defending. Level 3: the Cantor sings early enough to be seen */

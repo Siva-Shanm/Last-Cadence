@@ -54,7 +54,16 @@ const PAIR={
  tm:['Fed the Fire','Each charge Maul uses restores 15% of his Ember.','tallow','maul'],
  fm:['Blood in the Water','When Maul puts in 3 points, the crow dives twice.','fathom','maul'],
  om:['Roar Along','Each charge Maul uses adds 1 note.','ode','maul'],
- gm:['One More Hour','A fully charged Rend gives 1 skill point back.','vigil','maul']};
+ gm:['One More Hour','A fully charged Rend gives 1 skill point back.','vigil','maul'],
+ be:['Shut Door','Heavy Lids also gives Ocellus half of Bastion\'s shield.','bastion','ocellus'],
+ es:['Seen Falling','Each of Sagitta\'s free shots stores a parry for Ocellus.','sagitta','ocellus'],
+ ej:['Salt and Patience','Each parry of his own during Heavy Lids heals Ocellus for 4% of his max HP.','ocellus','velella'],
+ vs:['Open Season','Sagitta\'s free shot opens a Seam for one more hit.','vesper','sagitta'],
+ hs:['Nervous Fingers','Briarwork shoots two more arrows while Sagitta has Quicken.','hex','sagitta'],
+ sr:['Same Quarry','If Harrow\'s arrow is in it, Sagitta\'s free shot comes twice.','sagitta','harrow'],
+ mr:['Wedge','Rend deals 25% more damage to an enemy with Harrow\'s arrow in it.','maul','harrow'],
+ rj:['Deep Water','Enemies in Falter give two more of Velella\'s heals.','harrow','velella'],
+ tj:['Two Remedies','Borrowed Tide also brings back 25% of that ally\'s Ember.','tallow','velella']};
 /* won from the boss, kept for the slot, one per run for 2 budget. Every one has a catch */
 const RELIC={
  crack:['Cracked Pendulum','Parries drain double Cadence.','A dodge breaks your parry streak.'],

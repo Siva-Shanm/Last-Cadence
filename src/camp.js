@@ -18,7 +18,7 @@ function forSale(k){const s=RUN.stock[k],id=s.id,can=RUN.coins>=s.p,full=RUN.tea
 function track(){return Array.from({length:areaLen(areaOf(RUN.lvl))},(_,i)=>{const l=i+1+PER*areaOf(RUN.lvl),k=kindOf(l);return`<li class="${k}${l<=RUN.lvl?' done':l===RUN.lvl+1?' next':''}" title="Level ${l}${lname(l,l===RUN.lvl+1?RUN.next:null)?', '+lname(l,l===RUN.lvl+1?RUN.next:null):''}"><img class="ico" src="${icon(markOf(l))}" alt="Level ${l}, ${k}"><span>${l}</span></li>`}).join('')}
 const card1=(ic,n,d,x='')=>`<img class="ico" src="${ic}" alt=""><span><b class="h3">${n}</b>${d}${x}</span>`;
 const heroShot={};
-function shot1(id,w){if(w!==undefined&&w!==gear[id]){const g=gear[id];gear[id]=w;try{return shot1(id)}finally{gear[id]=g}}const k=id+gear[id]+((bareLook===null?worn(id):bareLook)?'s':'');if(heroShot[k])return heroShot[k];const s=new Spr(130,100);HERO[id](s,POSE[id].idle,.4);s.done();return heroShot[k]=['ode','fathom','vigil','maul'].includes(id)?crop(s,22,19,81,72):crop(s,28,30,72,64)}
+function shot1(id,w){if(w!==undefined&&w!==gear[id]){const g=gear[id];gear[id]=w;try{return shot1(id)}finally{gear[id]=g}}const k=id+gear[id]+((bareLook===null?worn(id):bareLook)?'s':'');if(heroShot[k])return heroShot[k];const s=sprFor(id);HERO[id](s,POSE[id].idle,.4);s.done();if(isFour(id))return heroShot[k]=crop(s,id==='harrow'?72:70,id==='harrow'?72:78,...(id==='harrow'?[99,88]:[90,80]));return heroShot[k]=['ode','fathom','vigil','maul'].includes(id)?crop(s,22,19,81,72):crop(s,28,30,72,64)}
 function paintCamp(){if(mode==='camp')keep($('camp'),drawCamp)}
 function drawCamp(){const r=RUN,left=r.picks;$('camp').classList.toggle('shed',areaOf(r.lvl)>0);
  $('ctrack').innerHTML=track();$('cpurse').innerHTML=coins(r.coins)+(r.hard?'<span class="hard">Hard</span>':'');

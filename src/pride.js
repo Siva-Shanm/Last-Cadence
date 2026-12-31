@@ -6,8 +6,8 @@ const clearShapes=()=>{SOL.length=SOLB.length=GH.length=0;TOP=null};
 const runSol=(L,s)=>{for(let i=L.length;i--;)if((now-L[i].t)/L[i].d>=1||L[i].off)L.splice(i,1);if(!L.length)return false;s.clear();for(const o of L)o.f(s,clamp((now-o.t)/o.d,0,1),now-o.t);s.done();return true};
 function drawBehind(){if(runSol(SOLB,LS0)){w.drawImage(LS0.c,0,0);q.globalAlpha=.22;q.drawImage(LS0.e,0,0);q.globalAlpha=1}}
 function drawOver(){for(let i=GH.length;i--;){const g=GH[i],k=(now-g.t)/g.d;if(k>=1){GH.splice(i,1);continue}q.globalAlpha=(1-k)*.4;q.drawImage(g.c,g.x,g.y)}q.globalAlpha=1;
- if(runSol(SOL,LS1)){w.drawImage(LS1.c,0,0);q.globalAlpha=.3;q.drawImage(LS1.e,0,0);q.globalAlpha=1;if(TOP)w.drawImage(TOP.spr.c,Math.round(TOP.x)-60,Math.round(TOP.y)-88)}}
-const ghostOf=(c,d=.22,col='#d42433')=>{const e=GHP[ghn]||(GHP[ghn]=mk(130,100));ghn=(ghn+1)%16;const g=e.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(c.spr.c,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,130,100);GH.push({c:e,x:Math.round(c.x)-60,y:Math.round(c.y)-88,t:now,d})};
+ if(runSol(SOL,LS1)){w.drawImage(LS1.c,0,0);q.globalAlpha=.3;q.drawImage(LS1.e,0,0);q.globalAlpha=1;if(TOP)w.drawImage(TOP.spr.c,Math.round(TOP.x)-atX(TOP),Math.round(TOP.y)-atY(TOP))}}
+const ghostOf=(c,d=.22,col='#d42433')=>{const e=GHP[ghn]||(GHP[ghn]=mk(240,176));ghn=(ghn+1)%16;const g=e.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(c.spr.c,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,240,176);GH.push({c:e,x:Math.round(c.x)-atX(c),y:Math.round(c.y)-atY(c),t:now,d})};
 const trail=async(c,T,n=6)=>{for(let i=0;i<n;i++){ghostOf(c);await wait(T/n)}};
 /* where a hero's front hand is on the stage */
 const handOf=c=>{const p=c.po,L=11,drop=Math.max(Math.cos(p.lF*.01745)*L+Math.cos(p.kF*.01745)*L,Math.cos(p.lB*.01745)*L+Math.cos(p.kB*.01745)*L),hip=[60,88-drop],ch=pt(hip,180-p.lean,15),h=pt(pt([ch[0]+4,ch[1]],p.aF,9),p.eF,9);return[c.x-60+h[0],c.y-88+h[1]]};

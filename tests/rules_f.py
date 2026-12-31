@@ -13,7 +13,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  ok('five each, all different',ALL.every(i=>DEF[i].W.length===5&&new Set(DEF[i].WI).size===5&&DEF[i].W.every(w=>w&&w.n&&w.t&&Object.keys(w.b).length)));
  ok('one signature, four general ones that the partner has too',ALL.every(i=>DEF[i].W.filter(w=>!w.general).length===1&&!DEF[i].W[SIG[i]].general&&DEF[i].W[GEN[i]].general&&DEF[i].W.filter(w=>w.general).every(w=>slotFor(DEF[i].mate,w.id)>=0)));
  ok('places 0 and 1 did not move',DEF.vesper.WI.slice(0,2).join()==='reprise,tithe'&&DEF.hex.WI.slice(0,2).join()==='hour,thunder'&&DEF.vigil.WI.slice(0,2).join()==='orrery,corona'&&DEF.maul.WI.slice(0,2).join()==='pride,sunfang');
- ok('24 names',new Set(ALL.flatMap(i=>DEF[i].W.map(w=>w.n))).size===24);ok('a cost, a mark and a picture for all 40',ALL.every(i=>DEF[i].W.every((w,k)=>COST.W[i][k]>=0&&WFX[i][k]&&icon('w:'+i+':'+k).length>300)));
+ ok('36 names',new Set(ALL.flatMap(i=>DEF[i].W.map(w=>w.n))).size===36);ok('a cost, a mark and a picture for all 60',ALL.every(i=>DEF[i].W.every((w,k)=>COST.W[i][k]>=0&&WFX[i][k]&&icon('w:'+i+':'+k).length>300)));
  ok('no main stat that does nothing',!DEF.bastion.W.some(w=>w.b.atk)&&!DEF.tallow.W.some(w=>w.b.atk)&&!DEF.ode.W.some(w=>w.b.ehr));
 
  /* ---------- owning them ---------- */
@@ -43,7 +43,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
  start(['clapper'],['ode','vesper'],{ode:'epistle'});await turn('ode',[{k:'skill'}]);ok('Scarlet Epistle: a letter waits',G.letter===true);{const u=H('vesper');for(const x of units())x.dist=9e5;const a=dealt('vesper',F(0),500);u.lit=true;const b=dealt('vesper',F(0),500);u.lit=false;ok('15% more',near(b/a,1.15,.01));let lit=null;const d=deal;deal=(c,...r)=>{if(c===u&&lit===null)lit=u.lit;return d(c,...r)};await turn('vesper',[{k:'basic'}]);deal=d;ok('for the next one to act, one turn',lit===true&&!G.letter&&!u.lit,[lit,G.letter,u.lit])}
  start(['clapper'],['tallow','vesper'],{tallow:'hearth'});{const u=H('vesper'),lose=h=>{u.hp=h;hurt(u,2,0,F(0));return h-u.hp},hi=lose(600),lo=lose(300);ok('Hearthlight: 20% less when hurt',near(lo/hi,.8,.04),[hi,lo])}
  start(['clapper'],['vigil','vesper'],{vigil:'moon'});judge=()=>'parry';{const got=[];for(let i=0;i<4;i++){H('vesper').hp=300;H('vesper').ember=0;await pump(foeTurn(F(0)));got.push(H('vesper').hp-300)}ok('Moonfall: three times',got.slice(0,3).every(v=>near(v,stat(H('vesper'),'hp')*.08,1))&&got[3]===0,got)}
- {let n=0;for(const i of ALL)for(let k=0;k<5;k++){const m=ALL.find(x=>x!==i&&x!=='hex')||'hex';start(['ringer','clapper'],[i,m]);gear[i]=RUN.gear[i]=k;G.sp=3;judge=()=>MR()<.6?'parry':'hit';H(i).e=999;for(const a of['basic','skill','ult']){G.ul=a==='ult'?H(i):null;await pump(DO[i][a](H(i),a==='skill'?H(m):undefined));G.ul=null}await pump(foeTurn(F(0)));n++}ok('all 40 play every move',n===40)}
+ {let n=0;for(const i of ALL)for(let k=0;k<5;k++){const m=ALL.find(x=>x!==i&&x!=='hex')||'hex';start(['ringer','clapper'],[i,m]);gear[i]=RUN.gear[i]=k;G.sp=3;judge=()=>MR()<.6?'parry':'hit';H(i).e=999;for(const a of['basic','skill','ult']){G.ul=a==='ult'?H(i):null;await pump(DO[i][a](H(i),a==='skill'?H(m):undefined));G.ul=null}await pump(foeTurn(F(0)));n++}ok('all 60 play every move',n===60)}
  return out}"""
 with sync_playwright() as p:
     b, pg = setup(p, 320, 200); pg.evaluate('auto=false;mute=true;fast=true'); r = pg.evaluate(JS); b.close()

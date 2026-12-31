@@ -1,12 +1,12 @@
 /* ---------- recorded sounds. sounds.js brings them after the title is up; until then, or without that file, the plain tones in core.js play ---------- */
 /* LEAD: where the impact sits inside a sound, in seconds. It starts that much earlier, or without its first part when there is no time left. VAR: how many versions take turns */
-const PACK={},LEAD={'blade-razor':.1,'crit-snap':.2,heavy:.06,counter:.34,crow:.52,lion:.7,dodge:.09,cue:.304,'u-vesper-cut':.045,'u-vesper-end':.05,'u-bastion-end':.2,'u-hex-end':.1,'u-tallow-hit':.13,'u-fathom-dive':.12,'u-fathom-end':.17,'u-ode-wave':.02,'u-ode-end':.03,'u-vigil-lamp':.01,'u-vigil-end':.02,'u-maul-blow':.02,'u-maul-bite':.1},
+const PACK={},LEAD={'blade-razor':.1,'crit-snap':.2,heavy:.06,counter:.34,crow:.52,lion:.7,dodge:.09,cue:.304,'u-vesper-cut':.045,'u-vesper-end':.05,'u-bastion-end':.2,'u-hex-end':.1,'u-tallow-hit':.13,'u-fathom-dive':.12,'u-fathom-end':.17,'u-ode-wave':.02,'u-ode-end':.03,'u-vigil-lamp':.01,'u-vigil-end':.02,'u-maul-blow':.02,'u-maul-bite':.1,'u-ocellus-open':.34,'u-ocellus-cut':.04,'u-sagitta-open':.12,'u-sagitta-fall':.07,'u-sagitta-end':.14,'u-harrow-open':.04,'u-velella-grab':.07},
  VAR={'blade-razor':3,heavy:3,'parry-s':4,dodge:3,hurtlow:3,shieldhit:2,clunk:2,glass:2,lunge:2},
  /* these make room for each other: a new one turns the last one down */HITS=/^(blade|crit|heavy|counter|parry|hurt|lion|u-)/;
 let packed=false,played=0,lastHit=null;const turnOf={};
 const haste=()=>speed===1&&SET.speed>1&&G.busy&&!react.on?SET.speed:1;
 /* n: a name, without its number if it has versions. in: game seconds until the impact. g: dB. Returns false while there is no recording */
-function snd(n,o={}){if(!packed)return false;played++;if(!ac||mute)return true;const base=n.replace(/-(\d|white|red|gold)$/,'');if(VAR[n]){turnOf[n]=(turnOf[n]||0)%VAR[n]+1;n+='-'+turnOf[n]}const b=PACK[n];if(!b)return true;
+function snd(n,o={}){if(!packed)return false;played++;if(!ac||mute)return true;const base=n.replace(/-(\d+|white|red|gold)$/,'');if(VAR[n]){turnOf[n]=(turnOf[n]||0)%VAR[n]+1;n+='-'+turnOf[n]}const b=PACK[n];if(!b)return true;
  const T=ac.currentTime,s=haste(),l=LEAD[base]||0,hit=T+Math.max(0,o.in||0)/s;let at=hit-l,off=0;if(at<T){off=T-at;at=T}if(off>=b.duration)return true;
  const src=ac.createBufferSource(),g=ac.createGain(),v=10**((o.g||0)/20);src.buffer=b;src.connect(g);if(off){g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.004)}else g.gain.setValueAtTime(v,at);
  /* faster attacks: the pitch stays, only what rings on after the impact gets shorter */if(s>1)g.gain.setTargetAtTime(0,Math.max(at+.005,hit+.08),.4/(s-1));
@@ -24,11 +24,11 @@ addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('scri
  SFX.ouch=(kind,team)=>{if(!packed)return O[team?'heavy':'hit']();snd(kind==='shield'?'shieldhit':'hurtlow');if(kind==='miss')snd('clunk',{g:-2})};
  SFX.boom=()=>{snd('phase')||(O.bell(),O.heavy())};SFX.note=n=>snd('note-'+clamp(Math.ceil(n/2),1,5),{g:-7});SFX.charge=n=>{snd('charge-'+n)||O.cast()}}
 /* one hit of a hero: the crit is rolled before the swing, so its sound can start in time. T: game seconds until it lands */
-const BLUNT=['bastion','tallow'],SOFT1=['hex','ode','vigil'];
+const BLUNT=['bastion','tallow','harrow'],SOFT1=['hex','ode','vigil'];
 function swing(c,f,T,o={}){if(!packed||mute||G.ul)return;c.roll=Math.random()*100;const crit=c.roll<critOf(c,o)[0];hitSound(c,crit,T);c.cued=1}
 const hitSound=(c,crit,T=0)=>crit?snd('crit-snap',{in:T,g:-.5}):BLUNT.includes(c.id)?snd('heavy',{in:T,g:c.id==='bastion'?-1:-3}):SOFT1.includes(c.id)?snd('heavy',{in:T,g:-5}):snd('blade-razor',{in:T,g:-1});
 /* called by every hit that lands */
-let soundAt=-1;function landed(c,crit,o){if(!packed)return SFX[o.big?'heavy':'hit']();const again=now-soundAt<.02;soundAt=now;if(c.cued){c.cued=0;return}if(o.crow||o.mute||G.ul===c)return;if(again)return void snd('heavy',{in:.03,g:-9});hitSound(c,crit)}
+let soundAt=-1,patter=-1;function landed(c,crit,o){if(!packed)return SFX[o.big?'heavy':'hit']();const again=now-soundAt<.02;soundAt=now;if(c.cued){c.cued=0;return}if(o.crow||o.mute||G.ul===c)return;/* many small arrows are one patter, not a wall */if(o.quick){if(now-patter>.07){patter=now;snd('heavy',{g:-8})}return}if(again)return void snd('heavy',{in:.03,g:-9});hitSound(c,crit)}
 /* a piece of an ultimate */
 const uls=(c,p,o)=>snd(`u-${c.id}-${p}`,o);
 /* menus: every button answers, unless what it does has a sound of its own */

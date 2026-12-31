@@ -30,7 +30,7 @@ const ITEM={
 const mkIcon=(fn,sz=IS)=>{const s=new Spr(sz,sz);fn(s);s.done();return s.c.toDataURL()};
 const ICO={},icon=id=>ICO[id]||(ICO[id]=makeIcon(id));
 function makeIcon(id){if(id.startsWith('p:'))return pairIcon(id.slice(2));if(ITEM[id])return mkIcon(s=>ITEM[id](s,0));
- if(id.startsWith('w:')){let[,h,k]=id.split(':');const w=DEF[h].WI[k];if(k==='2'){h=DEF[h].mate;k=''+slotFor(h,w)}
+ if(id.startsWith('w:')){let[,h,k]=id.split(':');const w=DEF[h].WI[k];if(isFour(h))return mkIcon(s=>DEF[h].weap==='Bow'?FAR[w](s,...(w==='greatbow'?[[25,42],58,1.1,0,0]:[[25,28],52,1.1,0,1,w==='widow'||w==='winter'?.62:.72])):FAR[w](s,w==='overdue'?[25,34]:[21,35],w==='overdue'?150:137,1.1),w==='greatbow'?72:58);if(k==='2'){h=DEF[h].mate;k=''+slotFor(h,w)}
   if(ARM2[w]){const f=ARM2[w],t=DEF[h].weap,z=[46,44][+(t==='Lantern')];return t==='Lantern'?mkIcon(s=>f(s,[21,23],1.1),z-2):t==='Gauntlet'?mkIcon(s=>f(s,pt([24,27],310,12),[24,27],130,1.1,1),z):mkIcon(s=>f(s,w==='epistle'?[20,30]:t==='Blade'?[9,36]:[17,33],135,1.1),z)}
   const a={vesper:[34,[8,27],135],hex:[28,[7,21],135],tallow:[27,[13,3],0],fathom:[36,[6,24],105],ode:k==='0'?[58,[22,34],140]:[34,[9,24],128],maul:[38,[7,29],130],vigil:[36,[18,18],0]}[h];return h==='bastion'?mkIcon(s=>WEAP.bastion[k](s,[10,31],[21,19],137,.6),40):mkIcon(s=>WEAP[h][k](s,a[1],a[2],1.1),a[0])}
  if(id.startsWith('f:')){const k=id.slice(2);return mkIcon(s=>REFSIGN[k](s,tints(REFRAIN[k].c)))}if(id.startsWith('d:'))return mkIcon(s=>duskIcon(s,id.slice(2)));
@@ -48,6 +48,14 @@ const markOf=l=>'m:'+(l>PER&&isBoss(l)?'boss2':kindOf(l));
 /* ---------- status icons, 11x11, drawn pixel by pixel ---------- */
 const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45',u:'#c79bea',U:'#7d58a8'};
 const SDEF={
+ pin:['Arrow stuck in: loses 40% more Cadence','.........w.','........wsw','.......wsw.','......wsw..','..eeewsw...','.eoooow....','.eorroe....','.eorroe....','.eooooe....','..eeee.....','...........'],
+ web:['Silk: the others hit it 10% harder','w....w....w','.w...w...w.','..wsswssw..','..sw.w.ws..','..s.www.s..','wwwwwwwwwww','..s.www.s..','..sw.w.ws..','..wsswssw..','.w...w...w.','w....w....w'],
+ chill:['Chilled: its next attack deals 25% less','.....b.....','...b.b.b...','....bbb....','.b...b...b.','..b.bbb.b..','bbbbbwbbbbb','..b.bbb.b..','.b...b...b.','....bbb....','...b.b.b...','.....b.....'],
+ Tide:['Borrowed Tide: hits drain 25% more Cadence','...........','...ttttt...','..twwtttt..','.twttttttt.','.ttttttttt.','.tptptptpt.','..p.p.p.p..','..p.t.p.t..','...pt..pt..','..p..t.p...','...........'],
+ eyes:['Stored parries, for the ultimate','...........','..u..u..u..','...u.u.u...','...uuuuu...','.uuwwwwwuu.','uwwwU#Uwwwu','.uwwU#Uwwu.','..uwwUwwu..','...uuuuu...','...........','...........'],
+ stance:['Heavy Lids: draws the enemies, the next basic hits everyone','...........','...........','...........','u.........u','.uu.....uu.','..uuuuuuu..','.u.u.u.u.u.','u..u.u.u..u','...........','...........','...........'],
+ violet:['Violet Hour: her attacks are stronger','.o.......o.','o.........o','oo.......oo','.ooouuuooo.','...uuuuu...','..uuuuuuu..','..uwwuwwu..','..uuuuuuu..','...uUUUu...','....uuu....','...........'],
+ petal:['Bloodlotus: 6% more damage for each petal','...........','.....r.....','..r.rpr.r..','..rrppprrr.','.rprpwprpr.','.rpprrrppr.','..rpppppr..','...rrrrr...','.....l.....','....ll.....','...........'],
  'el-flame':['Flame','.....r.....','....rr.....','....rer..r.','..r.reer.r.','..rrreeerr.','.rreeggeer.','.reeggggee.','.reggwwgge.','.reggwwgge.','..reggggr..','...rrrrr...'],
  'el-iron':['Iron','...........','..sssssss..','.swwwwwwws.','.swsssssSs.','.swsSSssSs.','.swsSwssSs.','.swssssSSs.','.swsssSSSs.','..sSSSSSs..','...sssss...','...........'],
  'el-storm':['Storm','......bbb..','.....bwb...','....bwb....','...bwb.....','..bwwbbbb..','..bbbwwb...','....bwb....','...bwb.....','...bb......','..bb.......','..b........'],
@@ -113,7 +121,9 @@ function wheel(on){const at=i=>{const a=(i*60-90)*Math.PI/180;return[100+Math.co
 const FACE={};
 function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.height=b;c.getContext('2d').drawImage(s.c,x,y,a,b,0,0,a,b);return c.toDataURL()}
 /* the top of the head, lower or higher in a skin */const SKY={vesper:34,bastion:33,hex:32,tallow:43,fathom:32,ode:34,vigil:33,maul:34};
-function faces(){for(const i of ALL){const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,(worn(i)?SKY:{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36})[i]||38,32,24)}
+/* the four have their head where the drawing says it is */
+const headAt=(s,i)=>{const r=HERO[i](s,POSE[i].idle,0,{});s.done();return r.h};
+function faces(){for(const i of ALL){if(isFour(i)){const s=sprFor(i),h=headAt(s,i);FACE[i]=crop(s,Math.round(h[0])-15,Math.round(h[1])-(i==='velella'?17:12),32,24);continue}const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,(worn(i)?SKY:{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36})[i]||38,32,24)}
  for(const[id,...a]of[['bell',272,80,48,36],['perennial',276,72,44,33]]){bspr.clear();drawBoss(bspr,0,id);bspr.done();FACE[id]=crop(bspr,...a)}
  const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20],founder:[70,34],winder:[72,10],vivarium:[32,56],orchid:[70,24]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});if(v&&FOE[id].scorch)scorch(s);s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}
@@ -162,7 +172,7 @@ function drawVerger(t,happy){const s=vspr;s.clear();const b=Math.sin(t*1.6),nod=
 let shopBG=null;
 function drawShop(g,t,o={}){if(!shopBG)shopBG=paintShop();g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';if(o.area)drawShed(g,t,o);else g.drawImage(shopBG,0,0);
  if(!o.area){g.save();g.beginPath();g.rect(0,0,W,147);g.clip();g.drawImage(drawVerger(t,o.happy).c,262,41);g.restore();g.save();g.beginPath();g.rect(262,140,110,12);g.clip();g.drawImage(vspr.c,262,45);g.restore()}
- (o.party||[]).forEach((i,k)=>{const s=c0[i],X=[118,84,50][k],Y=[190,199,188][k];s.clear();HERO[i](s,POSE[i].idle,t+k*3);s.done();g.save();g.globalAlpha=.28;g.translate(0,Y*2+2);g.scale(1,-1);g.drawImage(s.c,X-60,Y-88);g.restore();g.fillStyle='#0008';g.fillRect(X-12,Y,24,2);g.drawImage(s.c,X-60,Y-88)});
+ (o.party||[]).forEach((i,k)=>{const s=c0[i],X=[118,84,50][k],Y=[190,199,188][k];s.clear();HERO[i](s,POSE[i].idle,t+k*3);s.done();g.save();g.globalAlpha=.28;g.translate(0,Y*2+2);g.scale(1,-1);g.drawImage(s.c,X-dimOf(i)[2],Y-dimOf(i)[3]);g.restore();g.fillStyle='#0008';g.fillRect(X-12,Y,24,2);g.drawImage(s.c,X-dimOf(i)[2],Y-dimOf(i)[3])});
  if(o.area)return;
  const lamp=(x,y,len,k)=>{const a=Math.sin(t*.9+k)*2.2,X=Math.round(x+a);g.fillStyle='#1c0d1b';for(let i=0;i<len;i++)g.fillRect(Math.round(x+a*i/len),y-len+i,1,1);g.fillStyle='#8c4a22';g.fillRect(X-5,y,11,2);g.fillStyle='#1c0d1b';g.fillRect(X-5,y+2,11,12);g.fillStyle='#ff9a45';g.fillRect(X-4,y+3,9,10);g.fillStyle='#ffe9a6';const f=Math.sin(t*8+k)>0?1:0;g.fillRect(X-1,y+5-f,3,6+f);g.fillStyle='#dd8b33';g.fillRect(X-5,y+14,11,2);
   g.globalCompositeOperation='lighter';for(const[r,al]of[[52,.05],[36,.07],[20,.12]]){g.globalAlpha=al+(f?.01:0);g.fillStyle='#ff9a45';g.beginPath();g.arc(X,y+8,r,0,7);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over'};

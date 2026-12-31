@@ -44,7 +44,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- the new pairs ---------- */
  const P=(k,foes=['ringer','clapper'],o={})=>{start(foes,PAIR[k].slice(2),{ups:{['p:'+k]:1},...o});return duo(k)},late=async i=>pump(DO.vigil.skill(H('vigil'),H(i)));
- {let miss=[];for(let a=0;a<ALL.length;a++)for(let b=a+1;b<ALL.length;b++)if(Object.values(PAIR).filter(p=>p.slice(2).includes(ALL[a])&&p.slice(2).includes(ALL[b])).length!==1)miss.push(ALL[a]+ALL[b]);ok('one pair for every two heroes',!miss.length,miss);ok('and all icons draw',Object.keys(PAIR).every(k=>icon('p:'+k).length>100)&&ALL.every(i=>[0,1].every(k=>icon('w:'+i+':'+k).length>100&&shot1(i,k).length>100)))}
+ {let miss=[];const O8=ALL.slice(0,8),n4=i=>Object.values(PAIR).filter(p=>p.slice(2).includes(i)).length;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)if(Object.values(PAIR).filter(p=>p.slice(2).includes(ALL[a])&&p.slice(2).includes(ALL[b])).length!==1)miss.push(ALL[a]+ALL[b]);ok('one pair for every two of the first eight heroes, 3 or 4 for each new one',!miss.length&&ALL.slice(8).every(i=>n4(i)>2&&n4(i)<5),[miss,ALL.slice(8).map(n4)]);ok('and all icons draw',Object.keys(PAIR).every(k=>icon('p:'+k).length>100)&&ALL.every(i=>[0,1].every(k=>icon('w:'+i+':'+k).length>100&&shot1(i,k).length>100)))}
  P('vg');await late('vesper');G.sp=3;await play('vesper','skill');ok('Cut by Lamplight',F(0).mark>=4,F(0).mark);
  P('bg');await late('bastion');ok('Night Guard',Math.abs(H('bastion').shield-S.shield(H('bastion'))/2)<1);
  P('hg');H('hex').dist=8000;await late('hex');ok('Ahead of Schedule',H('hex').dist===5500,H('hex').dist);
