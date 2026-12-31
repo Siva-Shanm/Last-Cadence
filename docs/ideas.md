@@ -10,7 +10,7 @@ Said by the user on 31 Dec 2026, after playing 0.9 (Refrains and Crossroads chec
 
 Decided by the user since (31 Dec 2026):
 - Duskmarks are fine for now, the recap is good.
-- The damage counter comes with the next version, which is built in several phases. Kits are discussed first.
+- The damage counter comes with the next version, which is built in one phase. Kits are discussed first.
 - Falter DPS: expect a lot of trial and error on the kit.
 - Falter support: makes Falter easier to reach, and maybe makes the team hit harder. Lots of tests.
 - Half healer: heals when the team hits Faltered enemies. The ultimate is an attack. Also gives a small Falter buff, without being a full support.
@@ -67,10 +67,10 @@ Moves of the Falter support and the half healer are drawn too, in `kits2.js` (pa
 - All four ultimate sounds.
 
 Still missing before the build, suggested to the user, no answer yet:
-- Skins, drawn in `docs/concepts/falter/skins.js`, waiting for the user's word: Ocellus Hundred-Eyed Oracle (white and gold, a ring of ten eyes, one opens for each stored parry), Sagitta Foxfire Huntress (white fur, red silk, a fox mask, three tails, nine while her bow burns), Harrow Wyrmslayer (a dragon skull as a helm: as a shoulder it hid his face; a wing as his cape), Velella Abyssal Empress (deep-sea dark, a glowing heart, a crown of spines, a lure behind her). They use the same poses and options as the heroes, so every move works with them. Pictures and videos: `skins.py`, page: `skinpage.py`.
+- Skins, drawn in `docs/concepts/falter/skins.js`: Sagitta Foxfire Huntress and Harrow Wyrmslayer (the dragon skull is a helm) were shown and the user had no complaints. Ocellus: the user picks between `parry` Hundred-Eyed Oracle (white robe, gold ring of eyes; "not bad, but I still prefer the original") and `parry2` Viridian Regent (his own shape and hair, a peacock train of ten eyes, one lit for each stored parry, a fan when the weapon opens). Velella Nacre Empress (pearl shell, white gown, black hair), waiting for the user's word. Her Abyssal Empress (dark blue, lights) was turned down, never bring it back. They use the same poses and options as the heroes. Pictures and videos: `skins.py`, page: `skinpage.py`.
 - Unlocks, sparks plus a goal: Ocellus 35 after 100 parries, Sagitta 35 after 30 Falters, Harrow 30 after beating 5 elites, Velella 25 after reaching the Conservatory.
 
-Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
+Order, decided by the user: the damage counter and all four heroes are built in one phase. Phases only if the new area came with them; it does not, it is the version after. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
