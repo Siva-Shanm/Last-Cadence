@@ -42,7 +42,7 @@ const DUSK={
  m2:['maul','skill','Each charge used means 8% less damage taken until his next turn.'],
  m3:['maul','ult','If it makes an enemy Falter, Maul acts again right away.'],
  e1:['ocellus','basic','Stores a parry too, and Eyes Open stores 2.'],
- e2:['ocellus','skill','He takes 35% less damage until his next turn.'],
+ e2:['ocellus','skill','During Heavy Lids he takes another 35% less damage.'],
  e3:['ocellus','ult','Leaves 3 parries stored.'],
  s1:['sagitta','pas','The free shot also hits the enemies next to it for half.'],
  s2:['sagitta','skill','Two more arrows.'],

@@ -19,3 +19,11 @@ def setup(p, vw=1280, vh=720):
     return b, pg
 # Stops the live loop so a test can step the game clock by hand
 HELP = """()=>{auto=false;window.run=async(s)=>{for(let i=0;i<s*60;i++){step(1/60);for(let k=0;k<12;k++)await 0}};window.shot=()=>{render();live();ui()}}"""
+
+
+# how the bots play the four newest heroes. u4: is it worth firing the ultimate, b4: the move for this turn
+BOT4 = """const u4=c=>{const t=G.target;return c.id==='ocellus'?c.eyes>=(pa>.5?7:pa>0?5:3)||pa===0:c.id==='sagitta'?!(c.dusk>0)&&(t.falter||foes().length>1||t.cad<40):c.id==='harrow'?!t.falter:true};
+ const b4=u=>{const t=G.target;if(u.id==='ocellus')return u.stance?{k:'basic'}:{k:G.sp>0&&pa>0?'skill':'basic'};
+  if(u.id==='sagitta')return{k:G.sp>0&&(t.falter||u.dusk>0||G.sp>2)?'skill':'basic'};if(u.id==='harrow')return{k:G.sp>0&&!t.falter&&!(t.pin>0)?'skill':'basic'};
+  if(u.id==='velella'){const v=a=>stat(a,'hp')-a.hp,a=alive().sort((x,y)=>v(y)-v(x))[0];return{k:v(a)>Math.min(200,cupHeal(u))&&G.sp>0&&(u.fill>.35||a.hp<stat(a,'hp')*.45||G.sp>2)?'skill':'basic',t:a}}return null};
+"""

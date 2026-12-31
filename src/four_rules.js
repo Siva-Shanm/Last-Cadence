@@ -2,10 +2,12 @@
 const standing=i=>{const c=G.h[i];return c&&c.alive&&RULE.arms?c:null};
 /* a hit on an enemy in Falter heals whoever landed it while Velella stands, a few times for each Falter */
 function sip(c,f){const v=standing('velella');if(!v||!c.alive||!(f.sips>0)||stat(c,'hp')-c.hp<1&&!armed('velella','siphon'))return;const n=stat(c,'hp')*VEL.sip,was=c.hp;f.sips--;heal(c,n,v);let got=c.hp-was;
- if(armed('velella','siphon')){const o=alive().filter(a=>a!==c&&stat(a,'hp')-a.hp>=1).sort((a,b)=>a.hp/stat(a,'hp')-b.hp/stat(b,'hp'))[0];if(o){const w=o.hp;heal(o,n*.5,v);got+=o.hp-w}}
- v.fill=Math.min(1,v.fill+.12);deed('velella',got);const s=spot(f);motes([s.cx,s.cy],()=>[c.x,c.y-26],['#ff9a86','#ffd8cc','#8ceadb'],5)}
+ if(armed('velella','siphon')){const o=alive().filter(a=>a!==c&&stat(a,'hp')-a.hp>=1).sort((a,b)=>a.hp/stat(a,'hp')-b.hp/stat(b,'hp'))[0];if(o){const w=o.hp;heal(o,n,v);got+=o.hp-w}}
+ deed('velella',got);const s=spot(f);motes([s.cx,s.cy],()=>[c.x,c.y-26],['#ff9a86','#ffd8cc','#8ceadb'],5)}
+/* Velella's glass: each parry of the team since her last skill is a fifth, a dodge half of that. The fuller it is, the more the skill heals */
+const cupHeal=c=>stat(c,'hp')*(VEL.heal+VEL.per*VEL.cup*c.fill),cupUp=n=>{const v=standing('velella');if(v)v.fill=Math.min(1,v.fill+n/VEL.cup)};
 /* every parry: Bloodlotus opens, Ocellus stores it */
-function onParry4(f,tg){for(const c of alive())if(wears(c,'lotus'))c.petal=Math.min(5,c.petal+1);
+function onParry4(f,tg){cupUp(1);for(const c of alive())if(wears(c,'lotus'))c.petal=Math.min(5,c.petal+1);
  const o=standing('ocellus');if(!o)return;const own=tg.includes(o),was=o.eyes;o.eyes=Math.min(OCE.max,o.eyes+(own?OCE.own:1));if(o.stance){o.seen=Math.min(OCE.top,o.seen+1);if(own&&duo('ej'))heal(o,stat(o,'hp')*.04,G.h.velella)}if(own)warded(o,f);if(o.eyes>=OCE.max&&was<OCE.max){deed('ocellus');pop(o.x,o.y-70,'All ten stored','#c9a8ff',22,1.2)}}
 /* the start of a hero's turn */
 function turn4(u){u.tn++;if(!RULE.arms)return;if(wears(u,'rounds')&&u.tn%3===0){point1();pop(u.x,u.y-70,'+1 skill point','#ff9a45',20,1.1)}if(wears(u,'widow'))for(const f of G.foes)if(f.web===1+ALL.indexOf(u.id))f.web=0}

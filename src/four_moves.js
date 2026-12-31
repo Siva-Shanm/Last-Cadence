@@ -59,5 +59,9 @@ function runClip(c){const k=c.clip,T=now-k.t0;clipDark=0;if(T>k.len+.05)return n
  if(r.cam&&!calm)Object.assign(cam,r.cam);if(r.flash&&!calm)whiteout=Math.max(whiteout,r.flash);if(r.shake)quake(r.shake*2.2);return r}
 /* puts one layer where the clip wants it */
 function putClip(g,im,a,al=1){g.save();g.globalAlpha=al;g.translate(Math.round(a.x),Math.round(a.y)-40);if(a.rot)g.rotate(a.rot);if(a.sx!==1)g.scale(a.sx,1);g.drawImage(im,-112,-115);g.restore()}
-/* Harrow's arrows, for as long as they are in somebody */
-const PINS=new Spr(W,H);function drawPins(){const l=G.foes.filter(f=>f.alive&&f.pin>0&&!(clipOn&&WHO&&WHO.clip&&WHO.clip.name==='har-skill'));if(!l.length)return;PINS.clear();for(const f of l)T4.pin(PINS,f,now);PINS.done();w.drawImage(PINS.c,0,0);q.globalAlpha=.3;q.drawImage(PINS.e,0,0);q.globalAlpha=1}
+/* drops of light that swim from an enemy to whoever was healed */
+let MOTES=[];function motes(a,to,cols,n=5){if(MOTES.length>60)MOTES=[];for(let i=0;i<n;i++)MOTES.push({a:[a[0]+(i*7%13)-6,a[1]+(i*11%17)-8],to,c:cols[i%cols.length],t:now+i*.045,k:i})}
+/* Harrow's arrows, for as long as they are in somebody, and the drops */
+const PINS=new Spr(W,H);function drawPins(){MOTES=MOTES.filter(m=>now<m.t+.62&&now>m.t-1);const l=G.foes.filter(f=>f.alive&&f.pin>0&&!(clipOn&&WHO&&WHO.clip&&WHO.clip.name==='har-skill'));if(!l.length&&!MOTES.length)return;PINS.clear();for(const f of l)T4.pin(PINS,f,now);
+ for(const m of MOTES){const u=(now-m.t)/.6;if(u<0||u>=1)continue;const b=m.to(),c=hex(m.c);EM.add(c);for(let j=0;j<4;j++){const v=Math.max(0,u-j*.05),e=v*v*(3-2*v),x=lerp(m.a[0],b[0],e)+Math.sin(v*9+m.k)*4*(1-v),y=lerp(m.a[1],b[1],e)-Math.sin(v*Math.PI)*(16+m.k*5),r=(1.8-j*.4)*(1-v*.4);PINS.ell(x,y,r,r,[c,c,c])}}
+ PINS.done();w.drawImage(PINS.c,0,0);q.globalAlpha=.3;q.drawImage(PINS.e,0,0);q.globalAlpha=1}

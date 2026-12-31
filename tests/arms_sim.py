@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 from harness import setup
 from bosses import JS
-TEAM = {'vesper': 'vesper+hex+bastion', 'fathom': 'fathom+hex+bastion', 'bastion': 'bastion+vesper+hex', 'maul': 'maul+hex+bastion', 'hex': 'hex+vesper+bastion', 'ode': 'ode+vesper+bastion', 'tallow': 'tallow+vesper+hex', 'vigil': 'vigil+vesper+bastion'}
+TEAM = {'vesper': 'vesper+hex+bastion', 'fathom': 'fathom+hex+bastion', 'bastion': 'bastion+vesper+hex', 'maul': 'maul+hex+bastion', 'hex': 'hex+vesper+bastion', 'ode': 'ode+vesper+bastion', 'tallow': 'tallow+vesper+hex', 'vigil': 'vigil+vesper+bastion', 'ocellus': 'ocellus+hex+bastion', 'sagitta': 'sagitta+hex+bastion', 'harrow': 'harrow+vesper+bastion', 'velella': 'velella+vesper+hex'}
 def part(a):
     jobs, n, pa, dg, opt = a; out = []
     with sync_playwright() as p:
