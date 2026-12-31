@@ -44,6 +44,10 @@ Looks, answered by the user on 31 Dec 2026. Drawings still wait for their word. 
 - Half healer: jellyfish look, pearl, sea green and coral, a wide sheer hood and trailing strands. Kind face, creepy weapon. Hollow glass blade that fills up. The user decides from the drawing.
 - The user also said it is hard to tell that Vesper is a woman. A touch-up of her sprite was offered, not agreed.
 
+After the Falter DPS's ultimate, while her bow burns: slightly different animations and a small damage boost (user, 31 Dec 2026). The parry DPS is approved.
+
+**Drawn, the user still has to pick:** two versions of each in `docs/concepts/falter` (`new-heroes.png`, the drawings are `heroes.js`, the moving versions `loops.js`). Working names suggested: Talion (parry DPS), Sagitta (Falter DPS), Harrow (support), Velella (half healer). After the pick: the ultimates as clips.
+
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
