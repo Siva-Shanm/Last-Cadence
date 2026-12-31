@@ -39,9 +39,9 @@ function glaive(s,h,a,t,n=5,hot=0,v=0,o={}){if(o.sig)return NH.sig[o.sig](s,h,a,
  s.line(...q(30,-.4),...q(50,-.8),hot?WHITE:K.lildeep[1]);if(!v)s.poly([q(29,2),q(34,6.4),q(37,5.6),q(34,1.8)],hot?K.lil:K.steel);
  /* a short tassel under the blade */const r=q(23,2);thread(s,[r,add(r,-2,5),add(r,-3+Math.sin(t*2.4),10)],K.lil[1]);thread(s,[r,add(r,-1,4),add(r,-5+Math.sin(t*2.4+.6),8)],K.lil[0]);return q(63,2)}
 function parry(s,p,t,o={}){const v=o.v||0,L=13,b=body(p,{leg:L,torso:16.5,t,neck:3.6}),{hip,ch,nk,hd:h,X,Y}=b,sw=Math.sin(t*1.8)*2,w=p.wind||0,N=o.n??5;
- const T=(x,y,k=1)=>[x-w*k,y-w*k*.5];
+ const T=(x,y,k=1)=>[x-w*k,y-w*k*.5-(p.lift||0)*k*k];
  const sB=add(ch,-3,0),sF=add(ch,3,.4),hF=add(ch,...p.hF),hB=add(ch,...p.hB);
- if(p.back)glaive(s,add(ch,-2,8),p.w,t,N,o.hot,v,o);
+ if(p.back)glaive(s,p.grip?add(ch,...p.grip):add(ch,-2,8),p.w,t,N,o.hot,v,o);
  /* hair: a high tail that falls to the hip */
  const hc=v?K.hw:K.inkhair,r0=[h[0]-4,h[1]-6.5];
  if(!v){strand(s,[r0,T(h[0]-12,h[1]-9,.3),T(h[0]-19+sw*.4,h[1]+3,.7),T(h[0]-18+sw,h[1]+19),T(h[0]-25+sw*1.5,h[1]+33,1.2)],3.2,.5,hc,2);strand(s,[r0,T(h[0]-10,h[1]-7,.3),T(h[0]-15+sw*.4,h[1]+5,.7),T(h[0]-13+sw,h[1]+17),T(h[0]-16+sw*1.4,h[1]+27,1.2)],2.4,.4,hc,2)}
@@ -116,7 +116,7 @@ function archer(s,p,t,o={}){const v=o.v||0,L=14.6,b=body(p,{leg:L,torso:15.4,t,n
  s.poly([[X-3,Y-4],T(X-9+sw*.3,Y+3,.5),T(X-14+sw*.7,Y+13,.9),T(X-25+sw*1.3,Y+24,1.3),T(X-17+sw,Y+22,1.1),T(X-14+sw,Y+27,1.1),T(X-7+sw*.5,Y+17,.8),[X+1,Y]],K.vio);
  s.poly([[X-1,Y],T(X-6+sw*.4,Y+8,.6),T(X-14+sw,Y+27,1.1),T(X-7+sw*.5,Y+17,.8),[X+1,Y+2]],K.plum);s.line(...T(X-14+sw*.7,Y+13,.9),...T(X-25+sw*1.3,Y+24,1.3),K.cop[1]);s.line(...T(X-25+sw*1.3,Y+24,1.3),...T(X-17+sw,Y+22,1.1),K.cop[1]);s.line(...T(X-17+sw,Y+22,1.1),...T(X-14+sw,Y+27,1.1),K.cop[2]);s.line(X-4,Y-1,...T(X-16+sw,Y+18,1),K.vio[0]);
  /* the braid */
- const br=p.braid||[[-9,-2],[-13,10],[-9,24],[-15,38],[-12,47]];braid(s,[[h[0]-4,h[1]-1],...br.map((q,i)=>[h[0]+q[0]+sw*i*.35,h[1]+q[1]])],t,K.hair);
+ const br=p.braid||[[-9,-2],[-13,10],[-9,24],[-15,38],[-12,47]];braid(s,o.rope||[[h[0]-4,h[1]-1],...br.map((q,i)=>[h[0]+q[0]+sw*i*i*.08,h[1]+q[1]])],t,K.hair);
  /* far arm holds the bow */
  const eB=ik(sB,hB,8.6,8.6,p.bB||1);
  const g=legs(s,b,p,L,(H,n,e,k,f)=>{const a=L3(H,n,.55);s.cap(H[0]-.4,H[1],...a,3.7,3.1,K.viod);s.cap(...a,...n,3,2.5,K.vio);s.cap(...n,...L3(n,e,.45),2.5,2.4,K.vio);s.cap(...L3(n,e,.45),...e,2.3,1.3,K.vio);
@@ -145,9 +145,9 @@ function archer(s,p,t,o={}){const v=o.v||0,L=14.6,b=body(p,{leg:L,torso:15.4,t,n
  /* a small pauldron like a folded wing */for(const[a,l]of[[-150,7],[-118,8.6],[-86,7.6]])s.cap(sF[0]-.6,sF[1]-1,...pt([sF[0]-.6,sF[1]-1],a,l),2,.5,K.cop);s.ell(sF[0]-.4,sF[1]-.6,2.6,2.3,K.plum);
  if(p.held){const q=Q(eF.h,p.held);s.line(...q(-10),...q(8),K.fire[1]);s.poly([q(7,-2.2),q(15,0),q(7,2.2)],K.fire);s.poly([q(-11,-2),q(-6,0),q(-11,2)],K.fire)}
  return{tip:Q(eB.h,p.w)(26),h,ch,hip,hand:eB.h}}
-const AP={idle:{lean:-3,hd:4,lF:13,kF:2,lB:-12,kB:-13,w:74,hB:[14.6,10],hF:[13,13.4],bB:1,bF:1,pull:0,wind:0,braid:[[-9,-1],[-14,10],[-13,22],[-18,33],[-17,41]]},
- draw:{lean:-5,hd:6,lF:32,kF:2,lB:-22,kB:-34,w:90,hB:[17,-1],hF:[0,0],bB:1,bF:-1,pull:1,arrow:1,wind:8,braid:[[-10,-5],[-22,-3],[-33,6],[-46,3],[-55,10]]},
- air:{lean:-10,hd:10,lF:34,kF:-6,lB:-22,kB:-66,up:26,w:66,hB:[16,4],hF:[0,0],bB:1,bF:-1,pull:1,arrow:1,wind:7,braid:[[-8,-10],[-20,-18],[-33,-12],[-40,-22],[-52,-24]]}};
+const AP={idle:{lean:-3,hd:4,lF:13,kF:2,lB:-12,kB:-13,w:74,hB:[14.6,10],hF:[13,13.4],bB:1,bF:1,pull:0,wind:0,braid:[[-9,1],[-12,11],[-13,22],[-13,33],[-12,42]]},
+ draw:{lean:-5,hd:6,lF:32,kF:2,lB:-22,kB:-34,w:90,hB:[17,-1],hF:[0,0],bB:1,bF:-1,pull:1,arrow:1,wind:8,braid:[[-10,0],[-19,6],[-28,14],[-37,20],[-46,23]]},
+ air:{lean:-10,hd:10,lF:34,kF:-6,lB:-22,kB:-66,up:26,w:66,hB:[16,4],hF:[0,0],bB:1,bF:-1,pull:1,arrow:1,wind:7,braid:[[-9,-3],[-18,-7],[-28,-12],[-38,-18],[-46,-26]]}};
 
 /* ================= the Falter support: Iron, greatbow ================= */
 function greatbow(s,h,a,t,pull=0,v=0,arrow=0){const q=Q(h,a),b=pull*5;/* grip at the lower third: long side up */

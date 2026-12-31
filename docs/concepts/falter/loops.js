@@ -1,6 +1,6 @@
 /* A short loop for every hero: poses blended over time, with the effects. t runs 0..1 over LEN seconds */
 (()=>{const N=NH,{K,SW,SH,GY,X0}=N,LEN={parry:4.4,archer:4.8,warden:4.4,jelly:4.6,noble:4.6},EL_={lin:k=>k,out:k=>1-(1-k)**3,io:k=>k*k*(3-2*k),in:k=>k*k*k};
-const mix=(a,b,k)=>{const o={...b};for(const q in a){if(typeof a[q]==='number'&&typeof(b[q]??(q==='pull'||q==='wind'||q==='up'||q==='x'?0:undefined))==='number')o[q]=lerp(a[q],b[q]??0,k);else if(Array.isArray(a[q])&&Array.isArray(b[q]))o[q]=a[q].map((v,i)=>Array.isArray(v)?[lerp(v[0],b[q][i][0],k),lerp(v[1],b[q][i][1],k)]:lerp(v,b[q][i],k))}return o};
+const mix=(a,b,k)=>{const o={...b};if(a.lift||b.lift)o.lift=lerp(a.lift||0,b.lift||0,k);for(const q in a){if(typeof a[q]==='number'&&typeof(b[q]??(q==='pull'||q==='wind'||q==='up'||q==='x'?0:undefined))==='number')o[q]=lerp(a[q],b[q]??0,k);else if(Array.isArray(a[q])&&Array.isArray(b[q]))o[q]=a[q].map((v,i)=>Array.isArray(v)?[lerp(v[0],b[q][i][0],k),lerp(v[1],b[q][i][1],k)]:lerp(v,b[q][i],k))}return o};
 /* keys: [time, pose, easing] */
 const at=(keys,T)=>{let i=0;while(i+1<keys.length&&keys[i+1][0]<=T)i++;const a=keys[i],b=keys[i+1];if(!b)return a[1];const k=(EL_[b[2]||'io'])((T-a[0])/(b[0]-a[0]));return mix(a[1],b[1],k)};
 const bit=(T,a,b)=>clamp((T-a)/(b-a),0,1),on=(T,a,b)=>T>=a&&T<b;
