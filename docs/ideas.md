@@ -37,12 +37,14 @@ Kits. Agreed in idea, all numbers are starting points. The 15% rule at the end i
 
 Decided: **bows** for the Falter DPS (short, fast) and the support (a greatbow taller than he is, asymmetrical like a yumi, the arrow stays in the marked enemy). Not to be drawn before the user says so.
 
-Looks, suggested and NOT agreed, questions are with the user. Every newer hero has one big shape of their own (crow, wings, ring, mane), so these need one too:
-- Parry DPS: ivory and ink, tall and lean, blindfolded, long black hair tied high, coat hanging off one shoulder. Shape: a faint second self standing just behind him. A slim glaive with ten marks along the shaft that light up, one for each stored parry.
-- Falter DPS: deep violet and copper, a hunter who crouches low, half mask with horns, one very long braid. Short black bow shaped like horns, arrows of violet light.
-- Support: silver and burnt orange, broad and calm, one huge shoulder plate, long scarf. Shape: the greatbow itself.
-- Half healer: pearl, sea green and coral, a wide sheer hood and trailing strands like a jellyfish. Hollow glass blade that fills up. Other idea: a pale noble in wine red, a darker take on siphoning.
-- The release must not look like Acheron's ultimate (black and white, red, background shatters like glass): keep the lilac of Echo and let the picture itself slide apart along the cut. Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
+Looks, answered by the user on 31 Dec 2026. Drawings still wait for their word. Every hero needs one big shape of their own (like the crow, wings, ring and mane). **Every DPS, now and later, has to be really flashy: "that's the point".** The other two a bit calmer.
+- Parry DPS: ivory and ink, tall and lean, blindfolded (user: great), calm, long black hair tied high, coat hanging off one shoulder. Shape: a faint second self just behind him. A slim glaive with ten marks along the shaft that light up, one for each stored parry. Ultimate: shattering and splitting, made by the echoes of himself, not a copy of Acheron's. Idea: every echo cuts one line that stays in the picture, on his last cut the whole picture slides apart along all of them. Stays lilac.
+- Falter DPS: deep violet and copper, an elegant hunter who stands tall. She does NOT crouch. Clearly a woman. One very long braid. Half mask with horns, full mask in the ultimate: the user is not sure about the horned half mask and decides from the drawing, so draw one without it too. Short black bow curved like horns, arrows of violet light. The animations have to pull out all the stops.
+- Support: silver and burnt orange, tall with wide shoulders, never short. Only slightly old, black hair with grey in it, a scar. One heavy side with a huge shoulder plate, one bare arm, long scarf. Shape: the greatbow.
+- Half healer: jellyfish look, pearl, sea green and coral, a wide sheer hood and trailing strands. Kind face, creepy weapon. Hollow glass blade that fills up. The user decides from the drawing.
+- The user also said it is hard to tell that Vesper is a woman. A touch-up of her sprite was offered, not agreed.
+
+Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
