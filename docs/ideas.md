@@ -60,7 +60,11 @@ Moves of the Falter support and the half healer are drawn too, in `kits2.js` (pa
 - Support: one heavy shot. Skill: the arrow stays in the enemy, every hit drives it deeper, the extra drain shows in orange on the bar. Ultimate: he plants the bow, it grows, and one arrow drags the whole row along.
 - Healer: she stabs and drinks, the glass fills. Skill: a small jellyfish swims to an ally, heals, and melts into their weapon. Passive: whoever hits an enemy in Falter is healed. Ultimate: the sea comes in, a great jellyfish drinks from all of them, and small ones heal the team.
 
-Still missing before the build (suggested to the user, no go-ahead yet): general weapons, four a type (polearms have three: Gravewind, Cinderhook, Meridian; bows have none), names for the four signatures, an ultimate sound and a skin for each hero, and how each one is unlocked.
+Weapons and ultimate sounds are drawn and made, waiting for the user's pick (`docs/concepts/weapons/bows.js`, `docs/concepts/sounds/make4.py`):
+- Bows, keep four of five (scores mine): Shrikewing 9, Lodestar 9, Widowsilk 8, Winterbourne 7, Briarwake 6. Fourth polearm, one of two: Swallowtail 9, Bloodlotus 7. Effects are first guesses, in `bowpage.py`.
+- Signature names, my pick first: Ocellus Second Sight or Sleepless, Sagitta Duskthorn or Hindmoon, Harrow Ironbough or Worldsend, Velella Ebbglass or Deepthirst.
+
+Still missing before the build (suggested, no go-ahead yet): a skin for each hero, and how each one is unlocked.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 

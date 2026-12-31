@@ -27,7 +27,7 @@ const Q=(h,a)=>(l,o=0)=>pt(pt(h,a,l),a+90,o);
 
 /* ================= the parry DPS: Echo, polearm ================= */
 /* the glaive. n marks lit of ten, hot: the release, the whole thing lights up */
-function glaive(s,h,a,t,n=5,hot=0,v=0,o={}){if(o.sig)return NH.sig[o.sig](s,h,a,t,n,hot,o.open??(hot?1:0));const q=Q(h,a),sh=hot?K.lildeep:K.ink,I=K.ivory;
+function glaive(s,h,a,t,n=5,hot=0,v=0,o={}){if(o.arm)return o.arm(s,h,a,t);if(o.sig)return NH.sig[o.sig](s,h,a,t,n,hot,o.open??(hot?1:0));const q=Q(h,a),sh=hot?K.lildeep:K.ink,I=K.ivory;
  s.cap(...q(-34),...q(25),1.15,1.15,sh);
  s.cap(...q(-37),...q(-33),.6,1.8,K.steel);s.cap(...q(-33,-1.6),...q(-33,1.6),.9,.9,I);
  for(let i=0;i<10;i++){const l=-29+i*5.1;if(i<n||hot){s.line(...q(l,-1.3),...q(l,1.3),K.lil[2]);s.line(...q(l+1,-1.3),...q(l+1,1.3),K.lil[1])}else s.line(...q(l,-1.2),...q(l,1.2),K.lildeep[2])}
@@ -140,7 +140,7 @@ function archer(s,p,t,o={}){const v=o.v||0,L=14.6,b=body(p,{leg:L,torso:15.4,t,n
  else if(mk===2){horn(5,-4.4,1.1,K.viod);s.poly([[h[0]-2,h[1]-5],[h[0]+4.4,h[1]-6],[h[0]+7,h[1]-1],[h[0]+7,h[1]+3],[h[0]+4,h[1]+8],[h[0]+.6,h[1]+5],[h[0]-2,h[1]+1]],K.mask);s.line(h[0]+1.6,h[1]-1.4,h[0]+5.6,h[1]+.4,K.fire[2]);s.line(h[0]+2.6,h[1],h[0]+5,h[1]+1,K.fire[1]);s.line(h[0]+3,h[1]+4,h[0]+6,h[1]+3,K.cop[1]);s.line(h[0]+3,h[1]+2,h[0]+4,h[1]+7,K.cop[1]);s.line(h[0]-2,h[1]+1,h[0]+4,h[1]+8,K.cop[2]);horn(2.4,-5.4,1.35,K.horn);for(let i=0;i<9;i++){const k=(t*.8+i*.31)%1;s.px(h[0]+3-k*12,h[1]-1-k*9+Math.sin(i*3+t*3)*3,K.fire[k<.4?2:k<.7?1:0])}}
  else{/* no mask: copper crescents in the hair */for(const[a,l]of[[-172,8],[-150,9],[-128,8]])s.cap(h[0]-3.6,h[1]-4,...pt([h[0]-3.6,h[1]-4],a,l),1.3,.4,K.cop);s.line(h[0]-3,h[1]-3.6,h[0]+4.6,h[1]-4,K.cop[1]);s.px(h[0]+5,h[1]-3,K.fire[1]);s.px(h[0]+4,h[1]-3,K.fire[2]);/* the mask hangs at her hip */if(!p.pull)s.poly([[X-5,Y],[X-1,Y-.6],[X-1.4,Y+4],[X-3,Y+6],[X-5.4,Y+3]],K.mask),s.line(X-4,Y+2,X-2,Y+2,K.fire[1])}
  /* bow in the far hand, near arm draws */
- const n=hornbow(s,eB.h,p.w,t,p.pull||0,o.hot,p.arrow??0);s.ell(...eB.h,1.8,1.8,K.vio);
+ const n=o.arm?o.arm(s,eB.h,p.w,t,p.pull||0,p.arrow??0,1.08):hornbow(s,eB.h,p.w,t,p.pull||0,o.hot,p.arrow??0);s.ell(...eB.h,1.8,1.8,K.vio);
  const eF=ik(sF,p.pull?n:hF,8.6,8.6,p.bF||1);s.cap(...sF,...eF.e,2.7,2.1,K.vio);s.line(...pt(eF.e,0,-2),...pt(eF.e,0,1),K.cop[2]);s.cap(...eF.e,...eF.h,2.2,1.6,K.vio);const c=L3(eF.e,eF.h,.62);s.cap(...L3(eF.e,eF.h,.5),...L3(eF.e,eF.h,.78),2.1,1.9,K.cop);s.ell(...eF.h,1.6,1.6,K.skin);
  /* a small pauldron like a folded wing */for(const[a,l]of[[-150,7],[-118,8.6],[-86,7.6]])s.cap(sF[0]-.6,sF[1]-1,...pt([sF[0]-.6,sF[1]-1],a,l),2,.5,K.cop);s.ell(sF[0]-.4,sF[1]-.6,2.6,2.3,K.plum);
  if(p.held){const q=Q(eF.h,p.held);s.line(...q(-10),...q(8),K.fire[1]);s.poly([q(7,-2.2),q(15,0),q(7,2.2)],K.fire);s.poly([q(-11,-2),q(-6,0),q(-11,2)],K.fire)}
@@ -191,7 +191,7 @@ function warden(s,p,t,o={}){const v=o.v||0,L=17.4,b=body(p,{leg:L,torso:18.4,t,n
  if(!v){s.cap(nk[0]-3,nk[1]+2.4,nk[0]+3,nk[1]+3,2.3,2,K.org);s.line(nk[0]-3,nk[1]+2,nk[0]+3,nk[1]+4,K.org[0])}
  else {s.poly([[nk[0]-6,nk[1]+5],[nk[0]-5,nk[1]-2],[nk[0]-1,nk[1]+2],[nk[0]+4,nk[1]+1.6],[nk[0]+5,nk[1]+5]],K.org);s.line(nk[0]-5,nk[1]-2,nk[0]-1,nk[1]+2,K.sil[2]);s.line(nk[0]-1,nk[1]+2,nk[0]+4,nk[1]+2,K.sil[2])}
  /* bow arm and the big shoulder */
- s.cap(...sB,...eB.e,2.9,2.6,K.sild);const n=o.bare?eB.h:greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,2.9,2.2,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.2,2.2,K.sild);s.poly([add(eB.e,-2,-1),add(eB.e,-1,-4.4),add(eB.e,2,-2),add(eB.e,1,2)],K.sil);
+ s.cap(...sB,...eB.e,2.9,2.6,K.sild);const n=o.bare?eB.h:o.arm?o.arm(s,eB.h,p.w,t,p.pull||0,p.arrow??0,1.5):greatbow(s,eB.h,p.w,t,p.pull||0,v,p.arrow);s.cap(...eB.e,...eB.h,2.9,2.2,K.sil);s.line(...pt(L3(eB.e,eB.h,.5),0,-3),...pt(L3(eB.e,eB.h,.5),0,3),K.org[1]);s.ell(...eB.h,2.2,2.2,K.sild);s.poly([add(eB.e,-2,-1),add(eB.e,-1,-4.4),add(eB.e,2,-2),add(eB.e,1,2)],K.sil);
  const P=add(sB,1.4,.6);for(const[d,r,m]of[[7,3.7,K.sild],[3.8,4.7,K.plate],[0,5.4,K.plate]]){s.ell(P[0]+d*.42,P[1]+d*.95,r,r*.72,m);s.line(P[0]+d*.42-r*.8,P[1]+d*.95+r*.42,P[0]+d*.42+r*.8,P[1]+d*.95+r*.42,K.org[1])}
  s.poly([[P[0]+1,P[1]-3],[P[0]+3,P[1]-7.4],[P[0]+7,P[1]-9],[P[0]+6,P[1]-4],[P[0]+5,P[1]-1]],K.sil);s.line(P[0]+1,P[1]-3,P[0]+3,P[1]-7,K.org[1]);s.ell(P[0]+1,P[1]-1,1.6,1.6,K.org);
  /* bare arm that draws: it has done this for years */
@@ -246,7 +246,7 @@ function jelly(s,p,t,o={}){const L=12.4,b=body(p,{leg:L,torso:14,t,neck:3.6,head
  s.ell(h[0]-1.4,h[1]-1,5.3,5.6,K.hairs);face(s,h,K.skin,K.sea[1],{lip:K.cor[1]});s.px(h[0]+1,h[1]+3,K.cor[1]);s.px(h[0]+2,h[1]+3,K.cor[2]);
  s.poly([[h[0]-5.6,h[1]],[h[0]-4,h[1]-6],[h[0],h[1]-7.4],[h[0]+4.6,h[1]-5.6],[h[0]+6,h[1]-1.6],[h[0]+4.4,h[1]-2.4],[h[0]+2.6,h[1]-1.6],[h[0]+1,h[1]-2.6],[h[0]-.4,h[1]+1],[h[0]-.6,h[1]+7],[h[0]-3,h[1]+5]],K.hairs);s.line(h[0]-2,h[1]-6,h[0]+3,h[1]-5,K.hairs[2]);s.px(h[0]-1,h[1]+7,K.cor[1]);
  for(const[x,y]of[[-3,-5],[-1,-6]])s.ell(h[0]+x,h[1]+y,1.3,1.3,K.cor);
- const eF=ik(sF,hF,8.2,8.2,p.bF||1),tip=siphon(s,p.grip?add(ch,...p.grip):eF.h,p.w,t,o.fill??.55,0);if(p.two)armB();
+ const eF=ik(sF,hF,8.2,8.2,p.bF||1),tip=(o.arm||siphon)(s,p.grip?add(ch,...p.grip):eF.h,p.w,t,o.fill??.55,0);if(p.two)armB();
  s.cap(...sF,...eF.e,2.3,1.9,K.skin);s.cap(...eF.e,...eF.h,2.1,1.7,K.sea);s.line(...add(eF.e,-2,-1),...add(eF.e,2,1),K.cor[1]);s.ell(...eF.h,1.7,1.7,K.skin);s.cap(...sF,...L3(sF,eF.e,.5),2.9,3.3,K.pearl);s.line(...add(L3(sF,eF.e,.6),-3,1),...add(L3(sF,eF.e,.6),3,1),K.cor[1]);
  rimOn();return{tip,h,ch,hip,hand:eF.h}}
 /* the other idea: a pale noble who takes a glass of everything */

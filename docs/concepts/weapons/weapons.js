@@ -92,5 +92,5 @@ function holdNew(id,w,pose,t){const f=NEW[w],s=new Spr(id?140:170,id?110:140);if
  else if(id==='tallow'){const g=(S,h,a,T)=>{const n=pt(h,a,13);for(let i=0;i<2;i++)s.ell(...pt(h,a,i*1.4),1,1,i%2?C.iron:C.brass);f(S,n,T);return n};WEAP.tallow=[g,g]}else WEAP[id]=[f,f];
  HERO[id](s,POSE[id][pose],t);[WEAP[id],claw,lantern,gear[id]]=old;s.done();return s.c}
 function soloNew(kind,w,t){const f=NEW[w],P=kind==='Polearms',s=new Spr(P?84:54,P?84:54);if(kind==='Lanterns')f(s,[27,27],t);else if(kind==='Gauntlets')f(s,pt([24,30],310,12),[24,30],130,t,1);else if(P)f(s,[36,48],w==='quarter'||w==='rounds'?140:160,t);else f(s,kind==='Blades'?[13,40]:w==='quill'?[22,33]:[20,35],135,t);s.done();return s.c}
-Object.assign(window,{SET12,holdNew,soloNew});
+Object.assign(window,{SET12,holdNew,soloNew,NEW12:NEW});
 })();
