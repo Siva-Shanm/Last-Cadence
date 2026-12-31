@@ -271,5 +271,5 @@ function noble(s,p,t,o={}){const L=13.4,b=body(p,{leg:L,torso:15,t,neck:4,head:5
  s.cap(...sF,...eF.e,2.4,2,K.wine);s.cap(...eF.e,...eF.h,2.1,1.6,K.wined);s.cap(sF[0]-.6,sF[1]-1,sF[0]+.6,sF[1]+1,3,3,K.wine);s.line(sF[0]-3,sF[1]+2,sF[0]+3,sF[1]+2,K.bone[1]);s.ell(...eF.h,1.7,1.7,K.pale);return{tip,h,ch,hip,hand:eF.h}}
 const JP={idle:{lean:-2,hd:4,lF:10,kF:0,lB:-10,kB:-16,w:164,hF:[14.6,4],hB:[-5,13],bF:1,bB:1,wind:0},
  stab:{lean:16,hd:-8,lF:44,kF:0,lB:-36,kB:-52,w:92,hF:[15,4],hB:[2,8],bF:1,bB:1,two:1,wind:9}};
-Object.assign(window,{NH:{ik,add,L3,cloth,M,SW,SH,X0,GY,K,Q,curve,thread,strand,heroes:{parry:[parry,PP],archer:[archer,AP],warden:[warden,WP],jelly:[jelly,JP],noble:[noble,JP]}}});
+Object.assign(window,{NH:{sheet,body,legs,face,glaive,hornbow,greatbow,siphon,braid,ik,add,L3,cloth,M,SW,SH,X0,GY,K,Q,curve,thread,strand,heroes:{parry:[parry,PP],archer:[archer,AP],warden:[warden,WP],jelly:[jelly,JP],noble:[noble,JP]}}});
 })();

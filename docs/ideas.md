@@ -67,7 +67,7 @@ Moves of the Falter support and the half healer are drawn too, in `kits2.js` (pa
 - All four ultimate sounds.
 
 Still missing before the build, suggested to the user, no answer yet:
-- Skins, one each: Ocellus Hundred-Eyed Oracle (white and gold, a ring of floating eyes behind him), Sagitta Foxfire Huntress (white and red, a fox mask, tails of violet fire), Harrow Wyrmslayer (black armour, a dragon skull as the big shoulder), Velella Abyssal Empress (black, lit from inside like something from the deep sea).
+- Skins, drawn in `docs/concepts/falter/skins.js`, waiting for the user's word: Ocellus Hundred-Eyed Oracle (white and gold, a ring of ten eyes, one opens for each stored parry), Sagitta Foxfire Huntress (white fur, red silk, a fox mask, three tails, nine while her bow burns), Harrow Wyrmslayer (a dragon skull as a helm: as a shoulder it hid his face; a wing as his cape), Velella Abyssal Empress (deep-sea dark, a glowing heart, a crown of spines, a lure behind her). They use the same poses and options as the heroes, so every move works with them. Pictures and videos: `skins.py`, page: `skinpage.py`.
 - Unlocks, sparks plus a goal: Ocellus 35 after 100 parries, Sagitta 35 after 30 Falters, Harrow 30 after beating 5 elites, Velella 25 after reaching the Conservatory.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
