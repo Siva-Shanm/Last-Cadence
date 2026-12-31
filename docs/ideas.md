@@ -35,7 +35,14 @@ Kits. Agreed in idea, all numbers are starting points. The 15% rule at the end i
 - Half healer (Tide). Hits on Faltered enemies heal whoever landed them, a limited number of times per Falter. Skill: small heal, and that ally's hits drain a little more for 2 turns. Ultimate: hits everyone, heals the team for part of the damage, more on Faltered enemies. The hollow weapon fills with light as she siphons. Never defending must not get stronger: Falter can be reached without defending.
 - Against constant Falter: each time an enemy recovers in the same fight, its Cadence comes back 15% bigger. Today it always comes back the same. Would touch every team, so simulate first.
 
-Open: the weapon type the Falter DPS and the support share. Suggested: bows (a short fast one for her, a greatbow for him), chain blades, or ring blades. Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
+Decided: **bows** for the Falter DPS (short, fast) and the support (a greatbow taller than he is, asymmetrical like a yumi, the arrow stays in the marked enemy). Not to be drawn before the user says so.
+
+Looks, suggested and NOT agreed, questions are with the user. Every newer hero has one big shape of their own (crow, wings, ring, mane), so these need one too:
+- Parry DPS: ivory and ink, tall and lean, blindfolded, long black hair tied high, coat hanging off one shoulder. Shape: a faint second self standing just behind him. A slim glaive with ten marks along the shaft that light up, one for each stored parry.
+- Falter DPS: deep violet and copper, a hunter who crouches low, half mask with horns, one very long braid. Short black bow shaped like horns, arrows of violet light.
+- Support: silver and burnt orange, broad and calm, one huge shoulder plate, long scarf. Shape: the greatbow itself.
+- Half healer: pearl, sea green and coral, a wide sheer hood and trailing strands like a jellyfish. Hollow glass blade that fills up. Other idea: a pale noble in wine red, a darker take on siphoning.
+- The release must not look like Acheron's ultimate (black and white, red, background shatters like glass): keep the lilac of Echo and let the picture itself slide apart along the cut. Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
