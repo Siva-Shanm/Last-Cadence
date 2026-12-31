@@ -4,7 +4,7 @@
 
 ## Status
 - Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 (section "Version 0.9 rules", on top of all older sections) is built, waiting to be played.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 is built and played. Version 0.10 (section "Version 0.10 rules", on top of all older sections) is built, waiting to be played.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -25,6 +25,7 @@
 - `glass.js`: the Conservatory's plants, glasshouse, foes and the Perennial (drawings and poses). `gardeners.js`: their stats, plans and attack effects. `keepers.js`: the Potter and the potting shed
 - `sound.js`: plays the recordings, which piece of a sound belongs to which moment. `skins.js`: the 8 skins. `arms.js`: the 8 newer general weapons and every hero's version of a shared weapon
 - `heroes.js`: hero drawing and weapon sprites. `heroes2.js`: Fathom, the crow and Ode. `heroes3.js`: Maul, Vigil and the crystal lion. `bellwarden.js`: boss drawing
+- The four of 0.10: `four.js` (drawings, poses, bows, polearms), `four_skins.js`, `four_rules.js` (what they add to the rules), `four_moves.js` (the clip engine: `play(c, name, len, cues)`), then `four_moves2.js` Sagitta, `four_moves3.js` Harrow and Velella, `four_moves4.js` Ocellus
 - `data.js`: heroes, weapons, costs, moves. `foes.js`: enemies (stats, plans, drawing)
 - `combat.js`: rules, hero moves, enemy turns, turn loop
 - `pride.js`: Maul's and Vigil's moves, charging, and `sol`/`solB` (solid shapes drawn over or behind the fighters)
@@ -37,7 +38,7 @@
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` ten teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `rules_h.py` the four heroes of 0.10 with every move, Duskmark, pair and weapon, and the damage counter, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` 18 teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
@@ -86,7 +87,21 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
-## Version 0.9 rules (newest, they win over anything older here)
+## Version 0.10 rules (newest, they win over anything older here)
+- Twelve heroes, two new weapon types. Polearms: Ocellus and Velella. Bows: Sagitta and Harrow. 3 or 4 pairs for each new hero, not one with everybody. `isFour(id)`. Numbers in `OCE`, `SAG`, `HAR`, `VEL`. All of it is off under `RULE_OLD` (`RULE.arms`).
+- Ocellus (he, Echo, parry damage): each parry of the team is stored (`eyes`, his own twice, at most 10). Skill Heavy Lids: a stance (`stance`), enemies aim at him, 40% less damage, and his next basic becomes Eyes Open, bigger for each parry since (`seen`). Ultimate: one strike for each stored parry (`volleys`).
+- Sagitta (she, Shade, Falter damage): Cadence she would drain from an enemy in Falter becomes damage (`cadHit`, `sagConv`). Whenever somebody Falters she shoots for free (`G.fair`, `fairGame()`, after the move). Ultimate: Violet Hour (`dusk` on the fighter) for a few turns, other animations and a small damage boost.
+- Harrow (he, Iron, Falter support): his skill leaves an arrow in one enemy (`pin`), which adds 40% to every drain. His ultimate takes at most 60% of a full bar (`rowCad`), so it never empties one by itself. He never makes Falter longer.
+- Velella (she, Tide, half healer): hits on an enemy in Falter heal whoever lands them (`sips`, `sip()`), 4 times a Falter. Parries fill her glass (`fill`, a fifth each, dodges half) and the skill heals more for it. Ultimate: heals by what it deals. Keep healing tied to parries: flat healing only helps those who never defend.
+- Moves are clips drawn on a clock. A clip never decides anything: damage happens in its cues. Ocellus' parries (`warded`) run beside the rules, so the parry timing is untouched, and he skips most of the shared parry flash.
+- A hit marked `quick` is one of many small ones: quiet sound, small number.
+- Damage counter: `tally(v)` adds up everything one attack did to all enemies, `G.act` says which attack, `showTally()` draws it top right.
+- `HIRE`: Ocellus 35 after 100 parries, Sagitta 35 after 30 Falters, Harrow 30 after 5 elites, Velella 25 after reaching the Conservatory.
+- The bots play them by `BOT4` in `tests/harness.py`. A bot that renewed Ocellus' stance instead of attacking made him look half as strong as he is: check the bot before the hero.
+- `run_sim.py` also takes `"hard":1` with pairs, and `"OCE":{..}` and so on to try numbers. `TEAMS="a+b+c" bosses.py` tests single teams.
+- 100 runs each, same bot, past the Bellwarden / winning. First run: no defence 0 / 0, 40% dodge 24 to 46 / 1 to 11, 30% parry + 40% dodge 77 to 89 / 60 to 74, the same as 0.9 measured on the same day. Later runs 19 / 4, 43 / 30, 94 / 83. Hard 54 / 30. Bastion and Velella never defending 18 / 6, Tallow and Velella 21 / 5, do not let that grow.
+
+## Version 0.9 rules
 - Refrains (`REFRAIN`): every free upgrade belongs to one of five. `refHas(k)` counts, level II as two, pairs not at all. `ref(k, n)` asks for a step (2, 4, 6, 8). A new upgrade in `BOON` has to go into one.
 - Duskmarks (`DUSK`): after an elite, 2 at random for heroes who were in the team that beat it, keep 1 for this run. `RUN.omen` is the offer (blocks the climb, saved), `RUN.dusk` what you have. `dusk(id)` has it, `dm(id)` has it and the hero stands. Every new hero needs three.
 - Both are off in practice and for `golden.py`. Whatever deals damage, drains Cadence or moves turns is in `foretell`, `drains` and `forecast`; `rules_c.py` and `rules_e.py` roll them at random. Ultimates that hit take their numbers from `ULTS`.
@@ -178,7 +193,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 ## Later, agreed so far (not built, wait for the go-ahead)
 The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level.
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
-- Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian, Bloodlotus. Bows for the other two: Shrikewing, Lodestar, Widowsilk, Winterbourne. Drawings in `docs/concepts/weapons`. All locked, with the four new heroes' looks, moves, names and ultimate sounds: see `docs/ideas.md`.
+- Polearms, bows and the four heroes are built (0.10). Their design notes: `docs/version-0.10.md`, drawings in `docs/concepts/weapons` and `docs/concepts/falter`.
 - Music, with the next area.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.

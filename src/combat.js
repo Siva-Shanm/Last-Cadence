@@ -81,7 +81,7 @@ const energy=(c,v)=>{if(!c.alive)return;const m=DEF[c.id].maxE,was=c.e;c.e=Math.
 const pinned=f=>f.pin>0?1+HAR.mark:1;
 function drain(f,v){if(f.falter||f.hp<=0)return;if(f.pin>0){const w=v*HAR.mark;f.more=(now-(f.moreT??-9)<.8?f.more||0:0)+Math.min(w,Math.max(0,f.cad-v));f.moreT=now;deed('harrow',Math.min(w,f.cad));v+=w}f.cad=Math.max(0,f.cad-v);if(f.cad<=0)falter(f);else if(f.d.drained)f.d.drained(f)}
 const slip=()=>{const b=G.h.bastion;return 3000*(1+(b&&b.alive?stat(b,'dis')/100:0))*(1+.25*up('silence'))*(ref('falter',6)?1.1:1)};
-function falter(f){const d=slip(),s=spot(f);f.falter=true;f.sips=VEL.sips+(armed('velella','siphon')?4:0)+(dusk('j1')?2:0)+(duo('rj')?2:0);feat('fell');if(G.h.sagitta&&G.h.sagitta.alive&&!G.fair.includes(f))G.fair.push(f);if(G.active===f){f.late+=d;f.cut=true}else f.dist+=d;
+function falter(f){const d=slip(),s=spot(f);f.falter=true;f.sips=VEL.sips+(armed('velella','siphon')?4:0)+(dusk('j1')?2:0)+(duo('rj')?2:0);feat('fell');if(dm('r3')&&f.pin>0){point1();pop(s.cx,s.ty+14,'+1 skill point','#f0905a',20,1.1)}if(G.h.sagitta&&G.h.sagitta.alive&&!G.fair.includes(f))G.fair.push(f);if(G.active===f){f.late+=d;f.cut=true}else f.dist+=d;
  if(f.charge){f.charge=0;say(`Falter! ${f.d.big} cancelled`,1.8)}
  else if(f.id==='cantor'&&G.foes.some(o=>o.song)){for(const o of G.foes)o.song=0;say('Falter! The song breaks',1.6)}
  else say(f.d.boss?'Falter!':f.name+' Falters!',1.5);
@@ -225,7 +225,7 @@ const RIG={
   hit(f,h,tg,team,sl){pose(f,'strike',.08);const c=h[3]===1?'#ff4a3a':'#ffe9a6';if(team)for(let i=0;i<3;i++)fxAdd('wave',{x:f.tip.x,y:f.tip.y+8,x1:70,c,d:sl+i*.09,r:20+i*8});else{const o={x:f.tip.x,y:f.tip.y};fxAdd('orb',{o,c,d:sl+.03});tween(o,{x:tg[0].x+6,y:tg[0].y-24},sl,'in')}},
   end(f){f.glint=0},parried(){},rest(f){rest(f);tween(f,{x:f.hx},.4,'io')}}};
 
-function parried(c,first){if(c.id==='vigil')lampRing(c);fxAdd('ring',{x:c.x+16,y:c.y-26,c:'#fff6ea',d:.3,r:40});fxAdd('star',{o:{x:c.x+16,y:c.y-26},c:'#fff6ea',d:.25});burst(c.x+16,c.y-26,['#fff6ea',DEF[c.id].col,'#ffd15c'],26,190);if(first)pop(c.x+10,c.y-56,G.streak>1?'Parry x'+G.streak:'Parry','#fff6ea',30);energy(c,5);if(c.id==='vesper')c.flow=Math.min(3,c.flow+1)}
+function parried(c,first){if(c.id==='vigil')lampRing(c);/* Ocellus draws his own */if(c.id!=='ocellus'||!RULE.arms){fxAdd('ring',{x:c.x+16,y:c.y-26,c:'#fff6ea',d:.3,r:40});fxAdd('star',{o:{x:c.x+16,y:c.y-26},c:'#fff6ea',d:.25})}burst(c.x+16,c.y-26,['#fff6ea',DEF[c.id].col,'#ffd15c'],c.id==='ocellus'?7:26,190);if(first)pop(c.x+10,c.y-56,G.streak>1?'Parry x'+G.streak:'Parry','#fff6ea',30);energy(c,5);if(c.id==='vesper')c.flow=Math.min(3,c.flow+1)}
 async function strike(f,h,tg,m,weak){const[wind,,mult,t0]=h,type=t0===2&&!RULE.gold?1:t0||0,rig=RIG[f.d.rig],sl=rig.slam(f,h),team=m.team;
  rig.wind(f,h,tg);await wait(wind);
  if(!alive().length||f.hp<=0)return false;const ti=now+sl;rig.flash(f,h,type);sig={type,t:now,ti,tg,at:rig.from(f,h)};react.type=type;if(teaching())coach.hit(type,ti);SFX.warn(type,sl+GR);rig.hit(f,h,tg,team,sl);

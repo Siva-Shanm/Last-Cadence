@@ -6,6 +6,8 @@ function sip(c,f){const v=standing('velella');if(!v||!c.alive||!(f.sips>0)||stat
  deed('velella',got);const s=spot(f);motes([s.cx,s.cy],()=>[c.x,c.y-26],['#ff9a86','#ffd8cc','#8ceadb'],5)}
 /* Velella's glass: each parry of the team since her last skill is a fifth, a dodge half of that. The fuller it is, the more the skill heals */
 const cupHeal=c=>stat(c,'hp')*(VEL.heal+VEL.per*VEL.cup*c.fill),cupUp=n=>{const v=standing('velella');if(v)v.fill=Math.min(1,v.fill+n/VEL.cup)};
+/* parries stored without a parry */
+const keepEye=(o,n)=>{o.eyes=Math.min(OCE.max,o.eyes+n)};
 /* every parry: Bloodlotus opens, Ocellus stores it */
 function onParry4(f,tg){cupUp(1);for(const c of alive())if(wears(c,'lotus'))c.petal=Math.min(5,c.petal+1);
  const o=standing('ocellus');if(!o)return;const own=tg.includes(o),was=o.eyes;o.eyes=Math.min(OCE.max,o.eyes+(own?OCE.own:1));if(o.stance){o.seen=Math.min(OCE.top,o.seen+1);if(own&&duo('ej'))heal(o,stat(o,'hp')*.04,G.h.velella)}if(own)warded(o,f);if(o.eyes>=OCE.max&&was<OCE.max){deed('ocellus');pop(o.x,o.y-70,'All ten stored','#c9a8ff',22,1.2)}}
@@ -21,4 +23,4 @@ Object.assign(ULTS,{ocellus:c=>stat(c,'atk')*(OCE.base+OCE.cut*c.eyes),sagitta:c
 const arrows=c=>SAG.n+(dusk('s2')?2:0)+(duo('hs')&&c.buffs.some(b=>b.n==='Quicken')?2:0);
 /* Sagitta's free shots, for everybody who fell since the last time */
 async function fairGame(){const c=standing('sagitta');if(!c){G.fair=[];return}
- while(G.fair.length&&!over()){const f=G.fair.shift();if(!f.falter||f.hp<=0||!c.alive)continue;for(let i=0;i<(duo('sr')&&f.pin>0?2:1);i++){if(f.hp<=0)break;G.act++;await freeShot(c,f)}if(duo('es')&&standing('ocellus')){const o=G.h.ocellus;o.eyes=Math.min(OCE.max,o.eyes+1)}if(duo('vs')&&f.hp>0)f.mark=(f.mark||0)+1;if(dm('r3')&&f.pin>0){point1();pop(spot(f).cx,spot(f).ty+14,'+1 skill point','#f0905a',20,1.1)}}}
+ while(G.fair.length&&!over()){const f=G.fair.shift();if(!f.falter||f.hp<=0||!c.alive)continue;for(let i=0;i<(duo('sr')&&f.pin>0?2:1);i++){if(f.hp<=0)break;G.act++;await freeShot(c,f);if(duo('es')&&standing('ocellus'))keepEye(G.h.ocellus,1)}if(duo('vs')&&f.hp>0)f.mark=(f.mark||0)+1;}}

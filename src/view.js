@@ -239,7 +239,7 @@ function extra(e,f){const u=now-(f.moreT??-9);if(u>.8||!(f.more>0)){if(e.style.o
 /* everything one attack did to all enemies together */
 function showTally(){const t=G.tally,e=$('tally'),u=t?now-(t.t??-99):99,on=G.on&&t&&t.n>=1&&u<2.4;e.classList.toggle('on',!!on);if(on){const s=n0(t.n)+(t.h>1?`<i>${t.h} hits</i>`:'<i>1 hit</i>');setHTML('tally',s)}}
 function live(){showTally();const b=G.boss;$('boss').className=edge(b);
- if(b.d.boss){$('bh').style.width=$('bg2').style.width=b.hp/b.max*100+'%';$('bc').style.width=(b.falter?0:b.cad/b.maxCad*100)+'%';extra($('bx'),b);setHTML('bs',foeStates(b).map(a=>stat1(...a)).join('')+(b.falter?'Faltered':'Cadence '+n0(b.cad)))}
+ if(b.d.boss){$('bh').style.width=$('bg2').style.width=b.hp/b.max*100+'%';$('bc').style.width=(b.falter?0:b.cad/b.maxCad*100)+'%';extra($('bx'),b);setHTML('bs',foeStates(b).map(a=>stat1(...a)).join('')+(b.falter?' Faltered':' Cadence '+n0(b.cad)))}
  else G.foes.forEach((f,k)=>{const e=$('f-'+k);if(!e)return;e.hidden=!f.alive||!G.on;const wpx=clamp(46*eye.z,narrow?52:66,190),px=clamp(eye.ox+f.x*eye.z-wpx/2,3,Math.max(3,view.w-wpx-3)),py=Math.max(narrow?46:4,eye.oy+(f.y-f.d.tall-20)*eye.z);e.style.width=wpx+'px';e.style.height=(f.d.tall+22)*eye.z+'px';e.style.translate=`${px}px ${py}px`;e.className='foe'+(pick&&G.target===f?' on':'')+(react.on&&!react.src.includes(f)?' dim':'')+edge(f);$('fh-'+k).style.width=$('fe-'+k).style.width=f.hp/f.max*100+'%';$('fc-'+k).style.width=(f.falter?0:f.cad/f.maxCad*100)+'%';extra($('fx-'+k),f);setHTML('fs-'+k,foeStates(f).map(a=>stat1(...a)).join(''))});
  const sb=$('btns');if(sb.dataset.sig!==(sig?''+sig.type:''))sb.dataset.sig=sig?sig.type:'';
  $('streak').textContent=G.streak>1?'Parry streak '+G.streak:'';betLine();
