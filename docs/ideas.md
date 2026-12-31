@@ -2,6 +2,14 @@
 
 The one list of everything the user said for "later" or "down the line", and of ideas worth keeping. Add to it in the same turn something is said. When the user asks what to build next, or whether they forgot something, start here. When something is built, move it to the bottom. Rules of what exists are in `CLAUDE.md`.
 
+## Next version (1.0 or 0.10), being discussed. Do not build before the user says so
+Said by the user on 31 Dec 2026, after playing 0.9 (Refrains and Crossroads checked, one new elite met, no complaints about the balance):
+- **Three heroes built around Falter**: a DPS, a support, and a half healer, half support. All three have to add damage somehow. Needs balancing.
+- **A parry DPS** with parries of their own.
+- **Total damage**: one number in the top right corner for everything a single attack did to all enemies together. A small thing, could come before the version.
+
+Open: whether these four take the place of the "2 new heroes with polearms" below, and whether they come before the next area. Suggested: yes to both, two of them carry the polearms, and one each for Shade, Iron, Echo and Tide, so every element has two heroes. That makes 12, the number planned. Each needs three Duskmarks, 3 or 4 pairs, an ultimate sound and a skin. Drawings first.
+
 ## With the next area (the version after)
 - The third area. One after noon must be evening, maybe as a choice between two evening areas. At least 4 areas in the end.
 - **Music, together with that area** (decided 30 Dec 2026). Samples first, as with the sounds.
