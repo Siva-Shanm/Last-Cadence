@@ -56,9 +56,11 @@ The user approved the second round of clips ("everything is fine"). Open, only b
 
 Drawn at the user's request: ideas 1 and 2 together, as `parry-ultimate-echo` in `kits.js`. The version before it stays untouched as `parry-ultimate`, in case the user wants it back, so do not delete it. Page with both: `ultpage.py`. **Picked: the new one, `parry-ultimate-echo`** (user, 31 Dec 2026). In the game it has to be shorter than the clip, about 6 to 7 seconds, and it shows as many echo shards as parries are stored.
 
-Moves of the Falter support and the half healer are drawn too, in `kits2.js` (page: `kitpage2.py`). **Locked by the user (31 Dec 2026): both looks in version A, all seven moves, and the names Harrow (support) and Velella (half healer).** Both ultimates have to be shorter in the game than in the clips, and Harrow's should drain a lot but not empty every full bar. Names still open for the other two, the user asked for more: Ocellus, Wergild or Abeyance (or Quietus) for the parry DPS, Aconite, Actaea or Larkspur (or Gloam) for the Falter DPS.
+Moves of the Falter support and the half healer are drawn too, in `kits2.js` (page: `kitpage2.py`). **Locked by the user (31 Dec 2026): both looks in version A, all seven moves, and the names Harrow (support) and Velella (half healer).** Both ultimates have to be shorter in the game than in the clips, and Harrow's should drain a lot but not empty every full bar. **Names, decided by the user: Ocellus (parry DPS), Sagitta (Falter DPS), Harrow, Velella.**
 - Support: one heavy shot. Skill: the arrow stays in the enemy, every hit drives it deeper, the extra drain shows in orange on the bar. Ultimate: he plants the bow, it grows, and one arrow drags the whole row along.
 - Healer: she stabs and drinks, the glass fills. Skill: a small jellyfish swims to an ally, heals, and melts into their weapon. Passive: whoever hits an enemy in Falter is healed. Ultimate: the sea comes in, a great jellyfish drinks from all of them, and small ones heal the team.
+
+Still missing before the build (suggested to the user, no go-ahead yet): general weapons, four a type (polearms have three: Gravewind, Cinderhook, Meridian; bows have none), names for the four signatures, an ultimate sound and a skin for each hero, and how each one is unlocked.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 
