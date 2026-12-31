@@ -60,11 +60,15 @@ Moves of the Falter support and the half healer are drawn too, in `kits2.js` (pa
 - Support: one heavy shot. Skill: the arrow stays in the enemy, every hit drives it deeper, the extra drain shows in orange on the bar. Ultimate: he plants the bow, it grows, and one arrow drags the whole row along.
 - Healer: she stabs and drinks, the glass fills. Skill: a small jellyfish swims to an ally, heals, and melts into their weapon. Passive: whoever hits an enemy in Falter is healed. Ultimate: the sea comes in, a great jellyfish drinks from all of them, and small ones heal the team.
 
-Weapons and ultimate sounds are drawn and made, waiting for the user's pick (`docs/concepts/weapons/bows.js`, `docs/concepts/sounds/make4.py`):
-- Bows, keep four of five (scores mine): Shrikewing 9, Lodestar 9, Widowsilk 8, Winterbourne 7, Briarwake 6. Fourth polearm, one of two: Swallowtail 9, Bloodlotus 7. Effects are first guesses, in `bowpage.py`.
-- Signature names, my pick first: Ocellus Second Sight or Sleepless, Sagitta Duskthorn or Hindmoon, Harrow Ironbough or Worldsend, Velella Ebbglass or Deepthirst.
+**Weapons, names and sounds, locked by the user (31 Dec 2026).** Drawings in `docs/concepts/weapons/bows.js`, sounds in `docs/concepts/sounds/make4.py`. Effects are first guesses, in `bowpage.py`, and still have to be simulated.
+- Bows (Sagitta, Harrow): Shrikewing, Lodestar, Widowsilk, Winterbourne. Briarwake was turned down, do not bring it back.
+- Polearms (Ocellus, Velella): Gravewind, Cinderhook, Meridian, Bloodlotus. Swallowtail was turned down.
+- Signatures: Ocellus Second Sight, Sagitta Duskthorn, Harrow Ironbough, Velella Ebbglass.
+- All four ultimate sounds.
 
-Still missing before the build (suggested, no go-ahead yet): a skin for each hero, and how each one is unlocked.
+Still missing before the build, suggested to the user, no answer yet:
+- Skins, one each: Ocellus Hundred-Eyed Oracle (white and gold, a ring of floating eyes behind him), Sagitta Foxfire Huntress (white and red, a fox mask, tails of violet fire), Harrow Wyrmslayer (black armour, a dragon skull as the big shoulder), Velella Abyssal Empress (black, lit from inside like something from the deep sea).
+- Unlocks, sparks plus a goal: Ocellus 35 after 100 parries, Sagitta 35 after 30 Falters, Harrow 30 after beating 5 elites, Velella 25 after reaching the Conservatory.
 
 Suggested order: damage counter and parry DPS, then the three Falter heroes together. The next area after this version. 3 or 4 pairs each. Drawings before building.
 

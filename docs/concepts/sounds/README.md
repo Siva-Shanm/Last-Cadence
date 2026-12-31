@@ -6,7 +6,7 @@ New sounds, made offline and mastered. The chosen ones are in the game, in `src/
 - Round 2 (`make2.py`): Steel closer to Sekiro, hurt two half steps lower, new sounds for the rest of the game. The user chose Razor for the blade and Snap for the crit. Rejected: skill point gained (`point`) and the element layers (`el-*`). Do not bring them back.
 - Round 3 (`make3.py`): one ultimate per hero, in pieces (`open`, each hit, `end`). They replace `ultstart`, `lastword` and `faultline`. All eight are locked by the user. Every future hero needs one too.
 
-- Round 4 (`make4.py`, `mix4.py`): the ultimates of Ocellus, Sagitta, Harrow and Velella in pieces, placed on the concept clips from `../falter`. Waiting for the user's word. Needs the same packs plus `large-wings-flap`. `LEAD4` holds the impacts.
+- Round 4 (`make4.py`, `mix4.py`): the ultimates of Ocellus, Sagitta, Harrow and Velella in pieces, placed on the concept clips from `../falter`. Locked by the user. Needs the same packs plus `large-wings-flap`. `LEAD4` holds the impacts.
 
 ## Attack speed (agreed direction, not built)
 `step()` runs the game at 1.5x or 2x only while `G.busy` and not `react.on`, and hit stops (`freeze`) are never sped up.

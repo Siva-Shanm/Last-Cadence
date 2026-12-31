@@ -178,7 +178,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 ## Later, agreed so far (not built, wait for the go-ahead)
 The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level.
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
-- Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian. Drawings in `docs/concepts/weapons`.
+- Polearms, scythes included (picked by the user): plain weapons, not work tools, on the back at rest. They arrive with 2 new heroes who use them: Gravewind, Cinderhook, Meridian, Bloodlotus. Bows for the other two: Shrikewing, Lodestar, Widowsilk, Winterbourne. Drawings in `docs/concepts/weapons`. All locked, with the four new heroes' looks, moves, names and ultimate sounds: see `docs/ideas.md`.
 - Music, with the next area.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
