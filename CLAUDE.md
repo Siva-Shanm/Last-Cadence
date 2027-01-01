@@ -3,8 +3,8 @@
 2D pixel-art, turn-based roguelike (PokeRogue loop, Star Rail / Expedition 33 combat). "Last Cadence" is a working title; the user rejected "Hollow Toll".
 
 ## Status
-- Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Practice against a boss, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 is built and played. Version 0.10 (section "Version 0.10 rules", on top of all older sections) is built, waiting to be played.
+- Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Trials for every hero, a boss trial, a defence trainer, the book, shop, free picks, saves, hard mode.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 is built and played. Versions 0.10 and 0.11 (sections below, the newest win) are built, waiting to be played. 0.11 is everything outside fights. 0.12 is the last station, not started, needs its own go-ahead.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -34,10 +34,11 @@
 - `icons.js`: items, level markers, status icons, shop scene. `icons2.js`: icons for upgrades, pairs, relics and events
 - `keep.js`: sparks, Keepsakes, who can turn up, deeds, and `ready()`, which brings old saves up to date. `marks.js`: achievements, Mirrors, buying heroes and the window for all of it. `talk.js`: everything the shopkeepers say
 - `run.js`: route, upgrades, economy, saves, `TUNE` difficulty numbers
-- `title.js`: the two title pictures. `settings.js`: the settings and pause window. `tools.js`: the testing section in it. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
+- `title.js`: the two title pictures. `settings.js`: the settings and pause window. `tools.js`: the testing section in it. `view.js`: WebGL pipeline, effects, HUD, character window. `camp.js`: shop and start screens. `tales.js`: events, wagers, the boss reward. `info.js`: defend signal, enemy window, keyboard movement in menus. `lessons.js`: the tutorial. `controls.js`: every key and the controller. `trials.js`: hero trials, boss trial, defence trainer. `book.js`: the book and past runs. `flow.js`: menus and boot. `cloud.js`: login, save slots, sync, run history
 - `supabase/migrations`: the database, already applied to the project
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
+- `trials.py [FOLDER/] [hero ...]` plays every hero trial, every attack in the trainer, the book and past runs. `controls.py` changed keys and a fake controller. `layout.py text=1.25` the same screens with the largest text
 - `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `rules_h.py` the four heroes of 0.10 with every move, Duskmark, pair and weapon, and the damage counter, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` 18 teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
@@ -87,7 +88,17 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
-## Version 0.10 rules (newest, they win over anything older here)
+## Version 0.11 rules (newest)
+- Keys: `ACTS` in `controls.js` is the only list (keyboard, controller, when it applies). Never compare a key anywhere else, ask `useAct` or `keyName(action)`. Changes are in `SET.keys`, per device. Arrows and WASD always move and cannot be given to anything, Escape always backs out. A taken key swaps, or the note says what is in the way.
+- Controller: `padPoll` runs once a frame before the game moves. Only tested with a fake one.
+- Text size is `--fs` on `:root`: new CSS writes body text as `calc(var(--fs)*18px)`. On screens under 430px the fight itself stays at 1. `SET.sig` scales the defend signals, never the timing.
+- Trials (`TRIAL` in `trials.js`): any hero, owned or not. Team from simulating all 220 teams. A new hero needs an entry with goals. `told(hero, move)` hears about every move, `held` lets the last enemy get back up until every goal is done, `need` tops up energy or points. They pay nothing and save nothing. `lent` keeps the player's own practice team as it was.
+- Trainer: `drillList(foe)` takes the attacks from `FMOVES`, `f.drill` replaces the plan. It can be left in the middle of an attack, real fights cannot.
+- The book: `META.seen` (`f` enemies, `u` upgrades, pairs, relics), written by `see()`, never in practice or skipped runs. Weapons and heroes come from `META.known`. `ready()` fills it in for older saves.
+- Past runs: `notePast` keeps 40 a slot on the device, `runs.recap` keeps it online. `snapRun` has everything `recap(won, box, room)` needs. Runs from before have totals only. Apply a migration before the client that needs it goes live: a refused row (400) is dropped.
+- Vesper's touch-up is only a drawing so far: `docs/concepts/vesper`, waiting for a pick.
+
+## Version 0.10 rules
 - Twelve heroes, two new weapon types. Polearms: Ocellus and Velella. Bows: Sagitta and Harrow. 3 or 4 pairs for each new hero, not one with everybody. `isFour(id)`. Numbers in `OCE`, `SAG`, `HAR`, `VEL`. All of it is off under `RULE_OLD` (`RULE.arms`).
 - Ocellus (he, Echo, parry damage): each parry of the team is stored (`eyes`, his own twice, at most 10). Skill Heavy Lids: a stance (`stance`), enemies aim at him, 40% less damage, and his next basic becomes Eyes Open, bigger for each parry since (`seen`). Ultimate: one strike for each stored parry (`volleys`).
 - Sagitta (she, Shade, Falter damage): Cadence she would drain from an enemy in Falter becomes damage (`cadHit`, `sagConv`). Whenever somebody Falters she shoots for free (`G.fair`, `fairGame()`, after the move). Ultimate: Violet Hour (`dusk` on the fighter) for a few turns, other animations and a small damage boost.
@@ -167,7 +178,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 
 ## Controls (chosen by the user)
 - WASD and arrows only ever move: menus, targets, choosing an ally. Never bind anything else to them.
-- Q basic, E skill (E again confirms an ally, Q or Escape backs out), 1-3 ultimates (4 is free), Space parry, F dodge, I enemy info, C characters, Escape steps back or opens the menu. No Shift: it triggers Sticky Keys on Windows.
+- Q basic, E skill (E again confirms an ally, Q or Escape backs out). These are the defaults, all but the arrows can be changed, 1-3 ultimates (4 is free), Space parry, F dodge, I enemy info, C characters, Escape steps back or opens the menu. No Shift: it triggers Sticky Keys on Windows.
 - Defend signals: white circle either, red triangle dodge only, gold diamond parry. The ring on the target closes at the moment of impact.
 - Enemy info pauses, and will not open while defending. `FMOVES` describes the attacks; `rules.py` compares it with the real plans.
 

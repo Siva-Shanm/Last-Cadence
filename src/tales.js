@@ -43,7 +43,8 @@ const BETS={
  spender:['Big Spender','Spend 7 skill points in this fight.','skill',7],answer:['Answer Back','Counter twice in this fight.','counter',2],pockets:['Empty Pockets','Win with no skill points left.','']};
 function betEvent(k){const b=G.bet,d=BETS[b.id];if(b.lost)return;if(k==='whole'?b.id==='whole':d[3]&&d[2]===k){if(b.n<d[3]){b.n++;if(b.n===d[3])say('Wager goal reached. Now win',1.6)}}else if(!d[3]&&d[2]===k){b.lost=true;say('Wager lost',1.4)}}
 const betWon=b=>!b.lost&&(b.id!=='pockets'||G.sp<1)&&(!BETS[b.id][3]||b.n>=BETS[b.id][3]);
-function betLine(){const b=G.on&&G.bet;$('bet').hidden=!b;if(b)setHTML('bet',`<b>${BETS[b.id][0]}</b> ${b.lost?'Lost':BETS[b.id][3]?`${b.n} of ${BETS[b.id][3]}`:b.id==='pockets'?G.sp<1?'Empty':'Not empty':'Holding'}`),$('bet').className=b.lost?'lost':'',$('bet').title=BETS[b.id][1]}
+/* trials.js puts its goal on the same line */let goalLine=()=>false;
+function betLine(){if(goalLine())return;const b=G.on&&G.bet;$('bet').hidden=!b;if(b)setHTML('bet',`<b>${BETS[b.id][0]}</b> ${b.lost?'Lost':BETS[b.id][3]?`${b.n} of ${BETS[b.id][3]}`:b.id==='pockets'?G.sp<1?'Empty':'Not empty':'Holding'}`),$('bet').className=b.lost?'lost':'',$('bet').title=BETS[b.id][1]}
 const canBet=()=>kindOf(RUN.lvl+1)==='normal'&&!(RUN.teach&&RUN.lvl<3);
 
 /* ---------- after a boss: a relic, then a new face ---------- */

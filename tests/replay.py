@@ -28,6 +28,6 @@ with sync_playwright() as p:
     fight(False); pg.wait_for_selector('#over:not([hidden])'); pg.click('#go'); pg.wait_for_function('G.on', timeout=20000); assert ev('[triesLeft(),RUN.lvl,G.foes.every(f=>f.hp===f.max)]') == [0, 1, True]
     fight(False); pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The evening goes on' and ev('RUN') is None
     pg.click('#gt'); assert pg.is_visible('#mb') and not pg.is_visible('#mr')
-    pg.click('#mc'); pg.click('[data-i=tallow]'); pg.click('[data-out=hex]'); pg.click('[data-t=Weapon]'); pg.click('[data-w="1"]'); pg.click('#dx'); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000)
+    pg.click('#mc'); pg.click('[data-i=tallow]'); pg.click('[data-out=hex]'); pg.click('[data-t=Weapon]'); pg.click('[data-w="1"]'); pg.click('#dx'); pg.click('#mp'); pg.click('[data-tv=boss]'); pg.click('[data-go=boss]'); pg.wait_for_function("G.on", timeout=20000)
     assert ev("[IDS.join(),gear.tallow,practice]") == ['vesper,bastion,tallow', 1, True]
     assert not pg.errs, pg.errs; print('replay ok'); b.close()

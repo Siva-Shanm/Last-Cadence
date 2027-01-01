@@ -42,6 +42,8 @@ function ready(m){
  if(!m.v8){/* it had tickets and bonds: every ticket and every bond step pays its 10 sparks back, and so does the Keepsake that only helped with tickets */
   const back=10*(Object.values(m.tix||{}).reduce((a,b)=>a+(b||0),0)+(m.hand?1:0)+Object.values(m.bond||{}).reduce((a,b)=>a+(b||0),0))+(m.keep.stub?6:0);m.sparks+=back;if(back)m.back=back;delete m.tix;delete m.bond;delete m.hand;delete m.keep.stub;m.v8=1}
  /* everyone has the general weapon they start with now, and keeps what they had */for(const i in m.known)if(DEF[i]&&m.known[i])m.known[i][GEN[i]]=1;
+ /* it had no book: everything up to the best level counts as met, and with a finished run so do the upgrades everyone can find */
+ if(!m.seen){const s=m.seen={f:{},u:{}};for(let l=1;l<(m.mile||0);l++)for(const g of l>PER?[...ROUTE2[0][l-PER-1],...ROUTE2[1][l-PER-1]]:ROUTE[l])for(const e of g)s.f[e]=1;if(m.runs>0)for(const u of[...Object.keys(BOON).filter(u=>!BOON[u][2]),...(m.unl||[]),...Object.keys(UPS)])s.u[u]=1;for(const r of m.relics||[])s.u[r]=1}
  return m}
 
 META=ready(store.get('meta')||freshMeta());

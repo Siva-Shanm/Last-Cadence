@@ -65,6 +65,8 @@ Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip
 - Shopkeeper: three drawn (`keepers3.js`, `keepers3.py OUTDIR [clip]`), the user picked the pile of luggage. The Steeper stays free for a later area. The birdcage was not picked, but not rejected either. The ultimate is approved.
 - The weaver has no moves yet, and the second half drawn for her is only new colours and open eyes, so it does not meet the boss rule below. Redo it when the weaving town is built.
 - The weaving town goes to the crossroads, levels 36 to 43.
+- **The station should be harder than the Conservatory** (user, 1 Jan 2027). Check with `run_sim.py`.
+- Phase 1 (outside fights) is built as 0.11 (1 Jan 2027). Vesper's touch-up is drawn twice in `docs/concepts/vesper`, waiting for a pick. Bring for the area: a list of names, music samples.
 
 ## Bosses, a rule from the user (from the third area on, every boss)
 - The second half has to differ a lot from the first: another shape, pose, place or light, not the same drawing in other colours.

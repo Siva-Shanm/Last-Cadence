@@ -42,6 +42,8 @@ try:
     run = lambda i, extra='', val='': f"insert into runs(id,slot,won,level,hard,team,turns,parries,dodges,perfect,version,finished_at{extra}) values('{i}',1,true,15,false,'{{\"vesper\":0}}',90,40,12,8,'0.3',now(){val}) on conflict (id) do nothing"
     ok('log a run', sql(run(R[1]), A) == ''); ok('sent twice is fine', sql(run(R[1]), A) == ''); ok('counted once', sql('select count(*) from runs', A) == '1')
     ok('cannot self-verify', sql(run(R[2], ',verified', ',true'), A).startswith('ERR')); ok('history is permanent', sql('delete from runs', A).startswith('ERR') and sql("update runs set level=1", A).startswith('ERR')); ok('others cannot read it', sql('select count(*) from runs', B) == '0')
+    ok('a run with its recap', sql(run(R[7], ',recap', ",'{\"r\":{\"t\":[]}}'"), A) == ''); ok('it can be read', sql(f"select recap->'r' from runs where id='{R[7]}'", A) == '{"t": []}'); ok('not by others', sql(f"select recap from runs where id='{R[7]}'", B) == '')
+    ok('no endless recap', sql(run(R[8], ',recap', ",jsonb_build_object('x',repeat('a',30000))"), A).startswith('ERR')); ok('a recap is an object', sql(run(R[8], ',recap', ",'[1]'"), A).startswith('ERR')); ok('still permanent', sql("update runs set recap=null", A).startswith('ERR'))
     for t in ('profiles', 'saves', 'runs'): ok('logged out: ' + t, sql(f'select * from {t}', role='anon').startswith('ERR'))
     ok('logged out: save', sql(f"select save_slot(1,'{{}}',null,'{R[7]}')", role='anon').startswith('ERR')); ok('own profile only', sql('select username from profiles', A) == 'Siva_1')
     sql(f"delete from auth.users where id='{A}'"); ok('deleting a player clears everything', sql('select (select count(*) from saves)+(select count(*) from runs)') == '0')

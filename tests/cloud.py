@@ -29,6 +29,10 @@ class Server:
             mine[n] = {'slot': n, 'data': b['p_data'], 'rev': b['p_next'], 'updated_at': time.strftime('%Y-%m-%dT%H:%M:%S+00:00', time.gmtime())}
             if s.lose: s.lose = False; return r.abort()
             return out(200, {'ok': True, 'rev': b['p_next'], 'updated_at': mine[n]['updated_at']})
+        if p.startswith('/rest/v1/runs') and q.method == 'GET':
+            l = [x for x in s.runs.get(u, {}).values()]
+            if 'id=eq.' in p: return out(200, [{'recap': x.get('recap')} for x in l if x['id'] == p.split('id=eq.')[1]])
+            return out(200, [{k: v for k, v in x.items() if k != 'recap'} for x in l if f"slot=eq.{x['slot']}" in p])
         if p.startswith('/rest/v1/runs'): [s.runs.setdefault(u, {}).setdefault(x['id'], x) for x in b]; return out(201)
         if q.method == 'DELETE': mine.pop(int(p.split('eq.')[1]), None); return out(204)
         return out(200, list(mine.values()))
@@ -74,10 +78,12 @@ with sync_playwright() as p:
     ev(start, 10); synced(d1); e2(start, 3); d2.wait_for_selector('#clash[open]', timeout=W); d2.click('[data-keep=here]'); synced(d2)
     reload(d1); d1.wait_for_function("document.querySelector('#mr').textContent.includes('level 3')", timeout=W)
     # a finished run is logged once
-    ev("()=>{newRun();RUN.lvl=7;RUN.log.parry=12;endRun(false);toTitle()}"); synced(d1); d1.wait_for_function("!(LS.get(runKey())||[]).length", timeout=W)
+    ev("()=>{newRun();RUN.lvl=7;RUN.log.parry=12;RUN.rec={a:{},h:{vesper:{d:500,p:3}},t:[[1,90,'clapper'],[7,0,'ringer']],end:['ringer','Drag','vesper']};endRun(false);toTitle()}"); synced(d1); d1.wait_for_function("!(LS.get(runKey())||[]).length", timeout=W)
     # two tabs, two slots
     if not LIVE:
         r = list(S.runs[A + '@players.last-cadence.invalid'].values()); assert len(r) == 1 and (r[0]['level'], r[0]['parries'], r[0]['won'], r[0]['slot']) == (7, 12, False, 1), r
+        # another device sees the run, and opens the whole recap. Empty slots show none
+        assert r[0]['recap']['r']['t'][1][0] == 7; e2("openBook('runs')"); d2.wait_for_selector('.plist button'); d2.click('.plist button'); d2.wait_for_function("$('prec')&&$('prec').innerText.includes('What ended it')"); assert e2('RUN===null||RUN.lvl!==7||RUN.rec===null'); e2("$('bdlg').close()")
         t2 = d1.context.new_page(); t2.route('**/three.min.js', lambda r: r.fulfill(path=harness.NM / 'three/build/three.min.js', content_type='text/javascript')); t2.route('https://*.supabase.co/**', S.handle); t2.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(content_type='text/css', body=''))
         t2.goto(d1.url); t2.wait_for_function('!loading', timeout=60000); ready(t2); t2.click('#ma'); t2.click('[data-sit="3"]'); ev(start, 8); t2.evaluate(start, 6); assert ev("LS.get(at(1,'run')).lvl") == 8 and ev("LS.get(at(3,'run')).lvl") == 6; synced(d1); synced(t2); t2.close()
         # offline: keeps playing, survives a reload, then catches up. A lost reply is not a clash

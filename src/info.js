@@ -8,8 +8,8 @@ const sigUrl={};function sigIcon(type){if(sigUrl[type])return sigUrl[type];const
 function drawSignal(ox,oy,z){const s=sig;if(!s||!react.on)return;const k=clamp((now-s.t)/(s.ti-s.t),0,1),[c,c2]=SIGC[s.type];
  const d=Math.hypot(view.w,view.h)/2,e=x.createRadialGradient(view.w/2,view.h/2,d*.5,view.w/2,view.h/2,d);e.addColorStop(0,c+'00');e.addColorStop(1,c+(calm||SET.soft||!s.type?'60':'a8'));x.fillStyle=e;x.fillRect(0,0,view.w,view.h);
  sg.clearRect(0,0,W,H);
- for(const o of s.tg)if(o.alive){const X=Math.round(o.x),Y=Math.round(o.y-24),r=s.tg.length>1?lerp(34,15,k):lerp(56,20,k);for(const[a,b]of[['#170a18',7],[c,3]]){sigPath(sg,s.type,X,Y,r);sg.strokeStyle=a;sg.lineWidth=b;sg.stroke()}}
- for(const o of s.at)sigBadge(sg,s.type,clamp(Math.round(o.x),22,W-22),clamp(Math.round(o.y),24,H-60),15+8*(1-Math.min(1,k*3)));
+ for(const o of s.tg)if(o.alive){const X=Math.round(o.x),Y=Math.round(o.y-24),B1=SET.sig,r=(s.tg.length>1?lerp(34,15,k):lerp(56,20,k))*(1+(B1-1)*.55);for(const[a,b]of[['#170a18',3+4*B1],[c,3*B1]]){sigPath(sg,s.type,X,Y,r);sg.strokeStyle=a;sg.lineWidth=b;sg.stroke()}}
+ for(const o of s.at)sigBadge(sg,s.type,clamp(Math.round(o.x),22*SET.sig,W-22*SET.sig),clamp(Math.round(o.y),24*SET.sig,H-60),(15+8*(1-Math.min(1,k*3)))*SET.sig);
  x.imageSmoothingEnabled=false;x.drawImage(sgc,ox,oy,W*z,H*z)}
 
 /* ---------- enemy window ---------- */

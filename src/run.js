@@ -71,7 +71,7 @@ function resume(){const m=RUN.mid;if(!m||m.f.length!==G.foes.length||!IDS.every(
 function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();
  /* fell, and closed the page on the question what now: that uses one up too */
  if(RUN.lost){RUN.lost=RUN.mid=null;RUN.tries=Math.max(0,triesLeft()-1);RUN.again=1}
- saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);const mid=RUN.mid;
+ see('f',RUN.enc);saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);const mid=RUN.mid;
  return fight({foes:RUN.enc,place:areaOf(l),intro:mid?'Where were we?':RUN.again?'Once more':(isBoss(l)?LNAME[l]+' wakes':lname(l,RUN.enc)||'Level '+l)+(RUN.paid?` · +${RUN.paid} spark${RUN.paid>1?'s':''}`:''),mood:Math.min(1,(areaOf(l)?l-PER-1:l-1)/12)},()=>{RUN.paid=RUN.again=0;G.sp=rel('pawn')?1:rel('glass')?spMax():clamp(3+up('key')+(ref('skill',4)?1:0),0,spMax());if(boost('lunch'))G.sp=Math.min(SP_TOP,G.sp+3);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor')||RUN.early>0)for(const f of G.foes)f.dist=5000;if(boost('sand'))for(const f of G.foes)f.dist+=5000;
   for(const c of alive()){const mx=stat(c,'hp'),E=DEF[c.id].maxE;c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(E,40+25*up('jar')+(ref('ult',4)?10:0)+(kindOf(l)!=='normal'?30*kept('warm'):0));if(boost('ink'))c.e=E;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(mid)resume();if(RUN.teach)coach.start();build0()})}
 /* starting a fight again: 2 a run, 1 in hard mode, one more with the Second Wind Keepsake */
@@ -117,7 +117,7 @@ function restock(){const c=rollCost();if(RUN.phase!=='camp'||!RUN.stock||RUN.coi
  let any1=false;const next=RUN.stock.map(s=>{const n=!s.sold&&pool[s.k]&&fresh(s.k,pool[s.k]);if(n)any1=true;return n||s});
  if(!had('recruit').length&&RUN.lvl>=3&&pool.recruit.length&&Math.random()<.35){next.splice(2,0,ware.recruit(any(pool.recruit),el));any1=true}
  if(!any1)return false;RUN.stock=next;RUN.coins-=c;RUN.rolls=(RUN.rolls||0)+1;saveRun();return true}
-function addUp(u){const before={};for(const i of roster())before[i]=maxHp(i);RUN.ups[u]=(RUN.ups[u]||0)+1;for(const i of roster())RUN.hp[i]=Math.min(maxHp(i),RUN.hp[i]+Math.max(0,maxHp(i)-before[i]))}
+function addUp(u){see('u',[u]);const before={};for(const i of roster())before[i]=maxHp(i);RUN.ups[u]=(RUN.ups[u]||0)+1;for(const i of roster())RUN.hp[i]=Math.min(maxHp(i),RUN.hp[i]+Math.max(0,maxHp(i)-before[i]))}
 /* Head Start: the first free pick of a run comes at level II */
 const pickN=u=>kept('candle')&&!RUN.led&&cap(u)>1&&!(RUN.ups[u]>0)?2:1;
 function takePick(i){if(!RUN.picks||!RUN.picks[i])return false;const u=RUN.picks[i];for(let n=pickN(u);n--;)addUp(u);RUN.led=1;RUN.picks=null;saveRun();return true}

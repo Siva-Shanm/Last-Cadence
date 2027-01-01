@@ -9,7 +9,7 @@ with sync_playwright() as p:
     # character window
     K('s'); K('s'); K('Enter'); assert ev("$('dlg').open"); K('d'); K('d'); K('Enter'); assert ev('who') in ('bastion', 'hex'), ev('who'); assert '"i"' in foc(), foc(); K('s'); K('Escape'); assert not ev("$('dlg').open")
     # practice fight, three foes
-    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000); ev('auto=false')
+    ev("practiceTeam=['vesper','hex','tallow']"); pg.click('#mp'); pg.click('[data-tv=boss]'); pg.click('[data-go=boss]'); pg.mouse.move(640, 300); pg.wait_for_function("G.on", timeout=20000); ev('auto=false')
     ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
     def turn(who, n=40):
         for _ in range(n):
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         if key == 'f': K('i'); assert not ev("$('foe').open"), 'no pausing mid-defence'
     ev("react.on=false"); ev("auto=true"); (pg.click('#opt'), pg.click('#quit'))
     # Maul: charge with E, take it back with Escape, or with the button
-    ev("practiceTeam=['maul','hex','vigil']"); pg.click('#mp'); pg.wait_for_function("G.on", timeout=20000); ev('auto=false'); ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
+    ev("practiceTeam=['maul','hex','vigil']"); pg.click('#mp'); pg.click('[data-tv=boss]'); pg.click('[data-go=boss]'); pg.mouse.move(640, 300); pg.wait_for_function("G.on", timeout=20000); ev('auto=false'); ev("()=>{G.on=false;fight({foes:['clapper','ringer','cantor'],intro:''});build()}"); ev('run(2)')
     turn('maul'); ev('()=>{G.sp=4;ui()}'); K('e'); ev('run(.4)'); K('e'); ev('run(.4)'); assert ev('[G.sp,G.h.maul.ch]') == [2, 2]; assert pg.locator('#sp i').count() == 8
     K('Escape'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch]') == [4, 0]; K('e'); ev('run(.4)'); pg.eval_on_selector('[data-m=undo]', 'b=>b.click()'); ev('run(.3)'); assert ev('[G.sp,G.h.maul.ch,G.active.id]') == [4, 0, 'maul']
     # the turn order follows the ally being picked, and an ultimate waiting to go off is in it

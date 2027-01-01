@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),W=400,H=225,calm=matchMedia('(prefers-redu
 const rnd=(a=1,b=0)=>b+Math.random()*(a-b),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 /* ---------- settings: they belong to this device, not to a save. settings.js has the window ---------- */
 /* vol 0 to 1, shake 1/0, soft: weaker full-screen flashes, quality auto/high/low, bg: title picture auto/road/fire, speed: how fast attacks play out */
-const SET={vol:.8,shake:1,soft:0,quality:'auto',bg:'auto',speed:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('lastcadence.settings')))}catch(e){}
+const SET={vol:.8,shake:1,soft:0,quality:'auto',bg:'auto',speed:1,text:1,sig:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('lastcadence.settings')))}catch(e){}
 /* ---------- clock, waits, tweens: everything runs on game time ---------- */
 let now=0,freeze=0,paused=false,waits=[],tweens=[],speed=1,hold=false,tick=null;
 const wait=s=>new Promise(r=>waits.push({t:now+s,r}));
