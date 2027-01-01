@@ -7,7 +7,8 @@ The one list of everything the user said for "later" or "down the line", and of 
 - **Music, together with that area** (decided 30 Dec 2026). Samples first, as with the sounds.
 - Two possible elites for each elite level, from the start.
 - A new shopkeeper in the style of the Belfry's. The Steeper (mushroom hat, tea) was liked for a later area.
-- Suggested, not decided: runs should not just get 12 levels longer. The new area could be an alternative to the Conservatory.
+- **Decided 1 Jan 2027:** it is a real third area, after the Conservatory. An alternate area comes later; when and where is still open.
+- Suggested, no answer yet: about 10 levels, beating the Perennial keeps counting as a finished run, theme (last station at dusk, weaving town, observatory), Vesper's touch-up with phase 1, hard mode attacks for all three bosses with phase 2.
 
 ### Outside of fights, asked for by the user on 1 Jan 2027 (being discussed, not built)
 - **Change the keys** of every control, confirm, back and so on included: literally everything can get a key. Arrows and WASD stay as they are.
