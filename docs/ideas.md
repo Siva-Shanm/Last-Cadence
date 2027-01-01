@@ -11,6 +11,9 @@ The one list of everything the user said for "later" or "down the line", and of 
 - **The user's plan for the whole game (1 Jan 2027): 50 levels.** Third area 26 to 35, then a crossroads between two different areas for 36 to 43, then the final area, 44 to 50.
 - **Unlocks should depend less on winning**: most of them on reaching or getting past something, or just on playing runs. Some stay behind a win. Balanced.
 - **Theme**: the user picks between the last station (platform at dusk, a train that never left) and the weaving town (looms, cloth across the sky). Wants to see for both: a possible boss, the background, a few enemies and elites. Discuss first, do not draw until told.
+- **Run length is fine** (user): 45 minutes to an hour is what the genre is for, it saves anyway, and it could even be longer. Do not shorten runs for that.
+- **How enemies should look** (user, said twice now): the worker-and-tool idea may stay, but a good design always wins over a weird or dystopian one that only exists to show the tool.
+- Go-ahead to draw both areas, after researching what makes a good enemy design (1 Jan 2027).
 - Suggested, no answer yet: the one not picked becomes one of the two crossroads areas. Vesper's touch-up with phase 1, hard mode attacks for all three bosses with phase 2.
 
 ### Outside of fights, asked for by the user on 1 Jan 2027 (being discussed, not built)
@@ -47,3 +50,11 @@ The one list of everything the user said for "later" or "down the line", and of 
 - Everything up to version 0.8, the testing section of the settings.
 - 0.9: Duskmarks (move upgrades), Refrains (upgrade sets), a second elite for each elite level, Crossroads, the recap after a run, rebalancing. Details in `version-0.9.md`. The user expects that some of it may still be changed or removed after playing.
 - 0.10: Ocellus, Sagitta, Harrow and Velella, polearms and bows, their skins and sounds, the damage counter. Details in `version-0.10.md`.
+
+## Third area: both candidates are drawn, the user picks
+Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip]`). All names below are working titles.
+- How they were designed: outline first, one thing to look at, few colours, and only then a hint of the job. Checked in the real fight view, not on an empty page.
+- The last station (sunset violet, the sun is the station clock): hare with ticket ears, owl with signal arms for wings and lamps for eyes, pack ox. Elites: the iron courser, the stationmaster with a departure board for a cape. Boss: the train.
+- The weaving town (later in the evening, full moon): yarn spider, cloth koi, needleback. Elites: the woven peacock (fan colour is its element), the two dancers on one cloth. Boss: the one who weaves the evening.
+- Ideas for the fights: the owl raises the arm of the attack that is coming, the needleback punishes attacks while its needles are up, the dancers fall out of step when one of them Falters.
+- The one that is not picked is meant for the crossroads, levels 36 to 43.
