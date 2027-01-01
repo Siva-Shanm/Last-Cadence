@@ -28,7 +28,7 @@ def build(a):
     q=['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',l]
     subprocess.run(q+(['-vf','tile=5x36' if k=='train' else 'tile=5x24','-frames:v','1',f'{out}/{k}-sheet.png'] if sheet else ['-r','25','-vf','scale=1200:-2:flags=neighbor','-pix_fmt','yuv420p','-crf','18',f'{out}/{k}.mp4']),check=True)
 PLAY={k:[(k,m) for m in FOE] for k in WHO if k not in('train','fly')}
-PLAY['train']=[('train',m) for m in('a','b','c','hit','turn')]+[('fly',m) for m in('in','a','b','falter','end')]
+PLAY['train']=[('train',m) for m in('a','b','c','hit','turn')]+[('fly',m) for m in('in','a','ult','b','falter','end')]
 if __name__=='__main__':
     out=sys.argv[1];sh='sheet' in sys.argv;ids=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2]!='sheet' else list(PLAY)
     only=next((a[5:].split('+') for a in sys.argv if a.startswith('only=')),None)

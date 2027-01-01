@@ -7,7 +7,7 @@ from harness import setup, HELP
 def page(p,w=1200,h=675):
     b,pg=setup(p,w,h);pg.evaluate(HELP)
     pg.add_style_tag(content='body *{visibility:hidden!important} canvas{visibility:visible!important}')
-    for f in ('kit.js','scene.js','station.js','town.js','station2.js','town2.js','anim.js'):
+    for f in ('kit.js','scene.js','station.js','town.js','station2.js','town2.js','anim.js','ult.js'):
         if (D/f).exists(): pg.add_script_tag(path=str(D/f))
     if pg.errs: print('ERR',pg.errs); sys.exit(1)
     return b,pg
