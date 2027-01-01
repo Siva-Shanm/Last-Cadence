@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),W=400,H=225,calm=matchMedia('(prefers-redu
 const rnd=(a=1,b=0)=>b+Math.random()*(a-b),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 /* ---------- settings: they belong to this device, not to a save. settings.js has the window ---------- */
 /* vol 0 to 1, shake 1/0, soft: weaker full-screen flashes, quality auto/high/low, bg: title picture auto/road/fire, speed: how fast attacks play out */
-const SET={vol:.8,shake:1,soft:0,quality:'auto',bg:'auto',speed:1,text:1,sig:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('lastcadence.settings')))}catch(e){}
+const SET={vol:.8,mus:.6,shake:1,soft:0,quality:'auto',bg:'auto',speed:1,text:1,sig:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('lastcadence.settings')))}catch(e){}
 /* ---------- clock, waits, tweens: everything runs on game time ---------- */
 let now=0,freeze=0,paused=false,waits=[],tweens=[],speed=1,hold=false,tick=null;
 const wait=s=>new Promise(r=>waits.push({t:now+s,r}));
@@ -29,7 +29,7 @@ const R=(...a)=>a.map(hex);
 const INK=hex('#1c0d1b'),WHITE=hex('#fff6ea'),EM=new Set();
 class Spr{
  constructor(w,h){this.w=w;this.h=h;this.c=document.createElement('canvas');this.c.width=w;this.c.height=h;this.g=this.c.getContext('2d',{willReadFrequently:true});this.im=this.g.createImageData(w,h);this.d=new Uint32Array(this.im.data.buffer);this.e=document.createElement('canvas');this.e.width=w;this.e.height=h;this.eg=this.e.getContext('2d');this.ei=this.eg.createImageData(w,h);this.ed=new Uint32Array(this.ei.data.buffer)}
- clear(){this.d.fill(0)}
+ clear(){this.d.fill(0);this.n=(this.n||0)+1}
  px(x,y,c){x|=0;y|=0;if(x>=0&&y>=0&&x<this.w&&y<this.h)this.d[y*this.w+x]=c}
  cap(x0,y0,x1,y1,r0,r1,m){const r=Math.max(r0,r1)+1,dx=x1-x0,dy=y1-y0,L=dx*dx+dy*dy||1;
   for(let y=Math.floor(Math.min(y0,y1)-r);y<=Math.max(y0,y1)+r;y++)for(let x=Math.floor(Math.min(x0,x1)-r);x<=Math.max(x0,x1)+r;x++){const t=clamp(((x-x0)*dx+(y-y0)*dy)/L,0,1),rr=lerp(r0,r1,t),ax=x-x0-dx*t,ay=y-y0-dy*t;if(ax*ax+ay*ay<=rr*rr){const s=(ax*.65-ay*.6)/rr;this.px(x,y,m[s>.38?2:s<-.3?0:1])}}}
@@ -38,7 +38,7 @@ class Spr{
   for(let y=Math.ceil(a);y<=b;y++){const xs=[];for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length];if((u[1]<=y)!==(v[1]<=y))xs.push(u[0]+(y-u[1])/(v[1]-u[1])*(v[0]-u[0]))}xs.sort((i,j)=>i-j);
    for(let i=0;i+1<xs.length;i+=2){const l=Math.round(xs[i]),r=Math.round(xs[i+1]);for(let x=l;x<=r;x++){const f=(x-l)/(r-l||1);this.px(x,y,m[f>.74?2:f<.36?0:1])}}}}
  line(x0,y0,x1,y1,c,w=1){const n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0)))||1;for(let i=0;i<=n;i++){const x=Math.round(lerp(x0,x1,i/n)),y=Math.round(lerp(y0,y1,i/n));for(let k=0;k<w;k++)this.px(x,y+k,c)}}
- done(flash){const{d,w,h}=this,o=[];for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!d[i]&&((d[i-1])||(d[i+1])||(d[i-w])||(d[i+w])))o.push(i)}const e=this.ed;e.fill(0);for(let i=0;i<d.length;i++)if(d[i]&&EM.has(d[i]))e[i]=d[i];for(const i of o)d[i]=INK;if(flash)for(let i=0;i<d.length;i++)if(d[i])d[i]=e[i]=WHITE;if(this.gh)this.spirit(d,e,w,h);this.g.putImageData(this.im,0,0);this.eg.putImageData(this.ei,0,0)}
+ done(flash){const{d,w,h}=this,o=[];for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(!d[i]&&((d[i-1])||(d[i+1])||(d[i-w])||(d[i+w])))o.push(i)}const e=this.ed;e.fill(0);let lc=0,lg=false;for(let i=0;i<d.length;i++){const c=d[i];if(!c)continue;if(c!==lc){lc=c;lg=EM.has(c)}if(lg)e[i]=c}for(const i of o)d[i]=INK;if(flash)for(let i=0;i<d.length;i++)if(d[i]){if(flash===2)/* the biggest ones only turn pale, or every hit would light up the whole screen */d[i]=(0xff000000|((d[i]>>>1&0x7f7f7f)+0x6f6f6f))>>>0;else d[i]=e[i]=WHITE}if(this.gh)this.spirit(d,e,w,h);this.g.putImageData(this.im,0,0);this.eg.putImageData(this.ei,0,0)}
  /* the see-through layer, drawn with ghost(): crow and wings. Same shapes, lit rim, no ink outline */
  spirit(d,e,w,h){const{d:b,rim,al,behind}=this.gh,mix=(u,v,a)=>{let o=0xff000000;for(const s of[0,8,16])o=(o|((u>>>s&255)*a+(v>>>s&255)*(1-a)&255)<<s)>>>0;return o};this.gh=null;
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,on=b[i],edge=!on&&(b[i-1]||b[i+1]||b[i-w]||b[i+w]);if(!on&&!edge||behind&&d[i])continue;const c=on||rim,solid=!edge&&EM.has(c),a=solid?1:edge?.8:al;d[i]=d[i]?mix(c,d[i],a):(c&0xffffff|Math.round(a*255)<<24)>>>0;if(edge||solid)e[i]=(c&0xffffff|(edge?0x50:0xff)<<24)>>>0}}

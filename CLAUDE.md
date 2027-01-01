@@ -3,8 +3,8 @@
 2D pixel-art, turn-based roguelike (PokeRogue loop, Star Rail / Expedition 33 combat). "Last Cadence" is a working title; the user rejected "Hollow Toll".
 
 ## Status
-- Built: 25 levels in two areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13) and the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25). Trials for every hero, a boss trial, a defence trainer, the book, shop, free picks, saves, hard mode.
-- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 is built and played. Versions 0.10 and 0.11 (sections below, the newest win) are built, waiting to be played. 0.11 is everything outside fights. 0.12 is the last station, not started, needs its own go-ahead.
+- Built: 35 levels in three areas. The Drowned Belfry (1 to 13, elites 5 and 9, the Bellwarden at 13), the Glass Conservatory (14 to 25, elites 17 and 21, the Perennial at 25) and the Violet Terminus (26 to 35, two elites, the Duskwyrm at 35). Music for all of it. Trials for every hero, a boss trial, a defence trainer, the book, shop, free picks, saves, hard mode.
+- Updates A and B and phases 1 and 2 of `docs/next-version.md` are built and played. Versions 0.7 and 0.8 are built and played. Version 0.9 is built and played. Versions 0.10, 0.11 and 0.12 (sections below, the newest win) are built, waiting to be played. Next is `docs/ideas.md`, nothing is started.
 - Accounts and cloud saves are live on Supabase, the site is on Vercel. Password reset waits for an email domain. 
 - No daily run.
 
@@ -19,10 +19,12 @@
 - Enemies keep the worker-and-tool idea, but how good the design looks comes first most of the time. Asked for by the user.
 
 ## Files
-`build.sh` joins src/ into `index.html`, and `src/sounds/*.mp3` into `sounds.js` (not in git, Vercel builds it). Edit src/, never index.html.
+`build.sh` joins src/ into `index.html`, `src/sounds/*.mp3` into `sounds.js` and `src/music/*.mp3` into `music/` (both not in git, Vercel builds them). Edit src/, never index.html.
 - `head.html`: markup and CSS
 - `core.js`: clock, sound, pixel rasteriser. `scene.js`: fallback background
 - `glass.js`: the Conservatory's plants, glasshouse, foes and the Perennial (drawings and poses). `gardeners.js`: their stats, plans and attack effects. `keepers.js`: the Potter and the potting shed
+- The Terminus: `station.js` (foes), `duskwyrm.js` and `duskwyrm_ult.js` (the boss), `station_clips.js` (every move as a clip), `station_rules.js` (playing clips, stats, plans), `station_place.js` (background), `porter.js` (shopkeeper and shop)
+- `music.js`: which tune plays when. The tunes are written in `docs/concepts/music` (`pieces.py`, `train.py` for the boss sounds, `check.py`)
 - `sound.js`: plays the recordings, which piece of a sound belongs to which moment. `skins.js`: the 8 skins. `arms.js`: the 8 newer general weapons and every hero's version of a shared weapon
 - `heroes.js`: hero drawing and weapon sprites. `heroes2.js`: Fathom, the crow and Ode. `heroes3.js`: Maul, Vigil and the crystal lion. `bellwarden.js`: boss drawing
 - The four of 0.10: `four.js` (drawings, poses, bows, polearms), `four_skins.js`, `four_rules.js` (what they add to the rules), `four_moves.js` (the clip engine: `play(c, name, len, cues)`), then `four_moves2.js` Sagitta, `four_moves3.js` Harrow and Velella, `four_moves4.js` Ocellus
@@ -39,11 +41,11 @@
 
 Tests: `npm install`, `pip install playwright==1.63.0` (matches the preinstalled Chromium), then `bash tests/all.sh`.
 - `trials.py [FOLDER/] [hero ...]` plays every hero trial, every attack in the trainer, the book and past runs. `controls.py` changed keys and a fake controller. `layout.py text=1.25` the same screens with the largest text
-- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `rules_h.py` the four heroes of 0.10 with every move, Duskmark, pair and weapon, and the damage counter, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` 18 teams with ordinary builds against both bosses (a permanent check that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
+- `flow.py` practice fight, `run_flow.py` a whole first run by clicking, `replay.py` the start screen of a later run, `rules.py` parry and enemy rules, `rules_b.py` every upgrade, pair, relic, event and wager, `rules_c.py` Vigil, Maul, hard mode and the turn order preview against real fights, `rules_d.py` all of phase 2 and saves from before it, `rules_e.py` version 0.7 and part 1 of 0.8, `rules_f.py` every weapon, who owns it, chests, `rules_g.py` everything new in 0.9, `rules_h.py` the four heroes of 0.10 with every move, Duskmark, pair and weapon, and the damage counter, `rules_i.py` everything new in 0.12, `music.py` the tunes, `tools.py` the testing section, `sounds.py` the recordings, `bosses.py` 18 teams with ordinary builds against all three bosses (a permanent check, `BOSSES=` for one of them, that any team can win), `keys.py` every key and menu movement, `db.py` the migration and its access rules on a local Postgres, `cloud.py` accounts and slots against a fake server
 - `cloud.py live` does the same on the real project and leaves `zz_test_` players behind: delete those from auth.users
 - `layout.py` every screen at 14 sizes: nothing cut off, covered or overlapping. Add new screens to it. `lessons.py` plays levels 1-3 by following the lessons
 - `golden.py` replays 6 seeded fights from before the refactor under `RULE_OLD`. Do not re-record it to make it pass.
-- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"TUNE":..,"path":1,"keep":1,"from":1,"w":{"vesper":3}}']` whole runs, `arms_sim.py` every weapon on every hero against both bosses (about 1 minute), `sim.py` practice boss only
+- `run_sim.py PARRY DODGE RUNS [first|hard|second|late|tales|pair:hero0,hero1] ['{"atk3":[7,0.3],"path":1,"keep":1,"from":1,"w":{"vesper":3}}']` whole runs (numbers of `TUNE` go at the top level, `"TUNE":{..}` does nothing), `arms_sim.py` every weapon on every hero against both bosses (about 1 minute), `sim.py` practice boss only
 - `shots.py` and `sheet.py` screenshots and sprite sheets
 The page loads three.js and Google Fonts from the internet.
 Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to the user). Only update it when asked.
@@ -88,7 +90,32 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Events: 3 a run, before normal fights, phase `tale`, saved so a reload does not reroll. Always a way to walk away.
 - Wagers: levels before normal fights, stake 25, win 100. State shows in the fight.
 
-## Version 0.11 rules (newest)
+## Version 0.12 rules (newest)
+- `PER` 13, `NOON` 25, `LEVELS` 35. `ready()` moves 25-level saves over: runs finished before stay finished (`m.noon`), a run left at the Perennial's reward goes on. A win is the Duskwyrm.
+- From level 26 on a free pick only every second fight (`hasPick`). No choice of ways into the Terminus. Elites: Cindermane and The Lord of Departures, `RUN.rail` says who comes first. Numbers: `hp3`, `atk3`, `elite3`, `boss3Hp`, `boss3Atk` in `TUNE`. It has to stay harder than the Conservatory.
+- Foes of the area are clips (`CLIP3`), not poses: `playClip`, `clipTo` puts the blow on the moment the defence is judged, a clip never decides anything. `*` is the Dusk version, recoloured. Her umbrella (Veiled Fencer) soaks 30% until her Cadence is under half.
+- The Duskwyrm: phase 2 puts out the clock and it flies (`f.fly`, place `AT3+1`). The Last Departure charges for a turn and can be stopped by a Falter; long the first time in a fight, short after (`f.sung`). Gold.
+- Hard: each boss has one more attack from its second phase on (`HARDM`, `rough`). Only in hard runs, never in trials or the trainer.
+- Less depends on winning: Ode joins after reaching the Bellwarden 3 times (`GATE`) or beating it, sparks for new levels, achievements for reaching the Terminus.
+- Music: `tuneNow()` is the only place that decides. Shop and quiet moments layer 1, a fight adds layer 2; a boss starts on 1, its second half adds 2. New tune: `TUNES` with its exact loop length, the file has 0.25 s more on both ends. `SET.mus`.
+- Energy: the four heroes of 0.10 had no energy from basic and skill until 0.12 (wrapper at the end of `four_moves4.js`, 20 and 30).
+- Ocellus: team parries store 2 attacks, his own 3, and every parry strikes back. Missing must not make him useless: dodges store 1, in the stance a hit or dodge counts half, a mistimed parry costs nothing extra. A whole attack parried in the stance opens his eyes at once. Asked for by the user: about as strong as Maul, mostly a bit stronger.
+- Sagitta: energy from skill and free shot, her turn comes 40% sooner when somebody Falters (`SAG.rush`), Briarwork on a Faltered enemy pushes its turn back 15%, twice a Falter (`SAG.nail`). Harrow's arrow makes a Falter last longer (`HAR.slip`), this replaces the older rule that he never does.
+- Enemy turns until the win, same two partners, Bellwarden / Perennial / Duskwyrm, 30% parry + 40% dodge: Maul 9 / 10 / 14, Ocellus 9 / 10 / 16, Sagitta 8 / 9 / 8 (Shade beats Flame). 60% + 30%: 8 / 9 / 12, 7 / 8 / 13, 7 / 7 / 7.
+- 100 runs each, same bot, percent past the Bellwarden / past the Perennial / winning at level 35. Older tables end at 25.
+
+| | first run | later runs | hard |
+|---|---|---|---|
+| no defence | 1 / 0 / 0 | 17 / 4 / 2 | |
+| 40% dodge | 28 / 8 / 0 | 59 / 35 / 24 | |
+| 30% parry + 40% dodge | 90 / 72 / 52 | 91 / 85 / 74 | 49 / 26 / 15 |
+| 60% parry + 30% dodge | | 100 / 100 / 96 | 91 / 87 / 67 |
+
+  Never defending, 60 runs, past the Bellwarden / winning: Tallow and Bastion with his signature 28 / 0, Tallow and Velella 22 / 2, do not let that grow. All 18 teams beat the Duskwyrm at 30% + 40%: 33 (Fathom, Vigil, Tallow) to 97 percent of fights.
+- The wyrm is redrawn 30 times a second (`b.pic` in `view.js`), it costs four times what the Bellwarden does. Sprites this big flash pale instead of white (`done(2)`).
+- Six or more free gifts scroll by themselves (`#cpick`), so the shelf stays in place.
+
+## Version 0.11 rules
 - Keys: `ACTS` in `controls.js` is the only list (keyboard, controller, when it applies). Never compare a key anywhere else, ask `useAct` or `keyName(action)`. Changes are in `SET.keys`, per device. Arrows and WASD always move and cannot be given to anything, Escape always backs out. A taken key swaps, or the note says what is in the way.
 - Controller: `padPoll` runs once a frame before the game moves. Only tested with a fake one.
 - Text size is `--fs` on `:root`: new CSS writes body text as `calc(var(--fs)*18px)`. On screens under 430px the fight itself stays at 1. `SET.sig` scales the defend signals, never the timing.
@@ -96,13 +123,13 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Trainer: `drillList(foe)` takes the attacks from `FMOVES`, `f.drill` replaces the plan. It can be left in the middle of an attack, real fights cannot.
 - The book: `META.seen` (`f` enemies, `u` upgrades, pairs, relics), written by `see()`, never in practice or skipped runs. Weapons and heroes come from `META.known`. `ready()` fills it in for older saves.
 - Past runs: `notePast` keeps 40 a slot on the device, `runs.recap` keeps it online. `snapRun` has everything `recap(won, box, room)` needs. Runs from before have totals only. Apply a migration before the client that needs it goes live: a refused row (400) is dropped.
-- Vesper's touch-up: the user turned down both redraws (`touchup.js`). Keep her original eyes, face and coat, only a bit more hair: two lengths in `docs/concepts/vesper/longer.js`, waiting for a pick, not in the game.
+- Vesper's touch-up: the user turned down both redraws (`touchup.js`). Her original eyes, face and coat stay, only the hair is longer (length 2, in since 0.12).
 
 ## Version 0.10 rules
 - Twelve heroes, two new weapon types. Polearms: Ocellus and Velella. Bows: Sagitta and Harrow. 3 or 4 pairs for each new hero, not one with everybody. `isFour(id)`. Numbers in `OCE`, `SAG`, `HAR`, `VEL`. All of it is off under `RULE_OLD` (`RULE.arms`).
 - Ocellus (he, Echo, parry damage): each parry of the team is stored (`eyes`, his own twice, at most 10). Skill Heavy Lids: a stance (`stance`), enemies aim at him, 40% less damage, and his next basic becomes Eyes Open, bigger for each parry since (`seen`). Ultimate: one strike for each stored parry (`volleys`).
 - Sagitta (she, Shade, Falter damage): Cadence she would drain from an enemy in Falter becomes damage (`cadHit`, `sagConv`). Whenever somebody Falters she shoots for free (`G.fair`, `fairGame()`, after the move). Ultimate: Violet Hour (`dusk` on the fighter) for a few turns, other animations and a small damage boost.
-- Harrow (he, Iron, Falter support): his skill leaves an arrow in one enemy (`pin`), which adds 40% to every drain. His ultimate takes at most 60% of a full bar (`rowCad`), so it never empties one by itself. He never makes Falter longer.
+- Harrow (he, Iron, Falter support): his skill leaves an arrow in one enemy (`pin`), which adds 40% to every drain. His ultimate takes at most 60% of a full bar (`rowCad`), so it never empties one by itself. Since 0.12 his arrow also makes a Falter last longer.
 - Velella (she, Tide, half healer): hits on an enemy in Falter heal whoever lands them (`sips`, `sip()`), 4 times a Falter. Parries fill her glass (`fill`, a fifth each, dodges half) and the skill heals more for it. Ultimate: heals by what it deals. Keep healing tied to parries: flat healing only helps those who never defend.
 - Moves are clips drawn on a clock. A clip never decides anything: damage happens in its cues. Ocellus' parries (`warded`) run beside the rules, so the parry timing is untouched, and he skips most of the shared parry flash.
 - A hit marked `quick` is one of many small ones: quiet sound, small number.
@@ -196,7 +223,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Saves go to localStorage first, then online. Each save has a `rev`; `save_slot` refuses a save based on an old one, and the game asks which to keep. `SEAT` is the slot this tab plays.
 - `runs` holds every finished run and cannot be edited or deleted by players.
 - Not built: the optional recovery email and password reset. They need a domain in Resend. The signup form says passwords cannot be reset yet.
-- `vercel.json` publishes only index.html. Agreed with the user:
+- `vercel.json` publishes index.html, sounds.js and music/. Agreed with the user:
 - Username and password, plus a clearly optional recovery email. Guest play stays, and a guest save moves into an empty slot on login.
 - 3 save slots per account, each a separate playthrough with its own unlocks. Never silently overwrite a newer save from another device.
 - No leaderboard planned, but something similar may come: keep an unverified record of every finished run, separate from saves.
@@ -205,7 +232,6 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 The full list is `docs/ideas.md`. Every area, future ones too, has two possible elites for each elite level.
 - Theme: The Last Evening. The world stopped in its final hour and everyone kept doing their job until they became it. Each area is one hour, one light, one main colour plus gold.
 - Polearms, bows and the four heroes are built (0.10). Their design notes: `docs/version-0.10.md`, drawings in `docs/concepts/weapons` and `docs/concepts/falter`.
-- Music, with the next area.
 - Each area has a new shopkeeper, a different person, in the style of the Belfry's (dark robe, hidden face, glowing eyes, odd hat), never a bright friendly villager. The user liked the Steeper (mushroom hat, tea) for a later area: drawing in `docs/concepts/conservatory/keepers.js`.
 - At least 4 areas in the end. One after noon must be evening, maybe as a choice between two evening areas. Later, but do not forget it.
 
@@ -229,7 +255,7 @@ Confirmed by the user. These were starting points; `foes.js`, `data.js` and `run
 - Start with Vesper and Bastion, Hex joins after level 2. Save between levels.
 - Free pick of 1 from 3 upgrades after each fight, on top of the shop.
 - Cost budget of 13 (9 in hard mode) for 2 starters and weapons (characters 3-5, second weapons 1-3); run finds ignore it.
-- Areas: Drowned Belfry and Glass Conservatory (built). Later: Silent Theatre (cold blue and gold, fake-out attacks).
+- Areas: Drowned Belfry, Glass Conservatory and Violet Terminus (built). Later: Silent Theatre (cold blue and gold, fake-out attacks).
 - Bastion's basic splashes about 50%; Faultline becomes AoE.
 - Normal enemies, damage is roughly what Vesper takes, no damage reduction before Falter:
 

@@ -46,7 +46,7 @@ Object.assign(FOE,{
   down(f){showPanes(f);N.crack=1;panesFly(300,150,20,220,120,GC);tween(N,{slump:1,lean:-6,lamp:.08},.5,'in');armTo(0,250,184,.5,'in');armTo(1,352,184,.5,'in');petalFall(18,2)},
   up(f){tween(N,{slump:0,lean:0,hd:0,lamp:.45,crack:0},.5);armRest(.5);showPanes(f)},
   next(f){petalFall(30,2.6);panesFly(300,96,14,220,70,GC);whiteout=.4;N.eye=1;showPanes(f)},
-  plan(b){const L=PMOVES[b.phase];if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,95);showPanes(b);say('Closed Bloom is coming. Break her Cadence!',2.4);SFX.cast();look(270,104,1.25);N.pet.forEach((p,i)=>tween(p,{gl:.9},.3+i*.1));tween(N,{lamp:1},.6);petalFall(20,2);await wait(1.3);home()}}}
+  plan(b){const L=[...PMOVES[b.phase],...rough('perennial',b.phase)];if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,95);showPanes(b);say('Closed Bloom is coming. Break her Cadence!',2.4);SFX.cast();look(270,104,1.25);N.pet.forEach((p,i)=>tween(p,{gl:.9},.3+i*.1));tween(N,{lamp:1},.6);petalFall(20,2);await wait(1.3);home()}}}
    if(b.charge){b.charge=0;return{n:'Closed Bloom',team:1,h:[[1.6,2,1.9,2]]}}return L[b.mv++%L.length]}}});
 /* arm: 0 and 1 are her hands, 2 the whole team at once, 3 comes up through the floor */
 const PMOVES=[0,

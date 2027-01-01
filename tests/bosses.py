@@ -19,12 +19,12 @@ JS = """async([pa,dg,N,opt,tune])=>{if(tune.no)for(const i of tune.no)ALL.splice
  judge=(ti,type)=>{const r=Math.random();if(type===1)return r<Math.min(.95,Math.max(dg,pa,dg+pa*.6))?'dodge':'hit';return r<pa?'parry':r<pa+dg?'dodge':(pa&&r<pa+dg+.12)?'miss':'hit'};
  const out=[];for(const[boss,team]of tune.jobs){let w=0,down=0,tot=0;for(let n=0;n<N;n++){
   META={...freshMeta(),runs:3,wins:1,gold:1,mile:LEVELS+1,known:Object.fromEntries(ALL.map(i=>[i,[1,0]]))};store.set=()=>{};toast=()=>{};let end=null;endRun=x=>{end=x};
-  newRun(team.slice(0,2).map(i=>[i,GEN[i]]),opt==='hard');RUN.teach=null;RUN.tries=0;gain(team[2]);enlist(team[2]);const LAST=boss==='bell'?PER:LEVELS;
+  newRun(team.slice(0,2).map(i=>[i,GEN[i]]),opt==='hard');RUN.teach=null;RUN.tries=0;gain(team[2]);enlist(team[2]);const LAST=boss==='bell'?PER:boss==='perennial'?NOON:boss==='duskwyrm'?LEVELS:+(boss.split('@')[1]||21);/* 'ringer,clapper@10' is a group, met on that level */
   const frac=()=>RUN.team.reduce((a,i)=>a+RUN.hp[i]/maxHp(i),0)/3,idx=k=>RUN.stock.findIndex(s=>s.k===k&&!s.sold);
   for(let l=1;l<LAST;l++){useRun();RUN.lvl=l;reset({foes:['clapper']});for(const c of alive())c.hp=stat(c,'hp')*(.45+Math.random()*.4);afterFight(true);
    if(RUN.phase==='prize'){if(!RUN.prize.step)takeRelic(any(RUN.prize.relics));if(RUN.prize.step==='swap')swapRelic(false);endPrize()}
    RUN.join=null;if(RUN.picks)takePick(Math.random()*RUN.picks.length|0);if(frac()<.7)buy(idx('heal'));buy(idx('chest'));grab();if(kindOf(l+1)!=='normal'||frac()>.6)for(const x of[idx('up'),idx('boost')])buy(x);buy(idx('chest'));grab();if(l<LAST-1)RUN.boosts=[];if(l===PER){RUN.chosen=1;RUN.path=n%2}RUN.tale=null}
-  RUN.lvl=LAST;RUN.next=null;RUN.enc=[boss];RUN.phase='fight';arm1();for(const i of RUN.team)RUN.hp[i]=maxHp(i);now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}tot+=G.log.turns;
+  RUN.lvl=LAST;RUN.next=null;RUN.enc=boss.split('@')[0].split(',');RUN.phase='fight';arm1();for(const i of RUN.team)RUN.hp[i]=maxHp(i);now=0;runFight();let k=0;while(end===null&&RUN.phase==='fight'&&k++<40000){step(1/20);for(let i=0;i<12;i++)await 0}tot+=tune.foeTurns?G.foes.reduce((a,f)=>a+f.turns,0):G.log.turns;
   if(end!==false)w++;else down+=G.foes[0].hp/G.foes[0].max}
   out.push([boss,team.join('+'),w/N,w<N?Math.round(down/(N-w)*100):0,Math.round(tot/N)])}
  return out}""".replace('@@B4', ' ' + BOT4)
@@ -42,7 +42,7 @@ def part(a):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; n = int(a[0]) if a else 60; pa = float(a[1]) if len(a) > 1 else .3; dg = float(a[2]) if len(a) > 2 else .4; opt = a[3] if len(a) > 3 else ''; tune = json.loads(a[4]) if len(a) > 4 else {}
-    jobs = [[b, t.split('+')] for b in ('bell', 'perennial') for t in T]
+    jobs = [[b, t.split('+')] for b in os.environ.get('BOSSES', 'bell perennial duskwyrm').split() for t in T]
     with ProcessPoolExecutor(4) as ex: r = [x for l in ex.map(part, [(jobs[i::4], n, pa, dg, opt, tune) for i in range(4)]) for x in l]
     got = {(b, t): w for b, t, w, _, _ in r}
     print('wins out of 100, HP the boss had left when it won, turns')

@@ -23,7 +23,7 @@ const HERO={
   s.cap(...hip,...ch,3.6,4.6,C.coat);s.line(hip[0]+1,hip[1]-1,ch[0]+3,ch[1]-1,C.cream[1]);s.cap(hip[0]-3,hip[1]-2,hip[0]+3,hip[1]-2,1.3,1.3,C.rose);
   s.poly([[hip[0],hip[1]-1],[hip[0]+4,hip[1]-1],[hip[0]+7+sw*.3,hip[1]+9],[hip[0]+1,hip[1]+10]],C.coat);s.line(hip[0]+4,hip[1],hip[0]+7+sw*.3,hip[1]+9,C.cream[2]);
   s.cap(...ch,...nk,2,2,C.skin);s.cap(nk[0]-2,nk[1]+1,nk[0]+3,nk[1]+1,1.7,1.7,C.rose);
-  s.ell(hd[0]+.6,hd[1],4,4.6,C.skin);s.ell(hd[0]-1,hd[1]-2,4.8,4,C.ash);s.cap(hd[0]-3,hd[1],hd[0]-4,hd[1]+5,2.2,1,C.ash);s.cap(hd[0]+2,hd[1]-4,hd[0]+4,hd[1]-1,1.6,.8,C.ash);s.px(hd[0]+3,hd[1]+1,INK);s.px(hd[0]+3,hd[1]+2,INK);
+  s.ell(hd[0]+.6,hd[1],4,4.6,C.skin);s.ell(hd[0]-1,hd[1]-2,4.8,4,C.ash);{/* down to the middle of her back, and it trails when she leans */const T=Math.max(0,p.lean-5),k1=[hd[0]-5-T*.1,hd[1]+5-T*.04],k2=[hd[0]-8+sw*.25-T*.24,hd[1]+11-T*.12],k3=[hd[0]-11+sw*.6-T*.36,hd[1]+17-T*.22];s.cap(hd[0]-3,hd[1],...k1,2.8,2.7,C.ash);s.cap(...k1,...k2,2.7,2.1,C.ash);s.cap(...k2,...k3,2.1,.6,C.ash);s.line(hd[0]-4,hd[1]+4,k2[0]-.5,k2[1],C.ash[0])}s.cap(hd[0]+2,hd[1]-4,hd[0]+4,hd[1]-1,1.6,.8,C.ash);s.px(hd[0]+3,hd[1]+1,INK);s.px(hd[0]+3,hd[1]+2,INK);
   const eF=pt(ch,p.aF,7),hF=pt(eF,p.eF,7),tip=pt(hF,p.w,25);
   WEAP.vesper[wk('vesper')](s,hF,p.w,t);
   s.cap(...ch,...eF,2.8,2.2,C.coat);s.cap(...eF,...hF,2.3,1.8,C.coat);s.ell(...pt(eF,p.eF,5.4),1.9,1.9,C.cream);s.ell(...hF,1.7,1.7,C.skin);return{hand:hF,tip}},

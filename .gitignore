@@ -3,3 +3,4 @@ __pycache__/
 *.png
 public/
 sounds.js
+/music/

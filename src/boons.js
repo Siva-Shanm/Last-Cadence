@@ -24,7 +24,15 @@ const BOON={
  first:['First Impression',n=>`Hits on an enemy at full HP deal ${n>1?100:60}% more damage.`,1],
  lastm:['Last Match',n=>`While you have no skill points left, skills deal ${n>1?45:28}% more damage.`,1],
  loose:['Loose Change',n=>`Each skill point you still hold after a battle pays ${n>1?5:3} coins.`,1],
- wall:['Thick Walls',n=>`Attacks that hit everyone deal ${n>1?35:20}% less.`,1]};
+ wall:['Thick Walls',n=>`Attacks that hit everyone deal ${n>1?35:20}% less.`,1],
+ ranks:['Close Ranks',n=>`A perfect combo gives the whole team a shield worth ${n>1?8:5}% of max HP.`,1],
+ teeth:['Bared Teeth',n=>`After a counter, that enemy takes ${n>1?20:12}% more damage until its next turn.`,1],
+ coat:['Empty Coat',n=>`Dodging a whole combo makes that hero's next attack ${n>1?60:30}% stronger.`,1],
+ ember:['Slow Burn',n=>`Every hero gains ${n>1?7:4} energy at the start of their turn.`,1],
+ hinge:['Loose Hinge',n=>`Parries drain ${n>1?7:4} more Cadence from an enemy that is already under half.`,1],
+ spoils:['Spoils',n=>`An attack on an enemy in Falter gives that hero ${n>1?8:5} energy.`,1],
+ pocket:['Bare Pockets',n=>`A basic attack with no skill points left gives 2${n>1?', and 8 energy':''}.`,1],
+ again:['Third Wind',n=>`Every third skill in a fight gives the whole team ${n>1?14:9} energy.`,1]};
 /* only offered while both heroes are on the team. One level */
 const PAIR={
  vb:['Shared Seam','Bastion\'s Faultline opens a Seam on every enemy. Vesper\'s Open Seam still opens one on her target, as always.','vesper','bastion'],
@@ -98,7 +106,7 @@ const songMult=()=>singing()?1+SONG.note/100*G.notes*(G.h.ode.buffs.some(b=>b.n=
 function sing1(v){if(!singing())return;if(v<0&&G.h.ode.buffs.some(b=>b.n==='Encore'||b.n==='Twicetold'&&dusk('o2')))return;const o=G.h.ode,was=G.notes;G.notes=clamp(G.notes+v,0,songMax());if(was===songMax()&&v>0)deed('ode');if(G.notes>was){SFX.note(G.notes);pop(o.x,o.y-66,'+'+(G.notes-was)+(G.notes-was>1?' notes':' note'),'#d2c2ff',20,.8)}else if(G.notes<was)pop(o.x,o.y-66,G.notes-was+' notes','#cba9b4',20,.9)}
 /* everything that scales a hit on an enemy, on top of crits, elements and defence */
 function bonus(c,f,o){let m=songMult()*(1+.04*(G.fury||0));if(rel('shield')&&!G.h.bastion&&!G.h.tallow)m*=1.25;if(G.ul===c)m*=(1+.12*up('lens'))*(c.id==='maul'?1+prideUp()/100:1);if(up('bare')&&!alive().some(a=>a.shield>0))m*=1+.09*up('bare');if(up('lastm')&&G.sp<1&&skilled(c,o))m*=up('lastm')>1?1.45:1.28;if(up('fuse')&&skilled(c,o))m*=1+.1*up('fuse');if(f.wet>0&&hunting())m*=CROW.wet;if(rel('candle'))m*=1.2;if(skilled(c,o)){for(const b of c.buffs)if(b.sk)m*=1+b.sk/100;if(arm('corona')&&G.sp>=4)m*=1.15;if(f.wet>0&&duo('fg'))m*=1.15}if(f.falter&&rel('mute'))m*=1.4;
- if(c.spring)m*=1+.15*c.spring;if(up('first')&&f.hp===f.max)m*=up('first')>1?2:1.6;if(up('finish')&&f.hp<f.max*(up('finish')>1?.3:.2))m*=1.4;return m}
+ if(c.spring)m*=1+.15*c.spring;if(up('first')&&f.hp===f.max)m*=up('first')>1?2:1.6;if(f.bared>0&&up('teeth'))m*=up('teeth')>1?1.2:1.12;if(up('finish')&&f.hp<f.max*(up('finish')>1?.3:.2))m*=1.4;return m}
 function onParry(f,tg){const n=G.streak;for(const c of tg)if(up('spring'))c.spring=Math.min(up('spring')>1?5:3,(c.spring||0)+1);
  if(up('ribbon')&&n>=3)for(const c of tg)heal(c,stat(c,'hp')*(up('ribbon')>1?.035:.02));{const full=G.notes>=songMax();sing1(armed('ode','echo')?3:2);if(full&&singing()&&armed('ode','echo')&&f.alive&&f.hp>0){const o=G.h.ode,s=spot(f);SFX.sing();for(let k=0;k<2;k++)fxAdd('wave',{x:o.x+16,y:o.y-40,x1:s.sx,c:k?'#fff8ff':'#a78cff',d:.35+k*.08,r:22+k*10});hit1(o,f,stat(o,'atk')*BLAST,{cad:4})}}if(hunting())sendCrow(f);
  if(singing()&&n%3===0)for(const a of alive()){const v=stat(a,'hp')*CHORD;if(a.shield<v){a.shield=v;a.shT=2}fxAdd('ring',{x:a.x,y:a.y-24,c:'#f4a8c0',d:.45,r:30})}

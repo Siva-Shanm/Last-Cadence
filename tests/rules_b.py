@@ -102,7 +102,7 @@ JS = r"""async()=>{const out=[],ok=(n,c,x='')=>out.push([n,!!c,typeof x==='strin
 
  /* ---------- events ---------- */
  Math.random=MR;const bad=[],count={};
- for(let n=0;n<400;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=any(n&1?[15,16,18,19,20,22,23,24]:[3,4,6,7,8,10,11,12]);RUN.chosen=1;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
+ for(let n=0;n<800;n++){META={...freshMeta(),runs:2,wins:1};newRun();RUN.teach=null;gain('hex');enlist('hex');if(n%3===0)gain('fathom');RUN.lvl=any(n%3===1?[15,16,18,19,20,22,23,24]:n%3?[26,27,28,30,31,33,34]:[3,4,6,7,8,10,11,12]);RUN.chosen=1;route();RUN.coins=n%200;RUN.ups={third:1+n%2,slip:1};for(const i of roster())RUN.hp[i]=maxHp(i)*(.2+.8*MR());if(!startTale()){bad.push('no event at '+RUN.lvl);continue}
   const id=RUN.tale.id;count[id]=(count[id]||0)+1;const s=JSON.stringify(mem.run.tale);if(s!==JSON.stringify(RUN.tale))bad.push('not saved');const was=JSON.parse(JSON.stringify(RUN)),mh=Object.fromEntries(roster().map(i=>[i,maxHp(i)])),op=EVENT[id].o(RUN.tale.a);if(op.length<1||op.length>2||op.some(o=>!o.d))bad.push(id+' options');const res=op[n%op.length].go();if(!res.t)bad.push(id+' says nothing');
   for(const i of roster()){if(!(RUN.hp[i]>=1))bad.push(id+' killed '+i);if(RUN.hp[i]>maxHp(i)+.01)bad.push(id+' overheals')}
   const lv=o=>Object.entries(o.ups).reduce((q,[k,v])=>q+v,0);

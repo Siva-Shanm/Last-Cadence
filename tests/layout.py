@@ -37,6 +37,8 @@ CAMP = "newRun();RUN.lvl=5;gain('hex');enlist('hex');gain('tallow');RUN.coins=23
 FIGHT = "RUN=null;practice=true;IDS=['vesper','bastion','hex'];size();fight({foes:%s,intro:''});build0();"
 TALE2 = TALE.replace('RUN.lvl=6','RUN.lvl=15;RUN.chosen=1;RUN.path=1')
 CAMP2 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=17;RUN.chosen=1;RUN.path=1;')
+CAMP3 = CAMP.replace('RUN.lvl=5;', 'RUN.lvl=27;RUN.chosen=1;RUN.path=1;RUN.past=2;')
+TALE3 = TALE.replace('RUN.lvl=6','RUN.lvl=28;RUN.chosen=1;RUN.path=1;RUN.past=2')
 LONG = '()=>{const l=[];for(const K of KEEPER)l.push(...K.story,...K.close,...K.clean,K.won,K.lost,K.rich,...Object.values(K.hero),...Object.values(K.after),K.back(20),K.back(3));l.push(...Object.values(HINT));return l.sort((a,b)=>b.length-a.length)[0]}'
 LEARN = "delete META.noTeach;META.teach=1;newRun();RUN.lvl=2;gain('hex');enlist('hex');mode='battle';practice=false;IDS=[...RUN.team];size();fight({foes:['clapper','ringer'],intro:''});build0();"
 BAG = "RUN.ups={third:2,spring:2,slip:1,after:2,finish:1,opening:2,gift:1,hoard:1,'p:vb':1};RUN.dusk={v1:1,v2:1,b2:1,h3:1};"
@@ -111,6 +113,18 @@ SCREENS = {
     'crossroads': (TALE + "RUN.lvl=7;RUN.ups={third:2,slip:1};RUN.phase='cross';RUN.roads=[{e:['clapper','ringer','cantor'],r:'dodge',x:null},{e:['clapper*','ringer*','cantor*'],r:'falter',x:'coins'}];showTale()", 0, '#to'),
     'crossroads, map': (TALE + "META.keep={map:1,open:1};RUN.lvl=17;RUN.phase='cross';RUN.roads=[{e:['shearbill','douser','glazier'],r:'skill',x:null},{e:['shearbill*','douser*','glazier*'],r:'ult',x:'heal'},{e:['shearbill','glazier*'],r:'parry',x:null}];showTale()", 0, ''),
     'duskmark': (CAMP + "RUN.omen=['v2','b1'];showCamp();omen()", 0, ''),
+    'station shop': (CAMP3 + "showCamp()", 0, '.pr,#cgo,#croll,.h3,#cpurse'),
+    'shop, seven gifts': (CAMP2 + "RUN.picks=['shell','metro','thread','silence','riposte','dancer','spring'];showCamp()", 0, '.pr,#cgo'),
+    'station shop, no gift': (CAMP3 + "RUN.lvl=26;RUN.picks=null;RUN.bets=['clean','whole'];RUN.bet=null;showCamp()", 0, '.pr,#cgo'),
+    'down to the platforms': (CAMP2 + "RUN.lvl=25;RUN.past=1;RUN.picks=null;showCamp()", 0, '.pr,#cgo'),
+    'station crossroads': (TALE3 + "RUN.phase='cross';RUN.roads=[{e:['parasol','hound','hare'],r:'dodge',x:null},{e:['warden*','rhino*','parasol*'],r:'falter',x:'coins'}];showTale()", 0, '#to'),
+    **{f'station event {k}': (TALE3 + f"RUN.coins=300;RUN.phase='tale';RUN.tale={{id:'{k}',a:EVENT['{k}'].set()||{{}}}};showTale()", 0, '#to') for k in ('trunk', 'fast')},
+    'station fight': ("RUN=null;practice=true;IDS=['vesper','bastion','ocellus'];size();fight({foes:['parasol','warden*','rhino'],intro:'',place:2});build0();", .5, ''),
+    'station boss': ("RUN=null;practice=true;IDS=['vesper','bastion','sagitta'];size();fight({foes:['duskwyrm'],intro:'',place:2});build0();", .5, ''),
+    'boss reward, station': (TALE3 + "RUN.phase='prize';RUN.lvl=35;RUN.prize={relics:['crack','glass','purse'],who:null,gun:null,tix:2,step:1,got:'crack'};showTale()", 0, '#to'),
+    'recap, all of it': (RECAP + "RUN.lvl=35;RUN.rec.t=RUN.rec.t.slice(0,12).concat([...Array(23)].map((_,i)=>[13+i,40+i*7%55,i>12?'rhino':'glazier']));META.unl=[];RUN.sparks=9;RUN.fresh=unlocks();endScreen(true)", 0, ''),
+    'trials, last boss': (FOUND + "tb='duskwyrm';openTrials('boss')", 0, '.go'),
+    'book, the last boss': (FOUND + "openBook('foes','duskwyrm')", 0, ''),
     'shop, a full bag': (CAMP + BAG + "RUN.picks=['spring','slip','p:vb'];showCamp()", 0, '.pr,#cgo,.h3'),
     'refrains': (CAMP + BAG + "showCamp();who='vesper';tab='Refrains';win();$('dlg').showModal()", 0, ''),
     'abilities, duskmark': (CAMP + BAG + "showCamp();who='vesper';tab='Abilities';win();$('dlg').showModal()", 0, ''),

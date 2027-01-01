@@ -8,12 +8,13 @@ function drawSet(){const f=mode==='battle'&&G.on,n=triesLeft();
  +(f?`<div class="row sfight"><button id="again" ${RUN&&n<1?'disabled':''}>${RUN?n<1?'No restarts left':sureR?`Sure? Start this fight over`:`Restart this fight <small>${n} left</small>`:'Start over'}</button><button id="quit">Leave to the title</button></div>${RUN?`<p><small>${RUN.teach&&RUN.lvl<4?'Your run is saved. While you are still learning, a fight you leave starts again.':'Your run is saved. A fight you leave goes on from the same turn.'}</small></p>`:''}`:'')
  +`<div class="row stabs">${[['gen','General'],['keys','Controls']].map(([k,n])=>`<button data-stab="${k}" aria-pressed="${stab===k}">${n}</button>`).join('')}</div>`
  +(stab==='keys'?drawControls():`<h3>Sound</h3><div class="opt"><label for="vol"><b>Volume</b></label><div class="seg"><input id="vol" type="range" min="0" max="1" step="0.05" value="${SET.vol}"><button data-mute aria-pressed="${mute}">${mute?'Muted':'Mute'}</button></div></div>
+  <div class="opt"><label for="mus"><b>Music</b></label><div class="seg"><input id="mus" type="range" min="0" max="1" step="0.05" value="${SET.mus}"></div></div>
  <h3>Video</h3>${seg('text')}${seg('sig')}<div class="sigs" aria-hidden="true">${[0,1,2].map(i=>`<img src="${sigIcon(i)}" style="width:${34*SET.sig}px" alt="">`).join('')}</div>${seg('quality')}${seg('shake')}${seg('soft')}${document.fullscreenEnabled?`<div class="opt"><span><b>Full screen</b></span><div class="seg"><button data-full aria-pressed="${!!document.fullscreenElement}">${document.fullscreenElement?'On':'Off'}</button></div></div>`:''}
  <h3>Game</h3>${seg('speed')}${seg('bg')}
  ${drawTools()}`)}
 const saveSet=()=>{LS.set('settings',SET);applySet();if(ac)out()};
 function openSet(){if(loading||$('set').open)return;if(react.on&&!G.drill){say("Finish defending first",.8);return}sureR=false;drawSet();paused=true;$('set').showModal();$('set').scrollTop=0;if(byKey)focusOn($('setx'));else $('setx').focus({focusVisible:false})}
-$('set').addEventListener('input',e=>{if(e.target.id!=='vol')return;SET.vol=+e.target.value;mute=false;saveSet();const b=$('set').querySelector('[data-mute]');b.textContent='Mute';b.setAttribute('aria-pressed',false)});
+$('set').addEventListener('input',e=>{if(e.target.id==='mus'){SET.mus=+e.target.value;return saveSet()}if(e.target.id!=='vol')return;SET.vol=+e.target.value;mute=false;saveSet();const b=$('set').querySelector('[data-mute]');b.textContent='Mute';b.setAttribute('aria-pressed',false)});
 $('set').addEventListener('change',e=>{if(e.target.id==='vol'){audio();SFX.coin()}});
 $('set').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,redo=()=>keep($('set'),drawSet);
  if(b.id==='setx')return $('set').close();

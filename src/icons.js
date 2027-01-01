@@ -44,7 +44,7 @@ const MARK={normal(s){for(const g of[-1,1]){s.cap(22-g*11,35,22+g*11,8,2.4,1,C.s
 /* the Perennial, for the end of the Conservatory */
 MARK.boss2=s=>{const P=typeof V!=='undefined'?V:null;for(let i=0;i<5;i++){const a=-1.5708+(i-2)*.86;const b=[22,25],t=[22+Math.cos(a)*20,25+Math.sin(a)*21],n=a+1.5708;s.poly([b,[22+Math.cos(a)*11+Math.cos(n)*6.4,25+Math.sin(a)*11+Math.sin(n)*6.4],t,[22+Math.cos(a)*11-Math.cos(n)*6.4,25+Math.sin(a)*11-Math.sin(n)*6.4]],P.petal);s.line(...b,...t,P.petal[0]);s.line(22+Math.cos(a)*11+Math.cos(n)*6,25+Math.sin(a)*11+Math.sin(n)*6,22+Math.cos(a)*11-Math.cos(n)*6,25+Math.sin(a)*11-Math.sin(n)*6,P.petal[0])}
  s.poly([[13,31],[31,31],[36,43],[8,43]],P.leaf);for(const x of[15,22,29])s.line(22+(x-22)*.6,31,x,43,P.leaf[0]);s.ell(22,25,8.6,9,P.sun);s.ell(22,26,6,6.6,BLK);s.ell(22,26,3.4,3.8,C.hot);s.ell(21.4,25,1.3,1.6,[WHITE,WHITE,WHITE])};
-const markOf=l=>'m:'+(l>PER&&isBoss(l)?'boss2':kindOf(l));
+const markOf=l=>'m:'+(isBoss(l)?['boss','boss2','boss3'][areaOf(l)]:kindOf(l));
 /* ---------- status icons, 11x11, drawn pixel by pixel ---------- */
 const SPAL={'#':'#1c0d1b',w:'#fff6ea',g:'#ffc46b',o:'#dd8b33',r:'#ff4a3b',d:'#a32a57',p:'#f0668c',t:'#5fd0bb',T:'#2a8580',b:'#8fb8ff',s:'#7f8b9e',S:'#4c4152',l:'#a5d65a',e:'#ff9a45',u:'#c79bea',U:'#7d58a8'};
 const SDEF={
@@ -125,6 +125,7 @@ function crop(s,x,y,a,b){const c=document.createElement('canvas');c.width=a;c.he
 const headAt=(s,i)=>{const r=HERO[i](s,POSE[i].idle,0,{});s.done();return r.h};
 function faces(){for(const i of ALL){if(isFour(i)){const s=sprFor(i),h=headAt(s,i);FACE[i]=crop(s,Math.round(h[0])-15,Math.round(h[1])-(i==='velella'?17:12),32,24);continue}const s=new Spr(130,100);HERO[i](s,POSE[i].idle,0);s.done();FACE[i]=crop(s,i==='vesper'?46:i==='bastion'?49:i==='maul'?47:i==='tallow'||i==='fathom'?48:44,(worn(i)?SKY:{hex:24,bastion:35,tallow:46,fathom:36,ode:34,vigil:33,maul:36})[i]||38,32,24)}
  for(const[id,...a]of[['bell',272,80,48,36],['perennial',276,72,44,33]]){bspr.clear();drawBoss(bspr,0,id);bspr.done();FACE[id]=crop(bspr,...a)}
+ for(const id in CAST)for(const v of FOE[id].vname?['','*']:['']){if(FOE[id].boss){ebell.clear();drawBoss(ebell,-1,id);ebell.done();FACE[id]=crop(ebell,...FACE3[id])}else FACE[id+v]=shot3(id+v,40,30,FACE3[id])}
  const at={clapper:[64,68],ringer:[58,54],cantor:[70,36],treble:[68,28],tenor:[62,60],precentor:[68,28],shearbill:[62,20],douser:[62,64],glazier:[80,44],topiary:[44,30],headgardener:[72,20],founder:[70,34],winder:[72,10],vivarium:[32,56],orchid:[70,24]};
  for(const id in at)for(const v of FOE[id].vname?[0,1]:[0]){const s=new Spr(FW,FH);FDRAW[id](s,FP[id].idle,0,{seed:0,v});if(v&&FOE[id].scorch)scorch(s);s.done();FACE[id+(v?'*':'')]=crop(s,...at[id],36,27)}}
 const faceOf=u=>FACE[u.foe?u.id+(u.v?'*':''):u.id];
@@ -170,7 +171,7 @@ function drawVerger(t,happy){const s=vspr;s.clear();const b=Math.sin(t*1.6),nod=
  const k=Math.sin(t*2)*1.5;s.ell(x+14+k*.3,y+20,4,4,C.brass);s.ell(x+14+k*.3,y+20,2.4,2.4,sh);for(const a of[-3,0,3])s.cap(x+14+a+k*.4,y+24,x+14+a*1.4+k,y+31,1,1.2,C.brass);
  s.done();return s}
 let shopBG=null;
-function drawShop(g,t,o={}){if(!shopBG)shopBG=paintShop();g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';if(o.area)drawShed(g,t,o);else g.drawImage(shopBG,0,0);
+function drawShop(g,t,o={}){if(!shopBG)shopBG=paintShop();g.imageSmoothingEnabled=false;g.globalAlpha=1;g.globalCompositeOperation='source-over';if(o.area)(o.area>1?drawStand:drawShed)(g,t,o);else g.drawImage(shopBG,0,0);
  if(!o.area){g.save();g.beginPath();g.rect(0,0,W,147);g.clip();g.drawImage(drawVerger(t,o.happy).c,262,41);g.restore();g.save();g.beginPath();g.rect(262,140,110,12);g.clip();g.drawImage(vspr.c,262,45);g.restore()}
  (o.party||[]).forEach((i,k)=>{const s=c0[i],X=[118,84,50][k],Y=[190,199,188][k];s.clear();HERO[i](s,POSE[i].idle,t+k*3);s.done();g.save();g.globalAlpha=.28;g.translate(0,Y*2+2);g.scale(1,-1);g.drawImage(s.c,X-dimOf(i)[2],Y-dimOf(i)[3]);g.restore();g.fillStyle='#0008';g.fillRect(X-12,Y,24,2);g.drawImage(s.c,X-dimOf(i)[2],Y-dimOf(i)[3])});
  if(o.area)return;

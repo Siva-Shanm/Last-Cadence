@@ -18,10 +18,14 @@ const FEATS={
  lamps:['All Lamps Lit','Hold 8 skill points.',2,'points',v=>v>=8],
  bets:['The House Loses','Win 5 wagers in total.',3,'bet',TOT('bet',5),'bet',5],
  bell:['The Bell Stops','Beat the Bellwarden.',3,'boss',()=>RUN.lvl===PER],
- noon:['Four in the Afternoon','Beat the Perennial.',5,'boss',()=>RUN.lvl===LEVELS],
- bare:['No Safety Net','Beat the Perennial without a defender or a healer on the team.',5,'boss',()=>RUN.lvl===LEVELS&&bold()],
+ noon:['Four in the Afternoon','Beat the Perennial.',5,'boss',()=>RUN.lvl===NOON],
+ bare:['No Safety Net','Beat the Perennial without a defender or a healer on the team.',5,'boss',()=>RUN.lvl===NOON&&bold()],
  hard1:['The Hard Way','Beat the Bellwarden in hard mode.',5,'boss',()=>RUN.hard&&RUN.lvl===PER],
- hard2:['Harder Still','Beat the Perennial in hard mode.',8,'boss',()=>RUN.hard&&RUN.lvl===LEVELS],
+ hard2:['Harder Still','Beat the Perennial in hard mode.',8,'boss',()=>RUN.hard&&RUN.lvl===NOON],
+ gate:['Beyond the Glass','Reach the Violet Terminus.',3,'level',v=>v===NOON+1],
+ stand:['Stood Your Ground','Parry The Last Departure.',4,'stand',()=>true],
+ dusk1:['Night at Last','Beat the Duskwyrm.',6,'boss',()=>RUN.lvl===LEVELS],
+ dusk2:['Every Clock Running','Beat the Duskwyrm in hard mode.',10,'boss',()=>RUN.hard&&RUN.lvl===LEVELS],
  fire:['Full Campfire','Meet every hero.',4,'known',()=>ALL.every(i=>META.known[i])],
  arms:['Everyone Is Armed','Earn the signature weapon of every hero.',6,'known',()=>ALL.every(i=>META.known[i]&&META.known[i][SIG[i]])]};
 const COUNTED=['parry','perfect','dodge','bet','fell','elite'];

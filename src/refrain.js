@@ -2,11 +2,11 @@
    Duskmarks: after an elite, one move of somebody who beat it changes for the rest of the run ---------- */
 /* u: its upgrades. s: what 2, 4, 6 and 8 of them add. Level II counts as two, pairs do not count */
 const REFRAIN={
- parry:{n:'Parry',c:'#fff0c8',u:['third','spring','riposte','ribbon'],s:['Parries drain 1 more Cadence.','Counters hit 20% harder.','The first hit you take each fight does not break your parry streak.','A second hero joins each counter for half damage.']},
- dodge:{n:'Dodge',c:'#8fd8ff',u:['sidestep','slip','dancer','wall','last'],s:['Each dodge gives 2 energy.','After a dodge, the next hit on that hero deals 15% less.','Dodging a whole combo gives 1 skill point.','Dodging a whole combo triggers a counter at half strength.']},
- ult:{n:'Ultimate',c:'#ff9ac4',u:['after','refund','pause','bitter','vane'],s:['Ultimates deal 6% more damage.','Start each fight with 10 more energy.','An ultimate gives the others 8 energy.','The first damaging ultimate of each fight strikes again at half strength.']},
- falter:{n:'Falter',c:'#ff8a5c',u:['opening','toll','silence','finish','first'],s:['Faltered enemies take 5% more damage.','Making an enemy Falter gives 1 skill point.','Falter delays enemies 10% longer.','An enemy\'s first Falter costs it 10% of its max HP, bosses 4%. It never finishes one off.']},
- skill:{n:'Skill',c:'#9be88f',u:['gift','step','hoard','lastm','loose'],s:['Skills deal 5% more damage.','Start each fight with 1 more skill point.','Every fifth skill point you spend in a fight comes back.','Every eighth skill point you spend makes that skill hit 50% harder.']}};
+ parry:{n:'Parry',c:'#fff0c8',u:['third','spring','riposte','ribbon','ranks','teeth'],s:['Parries drain 1 more Cadence.','Counters hit 20% harder.','The first hit you take each fight does not break your parry streak.','A second hero joins each counter for half damage.']},
+ dodge:{n:'Dodge',c:'#8fd8ff',u:['sidestep','slip','dancer','wall','last','coat'],s:['Each dodge gives 2 energy.','After a dodge, the next hit on that hero deals 15% less.','Dodging a whole combo gives 1 skill point.','Dodging a whole combo triggers a counter at half strength.']},
+ ult:{n:'Ultimate',c:'#ff9ac4',u:['after','refund','pause','bitter','vane','ember'],s:['Ultimates deal 6% more damage.','Start each fight with 10 more energy.','An ultimate gives the others 8 energy.','The first damaging ultimate of each fight strikes again at half strength.']},
+ falter:{n:'Falter',c:'#ff8a5c',u:['opening','toll','silence','finish','first','hinge','spoils'],s:['Faltered enemies take 5% more damage.','Making an enemy Falter gives 1 skill point.','Falter delays enemies 10% longer.','An enemy\'s first Falter costs it 10% of its max HP, bosses 4%. It never finishes one off.']},
+ skill:{n:'Skill',c:'#9be88f',u:['gift','step','hoard','lastm','loose','pocket','again'],s:['Skills deal 5% more damage.','Start each fight with 1 more skill point.','Every fifth skill point you spend in a fight comes back.','Every eighth skill point you spend makes that skill hit 50% harder.']}};
 const STEPS=[2,4,6,8],refOf=u=>Object.keys(REFRAIN).find(k=>REFRAIN[k].u.includes(u));
 const refHas=(k,ups=RUN?RUN.ups:{})=>REFRAIN[k].u.reduce((a,u)=>a+(ups[u]||0),0);
 /* is this step of a Refrain working right now */
@@ -82,24 +82,24 @@ async function strikeBack(c,f,k,word){if(!c||!c.alive||f.hp<=0)return;const s=sp
 
 /* ---------- Crossroads: before a normal fight, two roads up. Each shows who stands on it and what it pays. Rolled when the shop opens, so nothing changes by looking ---------- */
 const ROADX={coins:['More coins','This fight pays 70% more coins.'],heal:['A place to rest','Everyone heals 20% after the fight.'],pick:['A wider choice','One more free upgrade to pick from.']};
-const crossAt=l=>l>2&&kindOf(l)==='normal'&&l!==PER+1&&!(RUN.teach&&l===3);
-const FODDER=[['clapper','clapper','ringer'],['shearbill','shearbill','glazier']];
+const crossAt=l=>l>2&&kindOf(l)==='normal'&&l!==PER+1&&l!==NOON+1&&!(RUN.teach&&l===3);
+const FODDER=[['clapper','clapper','ringer'],['shearbill','shearbill','glazier'],['hare','hare','hound']];
 /* the same kind of fight, one step up: another enemy, or a stronger version of one of them. null when it cannot get worse */
-function harder(enc,l){const plain=enc.map((e,i)=>i).filter(i=>!enc[i].endsWith('*')&&FOE[enc[i]].vname),star=l>(l>PER?PER+3:6);
+function harder(enc,l){const plain=enc.map((e,i)=>i).filter(i=>!enc[i].endsWith('*')&&FOE[enc[i]].vname),star=l>(l>NOON?NOON+4:l>PER?PER+3:6);
  if(enc.length<3&&(!star||!plain.length||Math.random()<.5))return[...enc,any(FODDER[areaOf(l)])];
  if(star&&plain.length){const i=any(plain);return enc.map((e,k)=>k===i?e+'*':e)}return null}
 const softer=enc=>{const l=enc.map((e,i)=>i).filter(i=>enc[i].endsWith('*'));if(!l.length)return enc;const i=any(l);return enc.map((e,k)=>k===i?e.slice(0,-1):e)};
 const heft=e=>e.reduce((a,x)=>a+(x.endsWith('*')?1.5:1),0);
 function rollRoads(l){const R=shuffle(Object.keys(REFRAIN).filter(k=>REFRAIN[k].u.some(u=>pool().includes(u)))),W1=shuffle(waysTo(l));let a=W1[0],b=null;for(const e of[...W1.slice(1),a,a]){b=harder(e,l);if(b&&heft(b)>heft(a))break;b=null}if(!b){b=a;a=softer(a);if(a===b)a=b.slice(1)}
- const L=[{e:a,r:R[0]},{e:b,r:R[1%R.length],x:any(Object.keys(ROADX))}];
+ if(!hasPick(l))R.length=0;const L=[{e:a,r:R[0]},{e:b,r:R[1%R.length],x:any(Object.keys(ROADX).filter(k=>k!=='pick'||hasPick(l)))}];
  /* the Folded Map finds a third */if(kept('map'))L.push({e:W1[1]||harder(softer(a),l)||a,r:R[2%R.length]});return L.map(o=>({e:o.e,r:o.r||null,x:o.x||null}))}
 /* how many picks of a road's Refrain there will be at least, and out of how many */
-const roadPick=o=>{const n=3+(rel('mirror')?1:0)+kept('open')+(RUN.path?1:0)+(o.x==='pick'?1:0);return[o.r?Math.min(n-1,REFRAIN[o.r].u.filter(u=>pool().includes(u)).length):0,n]};
+const roadPick=o=>{const n=3+(rel('mirror')?1:0)+kept('open')+(wing(RUN.lvl+1)?1:0)+(o.x==='pick'?1:0);return[o.r?Math.min(n-1,REFRAIN[o.r].u.filter(u=>pool().includes(u)).length):0,n]};
 function takeRoad(i){const o=RUN.roads&&RUN.roads[i];if(!o)return false;RUN.road={r:o.r,x:o.x};RUN.next=o.e;RUN.roads=null;RUN.phase='camp';return climb()}
 /* enemies that stand on every road: the only ones a shopkeeper can warn about */
 const onAll=()=>RUN.next||RUN.roads&&RUN.roads[0].e.filter(e=>RUN.roads.every(o=>o.e.includes(e)));
 const foeFace=e=>`<span class="ff"><img src="${FACE[e]}" alt="">${FOE[e.replace('*','')][e.endsWith('*')?'vname':'name']}<img class="el" src="${icon('s:el-'+FOE[e.replace('*','')].el)}" alt="${EL[FOE[e.replace('*','')].el].n||''}"></span>`;
-const roadBtn=(o,i)=>{const[m,n]=roadPick(o),r=o.r&&REFRAIN[o.r];return`<button class="up road${o.x?' hot':''}" data-o="${i}" style="--c:${r?r.c:'#ffc46b'}"><span><b class="h3">${['The low road','The high road','The road on the map'][i]}${o.x?' <i class="nc">Harder</i>':''}</b><span class="ffs">${o.e.map(foeFace).join('')}</span><span class="pays">${r?`<span><img class="ico" src="${icon('f:'+o.r)}" alt="">Your free pick: ${m>1?'at least '+m:'1'} of ${n} ${m>1?'are':'is'} for the ${r.n} Refrain.</span>`:'<span>A free pick, as always.</span>'}${o.x?`<span><img class="ico" src="${icon({coins:'coin',heal:'heal',pick:'gift'}[o.x])}" alt="">${ROADX[o.x][1]}</span>`:''}</span></span></button>`};
+const roadBtn=(o,i)=>{const[m,n]=roadPick(o),r=o.r&&REFRAIN[o.r];return`<button class="up road${o.x?' hot':''}" data-o="${i}" style="--c:${r?r.c:'#ffc46b'}"><span><b class="h3">${['The low road','The high road','The road on the map'][i]}${o.x?' <i class="nc">Harder</i>':''}</b><span class="ffs">${o.e.map(foeFace).join('')}</span><span class="pays">${r?`<span><img class="ico" src="${icon('f:'+o.r)}" alt="">Your free pick: ${m>1?'at least '+m:'1'} of ${n} ${m>1?'are':'is'} for the ${r.n} Refrain.</span>`:`<span>${hasPick(RUN.lvl+1)?'A free pick, as always.':'No free pick after this one.'}</span>`}${o.x?`<span><img class="ico" src="${icon({coins:'coin',heal:'heal',pick:'gift'}[o.x])}" alt="">${ROADX[o.x][1]}</span>`:''}</span></span></button>`};
 
 /* ---------- how all of it is shown ---------- */
 const refList=(ups=RUN.ups)=>Object.keys(REFRAIN).filter(k=>refHas(k,ups));

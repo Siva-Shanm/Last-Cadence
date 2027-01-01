@@ -88,17 +88,34 @@ with sync_playwright() as p:
     while True:
         pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000); lvl = ev('RUN.lvl'); assert ev('place') == 1 and ev('RUN.path') == 1; seen.update(ev('G.foes.map(f=>f.id)')); fight()
         if lvl == 25: break
-        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline'); assert pg.locator('#cpick [data-pick]').count() in (4, 5)
+        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline'); assert pg.locator('#cpick [data-pick]').count() in (4, 5, 6), (lvl, ev('[RUN.picks,RUN.relic,RUN.path,RUN.phase]'))
         if lvl in (17, 21): duskmark()
         pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open"); pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
         if ev("RUN.phase==='cross'"): cross()
         if ev("mode==='tale'"): pg.click('[data-o="0"]'); pg.click('[data-o=on]')
+    pg.wait_for_selector('#to .up'); pg.click('#to .up >> nth=0'); pg.wait_for_function("RUN.prize.step==='swap'"); pg.click('#to .up >> nth=0'); pg.click('[data-o=end]')
+    # down to the platforms: no two ways, a free pick after every second fight, and the last boss
+    pg.wait_for_selector('#cgo'); assert ev('RUN.lvl') == 25; pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open"); assert 'stairs' in pg.inner_text('#cgo'); pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+    if ev("mode==='tale'"): pg.click('[data-o="0"]'); pg.click('[data-o=on]')
+    picks = []
+    while True:
+        pg.wait_for_function("RUN&&RUN.phase==='fight'&&G.on", timeout=20000); lvl = ev('RUN.lvl'); assert ev('place') == 2; seen.update(ev('G.foes.map(f=>f.id)'))
+        if lvl == 27: pg.reload(); pg.wait_for_function('!loading', timeout=20000); fast(); pg.keyboard.press('Enter'); pg.click('#mr'); pg.wait_for_function('G.on', timeout=20000); assert ev('RUN.lvl') == 27 and ev('place') == 2
+        fight()
+        if lvl == 35: break
+        pg.wait_for_selector('#cgo'); assert pg.inner_text('#cline')
+        if lvl in (29, 32): duskmark()
+        if pg.locator('#cpick [data-pick]').count(): picks.append(lvl); assert pg.is_disabled('#cgo'); pg.click('[data-pick="0"]'); pg.wait_for_function("!$('chest').open")
+        pg.click('#cgo'); pg.wait_for_function("mode==='tale'||mode==='battle'")
+        if ev("RUN.phase==='cross'"): cross()
+        if ev("mode==='tale'"): pg.click('[data-o="0"]'); pg.click('[data-o=on]')
+    assert picks == [l for l in range(26, 35) if ev('l=>hasPick(l)', l)] and 4 <= len(picks) <= 6, picks
     pg.wait_for_selector('#to .up'); pg.click('#to .up >> nth=0'); pg.click('[data-o=end]')
     pg.wait_for_selector('#over:not([hidden])'); assert pg.inner_text('#ot') == 'The hour moves on' and 'sparks' in pg.inner_text('#oq'); assert pg.is_visible('#osv')
     for a, z in (('treble', 'founder'), ('precentor', 'winder'), ('topiary', 'vivarium'), ('headgardener', 'orchid')): assert (a in seen) != (z in seen), seen
-    assert seen >= {'clapper', 'ringer', 'cantor', 'bell', 'shearbill', 'douser', 'glazier', 'perennial'}, seen; assert recruits >= 1 and roads[0] > 12
+    assert seen >= {'clapper', 'ringer', 'cantor', 'bell', 'shearbill', 'douser', 'glazier', 'perennial', 'hare', 'duskwyrm'}, seen; assert recruits >= 1 and roads[0] > 12
     assert pg.is_visible('#rec') and pg.locator('#rec .rh').count() >= 3 and pg.locator('#rec svg').count() == 1
-    assert ev('META.relics.length') == 2 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 35 and ev('shards()') == 2 and ev('META.ach.bell&&META.ach.noon&&META.ach.end')
+    assert ev('META.relics.length') == 3 and ev('!!META.known.ode') and ev('META.unl.length') == 2 and ev('META.sparks') > 35 and ev('shards()') == 3 and ev('META.ach.bell&&META.ach.noon&&META.ach.end')
     assert ev("[META.runs,META.wins,META.full,localStorage.getItem('lastcadence.run')]") == [1, 1, 1, None]
     pg.click('#go'); pg.wait_for_selector('#start:not([hidden])')
     assert not pg.errs, pg.errs; print('run flow ok'); b.close()

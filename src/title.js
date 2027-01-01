@@ -75,8 +75,8 @@ function dome(s,X,base,z,rib,gl,win){const R0=Math.round(38*z),bh=Math.round(15*
  fill(X,base-bh,R0,1.05);for(let y=base-bh;y<=base+2;y++)for(let i=-R0;i<=R0;i++){const v=(i+R0)%7===0||y<base-bh+2;s.px(X+i,y,v?rib:gl[r()>.5?2:1])}
  const ty=base-bh-Math.round(R0*1.05);box(s,X-4,ty-6,9,7,rib);box(s,X-2,ty-5,5,4,win);for(let k=0;k<6;k++)box(s,X-(5-k),ty-6-(6-k>0?k:0),1,1,rib);box(s,X,ty-15,1,9,rib);
  for(let i=0;i<R0*1.1;i++){const x=X-R0*.8+r()*R0*1.6,y=base-r()*R0*.8;if(s.d[(y|0)*s.w+(x|0)])for(let k=0;k<4;k++)s.px(x+(r()*5-2),y+k,hex(['#1d6a4a','#ff8fb0','#2f8f55'][r()*3|0]))}}
-/* a place nobody has reached yet: a theatre front, only a shape in the haze */
-function theatre(s,X,base,z,m){const u=v=>Math.round(v*z);box(s,X-u(22),base-u(20),u(44),u(21),m);for(let k=0;k<u(10);k++)box(s,X-u(24)+k*2,base-u(20)-k,u(48)-k*4,1,m);box(s,X-u(9),base-u(37),u(18),u(12),m);for(let k=0;k<u(9);k++)box(s,X-u(9)+k,base-u(37)-k,Math.max(1,u(18)-k*2),1,m)}
+/* the Terminus: a long arched hall with its clock, only a shape in the haze */
+function theatre(s,X,base,z,m){const u=v=>Math.round(v*z),R0=u(24);box(s,X-u(34),base-u(12),u(68),u(13),m);for(let y=0;y<=R0;y++){const q=Math.round(Math.sqrt(R0*R0-y*y));for(let x=-q;x<=q;x++)/* ribs of the roof, the sky behind them */if(y<u(3)||q-Math.abs(x)<2||R0-Math.hypot(x,y)<2.2||Math.abs(x)%u(8)<1)s.px(X+x,base-u(12)-y,m)}box(s,X+u(28),base-u(44),u(8),u(44),m);const c=u(7);for(let y=-c;y<=c;y++)for(let x=-c;x<=c;x++){const d=Math.hypot(x,y);if(d<=c&&(d>c-1.6||x===0&&y<0||y===0&&x<0))s.px(X+u(32)+x,base-u(46)+y,m)}}
 const tuft=(s,x,y,m,n=5,h=6)=>{for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.45+.25,l=h*(.6+r()*.6);for(let k=0;k<l;k++)s.px(x+i-n/2+a*k*k/l*1.4,y-k,m[k>l*.6?2:k>l*.3?1:0])}};
 const spr={},hero=(id,x,y,pose,o={})=>({id,x,y,pose:typeof pose==='string'?POSE[id][pose]:{...POSE[id].idle,...pose},...o});
 const ridge=x=>193-7*Math.sin((x-120)/88)-(x>300?(x-300)*.05:0)+Math.max(0,150-x)*.03;
