@@ -7,8 +7,14 @@ The one list of everything the user said for "later" or "down the line", and of 
 - **Music, together with that area** (decided 30 Dec 2026). Samples first, as with the sounds.
 - Two possible elites for each elite level, from the start.
 - A new shopkeeper in the style of the Belfry's. The Steeper (mushroom hat, tea) was liked for a later area.
-- Polearms (Gravewind, Cinderhook, Meridian) with 2 new heroes who use them, on the back at rest. Each with their own ultimate sound and a skin.
 - Suggested, not decided: runs should not just get 12 levels longer. The new area could be an alternative to the Conservatory.
+
+### Outside of fights, asked for by the user on 1 Jan 2027 (being discussed, not built)
+- **Change the keys** of every control, confirm, back and so on included: literally everything can get a key. Arrows and WASD stay as they are.
+- **Trials replace "Practice a boss"**: try any hero, owned or not, in their best team against enemies that suit them, while being taught how that hero works.
+- **Boss trial** inside it: practise a boss with any team you choose.
+- The user asked for more ideas like these. Suggested, no answer yet: a defence trainer (any enemy attack on repeat, with slow motion), shorter ultimates once seen, a book of everything (heroes, enemies, weapons, upgrades, pairs), past runs, controller support, saved teams, text and signal size.
+- Suggested, no answer yet: two phases, this first, then the area with the music.
 
 ## Down the line, asked for by the user
 - **Choose your own difficulty**, like Hades' Pact: stack penalties you pick for better rewards. "Really cool, but definitely down the line."
