@@ -51,10 +51,13 @@ The one list of everything the user said for "later" or "down the line", and of 
 - 0.9: Duskmarks (move upgrades), Refrains (upgrade sets), a second elite for each elite level, Crossroads, the recap after a run, rebalancing. Details in `version-0.9.md`. The user expects that some of it may still be changed or removed after playing.
 - 0.10: Ocellus, Sagitta, Harrow and Velella, polearms and bows, their skins and sounds, the damage counter. Details in `version-0.10.md`.
 
-## Third area: both candidates are drawn, the user picks
+## Third area: the last station, picked by the user
 Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip]`). All names below are working titles.
 - How they were designed: outline first, one thing to look at, few colours, and only then a hint of the job. Checked in the real fight view, not on an empty page.
 - The last station (sunset violet, the sun is the station clock): hare with ticket ears, owl with signal arms for wings and lamps for eyes, pack ox. Elites: the iron courser, the stationmaster with a departure board for a cape. Boss: the train.
 - The weaving town (later in the evening, full moon): yarn spider, cloth koi, needleback. Elites: the woven peacock (fan colour is its element), the two dancers on one cloth. Boss: the one who weaves the evening.
 - Ideas for the fights: the owl raises the arm of the attack that is coming, the needleback punishes attacks while its needles are up, the dancers fall out of step when one of them Falters.
 - The one that is not picked is meant for the crossroads, levels 36 to 43.
+- Picked: the last station. Kept: the hare, both elites (courser, stationmaster). The owl and the ox are rejected, do not bring them back.
+- Second round (`round2.py OUTDIR [clip]`, `station2.js`, `town2.js`): medium is the hound or the umbrella fencer, heavy is the iron rhino or the barrier guard, waiting for the user's pick. Both bosses reworked at the user's request, each with a second half: the train with claws and a burning mane, the weaver with a needle, strings and open eyes.
+- The weaving town goes to the crossroads, levels 36 to 43.

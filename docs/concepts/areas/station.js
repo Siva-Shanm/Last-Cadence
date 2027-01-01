@@ -4,7 +4,7 @@ const K={coal:ramp('#0d0a18','#1a1530','#2c2448','#453a66','#6d5f92'),vio:ramp('
  cream:ramp('#6a4c6e','#a5839a','#d8b9b4','#f6e2cc','#fffaf0'),brass:ramp('#4a2420','#8a4a26','#cf8632','#f6c45c','#fff0b0'),fur:ramp('#4a3a6c','#7a6a9c','#a99ac6','#d6cae2','#fff8f2'),hair:ramp('#1e1428','#3a2440','#5e3c58','#8a5f6c','#c8988a'),teal:ramp('#10283c','#1c4a5c','#2f7a80','#5cb4a4','#b8ecd0'),
  amber:glow('#ff8a2c','#ffb648','#ffe08a','#fffbe4'),red:glow('#c81e30','#ff4a3c','#ffa078','#fff0dc'),steam:ramp('#4a3a78','#7460a4','#a892cc','#d8c8ea','#fdf6ff')};
 const k1=c=>[c,c,c];
-const P0=(x,y)=>(u,v)=>[x+u,y-v],put=(p,l)=>l.map(q=>p(...q));
+const P0=(x,y)=>(u,v)=>[x+u,y-v],put=(p,l)=>l.map(q=>p(...q));globalThis.KST={K,k1,P0,put};
 /* ---------- the place ---------- */
 function gable(){const s=new Spr(LW,H),c=[LO+178,64],I=ramp('#231640','#3a2462','#5c3c88'),L=hex('#ffd27a');
  /* hills and a far town with its lights still on */

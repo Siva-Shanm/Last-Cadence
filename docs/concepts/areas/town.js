@@ -5,7 +5,7 @@ const K={ink:ramp('#0b0a1e','#15163a','#232a5c','#3d4a8c','#6f84c8'),plum:ramp('
  lamp:glow('#ff7a3c','#ffae48','#ffdc84','#fffbe6'),cyan:glow('#1fb0c0','#58e0d8','#b0fff0','#f2ffff'),pink:glow('#d8347c','#ff6c9c','#ffb8c8','#fff0f4')};
 const k1=c=>[c,c,c],P0=(x,y)=>(u,v)=>[x+u,y-v],put=(p,l)=>l.map(q=>p(...q));
 /* woven patterns: u across, v along, both in pixels */
-const WV={zig:(u,v,a)=>{const z=(v+Math.abs(((u%12)+12)%12-6))%12;return a[z<3?0:z<6?1:z<7?3:2]},diam:(u,v,a)=>{const z=Math.abs(((u%10)+10)%10-5)+Math.abs(((v%10)+10)%10-5);return a[z<2?3:z<4?1:z<5?0:2]},bar:(u,v,a)=>{const z=((v%14)+14)%14;return a[z<2?3:z<6?1:z<8?0:z<9?3:2]}};
+const WV={zig:(u,v,a)=>{const z=(v+Math.abs(((u%12)+12)%12-6))%12;return a[z<3?0:z<6?1:z<7?3:2]},diam:(u,v,a)=>{const z=Math.abs(((u%10)+10)%10-5)+Math.abs(((v%10)+10)%10-5);return a[z<2?3:z<4?1:z<5?0:2]},bar:(u,v,a)=>{const z=((v%14)+14)%14;return a[z<2?3:z<6?1:z<8?0:z<9?3:2]}};globalThis.KTN={K,k1,P0,put,WV};
 /* ---------- the place ---------- */
 function roofs(){const s=new Spr(LW,H);let z=4711;const r=()=>(z=z*16807%2147483647)/2147483647,L=hex('#ffce74');
  const tower=(x,wd,h,lean,I)=>{const top=152-h,f=y=>lean*((152-y)/h)**1.6;for(let y=top;y<154;y++)for(let i=0;i<wd;i++)s.px(x+i+f(y),y,I[i>wd*.68?2:i<wd*.35?0:1]);
