@@ -96,7 +96,7 @@ Published copy: https://claude.ai/artifact/3WqeFqnWLv8HGGhkUvJ5g2 (private to th
 - Trainer: `drillList(foe)` takes the attacks from `FMOVES`, `f.drill` replaces the plan. It can be left in the middle of an attack, real fights cannot.
 - The book: `META.seen` (`f` enemies, `u` upgrades, pairs, relics), written by `see()`, never in practice or skipped runs. Weapons and heroes come from `META.known`. `ready()` fills it in for older saves.
 - Past runs: `notePast` keeps 40 a slot on the device, `runs.recap` keeps it online. `snapRun` has everything `recap(won, box, room)` needs. Runs from before have totals only. Apply a migration before the client that needs it goes live: a refused row (400) is dropped.
-- Vesper's touch-up is only a drawing so far: `docs/concepts/vesper`, waiting for a pick.
+- Vesper's touch-up: the user turned down both redraws (`touchup.js`). Keep her original eyes, face and coat, only a bit more hair: two lengths in `docs/concepts/vesper/longer.js`, waiting for a pick, not in the game.
 
 ## Version 0.10 rules
 - Twelve heroes, two new weapon types. Polearms: Ocellus and Velella. Bows: Sagitta and Harrow. 3 or 4 pairs for each new hero, not one with everybody. `isFour(id)`. Numbers in `OCE`, `SAG`, `HAR`, `VEL`. All of it is off under `RULE_OLD` (`RULE.arms`).
