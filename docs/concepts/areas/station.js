@@ -4,7 +4,7 @@ const K={coal:ramp('#0d0a18','#1a1530','#2c2448','#453a66','#6d5f92'),vio:ramp('
  cream:ramp('#6a4c6e','#a5839a','#d8b9b4','#f6e2cc','#fffaf0'),brass:ramp('#4a2420','#8a4a26','#cf8632','#f6c45c','#fff0b0'),fur:ramp('#4a3a6c','#7a6a9c','#a99ac6','#d6cae2','#fff8f2'),hair:ramp('#1e1428','#3a2440','#5e3c58','#8a5f6c','#c8988a'),teal:ramp('#10283c','#1c4a5c','#2f7a80','#5cb4a4','#b8ecd0'),
  amber:glow('#ff8a2c','#ffb648','#ffe08a','#fffbe4'),red:glow('#c81e30','#ff4a3c','#ffa078','#fff0dc'),steam:ramp('#4a3a78','#7460a4','#a892cc','#d8c8ea','#fdf6ff')};
 const k1=c=>[c,c,c];
-const P0=(x,y)=>(u,v)=>[x+u,y-v],put=(p,l)=>l.map(q=>p(...q));globalThis.KST={K,k1,P0,put};
+const P0=(x,y)=>(u,v)=>{const a=QP.lean*Math.PI/180,c=C0(a),z=S(a);u*=1+QP.sq*.35;v*=1-QP.sq;return[x+u*c-v*z,y-v*c-u*z]},put=(p,l)=>l.map(q=>p(...q));globalThis.KST={K,k1,P0,put};
 /* ---------- the place ---------- */
 function gable(){const s=new Spr(LW,H),c=[LO+178,64],I=ramp('#231640','#3a2462','#5c3c88'),L=hex('#ffd27a');
  /* hills and a far town with its lights still on */
@@ -58,17 +58,17 @@ main:[['vec3(.17,.07,.17),vec3(.30,.12,.22)','vec3(.085,.05,.17),vec3(.17,.10,.3
 
 /* ---------- who waits there ---------- */
 /* the small one: a hare whose ears are two endless strips of tickets */
-CAST.hare={wide:20,draw(s,x,y,t){const b=S(t*2.2)*.8,p=P0(x,y),ear=(p0,ph,far)=>{const C=[p0];for(let i=1;i<=9;i++){const k=i/9;C.push(far?[p0[0]+k*34,p0[1]-S(k*2.1+.2)*43+k*6+S(t*2.4-k*4+ph)*4*k]:[p0[0]+k*54,p0[1]-S(k*2.6+.2)*23+k*13+S(t*2.4-k*4+ph)*4.5*k])}
+CAST.hare={wide:20,draw(s,x,y,t,o){const b=S(t*2.2)*.8,p=P0(x,y),j=QV(o,'leap'),ear=(p0,ph,far)=>{const C=[p0],wh=QV(o,far?'w2':'w1');for(let i=1;i<=9;i++){const k=i/9;C.push(far?[p0[0]+k*34,p0[1]-S(k*2.1+.2)*43+k*6+S(t*2.4-k*4+ph)*4*k]:[p0[0]+k*54,p0[1]-S(k*2.6+.2)*23+k*13+S(t*2.4-k*4+ph)*4.5*k]);if(wh){const L=C[i],W1=[p0[0]-k*(54+wh*26),p0[1]-S(k*3.1)*(far?26:12)*(1.3-wh)+k*10];C[i]=[lerp(L[0],W1[0],Math.min(1,wh)),lerp(L[1],W1[1],Math.min(1,wh))-S(Math.min(1,wh)*Math.PI)*k*40]}}
   const Q=sm(C,0,5),m=far?ramp('#7a4a3a','#b87848','#dca060'):ramp('#c8823c','#f2bc62','#ffe6a6');for(const[a,c,nx,ny,k,d]of along(Q)){const wd=1.6+S(Math.min(1,k*2.2)*1.57)*3.6;for(let o=-wd;o<=wd;o+=.5){const u=o/wd,e=Math.abs(u)>.72,dd=d%9;if(k>.955&&Math.abs(u)<(k-.955)*18)continue;const hole=Math.hypot(dd-4.5,o)<1.35,perf=dd<.6;s.px(a+nx*o,c+ny*o,hole?(far?m[0]:hex('#5a2e4a')):perf?m[0]:e?m[Math.floor(d/1.5)%2?0:1]:m[far?1:2])}}};
   ear(p(-11,40),1.2,1);
   /* tail: a bundle of stubs */
   for(const[a,l]of[[62,15],[84,17],[108,14]])feather(s,p(15,18),a+S(t*2+a)*5,l,3.2,K.brass);
   /* far legs */
-  tube(s,[p(-5,17),p(-3,9),p(-5,1)],[3,1.8],K.fur,{b:-.3});tube(s,[p(13,12),p(9,4),p(1,1)],[4,2],K.fur,{b:-.3});
+  tube(s,[p(-5,17),p(-3-j*6,9+j*5),p(-5-j*15,1+j*10)],[3,1.8],K.fur,{b:-.3});tube(s,[p(13,12),p(9+j*9,4+j*3),p(1+j*26,1+j*3)],[4,2],K.fur,{b:-.3});
   blob(s,put(p,[[-15,19],[-14,29+b],[-5,32+b],[6,31+b],[16,25],[19,15],[14,7],[2,8],[-9,11]]),K.fur);
   /* haunch and long foot */
-  blob(s,put(p,[[2,13],[5,22],[13,23],[18,14],[14,6],[5,5]]),K.fur,{b:.06});line(s,sm(put(p,[[2,12],[4,20],[10,23]]),0),K.fur[1]);tube(s,[p(13,5),p(5,2.2),p(-3,1.4)],[3,1.9],K.fur);
-  tube(s,[p(-11,18),p(-12.5,9),p(-15,1.4)],[3.4,1.9],K.fur);
+  blob(s,put(p,[[2,13],[5,22],[13,23],[18,14],[14,6],[5,5]]),K.fur,{b:.06});line(s,sm(put(p,[[2,12],[4,20],[10,23]]),0),K.fur[1]);tube(s,[p(13,5),p(5+j*15,2.2-j*1),p(-3+j*36,1.4-j*2)],[3,1.9],K.fur);
+  tube(s,[p(-11,18),p(-12.5-j*8,9+j*5),p(-15-j*16,1.4+j*12)],[3.4,1.9],K.fur);
   /* chest ruff, conductor's collar */
   blob(s,put(p,[[-19,25+b],[-17,18],[-11,14],[-7,20],[-8,29+b]]),K.fur,{b:.25});
   /* head */
@@ -130,10 +130,10 @@ CAST.ox={wide:40,draw(s,x,y,t){const b=S(t*1.3)*.9,p=P0(x,y),sw=S(t*1.3-.6)*1.4;
 
 /* first elite: an engine in the shape of a warhorse. Shoulder and haunch are its driving wheels */
 CAST.courser={wide:40,draw(s,x,y,t,o){const b=S(t*1.8)*.9,p=P0(x,y),hot=K.amber,arch=S(t*.9)*1.5;
-  const flame=(q,a,l,w,i)=>{const g=S(t*4+i*1.3)*7;feather(s,q,a+g,l,w,[K.coal[1],K.coal[2],K.vio[2],K.vio[3]],0,S(t*3+i)*3);feather(s,q,a+g,l*.66,w*.66,[K.wine[1],K.wine[2],K.wine[3],K.red[1]],0,2);feather(s,q,a+g,l*.38,w*.5,[K.red[0],K.red[1],hot[1],hot[2]])};
+  const fl0=QV(o,'fl'),flame=(q,a,l,w,i)=>{const g=S(t*(4+fl0*3)+i*1.3)*7;l*=1+fl0*.5;w*=1+fl0*.15;feather(s,q,a+g,l,w,[K.coal[1],K.coal[2],K.vio[2],K.vio[3]],0,S(t*3+i)*3);feather(s,q,a+g,l*.66,w*.66,[K.wine[1],K.wine[2],K.wine[3],K.red[1]],0,2);feather(s,q,a+g,l*.38,w*.5,[K.red[0],K.red[1],hot[1],hot[2]])};
   /* tail */
   for(let i=0;i<7;i++)flame(p(32,60+b-i),62+i*13,48-Math.abs(i-3)*4,5,i);
-  const leg=(P,r,m,bb,hoof)=>{tube(s,sm(put(p,P),0,6),k=>lerp(r[0],r[1],Math.min(1,k*1.5)),m,{b:bb});const e=P[P.length-1];fill(s,put(p,[[e[0]-5,e[1]-3.4],[e[0]+4,e[1]-3.4],[e[0]+3,e[1]+3],[e[0]-2.6,e[1]+3]]),K.brass,{b:bb});const k=P[P.length-2];s.ell(...p(...k),r[1]+1.4,r[1]+1.4,K.brass.slice(1,4))};
+  let li=0;const run=QV(o,'run'),rph=QV(o,'rp'),leg=(P,r,m,bb,hoof)=>{const i=li++,fr=i===1||i===3,w=rph+[0,Math.PI,.7,Math.PI+.7][i],dx=S(w)*run*24,dy=Math.max(0,C0(w))*run*12+(fr?QV(o,'rear')*(i===1?22:12):0);P=P.map(([a,c],n)=>{const k=n/(P.length-1);return[a+dx*k*k-(fr?QV(o,'rear')*k*10:0),c+dy*k]});tube(s,sm(put(p,P),0,6),k=>lerp(r[0],r[1],Math.min(1,k*1.5)),m,{b:bb});const e=P[P.length-1];fill(s,put(p,[[e[0]-5,e[1]-3.4],[e[0]+4,e[1]-3.4],[e[0]+3,e[1]+3],[e[0]-2.6,e[1]+3]]),K.brass,{b:bb});const k=P[P.length-2];s.ell(...p(...k),r[1]+1.4,r[1]+1.4,K.brass.slice(1,4))};
   leg([[30,56+b],[30,40],[39,25],[35,9],[32,3.4]],[9,2.5],K.coal,-.28);leg([[-20,52+b],[-36,45],[-45,34],[-40,20],[-45,13]],[7.5,2.3],K.coal,-.28);
   /* barrel */
   const body=sm(put(p,[[-27,48+b],[-28,58+b],[-18,69+b],[-2,67+b],[14,65+b],[27,68+b],[36,58+b],[33,47+b],[20,43],[2,39],[-16,41]]));fill(s,body,K.coal,{b:.02});
@@ -148,7 +148,7 @@ CAST.courser={wide:40,draw(s,x,y,t,o){const b=S(t*1.8)*.9,p=P0(x,y),hot=K.amber,
   /* plates down the neck */
   for(let i=0;i<5;i++){const k=i/4,a=[lerp(-41,-29,k),lerp(88,60,k)+b+arch*(1-k)],c=[lerp(-22,-6,k),lerp(95,70,k)+b+arch*(1-k)],Q=sm(put(p,[a,[lerp(a[0],c[0],.5)-1,lerp(a[1],c[1],.5)-4],c]),0);line(s,Q,K.brass[2]);line(s,Q.map(([u,v])=>[u,v-1]),K.coal[4])}
   /* driving wheels and the rod between them */
-  const W1=p(-19,54+b),W2=p(26,54+b),wa=t*1.4,wheel=(c,r)=>{s.ell(...c,r+1.4,r+1.4,k1(INK));s.ell(...c,r,r,K.brass.slice(1,4));s.ell(...c,r-2.2,r-2.2,k1(K.wine[1]));for(let i=0;i<8;i++){const a=i*Math.PI/4+wa;s.line(...c,c[0]+C0(a)*(r-2),c[1]+S(a)*(r-2),K.brass[3])}s.ell(...c,3,3,K.brass.slice(2,5))};wheel(W1,11);wheel(W2,12);const e1=[W1[0]+C0(wa)*6.5,W1[1]+S(wa)*6.5],e2=[W2[0]+C0(wa)*6.5,W2[1]+S(wa)*6.5];s.cap(...e1,...e2,3.2,3.2,k1(INK));s.cap(...e1,...e2,2,2,[K.cream[1],K.cream[2],K.cream[4]]);for(const e of[e1,e2])s.ell(...e,2.6,2.6,K.brass.slice(2,5));
+  const W1=p(-19,54+b),W2=p(26,54+b),wa=t*1.4+QV(o,'ws'),wheel=(c,r)=>{s.ell(...c,r+1.4,r+1.4,k1(INK));s.ell(...c,r,r,K.brass.slice(1,4));s.ell(...c,r-2.2,r-2.2,k1(K.wine[1]));for(let i=0;i<8;i++){const a=i*Math.PI/4+wa;s.line(...c,c[0]+C0(a)*(r-2),c[1]+S(a)*(r-2),K.brass[3])}s.ell(...c,3,3,K.brass.slice(2,5))};wheel(W1,11);wheel(W2,12);const e1=[W1[0]+C0(wa)*6.5,W1[1]+S(wa)*6.5],e2=[W2[0]+C0(wa)*6.5,W2[1]+S(wa)*6.5];s.cap(...e1,...e2,3.2,3.2,k1(INK));s.cap(...e1,...e2,2,2,[K.cream[1],K.cream[2],K.cream[4]]);for(const e of[e1,e2])s.ell(...e,2.6,2.6,K.brass.slice(2,5));
   /* head */
   const hv=b+arch*1.2,h=(u,v)=>p(u,v+hv);for(const[u,a]of[[-29,172],[-34,186]])feather(s,h(u,99),a,13,3.4,K.coal);
   blob(s,[h(-31,101),h(-40,101),h(-49,91),h(-58,79),h(-61,72),h(-57,68),h(-51,71),h(-44,78),h(-36,83),h(-29,91)],K.coal,{b:.1});
@@ -162,9 +162,9 @@ CAST.courser={wide:40,draw(s,x,y,t,o){const b=S(t*1.8)*.9,p=P0(x,y),hot=K.amber,
 CAST.master={wide:24,glow:.55,draw(s,x,y,t,o){const b=S(t*1.4)*.8,p=P0(x,y),sw=S(t*1.3)*3,sw2=S(t*1.3-1)*3;
   /* cape, blown out behind: wine lining, then the board */
   const flap=P=>fill(s,sm(P),(X,Y,fx,fy)=>{const dx=X-x,dy=y-Y,u=dx*.94-dy*-.34,v=dy*.94-dx*.34,row=Math.floor((v+200)/7),ry=(v+200)%7,cx=Math.floor((u+200)/5),rx=(u+200)%5,id=((cx*7+row*13)%23+23)%23,turn=(t*1.5+id*.37)%6<.25;if(ry<1||rx<.9)return K.coal[0];const hit=(row*5)%3===1&&(cx+row*2)%7<4;if(hit&&!turn&&rx>1.4&&ry>1.8&&ry<5.9&&((Math.floor(rx)*3+Math.floor(ry)*5+id)%4))return K.amber[fx>.6?0:1];return turn?K.cream[2]:K.coal[clamp(Math.floor((1.1-fx*.75)*3.2+(ry>3.6?.9:.2)),1,4)]});
-  const hem=[[60+sw,24+sw2],[52+sw,14],[45+sw*.8,19],[38+sw2,6],[30+sw*.6,11],[22+sw2*.5,2],[14,8]];
-  blob(s,put(p,[[-4,94+b],[10,92+b],[20,78],[34+sw*.5,52+sw2*.5],...hem.map(([u,v])=>[u-4,v-3]),[2,40]]),K.wine,{b:-.1});
-  flap(put(p,[[0,94+b],[12,92+b],[22,79],[38+sw*.5,54+sw2*.5],...hem,[9,34],[4,66]]));line(s,sm(put(p,[[12,92+b],[22,79],[38+sw*.5,54+sw2*.5],[60+sw,24+sw2]]),0),K.brass[3],2);
+  const cs=QV(o,'cs'),hem=[[60+sw,24+sw2],[52+sw,14],[45+sw*.8,19],[38+sw2,6],[30+sw*.6,11],[22+sw2*.5,2],[14,8]].map(([u,v],i)=>[u+cs*(26-i*3),v+cs*(44-i*6)+S(t*9+i)*cs*3]);
+  blob(s,put(p,[[-4,94+b],[10,92+b],[20,78],[34+sw*.5+cs*14,52+sw2*.5+cs*26],...hem.map(([u,v])=>[u-4,v-3]),[2,40]]),K.wine,{b:-.1});
+  flap(put(p,[[0,94+b],[12,92+b],[22+cs*3,79+cs*6],[38+sw*.5+cs*14,54+sw2*.5+cs*26],...hem,[9,34],[4,66]]));line(s,sm(put(p,[[12,92+b],[22+cs*3,79+cs*6],[38+sw*.5+cs*14,54+sw2*.5+cs*26],hem[0]]),0),K.brass[3],2);
   for(let i=0;i<9;i++){const k=(t*.22+i*.113)%1,q=p(50+k*34+S(i*4)*8,24+i*4+S(k*6+i)*6+k*12),c=Math.abs(C0(t*3+i))*2.6+.6;fill(s,[[q[0]-c,q[1]-2],[q[0]+c,q[1]-3],[q[0]+c,q[1]+2],[q[0]-c,q[1]+3]],i%3?k1(K.coal[3]):k1(K.amber[1]))}
   /* long legs, one in front of the other */
   const boot=(a,z)=>{const m=z?K.coal:K.coal.slice(0,3);tube(s,sm(put(p,a),0),[5.2,2.6],m,{b:z?.1:0});const e=a[a.length-1];fill(s,sm(put(p,[[e[0]+3,e[1]+5],[e[0]+3.4,0],[e[0]-3,1],[e[0]-11,0],[e[0]-10,2.6],[e[0]-3,7]]),1,4),m);line(s,put(p,[[a[1][0]-3.6,a[1][1]+1],[a[1][0]+4,a[1][1]+2]]),K.brass[3],2)};
@@ -176,9 +176,9 @@ CAST.master={wide:24,glow:.55,draw(s,x,y,t,o){const b=S(t*1.4)*.8,p=P0(x,y),sw=S
   fill(s,sm(put(p,[[-10,88+b],[-5,62],[1,62],[5,89+b],[-2,93+b]]),1,4),K.wine,{b:.1});for(let i=0;i<4;i++)for(const g of[-1,1])s.ell(...p(-2+g*(4-i*.7),84-i*6+b*.6),1.2,1.2,k1(K.brass[4]));
   tube(s,[p(-9,58),p(8,58)],[2.6,2.6],K.brass);s.ell(...p(-3,58),3,3,K.brass.slice(2,5));{const q=p(-9,46+S(t*2)*.5);line(s,sm([p(-3,57),p(-9,50),p(-11,56)],0),K.brass[4]);s.ell(...q,3,3,K.brass.slice(1,4));s.ell(...q,1.8,1.8,k1(K.cream[4]))}
   /* staff: a signal lamp inside a broken ring */
-  const hx=-38,st=(v,u=0)=>p(hx+u-v*.05,v+b*.6);s.cap(...st(0),...st(98),1.6,1.6,K.brass.slice(1,4));for(const v of[22,48,80,90])s.ell(...st(v),2.8,1.6,K.brass.slice(2,5));{const c=st(109);for(let a=.6;a<5.7;a+=.04){const z=2.4-Math.abs(a-3.14)*.62;s.ell(c[0]+C0(a-1.57)*13,c[1]+S(a-1.57)*13,z*.7+.7,z*.7+.7,K.brass.slice(2,5))}for(const a of[-118,118])feather(s,pt(c,a*.35,13),a,15,3.4,K.brass.slice(0,4));orb(s,c,7.4,K.amber,K.brass.slice(1,4))}
+  const hx=-38+QV(o,'sx'),tl=.05+QV(o,'st'),su=QV(o,'su'),st=(v,u=0)=>p(hx+u-(v-70)*tl-3.5,v+su+b*.6);s.cap(...st(0),...st(98),1.6,1.6,K.brass.slice(1,4));for(const v of[22,48,80,90])s.ell(...st(v),2.8,1.6,K.brass.slice(2,5));{const c=st(109);if(o)o.tip=c;for(let a=.6;a<5.7;a+=.04){const z=2.4-Math.abs(a-3.14)*.62;s.ell(c[0]+C0(a-1.57)*13,c[1]+S(a-1.57)*13,z*.7+.7,z*.7+.7,K.brass.slice(2,5))}for(const a of[-118,118])feather(s,pt(c,a*.35,13),a,15,3.4,K.brass.slice(0,4));orb(s,c,7.4,K.amber,K.brass.slice(1,4))}
   /* arm on the staff */
-  tube(s,sm([p(-12,86+b),p(-22,72+b),p(hx-1,70+b*.6)],0),[5,3],K.vio,{b:.12});fill(s,sm([p(hx+9,76),p(hx+11,67),p(hx+3,65),p(hx+3,75)],1,4),K.wine);line(s,[p(hx+3,75),p(hx+3,65)],K.brass[4],2);s.ell(...p(hx-2,70+b*.6),3.4,3.2,K.cream.slice(2,5));
+  tube(s,sm([p(-12,86+b),p(-22,72+b),p(hx-1,70+su+b*.6)],0),[5,3],K.vio,{b:.12});fill(s,sm([p(hx+9,76+su),p(hx+11,67+su),p(hx+3,65+su),p(hx+3,75+su)],1,4),K.wine);line(s,[p(hx+3,75+su),p(hx+3,65+su)],K.brass[4],2);s.ell(...p(hx-2,70+su+b*.6),3.4,3.2,K.cream.slice(2,5));
   /* shoulders and collar */
   blob(s,put(p,[[-10,92+b],[-19,90+b],[-19,84+b],[-11,82+b],[-6,88+b]]),K.brass,{b:.05});for(let i=0;i<4;i++)tassel(s,p(-18+i*3,83+b),6,K.brass.slice(2,5),k1(K.brass[3]),sw*.3);
   blob(s,put(p,[[6,92+b],[16,90+b],[17,84+b],[9,83+b]]),K.brass,{b:-.1});for(let i=0;i<4;i++)tassel(s,p(8+i*3,83+b),6,K.brass.slice(1,4),k1(K.brass[3]),sw*.3);

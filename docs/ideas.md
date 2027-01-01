@@ -59,5 +59,11 @@ Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip
 - Ideas for the fights: the owl raises the arm of the attack that is coming, the needleback punishes attacks while its needles are up, the dancers fall out of step when one of them Falters.
 - The one that is not picked is meant for the crossroads, levels 36 to 43.
 - Picked: the last station. Kept: the hare, both elites (courser, stationmaster). The owl and the ox are rejected, do not bring them back.
-- Second round (`round2.py OUTDIR [clip]`, `station2.js`, `town2.js`): medium is the hound or the umbrella fencer, heavy is the iron rhino or the barrier guard, waiting for the user's pick. Both bosses reworked at the user's request, each with a second half: the train with claws and a burning mane, the weaver with a needle, strings and open eyes.
+- Second round (`round2.py OUTDIR [clip]`, `station2.js`, `town2.js`): the user likes all four new ones (hound, umbrella fencer, iron rhino, barrier guard), so all stay beside the hare. Both bosses reworked at the user's request, each with a second half: the train with claws and a burning mane, the weaver with a needle, strings and open eyes.
+- Moves are drawn for all five common enemies, both elites and the train (`anim.js`, recorded by `moves.py OUTDIR [ids] [sheet] [only=a+b]`): two attacks each, hit, Falter, defeat. The train has three attacks on the ground, then swallows the station clock, the station goes dark and it flies for the second half (asked for by the user), with two attacks in the air. When it dies the clock gets its light back. Move names are placeholders.
+- The weaver has no moves yet, and the second half drawn for her is only new colours and open eyes, so it does not meet the boss rule below. Redo it when the weaving town is built.
 - The weaving town goes to the crossroads, levels 36 to 43.
+
+## Bosses, a rule from the user (from the third area on, every boss)
+- The second half has to differ a lot from the first: another shape, pose, place or light, not the same drawing in other colours.
+- Later, not yet: crazy attack animations for bosses. Remind them when the third area's boss is being built, and for the two older bosses too.
