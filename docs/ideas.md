@@ -8,7 +8,10 @@ The one list of everything the user said for "later" or "down the line", and of 
 - Two possible elites for each elite level, from the start.
 - A new shopkeeper in the style of the Belfry's. The Steeper (mushroom hat, tea) was liked for a later area.
 - **Decided 1 Jan 2027:** it is a real third area, after the Conservatory. An alternate area comes later; when and where is still open.
-- Suggested, no answer yet: about 10 levels, beating the Perennial keeps counting as a finished run, theme (last station at dusk, weaving town, observatory), Vesper's touch-up with phase 1, hard mode attacks for all three bosses with phase 2.
+- **The user's plan for the whole game (1 Jan 2027): 50 levels.** Third area 26 to 35, then a crossroads between two different areas for 36 to 43, then the final area, 44 to 50.
+- **Unlocks should depend less on winning**: most of them on reaching or getting past something, or just on playing runs. Some stay behind a win. Balanced.
+- **Theme**: the user picks between the last station (platform at dusk, a train that never left) and the weaving town (looms, cloth across the sky). Wants to see for both: a possible boss, the background, a few enemies and elites. Discuss first, do not draw until told.
+- Suggested, no answer yet: the one not picked becomes one of the two crossroads areas. Vesper's touch-up with phase 1, hard mode attacks for all three bosses with phase 2.
 
 ### Outside of fights, asked for by the user on 1 Jan 2027 (being discussed, not built)
 - **Change the keys** of every control, confirm, back and so on included: literally everything can get a key. Arrows and WASD stay as they are.
