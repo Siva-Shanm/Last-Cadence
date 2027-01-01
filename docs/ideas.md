@@ -13,7 +13,8 @@ The one list of everything the user said for "later" or "down the line", and of 
 - **Change the keys** of every control, confirm, back and so on included: literally everything can get a key. Arrows and WASD stay as they are.
 - **Trials replace "Practice a boss"**: try any hero, owned or not, in their best team against enemies that suit them, while being taught how that hero works.
 - **Boss trial** inside it: practise a boss with any team you choose.
-- The user asked for more ideas like these. Suggested, no answer yet: a defence trainer (any enemy attack on repeat, with slow motion), shorter ultimates once seen, a book of everything (heroes, enemies, weapons, upgrades, pairs), past runs, controller support, saved teams, text and signal size.
+- **Also in, picked by the user**: a defence trainer (any enemy attack on repeat, with slow motion), the book (every hero, enemy, weapon, upgrade and pair, blanks for what is not found yet), controller support, past runs, text size and signal size in the settings.
+- Not picked: shorter ultimates once seen, saved teams.
 - Suggested, no answer yet: two phases, this first, then the area with the music.
 
 ## Down the line, asked for by the user
