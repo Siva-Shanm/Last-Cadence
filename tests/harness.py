@@ -16,6 +16,7 @@ def setup(p, vw=1280, vh=720):
     pg.goto((ROOT / 'index.html').as_uri())
     try: pg.wait_for_function('!loading', timeout=20000)
     except Exception: raise SystemExit(f'the page did not start: {pg.errs}')
+    pg.evaluate('grand=false')  # bosses just stand there, unless a test wants their entrance
     return b, pg
 # Stops the live loop so a test can step the game clock by hand
 HELP = """()=>{auto=false;window.run=async(s)=>{for(let i=0;i<s*60;i++){step(1/60);for(let k=0;k<12;k++)await 0}};window.shot=()=>{render();live();ui()}}"""

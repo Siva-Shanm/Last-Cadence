@@ -70,3 +70,7 @@ Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip
 
 ## Music, from the user
 - 2 Jan 2027: boss music was too chill. Every boss needs music that suits it and feels like a fight, and the train's second half has to get more intense. Built the same day (`fights.py`), waiting to be heard by the user.
+- 3 Jan 2027: every area, future ones too, has its own music, and its fights have their own tune, far more intense than the quiet one. Bosses a step above that. All of it dramatic, the title too: the end of the world, not simply sad. Built for the three areas, waiting to be heard by the user.
+
+## Bosses, from the user
+- 3 Jan 2027: every boss, future ones too, has its own defeat sound, and its own entrance with an animation and a sound, so it does not just appear. Built for the three bosses, waiting to be seen by the user.

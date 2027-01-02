@@ -66,12 +66,12 @@ def horn(m,v,d):
         for k in range(1,int(min(22,7500//f))+1): a=np.exp(-(k-1)*(.95-.62*v)*(1.35-.6*op))*(1 if k>1 else .8); y+=(a*np.sin(k*ph))[:,None]*[np.cos(p*1.57),np.sin(p*1.57)]
     return res(y,550,1.4,3)*e[:,None]/4.5*v
 @lru_cache(4000)
-def voices(m,v,d,vow='a'):
-    """a far choir"""
+def voices(m,v,d,vow='a',a=.32,r=.5):
+    """a far choir. a short a: they shout"""
     f=hz(m); n=int(SR*(d+1.6)); y=saws(f,n,(-14,-8,-3,2,7,12),'v',26,5.3,.3); F={'a':((720,6,15),(1150,7,11),(2700,8,7)),'o':((450,6,15),(820,7,10),(2600,8,3)),'u':((330,5,14),(700,7,6),(2400,8,1))}[vow]
     b=filt(y,f*.8,900,1)*.25; z=b.copy()
     for c,q,g in F: bp=sg.sosfilt(sg.butter(1,[c*(1-.5/q*1.6),c*(1+.5/q*1.6)],'bp',fs=SR,output='sos'),y,axis=0); z+=bp*10**((g-15)/20)*1.6
-    z+=filt(R('br',m).standard_normal((n,2)),2200,6000)*.008; return z*env(n,.32,.5,d-.1)[:,None]*1.1*v
+    z+=filt(R('br',m).standard_normal((n,2)),2200,6000)*.008; return z*env(n,a,r,d-.1 if a>.1 else d)[:,None]*1.1*v
 @lru_cache(4000)
 def flute(m,v,d):
     f=hz(m); n=int(SR*(d+.5)); t=np.arange(n)/SR; vb=np.clip(t/.3-.8,0,1)*np.sin(2*np.pi*5.1*t); ph=2*np.pi*np.cumsum(f*2**((vb*11-25*np.exp(-t/.03))/1200))/SR; y=np.sin(ph)+.32*np.sin(2*ph+.4)+.11*np.sin(3*ph)+.04*np.sin(4*ph); y*=1+.1*vb; w=R('fl',m).standard_normal(n); y+=sg.sosfilt(sg.butter(1,[f*.9,min(f*3.4,15000)],'bp',fs=SR,output='sos'),w)*(.16+.5*np.exp(-t/.03)); return y*env(n,.045,.12,d-.03)*.55*v

@@ -17,7 +17,7 @@ with sync_playwright() as p:
      for(const id of ALL)for(const m of['basic','skill','ult']){practice=true;RUN=null;mode='battle';IDS=[id,...ALL.filter(x=>x!==id).slice(0,2)];const d0={v:0};askFn=()=>new Promise(()=>{});fight({foes:['ringer','clapper']});await run(2,d0);for(const f of G.foes)f.hp=f.max=1e6;
       const c=G.h[id];ln=[];hits=[];G.sp=5;G.ul=m==='ult'?c:null;const d={v:0};DO[id][m](c,m==='skill'?G.h[IDS[1]]:undefined).then(()=>d.v=1);await run(14,d);G.ul=null;check(id+' '+m);G.on=false;fightId++}
      fight({foes:['clapper']});const d={v:0};await run(1.5,d);const f=G.foes[0];f.hp=f.max=1e6;ln=[];hits=[];for(const j of['parry','dodge','hit','miss']){judge=()=>j;d.v=0;foeTurn(f).then(()=>d.v=1);await run(12,d)}check('counter');
-     for(const n of['ui-move','ui-confirm','ui-back','ui-no','victory','defeat','restart','ultready'])if(!PACK[n])miss.add(n);
+     for(const n of['ui-move','ui-confirm','ui-back','ui-no','victory','defeat','restart','ultready','in-bell','end-bell','in-perennial','end-perennial','in-duskwyrm','end-duskwyrm'])if(!PACK[n])miss.add(n);
      return{n:Object.keys(PACK).length,used:used.size,miss:[...miss],off}}""")
     assert not pg.errs, pg.errs; assert not r['miss'], r['miss']; assert not r['off'], r['off']; assert r['n'] > 100 and r['used'] > 45, r
     print('sounds ok', r['n'], r['used']); b.close()

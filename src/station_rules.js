@@ -112,7 +112,7 @@ Object.assign(FOE,{
   async next(f){if(f.fly)return;home();look(210,112,1.02,.4);const T=playClip(f,'turn',{bl:.2}),own=snd('wyrm-dark',{in:1.4,g:-1});own||SFX.falter();await wait(1.4);whiteout=.8;freeze=.1;own||SFX.boom();setPlace(AT3+1);await wait(1.8);whiteout=.9;SFX.heavy();await wait(T-3.3);f.fly=1;f.x=f.hx=296;f.y=f.hy=190;f.qv={up:230};playClip(f,'in',{bl:0});await wait(.85);SFX.boom();await wait(.9);if(f.falter)this.down(f)},
   plan(b){const L=[...WYRM[b.phase],...rough('duskwyrm',b.phase)];if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,105);say('The Last Departure is coming. Break its Cadence!',2.4);look(262,104,1.2);const T=playClip(b,'charge');snd('wyrm-whistle',{g:-7})||SFX.cast();await wait(.8);SFX.boom();await wait(T-.9);home()}}}
    if(b.charge){b.charge=0;return b.sung?{...DEPART,h:[[1.7,2,1.9,2,.5]]}:DEPART}return L[b.mv++%L.length]},
-  async fin(f){home();look(215,112,1.02,.5);playClip(f,'end',{bl:.06,hold:1});for(const t of[0,.5,.5]){await wait(t);quake(10);SFX.heavy()}tween(f.po,{die:1},1.25,'lin');await wait(1.72);whiteout=1;setPlace(AT3);SFX.bell();await wait(.9);f.gone=1}}});
+  async fin(f){const own=snd('end-duskwyrm');home();look(215,112,1.02,.5);playClip(f,'end',{bl:.06,hold:1});for(const t of[0,.5,.5]){await wait(t);quake(10);own||SFX.heavy()}tween(f.po,{die:1},1.25,'lin');await wait(1.72);whiteout=1;setPlace(AT3);own||SFX.bell();await wait(.9);f.gone=1}}});
 /* where the station is in the list of places. The one after it is the same station once the clock is dark */
 const AT3=2;
 

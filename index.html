@@ -16,6 +16,7 @@ h1,h2,h3{font:400 1em/1 var(--t);margin:0}[hidden]{display:none!important}canvas
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* the boss's ultimate takes the whole screen: only the two defence buttons stay */
 #foes,#say,#streak,#order,#sp,#party,#stage>button,#stage nav{transition:opacity .2s}
+.still #inf,.still #chr,.still #opt,.still #foes,.still #boss,.still #stage nav,.still #streak,.still #order,.still #sp,.still #party,.still #act,.still #stage>button{opacity:0}
 .shot #foes,.shot #say,.shot #streak,.shot #order,.shot #sp,.shot #party,.shot #stage>button,.shot #stage nav{opacity:0}
 </style>
 </head>
@@ -1025,14 +1026,14 @@ for(const id of FOUR){const f=NH.heroes[id][0];HERO[id]=(s,p,t,m)=>onFeet(s,()=>
 Object.assign(WEAP,{ocellus:[FAR.quarter,FAR.eye],velella:[FAR.rounds,FAR.siphon],sagitta:[FAR.shrike,FAR.hornbow],harrow:[FAR.winter,FAR.greatbow]});
 
 /* ---------- the boss: a hung bell with two chained fists ---------- */
-const B={x:305,sway:0,lean:0,flash:0,f:[{x:264,y:158},{x:346,y:158}],glow:.4,gl:[0,0]};
+const B={x:305,sway:0,lean:0,flash:0,f:[{x:264,y:158},{x:346,y:158}],glow:.4,gl:[0,0],/* for its entrance and its end: how far it hangs above its place, eye shut, chain broken, light */dy:0,shut:0,cut:0,dim:1};
 const REST=[{x:264,y:158},{x:346,y:158}];
 /* whichever boss is up */
-const drawBoss=(s,t,id=G.boss.id)=>id==='duskwyrm'?drawWyrm(s,t):id==='perennial'?drawPerennial(s,t):drawBell(s,t);
-function drawBell(s,t){const top=58,h=92,hang=G.boss.falter?14:Math.sin(t*1.1)*2,cx=y=>B.x+B.sway+Math.sin(t*(G.boss.falter?5:1.3))*(G.boss.falter?.05:.018)*(y-top)+B.lean*(y-top)/h;
+const drawBoss=(s,t,id=G.boss.id)=>{id==='duskwyrm'?drawWyrm(s,t):id==='perennial'?drawPerennial(s,t):drawBell(s,t);if(id!=='duskwyrm')bossCut(s)};
+function drawBell(s,t){const live=s===bspr&&mode==='battle',top=58+(live?B.dy:0),h=92,shut=live&&B.shut,hang=G.boss.falter?14:Math.sin(t*1.1)*2,cx=y=>B.x+B.sway+Math.sin(t*(G.boss.falter?5:1.3))*(G.boss.falter?.05:.018)*(y-top)+B.lean*(y-top)/h;
  const chain=(x0,y0,x1,y1,sag)=>{const n=Math.max(3,Math.hypot(x1-x0,y1-y0)/5|0);for(let i=0;i<=n;i++){const k=i/n,x=lerp(x0,x1,k),y=lerp(y0,y1,k)+Math.sin(k*Math.PI)*sag;i%2?s.ell(x,y,1.6,2.6,C.iron):s.ell(x,y,2.8,1.6,C.iron)}};
  const T=top+hang*.4,sh=[[cx(T+34)-27,T+36],[cx(T+34)+27,T+36]];
- chain(B.x+B.sway*.4,0,cx(T),T-6,0);chain(...sh[1],B.f[1].x,B.f[1].y,G.busy?0:10);
+if(!(live&&B.cut))chain(B.x+B.sway*.4,Math.min(0,T-30),cx(T),T-6,0);chain(...sh[1],B.f[1].x,B.f[1].y,G.busy?0:10);
  const cl=cx(T+h)+Math.sin(t*2)*9;s.cap(cx(T+h),T+h-6,cl,T+h+9,2,2,C.iron);s.ell(cl,T+h+12,5.5,5.5,C.brass);
  s.ell(cx(T)-0,T-4,6,6,C.bell.slice(1));s.ell(cx(T),T-4,2.6,2.6,[INK,INK,INK]);
  for(let y=0;y<=h;y++){const f=y/h,w=f<.16?Math.sqrt(1-(1-f/.16)**2)*21:21+9*(f-.16)+15*Math.max(0,(f-.62)/.38)**2.2,c=cx(T+y);
@@ -1040,7 +1041,7 @@ function drawBell(s,t){const top=58,h=92,hang=G.boss.falter?14:Math.sin(t*1.1)*2
  for(let i=-2;i<=2;i++)s.ell(cx(T+40)+i*9.5,T+72,2.2,3.2,C.bell);
  const ph=G.boss.phase,hot=C.hot[(Math.sin(t*(4+ph*3))>0?1:0)+(B.glow>.7?1:0)];
  const cr=[[-4,8],[3,18],[-3,27],[5,36],[0,46],[8,56],[3,66],[11,76],[7,91]].slice(0,[0,5,7,9][ph]);for(let i=1;i<cr.length;i++){s.line(cx(T+cr[i-1][1])+cr[i-1][0],T+cr[i-1][1],cx(T+cr[i][1])+cr[i][0],T+cr[i][1],hot,1+ph);if(ph>1&&i%2)s.line(cx(T+cr[i][1])+cr[i][0],T+cr[i][1],cx(T)+cr[i][0]-9,T+cr[i][1]+6,hot)}
- const ex=cx(T+40)-9,ey=T+40;if(G.boss.falter){s.line(ex-6,ey-1,ex+5,ey+1,INK,2)}else{s.ell(ex,ey,7.5,ph>1?5.5:4,[INK,INK,INK]);s.ell(ex-2,ey,2.6,ph>1?3.6:2.6,C.hot)}
+ const ex=cx(T+40)-9,ey=T+40;if(G.boss.falter||shut){s.line(ex-6,ey-1,ex+5,ey+1,INK,2)}else{s.ell(ex,ey,7.5,ph>1?5.5:4,[INK,INK,INK]);s.ell(ex-2,ey,2.6,ph>1?3.6:2.6,C.hot)}
  for(const i of[1,0]){if(i===0)chain(...sh[0],B.f[0].x,B.f[0].y,G.busy?0:10);const f=B.f[i],m=B.gl[i]?(B.gl[i]===3?GOLD:B.gl[i]===2?RED:WHT):C.bell.slice(1,4);
   s.ell(f.x+6,f.y-3,6,6,C.iron);s.ell(f.x,f.y,10,9,m);for(let k=0;k<4;k++)s.cap(f.x-9+(k===0||k===3?1:0),f.y-6+k*4,f.x-3,f.y-6+k*4,2.2,2.2,m);s.ell(...sh[i],4,4,C.brass)}}
 
@@ -1648,7 +1649,7 @@ function reset(enc=BELL){fightId++;hold=false;speed=1;if(coach.clear)coach.clear
  G.h={};IDS.forEach((i,k)=>G.h[i]=mkHero(i,k));
  G.foes=enc.foes.map((e,k)=>{const v=e.endsWith('*'),f=mkFoe(v?e.slice(0,-1):e,k,enc.foes.length,v);if(f.d.look1)f.po={...fpose(f,'idle')};return f});G.act=0;
  const seen={};for(const f of G.foes){const same=G.foes.filter(o=>o.id===f.id);if(same.length>1){seen[f.id]=(seen[f.id]||0)+1;f.tag=['','I','II','III'][seen[f.id]]}}
- Object.assign(B,{sway:0,lean:0,gl:[0,0]});B.f=REST.map(p=>({...p}));setPlace(enc.place||0);if(G.boss.d.wake)G.boss.d.wake(G.boss);G.target=G.foes[0];G.sp=3;G.streak=0;G.trial=G.drill=null;G.flame=0;G.brim=G.echoed=G.held=G.slab=G.heavy=0;G.notes=G.h.ode&&!dusk('o3')?SONG.start:0;G.basics=0;G.skills=0;G.used=0;G.deeds={};G.ul=null;G.fury=0;G.perf=0;G.keen=0;G.by=null;G.free=0;G.saved=false;G.hush=G.letter=false;G.moon=0;react.soft=false;G.bet=null;G.stepped=false;G.posted=false;G.fair=[];G.tally={n:0,t:-9,act:0};if(G.h.ocellus&&RULE.arms&&armed('ocellus','eye'))G.h.ocellus.eyes=OCE.start;BIRD.on=false;BIRD.id++;G.active=null;G.busy=false;G.on=false;
+ Object.assign(B,{sway:0,lean:0,gl:[0,0],dy:0,shut:0,cut:0,dim:1});still(0);B.f=REST.map(p=>({...p}));setPlace(enc.place||0);if(G.boss.d.wake)G.boss.d.wake(G.boss);G.target=G.foes[0];G.sp=3;G.streak=0;G.trial=G.drill=null;G.flame=0;G.brim=G.echoed=G.held=G.slab=G.heavy=0;G.notes=G.h.ode&&!dusk('o3')?SONG.start:0;G.basics=0;G.skills=0;G.used=0;G.deeds={};G.ul=null;G.fury=0;G.perf=0;G.keen=0;G.by=null;G.free=0;G.saved=false;G.hush=G.letter=false;G.moon=0;react.soft=false;G.bet=null;G.stepped=false;G.posted=false;G.fair=[];G.tally={n:0,t:-9,act:0};if(G.h.ocellus&&RULE.arms&&armed('ocellus','eye'))G.h.ocellus.eyes=OCE.start;BIRD.on=false;BIRD.id++;G.active=null;G.busy=false;G.on=false;
  G.log={parry:0,dodge:0,hurt:0,turns:0,perfect:0};G.rec=newRec();G.move='';Object.assign(react,{on:false,src:[],tg:[]})}
 const react={on:false,tg:[],src:[],press:null,lock:0,gold:false};
 
@@ -1920,7 +1921,8 @@ function forecast(n,act){const gone=[];const us=units().map(u=>({u,d:u.dist,s:sp
 const over=()=>!G.foes.some(f=>f.hp>0)||!alive().length;
 async function runUlt(c){if(!c.alive||c.e<DEF[c.id].maxE||over())return;veils();told(c,'ult');c.e=0;energy(c,5);G.busy=true;G.act++;say(AB[c.id].ult.n,1.4);ui();if(G.bet)betEvent('ult');G.ul=c;const u8=ref('ult',8)&&!G.echoed&&ULTS[c.id]?ULTS[c.id](c):0;c.four=fourth(c,'ult');await DO[c.id].ult(c);c.four=0;if(u8&&!over())await encore2(c,u8);G.ul=null;if(c.hot)c.heat=c.hot=0;if(c.glow>1)c.glow=0;if(ref('ult',6))for(const a of alive())if(a!==c)energy(a,8);c.spring=0;if(up('refund')&&!over())point1(up('refund'));if(up('after'))G.active===c?c.late-=up('after')>1?5000:3000:c.dist=Math.max(0,c.dist-(up('after')>1?5000:3000));await fairGame();G.busy=false;await phase()}
 async function drainUlts(){while(ultQ.length&&!over())await runUlt(ultQ.shift())}
-async function fight(enc=BELL,prep){reset(enc);if(prep)prep();if(!G.log.turns&&arm('veil'))for(const c of alive()){c.shield=Math.max(c.shield,stat(c,'hp')*.08);c.shT=3}const id=fightId;G.on=true;$('over').hidden=true;$('ou').hidden=$('rec').hidden=true;document.body.classList.remove('title');SFX.bell();say(enc.intro||'',1.8);ui();await wait(1.4);
+/* a boss comes or goes: no buttons, no music */const still=v=>{G.still=v;document.body.classList.toggle('still',!!v)};
+async function fight(enc=BELL,prep){reset(enc);if(prep)prep();if(!G.log.turns&&arm('veil'))for(const c of alive()){c.shield=Math.max(c.shield,stat(c,'hp')*.08);c.shT=3}const id=fightId;G.on=true;$('over').hidden=true;$('ou').hidden=$('rec').hidden=true;document.body.classList.remove('title');if(grand&&!enc.short&&RULE.arms&&G.boss.d.enter){say('');ui();still(1);await G.boss.d.enter(G.boss,enc.intro||'');if(id!==fightId)return;still(0);ui()}else{SFX.bell();say(enc.intro||'',1.8);ui();await wait(1.4)}
  while(!over()){await drainUlts();if(over())break;const u=next(),t=u.dist/spdOf(u);for(const v of units())v.dist=Math.max(0,v.dist-t*spdOf(v));G.active=u;u.first=0;veils();midSave(u);feat('points',G.sp);G.log.turns++;
   if(u.foe){G.busy=true;ui();await foeTurn(u);await fairGame();G.busy=false}
   else{u.dug=0;if(up('ember'))energy(u,up('ember')>1?7:4);turn4(u);if(u.id==='hex'){for(const c of alive())c.pulled=false}u.ref=false;u.late=0;if(G.letter&&!wears(u,'epistle')){G.letter=false;u.lit=true;pop(u.x,u.y-62,'A letter: +15%','#ff95b4',20,1.1)}
@@ -1937,7 +1939,7 @@ async function fight(enc=BELL,prep){reset(enc);if(prep)prep();if(!G.log.turns&&a
    u.buffs=u.buffs.filter(b=>--b.t>0);if(u.shT>0&&--u.shT===0)u.shield=0;if(u.emT>0&&--u.emT===0)u.ember=0}
   G.active=null;ui();if(over())break;await phase();await wait(.1)}
  G.on=false;react.on=false;ui();const win=!G.foes.some(f=>f.hp>0);
- if(win){say('');snd('victory',{g:G.boss.d.boss?0:-5})||(SFX.heavy(),SFX.bell());if(G.boss.d.fin)await G.boss.d.fin(G.boss);else if(G.boss.d.boss)for(let i=0;i<5;i++){burst(B.x+rnd(30,-30),110+rnd(40,-40),['#ffe9a6','#ff7a45',G.boss.d.bits[0]],50,200);quake(10);await wait(.2)}for(const c of alive())pose(c,'cast',.4)}await wait(1);
+ if(win){say('');/* every boss dies to a sound of its own, the fanfare waits */if(G.boss.d.fin){still(1);await G.boss.d.fin(G.boss);if(id!==fightId)return;still(0)}snd('victory',{g:G.boss.d.boss?-2:-5})||(SFX.heavy(),SFX.bell());for(const c of alive())pose(c,'cast',.4)}await wait(1);
  if(id!==fightId)return;if(onEnd)return onEnd(win);
  $('ot').textContent=win?'The hour moves on':'The evening goes on';$('op').textContent=`${G.log.turns} turns, ${G.log.parry} parries, ${G.log.dodge} dodges, ${n0(G.log.hurt)} damage taken.`;$('oq').textContent=win?'Swap weapons in Characters and try another build.':'Dodging is safer than parrying. Save ultimates for when it Falters, and break it while Final Peal charges.';$('go').textContent='Fight again';$('over').hidden=false}
 
@@ -2866,7 +2868,7 @@ Object.assign(FOE,{
   async next(f){if(f.fly)return;home();look(210,112,1.02,.4);const T=playClip(f,'turn',{bl:.2}),own=snd('wyrm-dark',{in:1.4,g:-1});own||SFX.falter();await wait(1.4);whiteout=.8;freeze=.1;own||SFX.boom();setPlace(AT3+1);await wait(1.8);whiteout=.9;SFX.heavy();await wait(T-3.3);f.fly=1;f.x=f.hx=296;f.y=f.hy=190;f.qv={up:230};playClip(f,'in',{bl:0});await wait(.85);SFX.boom();await wait(.9);if(f.falter)this.down(f)},
   plan(b){const L=[...WYRM[b.phase],...rough('duskwyrm',b.phase)];if(b.phase===3&&!b.charge&&b.mv%4===0){b.mv++;return{act:async()=>{b.charge=1;b.cad=Math.min(b.cad,105);say('The Last Departure is coming. Break its Cadence!',2.4);look(262,104,1.2);const T=playClip(b,'charge');snd('wyrm-whistle',{g:-7})||SFX.cast();await wait(.8);SFX.boom();await wait(T-.9);home()}}}
    if(b.charge){b.charge=0;return b.sung?{...DEPART,h:[[1.7,2,1.9,2,.5]]}:DEPART}return L[b.mv++%L.length]},
-  async fin(f){home();look(215,112,1.02,.5);playClip(f,'end',{bl:.06,hold:1});for(const t of[0,.5,.5]){await wait(t);quake(10);SFX.heavy()}tween(f.po,{die:1},1.25,'lin');await wait(1.72);whiteout=1;setPlace(AT3);SFX.bell();await wait(.9);f.gone=1}}});
+  async fin(f){const own=snd('end-duskwyrm');home();look(215,112,1.02,.5);playClip(f,'end',{bl:.06,hold:1});for(const t of[0,.5,.5]){await wait(t);quake(10);own||SFX.heavy()}tween(f.po,{die:1},1.25,'lin');await wait(1.72);whiteout=1;setPlace(AT3);own||SFX.bell();await wait(.9);f.gone=1}}});
 /* where the station is in the list of places. The one after it is the same station once the clock is dark */
 const AT3=2;
 
@@ -2874,6 +2876,45 @@ const AT3=2;
 const shade4=new Spr(232,178),FACE3={hare:[92,108],hound:[62,66],parasol:[97,42],rhino:[52,118],warden:[104,36],courser:[62,50],master:[103,38],duskwyrm:[202,58,84,63]};
 function pic3(id,v,t=0){drawClip({id,d:FOE[id],spr:shade4,slot:-1,x:300,y:190,hx:300,hy:190,po:{die:0},tip:{},hand:{},v},t,1);shade4.done();return shade4.c}
 function shot3(e,wd,ht,at){const id=e.replace('*','');pic3(id,e.endsWith('*'));return at?crop(shade4,...at,wd,ht):crop(shade4,AX-wd/2|0,AY-ht+8,wd,ht)}
+
+/* ---------- how a boss arrives and how it goes, each with one recording of its own that runs beside it (docs/concepts/music/bosses.py has the same times). No music meanwhile: the tune starts as it lands ---------- */
+/* grand: off in the tests that only want the fight */
+let grand=true;
+/* what hides a boss while it is not quite there. Only for the one on the stage, never for its pictures */
+const bossCut=s=>{const b=G.boss;if(s!==bspr||mode!=='battle'||!b)return;for(const d of s.gh?[s.d,s.gh.d]:[s.d]){if(b.po.die>0)melt({d,w:s.w,h:s.h},b.po.die);if(b.id==='perennial'&&N.rise>0)d.fill(0,194*s.w)}};
+const flashy=v=>{if(!calm)whiteout=Math.max(whiteout,v)};
+const grit4=(x,y,n,v=120)=>burst(x,y,['#8a7466','#5f5060','#c9ad8c'],n,v);
+Object.assign(FOE.bell,{
+ /* it comes down its own chain, out of the dark, and stops with a jerk. Then the fists, one after the other */
+ async enter(f,name){const fist=async(i,t)=>{await wait(t);tween(B.f[i],{y:183},.16,'in');await wait(.16);quake(9);grit4(B.f[i].x,188,22,130);fxAdd('ring',{x:B.f[i].x,y:188,c:'#ff9a5a',d:.4,r:44,flat:1});await wait(.2);tween(B.f[i],{...REST[i]},.5,'io')};
+  Object.assign(B,{dy:-190,shut:1,glow:0,sway:0,lean:0,dim:0});B.f.forEach((p,i)=>Object.assign(p,{x:REST[i].x,y:-30}));snd('in-bell',{g:-1.5})||SFX.cast();look(292,96,1.14,.9);
+  for(let i=0;i<5;i++){wait(.25+i*.16).then(()=>{grit4(B.x+rnd(16,-16),6,5,40);quake(2)})}
+  await wait(1.05);await tween(B,{dy:16},.2,'in');quake(18);flashy(.35);grit4(B.x,20,40,170);burst(B.x,150,['#ff7a45','#ffe9a6'],30,170);fxAdd('ring',{x:B.x,y:188,c:'#ff7a45',d:.6,r:120,flat:1});B.lean=12;tween(B,{dy:0},.3,'out');tween(B,{lean:0},.9,'io');
+  fist(1,.3);await fist(0,.6);await wait(.15);B.shut=0;tween(B,{glow:1,dim:1},.3);say(name,2);quake(12);flashy(.25);for(const r of[70,120,180])fxAdd('ring',{x:B.x,y:104,c:'#ffb070',d:.5+r/400,r});look(284,104,1.22,.2);await wait(.75);tween(B,{glow:.4},.6);home();await wait(.45)},
+ /* the chain it hung on all this time gives way */
+ async fin(f){f.po.die=0;snd('end-bell',{g:-1.5})||SFX.heavy();look(286,118,1.16,.4);for(const t of[0,.25]){await wait(t);quake(5);burst(B.x,rnd(44,20),['#ffe9a6','#c9ad8c'],14,130);B.sway=t?-4:5}await wait(.25);B.cut=1;burst(B.x,40,['#ffe9a6','#fff6dc','#ff7a45'],40,220);SFX.parry();B.sway=0;
+  await tween(B,{dy:30},.26,'in');quake(20);flashy(.5);grit4(B.x,186,60,210);fxAdd('ring',{x:B.x,y:188,c:'#ffe9a6',d:.7,r:170,flat:1});B.shut=1;for(const i of[0,1])tween(B.f[i],{y:184},.24+i*.12,'in').then(()=>{quake(7);grit4(B.f[i].x,188,14)});tween(B,{lean:-22,glow:0,dim:.25},.7,'io');await wait(.85);
+  tween(f.po,{die:1},1.3,'lin');for(let i=0;i<8;i++){burst(B.x+rnd(34,-34),rnd(180,90),['#ffe9a6','#ff7a45','#8a3d34'],12,70,-30);await wait(.16)}await wait(.4);f.gone=1;home();Object.assign(B,{dy:0,cut:0,shut:0,lean:0,dim:1,glow:.4});B.f=REST.map(p=>({...p}))}});
+Object.assign(FOE.perennial,{
+ /* the floor breaks, a shut bud pushes up through it, and it opens petal by petal */
+ async enter(f,name){Object.assign(N,{rise:150,lamp:-.5,slump:.5,roots:.3});N.pet.forEach(p=>Object.assign(p,{o:0,on:1,up:true}));N.A.forEach((a,i)=>Object.assign(a,{x:N.x+(i?16:-16),y:150+150}));snd('in-perennial',{g:-1.5})||SFX.cast();look(286,128,1.14,.9);
+  for(let i=0;i<6;i++)wait(.15+i*.15).then(()=>{quake(3+i);grow(N.x+(i%2?1:-1)*(14+i*9),191,5,14+i*5,9,1.1,i>3);grit4(N.x+rnd(40,-40),190,10,110)});
+  await wait(.75);tween(N.A[0],{y:150},1.05,'out');tween(N.A[1],{y:150},1.05,'out');const up3=tween(N,{rise:0},1.05,'out');quake(14);panesFly(N.x,188,18,200,130,GC);for(let i=0;i<5;i++){wait(i*.16).then(()=>{grit4(N.x+rnd(44,-44),190,16,150);quake(7)})}await up3;
+  tween(N,{slump:0,roots:1},.6,'io');await wait(.2);for(const[k,i]of[2,1,3,0,4].entries()){tween(N.pet[i],{o:1,gl:.9},.4,'out').then(()=>tween(N.pet[i],{gl:0},.5));const e=pt([N.x,105],pAng[i],44);burst(...e,['#ffd2d8','#ff7fa2','#f4fff4'],9,90);await wait(.11)}
+  armRest(.45);tween(N,{lamp:1.1},.25);flashy(.45);quake(10);say(name,2);petalFall(34,2.6);for(const r of[80,140])fxAdd('ring',{x:N.x,y:104,c:'#ffe98a',d:.6,r});look(282,108,1.2,.2);await wait(.8);tween(N,{lamp:.45},.6);home();await wait(.45)},
+ /* three cracks run through the glass, and then there is no more glass */
+ async fin(f){f.po.die=0;snd('end-perennial',{g:-1.5})||SFX.heavy();look(284,116,1.16,.4);N.eye=0;for(const[i,t]of[0,.35,.35].entries()){await wait(t);N.crack=(i+1)*.45;quake(5+i*3);panesFly(N.x+rnd(30,-30),100+i*22,7,120,60,GC);tween(N,{lamp:[.9,.1,1.3][i],lean:[6,-6,0][i]},.12)}await wait(.45);
+  flashy(.9);quake(20);for(const[x,y,n]of[[0,150,22],[-22,110,14],[22,110,14]])panesFly(N.x+x,y,n,250,110,GC);burst(N.x,130,['#ffe98a','#f4fff4','#ff7fa2'],70,240);N.pet.forEach((p,i)=>tween(p,{on:.2,o:.7},.3+i*.08));petalFall(60,4);tween(N,{slump:1,lean:-8,lamp:-.4,crack:1.4},.8,'io');armTo(0,N.x-46,186,.6,'in');armTo(1,N.x+46,186,.7,'in');await wait(.7);
+  tween(f.po,{die:1},1.5,'lin');for(let i=0;i<7;i++){burst(N.x+rnd(44,-44),rnd(186,110),['#ffd2d8','#9ee065','#ffe98a'],9,50,-20);await wait(.21)}await wait(.3);f.gone=1;home();resetN()}});
+/* it pulls in like any train: a lamp far off, the brakes, steam. Then it stops being a train */
+CLIP3.duskwyrm.come={t:'Now arriving',len:4.1,k:{dx:[[0,330],[1.2,330],[1.85,95,'l'],[2.5,-8,'o'],[2.75,0]],hx:[[0,26],[2.3,26],[2.65,10],[2.95,22],[3.1,-22,'i'],[3.5,-20],[4,0]],hy:[[0,-8],[2.3,-8],[2.65,-12],[2.95,24],[3.1,10,'i'],[3.5,10],[4,0]],pit:[[0,0],[2.65,8],[2.95,-16],[3.1,2,'i'],[3.5,2],[4,0]],op:[[0,0],[2.9,.1],[3.1,1.1,'i'],[3.5,1],[3.9,0]]},
+ ev:[[1.5,()=>quake(9)],[1.9,()=>quake(11)],[2.3,()=>quake(13)],[2.55,o=>{for(const s of[-1,1])burst(o.x+s*36,186,['#e8ddf4','#b8a0cf','#fff6dc'],26,120,-40)}],[3.08,()=>{quake(18);flashy(.4)}]],
+ lt:(u,o)=>u<2.5?[[400-Math.max(0,u-1.4)*120,140,40+u*70,'#ffd88a',u<1.5?u*.9:1.35*(2.5-u)]]:u<3.9?[[o.mouth[0],o.mouth[1],130,'#ff7a35',clamp((u-2.9)*4,0,1.6)*(u>3.5?(3.9-u)*2.5:1)]]:[],
+ fx(s,u,o){/* its lamp, long before the rest of it */if(u<2.3){const X=Math.min(399,o.x-88),g=Math.min(1,u/1.3)*(u>1.9?(2.3-u)*2.5:1),n=290*g;for(let i=0;i<n;i++){const h=5+i*.17,q=(1-i/290)*g;for(let y=-h;y<h;y++){const v=q*(1-Math.abs(y)/h),d=((X-i|0)*5+(112+y+i*.1|0)*3)%16/16;if(v*.75>d)s.px(X-i,112+y+i*.1,KIT3.hot[v>.62?3:2])}}}
+  /* sparks off the wheels while it brakes, then steam */if(u>1.5&&u<2.5)for(let i=0;i<46;i++){const k=(now*3.1+i*.317)%1,x=o.x-52+(i%4)*36-k*(50+i*7%50),y=191-Math.sin(k*3.1)*(6+i*13%20);s.line(x,y,x+5*(1-k),y+1,KIT3.hot[3-Math.min(3,k*4|0)],1)}
+  if(u>2.4&&u<3.6)for(let i=0;i<26;i++){const k=clamp((u-2.4-(i%5)*.06)/1,0,1);if(k<=0||k>=1)continue;const d=i%2?1:-1,x=o.x+d*(26+k*(50+i*9%40)),y=188-k*(14+i*11%46),r=(3+i%4)*(1-k);if((i+(now*20|0))%3)s.ell(x,y,r*1.6,r,KIT3.k1('#d8cbe8'))}
+  KIT3.E.ring(s,o.mouth||[o.x-60,o.y-70],150,(u-3.08)/.6,.95);KIT3.E.ring(s,o.mouth||[o.x-60,o.y-70],230,(u-3.16)/.7,.95)}};
+FOE.duskwyrm.enter=async function(f,name){snd('in-duskwyrm',{g:-1.5})||SFX.cast();look(300,118,1.1,1);const T=playClip(f,'come',{bl:0});await wait(1.45);look(270,112,1.06,.9);await wait(1.6);say(name,2);look(250,108,1.2,.18);await wait(.75);home();await wait(T-3.8)};
 
 /* ---------- upgrades that change the rules, pair upgrades, relics. Plain stat upgrades are UPS in run.js and only the shop sells them ---------- */
 /* [name, text for level n]. Two levels each. 'late' ones join a slot's pool as runs are finished: options, never raw power */
@@ -4005,7 +4046,7 @@ function runFight(){const l=RUN.lvl;RUN.phase='fight';useRun();
  /* fell, and closed the page on the question what now: that uses one up too */
  if(RUN.lost){RUN.lost=RUN.mid=null;RUN.tries=Math.max(0,triesLeft()-1);RUN.again=1}
  see('f',RUN.enc);saveRun();diff=levelScale(l);onEnd=win=>afterFight(win);const mid=RUN.mid;
- return fight({foes:RUN.enc,place:areaOf(l),intro:mid?'Where were we?':RUN.again?'Once more':(isBoss(l)?LNAME[l]+' wakes':lname(l,RUN.enc)||'Level '+l)+(RUN.paid?` · +${RUN.paid} spark${RUN.paid>1?'s':''}`:''),mood:Math.min(1,(l-START[areaOf(l)]-1)/(areaLen(areaOf(l))-1))},()=>{RUN.paid=RUN.again=0;G.sp=rel('pawn')?1:rel('glass')?spMax():clamp(3+up('key')+(ref('skill',4)?1:0),0,spMax());if(boost('lunch'))G.sp=Math.min(SP_TOP,G.sp+3);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor')||RUN.early>0)for(const f of G.foes)f.dist=5000;if(boost('sand'))for(const f of G.foes)f.dist+=5000;
+ return fight({foes:RUN.enc,place:areaOf(l),/* the entrance once is enough */short:!!(mid||RUN.again),intro:mid?'Where were we?':RUN.again?'Once more':(isBoss(l)?LNAME[l]+' wakes':lname(l,RUN.enc)||'Level '+l)+(RUN.paid?` · +${RUN.paid} spark${RUN.paid>1?'s':''}`:''),mood:Math.min(1,(l-START[areaOf(l)]-1)/(areaLen(areaOf(l))-1))},()=>{RUN.paid=RUN.again=0;G.sp=rel('pawn')?1:rel('glass')?spMax():clamp(3+up('key')+(ref('skill',4)?1:0),0,spMax());if(boost('lunch'))G.sp=Math.min(SP_TOP,G.sp+3);G.free=up('gift');G.bet=RUN.bet?{id:RUN.bet,n:0,lost:false}:null;if(rel('anchor')||RUN.early>0)for(const f of G.foes)f.dist=5000;if(boost('sand'))for(const f of G.foes)f.dist+=5000;
   for(const c of alive()){const mx=stat(c,'hp'),E=DEF[c.id].maxE;c.hp=clamp(RUN.hp[c.id]||mx,1,rel('candle')?mx*.75:mx);c.e=Math.min(E,40+25*up('jar')+(ref('ult',4)?10:0)+(kindOf(l)!=='normal'?30*kept('warm'):0));if(boost('ink'))c.e=E;if(up('shell')){c.shield=mx*.08*up('shell');c.shT=3}}if(mid)resume();if(RUN.teach)coach.start();build0()})}
 /* starting a fight again: 2 a run, 1 in hard mode, one more with the Second Wind Keepsake */
 const triesLeft=()=>RUN?RUN.tries===undefined?(RUN.hard?1:2)+kept('wind'):RUN.tries:0;
@@ -4752,7 +4793,7 @@ function render(dt=1/60){clockT+=dt;if(mode==='title'){if(GLX)TITLE(titleKind(),
  for(const g of[w,q,m2])g.clearRect(0,0,W,H);
  clipDark=0;for(const c of hs){c.cl=null;if(c.clip&&runClip(c))continue;const lk=looks(c);if(c.id==='sagitta')lk.rope=ropeFor(c,c.po,c.x,c.y);c.spr.clear();HERO[c.id](c.spr,c.po,T+ALL.indexOf(c.id)*41,lk);c.spr.done(c.flash>now)}
  const bell=G.boss.d.boss&&(G.boss.hp>0||G.on||G.boss.d.fin&&!G.boss.gone);
- if(bell){const b=G.boss,fl=b.flash>now?b.d.clip?2:1:0;/* the wyrm is a lot of drawing: a new picture 30 times a second is enough, it moves and hits on time either way */b.keep=b.d.clip&&b.pic&&b.pic.n===bspr.n&&b.pic.fl===fl&&!(b.po.die>0)&&clockT-b.pic.t<.03;if(!b.keep)bspr.clear();drawBoss(bspr,now);if(!b.keep){bspr.done(fl);b.pic={n:bspr.n,t:clockT,fl}}b.keep=false;if(!b.fly){m2.save();m2.translate(0,b.d.clip?b.y*2+3:372);m2.scale(1,-1);m2.drawImage(bspr.c,0,0);m2.restore()}w.drawImage(bspr.c,0,0);q.globalAlpha=b.d.clip?CAST[b.id].glow:1;q.drawImage(bspr.e,0,0);q.globalAlpha=1;if(b.d.clip)lights3(b);else if(b.id==='perennial')light(N.x-4,150,86,'#ffe98a',.35+N.lamp*.7);else light(B.x-10,100,70+b.phase*14,'#ff7a35',.5+b.phase*.22+B.glow*.5);for(const i of[0,1])if(b.id==='bell'&&B.gl[i])light(B.f[i].x,B.f[i].y,90,['','#ffffff','#ff3020','#ffc93c'][B.gl[i]],1.6)}
+ if(bell){const b=G.boss,fl=b.flash>now?b.d.clip?2:1:0;/* the wyrm is a lot of drawing: a new picture 30 times a second is enough, it moves and hits on time either way */b.keep=b.d.clip&&b.pic&&b.pic.n===bspr.n&&b.pic.fl===fl&&!(b.po.die>0)&&clockT-b.pic.t<.03;if(!b.keep)bspr.clear();drawBoss(bspr,now);if(!b.keep){bspr.done(fl);b.pic={n:bspr.n,t:clockT,fl}}b.keep=false;if(!b.fly){m2.save();m2.translate(0,b.d.clip?b.y*2+3:372);m2.scale(1,-1);m2.drawImage(bspr.c,0,0);m2.restore()}w.drawImage(bspr.c,0,0);q.globalAlpha=b.d.clip?CAST[b.id].glow:1;q.drawImage(bspr.e,0,0);q.globalAlpha=1;if(b.d.clip)lights3(b);else if(b.id==='perennial')light(N.x-4,150,86,'#ffe98a',.35+N.lamp*.7);else light(B.x-10,100,70+b.phase*14,'#ff7a35',(.5+b.phase*.22+B.glow*.5)*B.dim);for(const i of[0,1])if(b.id==='bell'&&B.gl[i])light(B.f[i].x,B.f[i].y,90,['','#ffffff','#ff3020','#ffc93c'][B.gl[i]],1.6)}
  const fs=G.foes.filter(f=>!f.d.boss&&(f.alive||f.po.die<1)),fighters=[...hs,...fs].sort((a,b)=>a.y-b.y);
  for(const f of fs){drawFoe(f,now);if(react.on&&!react.src.includes(f)){f.spr.g.globalCompositeOperation='source-atop';f.spr.g.fillStyle='#2a0f2688';f.spr.g.fillRect(0,0,f.spr.w,f.spr.h);f.spr.g.globalCompositeOperation='source-over'}}
  for(const c of fighters){const X=Math.round(c.x+(c.mx||0)),Y=Math.round(c.y+(c.mz||0)),g=Math.max(c.gy||Y,Y);m2.save();if(c.cl){const a=c.cl.a;if(a){m2.translate(0,(a.fl||c.hy)*2+3);m2.scale(1,-1);putClip(m2,c.spr.c,a)}}else if(c.foe){m2.translate(0,Y*2+3);m2.scale(1,-1);m2.globalAlpha=c.vis??1;m2.drawImage(c.spr.c,X-offX(c.spr),Y-offY(c.spr)-Math.round(c.my||0));m2.globalAlpha=1}else{m2.translate(0,g*2+3);m2.scale(1,-1);m2.drawImage(c.spr.c,X-atX(c),Y-atY(c))}m2.restore();
@@ -5925,27 +5966,27 @@ addEventListener('online',()=>push());addEventListener('visibilitychange',()=>{i
 addEventListener('storage',e=>{if(e.key==='lastcadence.auth'){const l=LS.get('auth');if((l&&l.uid)!==(auth&&auth.uid)){auth=l;SEAT={uid:l?l.uid:null,n:null};clash={};lost=false;if(mode==='title')seat();else toTitle()}else auth=l}});
 function bootCloud(){if(auth&&!slotNow())mustPick=true;paintAcct();if(auth)fetchSaves()}
 
-/* ---------- music: one tune for each area and boss, in one or two layers that run in step. The shop hears the calm layer, a fight adds the second. A boss starts on the first, its second half adds the other, the wyrm changes to a second tune. Written in docs/concepts/music ---------- */
+/* ---------- music: every area has a quiet tune for the shop and one of its own for fights, whose second layer is for elites. A boss starts on the first layer, its second half adds the other, the wyrm changes to a second tune. Written in docs/concepts/music ---------- */
 /* how long one round of each tune is, in seconds. The files have a quarter second more on both ends */
-const TUNES={title:[60/66*64,1],belfry:[60/82*96,2],glass:[60/188*192,2],station:[60,2],bell:[60/150*128,2],bloom:[60/196*144,2],wyrm:[60/156*128,1],wyrm2:[60/184*192,1]},BOSSTUNE={bell:'bell',perennial:'bloom',duskwyrm:'wyrm'},AREATUNE=['belfry','glass','station'];
+const TUNES={title:[96,1],belfry:[60/82*96,1],glass:[60/188*192,1],station:[60,1],belfry2:[40,2],glass2:[60/174*128,2],station2:[60/140*128,2],bell:[48,2],bloom:[60/208*144,2],wyrm:[60/166*128,1],wyrm2:[60/194*192,1]},BOSSTUNE={bell:'bell',perennial:'bloom',duskwyrm:'wyrm'},AREATUNE=['belfry','glass','station'],/* where a fight may come in, so short fights are not always the same few bars */DOOR={belfry2:[0,1/3,2/3],glass2:[0,.5],station2:[0,.5]};
 const MUS={on:null,buf:{},wait:{},want:'',bus:null};window.MUSIC=window.MUSIC||{};
 /* what should be heard right now: a tune and how loud its second layer is */
 function tuneNow(){if(mode==='title'||!$('menu').hidden)return['title',0];const a=AREATUNE[clamp(RUN&&!practice?areaOf(RUN.phase==='fight'||RUN.phase==='camp'||RUN.phase==='tale'||RUN.phase==='cross'?Math.max(1,RUN.lvl):RUN.lvl):Math.min(2,place),0,2)];
- if(mode==='battle'){const b=G.boss&&BOSSTUNE[G.boss.id];if(b&&G.on){/* the wyrm has a tune of its own in the air, and nothing at all while it swallows the clock */if(b==='wyrm')return G.boss.fly?['wyrm2',0]:G.boss.cl&&G.boss.cl.n==='turn'?['',0]:[b,0];return[b,G.boss.phase>1?1:0]}return[a,G.on&&!b?1:0]}return[a,0]}
-/* the tune that comes next is fetched ahead: the boss while you are in the shop before it */
-const tuneNext=()=>mode==='camp'&&RUN&&kindOf(RUN.lvl+1)==='boss'?['bell','bloom','wyrm'][areaOf(RUN.lvl+1)]:mode==='battle'&&G.on&&G.boss&&G.boss.id==='duskwyrm'&&!G.boss.fly?'wyrm2':null;
+ if(mode==='battle'){if(G.still)return['',0];const b=G.boss&&BOSSTUNE[G.boss.id];if(b&&G.on){/* the wyrm has a tune of its own in the air, and nothing at all while it swallows the clock */if(b==='wyrm')return G.boss.fly?['wyrm2',0]:G.boss.cl&&G.boss.cl.n==='turn'?['',0]:[b,0];return[b,G.boss.phase>1?1:0]}return G.on&&!b?[a+2,G.foes.some(f=>FOE[f.id].elite)?1:0]:[a,0]}return[a,0]}
+/* the tune that comes next is fetched ahead: the next fight while you are in the shop, the quiet one during a fight */
+const tuneNext=()=>mode==='camp'&&RUN?kindOf(RUN.lvl+1)==='boss'?['bell','bloom','wyrm'][areaOf(RUN.lvl+1)]:AREATUNE[areaOf(RUN.lvl+1)]+2:mode==='battle'&&DOOR[MUS.want]?MUS.want.slice(0,-1):mode==='battle'&&G.on&&G.boss&&G.boss.id==='duskwyrm'&&!G.boss.fly?'wyrm2':null;
 function tuneLoad(n){if(!n||MUS.buf[n]||MUS.wait[n])return;MUS.wait[n]=1;const s=document.createElement('script');s.src='music/'+n+'.js';s.onerror=()=>{/* no file, or offline: asked again in a while */s.remove();setTimeout(()=>{MUS.wait[n]=0},15000)};
  s.onload=()=>{const l=window.MUSIC[n]||[];window.MUSIC[n]=null;s.remove();Promise.all(l.map(x=>ac.decodeAudioData(Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer))).then(b=>{MUS.buf[n]=b;MUS.wait[n]=0;/* decoded music is big: only what plays, what is wanted and what is next stays */for(const k in MUS.buf)if(k!==n&&k!==(MUS.on&&MUS.on.n)&&k!==MUS.want)delete MUS.buf[k]},()=>{MUS.wait[n]=0})};document.head.append(s)}
 const MUTED=.0001,fadeTo=(p,v,t)=>{const T=ac.currentTime;p.cancelScheduledValues(T);p.setTargetAtTime(Math.max(MUTED,v),T,t/3)};
 function tuneStop(o,t){fadeTo(o.g.gain,0,t);for(const s of o.src)s.stop(ac.currentTime+t*2)}
-function tuneStart(n,lift){const b=MUS.buf[n],g=ac.createGain(),T=ac.currentTime+.05,o={n,g,src:[],lay:[],lift:-1};g.gain.value=MUTED;g.connect(MUS.bus);b.forEach((x,i)=>{const s=ac.createBufferSource(),l=ac.createGain();s.buffer=x;s.loop=true;s.loopStart=.25;s.loopEnd=.25+TUNES[n][0];l.gain.value=i?lift||MUTED:1;s.connect(l).connect(g);s.start(T,.25);o.src.push(s);o.lay.push(l)});o.lift=lift;fadeTo(g.gain,1,n==='wyrm2'?.03:BOSSTUNE[G.boss&&G.boss.id]===n?.3:1.6);return o}
+function tuneStart(n,lift){const b=MUS.buf[n],g=ac.createGain(),T=ac.currentTime+.05,d=DOOR[n],at=d?d[(MUS.turn=(MUS.turn||0)+1)%d.length]*TUNES[n][0]:0,o={n,g,src:[],lay:[],lift:-1};g.gain.value=MUTED;g.connect(MUS.bus);b.forEach((x,i)=>{const s=ac.createBufferSource(),l=ac.createGain();s.buffer=x;s.loop=true;s.loopStart=.25;s.loopEnd=.25+TUNES[n][0];l.gain.value=i?lift||MUTED:1;s.connect(l).connect(g);s.start(T,.25+at);o.src.push(s);o.lay.push(l)});o.lift=lift;fadeTo(g.gain,1,n==='wyrm2'?.03:d?.12:BOSSTUNE[G.boss&&G.boss.id]===n?.3:1.6);return o}
 /* level: quieter under an ultimate, a little while a boss attacks, while the game is paused and after a defeat */
-const musLevel=()=>mute||document.hidden?0:SET.mus*.9*(document.querySelector('dialog[open]')&&mode==='battle'?.4:G.ul?.45:G.on&&react.on&&G.boss&&BOSSTUNE[G.boss.id]?.72:/* the boss tunes are loud: room for the signal to parry */!$('over').hidden&&mode==='battle'?.5:1);
+const musLevel=()=>mute||document.hidden?0:SET.mus*.9*(document.querySelector('dialog[open]')&&mode==='battle'?.4:G.ul?.45:G.on&&react.on?G.boss&&BOSSTUNE[G.boss.id]?.64:.74:/* fights are loud: room for the signal to parry */!$('over').hidden&&mode==='battle'?.5:1);
 function musicTick(){if(!ac||ac.state!=='running')return;if(!MUS.bus){MUS.bus=ac.createGain();MUS.bus.gain.value=MUTED;MUS.bus.connect(out())}
  const lv=musLevel();if(Math.abs((MUS.lv??-1)-lv)>.001){fadeTo(MUS.bus.gain,lv,lv<(MUS.lv||0)?.25:.9);MUS.lv=lv}if(!SET.mus)return;
- const[n,lift]=tuneNow();if(!n){if(MUS.on){tuneStop(MUS.on,.5);MUS.on=null}tuneLoad(MUS.want='wyrm2');return}MUS.want=n;tuneLoad(n);if(MUS.buf[n])tuneLoad(tuneNext());
+ const[n,lift]=tuneNow();if(!n){if(MUS.on){tuneStop(MUS.on,.5);MUS.on=null}tuneLoad(MUS.want=G.on&&G.boss?G.boss.cl&&G.boss.cl.n==='turn'?'wyrm2':BOSSTUNE[G.boss.id]||'':AREATUNE[areaOf(RUN?RUN.lvl:1)]);return}MUS.want=n;tuneLoad(n);if(MUS.buf[n])tuneLoad(tuneNext());
  const o=MUS.on;if(o&&o.n===n){if(o.lift!==lift&&o.lay[1]){fadeTo(o.lay[1].gain,lift,lift?1.2:2.6);o.lift=lift}return}
- if(o&&(MUS.buf[n]||o.n!==AREATUNE[areaOf(RUN?RUN.lvl:1)])){tuneStop(o,MUS.buf[n]?1.2:2);MUS.on=null}if(MUS.buf[n])MUS.on=tuneStart(n,lift)}
+ if(o&&(MUS.buf[n]||o.n!==AREATUNE[areaOf(RUN?RUN.lvl:1)])){tuneStop(o,MUS.buf[n]?DOOR[n]?.4:DOOR[o.n]?2.4:1.2:2);MUS.on=null}if(MUS.buf[n])MUS.on=tuneStart(n,lift)}
 setInterval(()=>{try{musicTick()}catch(e){console.warn('music',e)}},200);
 
 </script>

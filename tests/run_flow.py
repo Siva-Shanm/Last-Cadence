@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from harness import setup, HELP
 with sync_playwright() as p:
-    b, pg = setup(p, 700, 420)
+    b, pg = setup(p, 700, 420); pg.evaluate('grand=true')
     ev = pg.evaluate
     def fast(): ev("()=>{fast=true;mute=true}"); ev(HELP); ev('auto=true;META.gold=1')
     def fight(win=True):
