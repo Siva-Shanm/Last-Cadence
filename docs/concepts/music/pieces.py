@@ -75,43 +75,16 @@ def station():
     L=Loop(96,24); L.line('lead',horn,t,0,.58,tr=-12,p=.1); L.line('lead2',cello,t,0,.5,p=-.25); chug(L,'chug',cs,'0.110.120.110.21',.25,'C3',.52); low(L,'low',bass,cs,'C2','R-.RR-.5',.5,.62)
     L.hit('drum','snare','..o.X..o..o.X.oo',al,.5,.1,.25); L.hit('drum','taiko','X.....x.x.......',al,.7,0,.25); L.hit('rail','clack','X.x.....X.x.....',al,.6,-.3,.25); L.hit('top','shake','x.oxx.oxx.oxx.ox',al,.45,.4,.25); L.hit('top','hiss','............X...',range(1,24,2),.5,.5,.25)
     return [a,L.mix({'lead':(-1,-3),'lead2':(-5,-4),'chug':(-5,-6),'low':(-5,-14),'drum':(-6,-7),'rail':(-9,-9),'top':(-15,-6)},hall(2.1,4800))]
-def bell():
-    cs='Dm Dm Bb C Dm Dm Gm A Dm F Bb C Gm Eb A A7 Bb C Dm Dm Bb C F A Gm Bb Eb Eb Gm Bb A A7'.split(); L=Loop(132,32); al=range(32)
-    t='D4:1 A4:2 G4:.5 F4:.5 F4:1.5 E4:.5 D4:2 Bb3:1 F4:2 E4:.5 D4:.5 E4:2 C4:2 D4:1 A4:2 Bb4:.5 A4:.5 F4:1.5 G4:.5 A4:2 Bb4:1 A4:1 G4:2 E4:2 C#4:1 A3:1 D5:2 A4:1 F4:1 C5:2 A4:2 Bb4:1 A4:.5 G4:.5 F4:2 G4:3 E4:1 D4:1 G4:1 Bb4:2 Bb4:1.5 G4:.5 Eb4:2 C#4:1 E4:1 A4:2 G4:2 E4:2 F4:2 D4:1 F4:1 G4:2 E4:1 G4:1 A4:3 F4:1 D4:4 F4:1 Bb4:1 D5:2 C5:1.5 Bb4:.5 G4:2 A4:2 C5:2 C#5:2 A4:2 D5:1 Bb4:1 G4:2 D5:2 Bb4:2 Eb5:1 D5:.5 Bb4:.5 G4:2 Bb4:2 G4:2 Bb4:1 A4:1 G4:2 F4:1 G4:.5 F4:.5 D4:2 E4:2 A4:2 C#5:2 E5:1 r:1'
-    L.line('lead',horn,t,0,.74); chug(L,'chug',cs,'0.00100201003021',.25,'D3',.62); low(L,'low',bass,cs,'D2','R-RR-R8-',.5,.75); pad(L,'pad',strings,cs,'D3','D4',.5,top=3,bright=1500)
-    L.hit('drum','taiko','X.ox..x.X.ox.xxo',al,.85,0,.25); L.hit('drum','low','X.......x.......',al,.85,0,.25); L.hit('top','snare','....x.......x.oo',al,.45,.2,.25)
-    for b in range(0,32,4): L.put('bell',toll(50,.9,1),b,0,1,-.15); L.put('bell',toll(45,.6,1),b+2,0,1,.2)
-    a=L.mix({'lead':(0,-4),'chug':(-4,-7),'low':(-4,-14),'pad':(-10,-3),'drum':(-2,-7),'top':(-10,-6),'bell':(-7,-2)},hall(2.8,4600))
-    L=Loop(132,32); pad(L,'choir',voices,cs,'A3','D5',.6,top=4); pad(L,'choir2',voices,cs,'D3','A3',.6,top=2,vow='o'); arp(L,'run',stac,cs,'0123432101234543',.25,'D4',.5,.3); L.hit('drum','frame','xoxoxoxoxoxoxoxo',al,.55,-.2,.25); L.hit('drum','taiko','..x...x...x..xXX',al,.7,.3,.25); L.hit('air','crash','X...',range(0,32,8),.7,.2,1)
-    for b in range(7,32,8): L.put('air',drum('swell',.7),b,0,1,-.2)
-    L.line('top',strings,'A5:4 F5:4 D5:4 E5:4 A5:4 D6:4 Bb5:4 C#6:4 D6:4 C6:4 Bb5:4 G5:4 G5:4 Bb5:4 A5:4 E5:4 F5:4 G5:4 A5:4 F5:4 D6:4 C6:4 A5:4 A5:4 Bb5:4 D6:4 Eb6:4 G5:4 D6:4 Bb5:4 A5:4 E6:4',0,.55,bright=3200,a=.12)
-    return [a,L.mix({'choir':(0,-2),'choir2':(-5,-3),'run':(-6,-5),'drum':(-5,-7),'air':(-11,-4),'top':(-5,-3)},hall(3.,4800))]
-def bloom():
-    g='Em C Am F Em G Am B C G Am Em F C B B7 Em C Am F G Em F B7'.split(); cs=[c for c in g for _ in(0,1)]; L=Loop(172,48,3); al=range(48)
-    t='E5:2 G5:1 B5:3 C6:2 B5:1 G5:3 A5:2 E5:1 C5:3 F5:2 A5:1 C6:3 B5:3 G5:3 D5:2 G5:1 B5:3 C6:2 B5:1 A5:3 F#5:3 D#5:3 G5:4 E5:2 D5:4 B4:2 C5:2 E5:1 A5:3 G5:3 E5:3 A5:2 G5:1 F5:3 E5:2 G5:1 C6:3 B5:3 A5:3 F#5:3 D#5:3 E5:2 G5:1 B5:3 C6:2 D6:1 C6:3 A5:3 C6:3 C6:2 A5:1 F5:3 B5:3 D6:3 B5:2 G5:1 E5:3 F5:3 A5:3 B5:3 D#5:3'
-    L.line('lead',flute,t,0,.75,p=.15); L.line('lead2',glassy,t,0,.6,p=-.2); chug(L,'chug',cs,'.12.21',.5,'E3',.5); arp(L,'harp',harp,cs,'024354',.5,'E3',.5,-.3); low(L,'low',bass,cs,'E2','R--..5',.5,.7); pad(L,'pad',strings,cs,'G3','G4',.45,top=3,bright=1700)
-    L.hit('drum','taiko','X....o',al,.75); L.hit('drum','frame','..x.x.',al,.6,.2); L.hit('top','shake','.oxoxo',al,.45,.4)
-    a=L.mix({'lead':(-1,-4),'lead2':(-7,-2),'chug':(-6,-6),'harp':(-6,-5),'low':(-4,-14),'pad':(-9,-2),'drum':(-3,-7),'top':(-13,-6)},hall(2.2,6200))
-    L=Loop(172,48,3); pad(L,'choir',voices,cs,'B3','E5',.6,top=4); L.line('horn',horn,'E4:6 G4:6 E4:6 F4:6 G4:3 E4:3 D4:6 E4:6 F#4:3 D#4:3 G4:6 B4:6 A4:6 G4:6 F4:6 E4:6 D#4:6 F#4:6 B4:6 G4:6 A4:6 F4:6 D4:6 E4:6 F4:6 D#4:6',0,.7,p=-.1); arp(L,'run',stac,cs,'012345432101',.25,'E4',.48,.35); L.hit('drum','low','X.....',al,.9); L.hit('drum','taiko','..xX.x',al,.75,-.2); L.hit('air','crash','X..',range(0,48,16),.7,.2,1)
-    for b in range(14,48,16): L.put('air',drum('swell',.7),b,0,1,-.2)
-    return [a,L.mix({'choir':(-1,-2),'horn':(-1,-4),'run':(-7,-5),'drum':(-3,-8),'air':(-11,-4)},hall(2.8,5600))]
-def wyrm():
-    cs='Cm Cm Ab Ab Fm Fm G G7 Cm Eb Ab Db Fm Ab G G7 Ab Bb Cm Cm Ab Bb Eb G Fm Db Ab Eb Db Db G G7'.split(); L=Loop(144,32); al=range(32)
-    t='C4:1.5 G4:.5 Eb5:2 D5:1 C5:1 G4:2 C5:1.5 Ab4:.5 Eb5:2 C5:3 Bb4:1 Ab4:1.5 C5:.5 F5:2 Eb5:1 C5:1 Ab4:2 B4:2 D5:2 G4:4 Eb5:2 D5:1 C5:1 Bb4:1.5 Eb5:.5 G5:2 Eb5:2 C5:2 F5:1 Eb5:1 Db5:2 C5:1.5 F5:.5 Ab5:2 Eb5:2 C5:1 Eb5:1 D5:3 B4:1 G4:2 r:2 C5:2 Eb5:2 D5:1.5 F5:.5 Bb4:2 Eb5:1 D5:1 C5:2 G4:4 Ab4:1 C5:1 Eb5:2 F5:2 D5:2 G5:3 Eb5:1 D5:2 B4:2 F5:1.5 Eb5:.5 C5:2 Ab4:1 Db5:1 F5:2 Eb5:2 C5:2 Bb4:2 G4:2 F5:1 Eb5:.5 Db5:.5 Ab4:2 Db5:4 B4:1 D5:1 G5:2 G5:2 r:2'
-    L.line('lead',horn,t,0,.8,tr=-5 if 0 else 0,p=.1); L.line('lead',horn,t,0,.66,tr=-12,p=-.3); chug(L,'chug',cs,'0.001.000.002.11',.25,'C3',.66); low(L,'low',bass,cs,'C2','R.RRR.RRR.RRR.55',.25,.72); pad(L,'pad',strings,cs,'G3','G4',.5,top=3,bright=1600)
-    L.hit('rail','clack','X.xxX.xxX.xxX.xx',al,.7,-.25,.25); L.hit('drum','taiko','X.....x.X..x..x.',al,.85,0,.25); L.hit('drum','low','X...............',al,.85,0,.25); L.hit('top','snare','....X.......X..o',al,.6,.1,.25); L.hit('top','hiss','..X...X...X...X.',al,.5,.45,.25)
-    a=L.mix({'lead':(0,-4),'chug':(-3,-7),'low':(-3,-14),'pad':(-10,-2),'rail':(-8,-9),'drum':(-2,-7),'top':(-9,-7)},hall(2.3,4900))
-    L=Loop(144,32); pad(L,'choir',voices,cs,'C4','Ab5',.65,top=5); pad(L,'choir2',voices,cs,'C3','G3',.6,top=2,vow='o'); arp(L,'run',stac,cs,'0213243546354231',.25,'C4',.52,.3); L.hit('drum','taiko','..xx..xx..xx.xXX',al,.75,.25,.25); L.hit('drum','frame','xxoxxxoxxxoxxxox',al,.5,-.25,.25); L.hit('air','crash','X...',range(0,32,8),.8,.2,1)
-    for b in range(7,32,8): L.put('air',drum('swell',.8),b,0,1,-.2)
-    L.line('top',strings,'G5:4 Eb5:4 C6:4 Eb6:4 C6:4 Ab5:4 B5:4 D6:4 Eb6:4 G5:4 Ab5:4 Ab5:4 C6:4 Eb6:4 D6:4 B5:4 C6:4 D6:4 Eb6:4 G6:4 Eb6:4 F6:4 G6:4 D6:4 C6:4 Db6:4 Eb6:4 Bb5:4 F6:4 Db6:4 D6:4 F6:4',0,.6,bright=3400,a=.12)
-    return [a,L.mix({'choir':(0,-2),'choir2':(-5,-3),'run':(-5,-5),'drum':(-4,-7),'air':(-10,-4),'top':(-4,-3)},hall(3.,5000))]
-ALL={'title':title,'belfry':belfry,'glass':glass,'station':station,'bell':bell,'bloom':bloom,'wyrm':wyrm}
-LUFS={'title':(-21,),'belfry':(-22,-20),'glass':(-22,-20.5),'station':(-22,-20),'bell':(-18.5,-20.5),'bloom':(-19,-20.5),'wyrm':(-18.5,-20.5)}
+sys.modules.setdefault('pieces',sys.modules[__name__])
+from fights import bell,bloom,wyrm,wyrm2
+ALL={'title':title,'belfry':belfry,'glass':glass,'station':station,'bell':bell,'bloom':bloom,'wyrm':wyrm,'wyrm2':wyrm2}
+LUFS={'title':(-21,),'belfry':(-22,-20),'glass':(-22,-20.5),'station':(-22,-20),'bell':(-16,-18.5),'bloom':(-16,-18.5),'wyrm':(-15.5,),'wyrm2':(-13.5,)}
+FIGHT=('bell','bloom','wyrm','wyrm2')
 PAD=int(.25*SR)
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True,parents=True)
     for n in sys.argv[1:] or ALL:
-        ls=[master(x,l) for x,l in zip(ALL[n](),LUFS[n])]; s=sum(ls); print(n,f'{len(s)/SR:.3f}s',[round(loud(x),1) for x in ls],'together',round(loud(s),1),'peak',round(float(abs(s).max()),2),flush=True)
+        ls=[master(tone(x),l,c=.96) if n in FIGHT else master(x,l) for x,l in zip(ALL[n](),LUFS[n])]; s=sum(ls); print(n,f'{len(s)/SR:.3f}s',[round(loud(x),1) for x in ls],'together',round(loud(s),1),'peak',round(float(abs(s).max()),2),flush=True)
         for i,x in enumerate(ls):
             # a quarter second of the loop on both ends, so the decoder's own padding never lands on the seam
             y=np.concatenate([x[-PAD:],x,x[:PAD]]); f=f'/tmp/{n}-{i+1}.wav'; sf.write(f,y,SR); subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-c:a','libmp3lame','-b:a','96k',str(OUT/f'{n}-{i+1}.mp3')],check=True)

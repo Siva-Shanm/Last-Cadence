@@ -46,8 +46,8 @@ const TRIAL={
   {t:'Attack with the free charges',d:'He is fully charged already, so just attack. Spend nothing.',m:'maul.basic',c:u=>u.ch>2&&!u.paid,need:'ult'}]},
  ocellus:{team:['ocellus','maul','bastion'],foes:['clapper','precentor','clapper'],hp:1.2,goals:[
   {t:'Use Heavy Lids',d:'He closes his stance: enemies aim at him and he takes 40% less damage until his next turn.',m:'ocellus.skill',need:'sp'},
-  {t:'Parry twice in the stance',d:'Every parry is stored, his own twice. His own also cut back and bring his next turn closer.',on:()=>G.h.ocellus.stance&&G.h.ocellus.seen>1||G.trial.T.did.has('ocellus.open'),any:1},
-  {t:'Open his eyes',d:'After the stance, his basic attack is Eyes Open. It hits everyone, harder for each parry since.',m:'ocellus.basic',c:u=>!!u.stance},
+  {t:'Parry twice in the stance',d:'Every parry is stored, his own count for more. His own also cut back and bring his next turn closer.',on:()=>G.h.ocellus.stance&&G.h.ocellus.seen>1||G.trial.T.did.has('ocellus.open'),any:1},
+  {t:'Open his eyes',d:'After the stance, his basic attack is Eyes Open. It hits hard, the others for half, and harder for each parry since.',m:'ocellus.basic',c:u=>!!u.stance},
   {t:'Use Heavy Lids on an enemy in Falter',d:'No waiting: his eyes open at once, harder for each parry he has stored, and he keeps them.',m:'ocellus.skill',c:(u,f)=>!u.stance&&f.falter,need:'fall'},
   {t:'Use Last Thing Seen with 5 stored parries',d:'One strike for each stored parry, up to 10. It uses them up, so wait for a good number. Your ultimate is ready.',m:'ocellus.ult',c:u=>u.eyes>4,need:'ult'}]},
  sagitta:{team:['sagitta','ode','bastion'],foes:['clapper','ringer','clapper'],hp:1.7,goals:[

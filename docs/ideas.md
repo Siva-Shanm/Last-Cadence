@@ -67,3 +67,6 @@ Pictures, source and how to render: `docs/concepts/areas` (`show.py OUTDIR [clip
 ## Bosses, a rule from the user (from the third area on, every boss)
 - The second half has to differ a lot from the first: another shape, pose, place or light, not the same drawing in other colours.
 - Later, not yet: crazy attack animations for bosses. Remind them when the third area's boss is being built, and for the two older bosses too.
+
+## Music, from the user
+- 2 Jan 2027: boss music was too chill. Every boss needs music that suits it and feels like a fight, and the train's second half has to get more intense. Built the same day (`fights.py`), waiting to be heard by the user.

@@ -7,5 +7,5 @@ cd "$(dirname "$0")"
 { printf "window.SOUNDS={"; for f in src/sounds/*.mp3; do printf '"%s":"%s",' "$(basename "$f" .mp3)" "$(base64 < "$f" | tr -d "\n")"; done; printf "};\n"; } > sounds.js
 # the music, one file for each tune, loaded when it is needed
 mkdir -p music
-for t in title belfry glass station bell bloom wyrm; do { printf 'window.MUSIC=window.MUSIC||{};MUSIC["%s"]=[' "$t"; for f in src/music/$t-*.mp3; do printf '"%s",' "$(base64 < "$f" | tr -d "\n")"; done; printf '];\n'; } > music/$t.js; done
+for t in title belfry glass station bell bloom wyrm wyrm2; do { printf 'window.MUSIC=window.MUSIC||{};MUSIC["%s"]=[' "$t"; for f in src/music/$t-*.mp3; do printf '"%s",' "$(base64 < "$f" | tr -d "\n")"; done; printf '];\n'; } > music/$t.js; done
 echo "built index.html, sounds.js and music/"

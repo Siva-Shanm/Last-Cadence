@@ -10,5 +10,7 @@ with sync_playwright() as p:
         ev(js); pg.wait_for_function('([n,l])=>MUS.on&&MUS.on.n===n&&MUS.on.lift===l', arg=[n, lift], timeout=20000)
     F = "fightId++;G.on=false;$('menu').hidden=true;mode='battle';practice=true;IDS=['vesper','bastion','hex'];askFn=()=>new Promise(()=>{});fight({foes:['%s'],place:%d,intro:''}).catch(()=>{});0"
     want(F % ('hare', 2), 'station', 1); want(F % ('bell', 0), 'bell', 0); want('G.boss.phase=2', 'bell', 1)
+    want(F % ('duskwyrm', 2), 'wyrm', 0); pg.wait_for_function("MUS.buf.wyrm2", timeout=20000); ev("playClip(G.boss,'turn')"); pg.wait_for_function('!MUS.on', timeout=5000)
+    ev("G.boss.cl=null;G.boss.phase=2;G.boss.fly=1"); pg.wait_for_function("MUS.on&&MUS.on.n==='wyrm2'", timeout=1500)
     assert ev('Object.keys(MUS.buf).length') <= 3; ev('SET.mus=0'); pg.wait_for_timeout(1600); assert ev('MUS.bus.gain.value') < .01
     assert not pg.errs, pg.errs; print('music ok'); b.close()
